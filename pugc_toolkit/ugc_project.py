@@ -605,6 +605,8 @@ def _run(args, parser, commands):
     if command in {"preview", "compare", "audit", "flythrough"}:
         return three_cli.run(args, sub)
     if command == "capabilities":
+        from .web_assets import web_bundle_available
+
         result = {
             "version": __version__, "response_schema": cli.SCHEMA_VERSION, "project_schema": PROJECT_SCHEMA, "coordinate_space": SPACE,
             "pugc_version": CONTAINER_VERSION, "commands": list(commands),
@@ -614,7 +616,7 @@ def _run(args, parser, commands):
                           "trimesh": find_spec("trimesh") is not None,
                           "playwright": find_spec("playwright") is not None,
                           "chromium_on_path": any(shutil.which(name) for name in ("chromium", "google-chrome")),
-                          "web_bundle": (three_cli.STATIC / "render.html").is_file()},
+                          "web_bundle": web_bundle_available()},
             "scene_schema": 1, "receipt_schema": PROJECT_SCHEMA,
         }
         if args.json:

@@ -8,7 +8,10 @@ from pathlib import Path
 from threading import RLock, Thread
 from urllib.parse import urlsplit
 
-STATIC = Path(__file__).with_name("web")
+from .web_assets import STATIC, load_web_bundle
+
+_STATIC_MIME = {"/render.html": "text/html", "/render.js": "application/javascript",
+                "/render.js.LEGAL.txt": "text/plain"}
 
 
 class SceneStore:
@@ -64,20 +67,24 @@ class Handler(BaseHTTPRequestHandler):
             return
         url = urlsplit(self.path)
         result = self.server.store.asset(url.path)
-        if result is None and url.path in {"/render.html", "/render.js"}:
-            path = STATIC / url.path[1:]
-            if path.is_file():
-                result = path
+        if result is None:
+            result = self.server.web_assets.get(url.path)
+        if result is None and url.path == "/render.js.LEGAL.txt":
+            license_path = STATIC / "render.js.LEGAL.txt"
+            if license_path.is_file():
+                result = license_path
         if result is None:
             self.send_error(404)
             return
-        mime = mimetypes.guess_type(url.path)[0] or "application/octet-stream"
+        mime = _STATIC_MIME.get(url.path) or mimetypes.guess_type(url.path)[0] or "application/octet-stream"
         self.send_content(result, mime, cached=url.path.startswith("/blobs/"))
 
 
 def server(store, port=0):
+    web_assets = load_web_bundle()
     httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     httpd.store = store
+    httpd.web_assets = web_assets
     return httpd
 
 

@@ -105,8 +105,15 @@ def render_flight(args, scene, *, inputs):
             for index in range(count):
                 time = min(index / fps, times[-1])
                 pose = interpolated_pose(time, times, poses, interpolation)
-                camera, _ = camera_record(pose, args.size)
-                render.frame(url, directory / f"{index:08d}.png", camera=camera, resolution=args.size)
+                try:
+                    camera, _ = camera_record(pose, args.size)
+                    render.frame(url, directory / f"{index:08d}.png", camera=camera, resolution=args.size)
+                except cli.CliError as exc:
+                    raise cli.CliError(exc.exit_code, exc.diagnostic["code"],
+                                       f"Frame {index + 1}/{count} at {time:.3f}s: {exc}",
+                                       exc.diagnostic["action"], path=output) from exc
+                except ValueError as exc:
+                    raise ValueError(f"Frame {index + 1}/{count} at {time:.3f}s: {exc}") from exc
         staged = directory / "flight.mp4"
         process = subprocess.run([executable, "-hide_banner", "-loglevel", "error", "-nostdin",
                                   "-framerate", str(fps), "-i", str(directory / "%08d.png"), "-c:v", "libx264",

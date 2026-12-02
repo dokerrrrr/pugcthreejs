@@ -5,7 +5,6 @@ from pathlib import Path
 from . import cli_protocol as cli
 from .base_level import add_arguments as base_arguments, resolve_base_level
 from .resources import CATALOG, MESHES, PROFILE
-from .web_service import STATIC
 
 
 def add_scene_arguments(parser):

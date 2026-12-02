@@ -1,5 +1,6 @@
 include README.md
-include pugc_toolkit/web/render.html pugc_toolkit/web/render.js pugc_toolkit/web/render.js.LEGAL.txt
+include pugc_toolkit/web/render.html pugc_toolkit/web/render.js.LEGAL.txt
+include pugc_toolkit/web/bundle.json pugc_toolkit/web/render.js.gz.*
 include AGENTS.md
 recursive-include docs *.md *.json
 recursive-include examples *.py
