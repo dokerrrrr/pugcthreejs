@@ -27,7 +27,7 @@ include-package-data = false
 "pugc_toolkit.catalog" = "catalog"
 
 [tool.setuptools.package-data]
-pugc_toolkit = ["web/render.js", "web/render.html", "web/render.js.LEGAL.txt"]
+pugc_toolkit = ["web/render.html", "web/render.js.LEGAL.txt", "web/bundle.json", "web/render.js.gz.*"]
 "pugc_toolkit.catalog" = [
     "legacy_layout_centres.json",
     "pack_contents.json",

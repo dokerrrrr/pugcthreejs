@@ -146,4 +146,14 @@ and `--z-range-cm`. `--grid` includes heights in the JSON.
 `preview --camera-file` reads camera settings from JSON. `flythrough`
 uses the same camera format in each keyframe.
 
+The installed wheel serves the same Three.js module, reconstructed from a
+checked, compressed bundle. After changing the viewer, run
+`npm --prefix web run build` to regenerate the package assets, then
+`npm --prefix web run build -- --check` to verify they are current.
+
+Headless captures read the rendered WebGL frame directly instead of relying
+on browser screenshots. Large scenes and high resolutions can still take
+longer with software WebGL. If capture fails in a flythrough, the diagnostic
+reports the frame and camera time, and the existing MP4 is not replaced.
+
 [Site and camera path formats](docs/API.md#site-and-camera) · [Acceptance results and benchmarks](docs/ACCEPTANCE.md)
