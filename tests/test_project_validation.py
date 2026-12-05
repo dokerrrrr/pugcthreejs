@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from pugc_codec import decode_raw
+from pugc_codec import decode_raw, encode_raw
 from ugc_project import PROFILE, approve_road, load_json, place, project_from_map, save_json, transform
 
 
@@ -95,6 +95,47 @@ class ProjectValidationCliTest(unittest.TestCase):
         self.assertEqual((preflight.returncode, result.returncode, reopened.returncode), (0, 0, 0))
         self.assertEqual(len(result.stdout.strip()), 64)
         self.assertEqual(json.loads(preflight.stdout)["budget"], json.loads(reopened.stdout)["budget"])
+
+    def test_device_limit_applies_to_imported_maps(self):
+        records = [{"objectId": 50, "deviceIndex": index, "userDeviceName": "",
+                    "spawnTransform": transform((480, 500, 11))}
+                   for index in range(1101)]
+        project = project_from_map(game(records))
+        self.assert_rejected(project, "Devices: 1101/1100")
+        custom = load_json(PROFILE)
+        next(rule for rule in custom["rules"] if rule["key"] == "device")["limit"] = 1200
+        profile_path = self.workspace / "custom.json"
+        save_json(profile_path, custom)
+        self.assert_rejected(project, "Devices: 1101/1100", "--profile", profile_path)
+
+        save_json(self.project, project_from_map(game(records[:1100])))
+        checked = self.preflight()
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+        row = next(row for row in json.loads(checked.stdout)["budget"] if row["key"] == "device")
+        self.assertEqual((row["weight"], row["limit"], row["remaining"]), (1100, 1100, 0))
+
+    def test_actions_accumulate_across_triggers_of_one_device(self):
+        raw = game([{"objectId": oid, "deviceIndex": index, "userDeviceName": "",
+                     "spawnTransform": transform((480, 500, 11))}
+                    for oid, index in ((18, 7), (18, 8), (5, 0))])
+        action = {"deviceInstanceId": {"objectId": 5, "deviceIndex": 0}, "eventName": "ActionDeactivateBlocking"}
+        groups = raw["deviceEventList"]
+        groups.extend([
+            {"eventId": {"deviceInstanceId": 7, "eventName": "OnStartInteract"}, "relationEventId": [action] * 50},
+            {"eventId": {"deviceInstanceId": {"objectId": 18, "deviceIndex": 7}, "eventName": "OnFinishInteract"},
+             "relationEventId": [action] * 51},
+            {"eventId": {"deviceInstanceId": 8, "eventName": "OnFinishInteract"}, "relationEventId": [action] * 100},
+        ])
+        message = "device 18:7 has 101/100 actions across its triggers"
+        self.assert_rejected(project_from_map(raw), message)
+        self.binary.write_bytes(encode_raw(raw))
+        invalid = self.run_cli("validate_pugc.py", self.binary)
+        self.assertEqual(invalid.returncode, 1)
+        self.assertTrue(any(message in error for error in json.loads(invalid.stdout)["errors"]))
+        groups[1]["relationEventId"].pop()
+        save_json(self.project, project_from_map(raw))
+        self.assertEqual(self.build().returncode, 0)
+        self.assertEqual(self.run_cli("validate_pugc.py", self.binary).returncode, 0)
 
     def test_inherited_budget_may_be_preserved_but_not_increased(self):
         custom = load_json(PROFILE)

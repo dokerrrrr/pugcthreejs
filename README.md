@@ -105,6 +105,8 @@ Each v3 map derives its key from the length and checksum of its payload. The bui
 
 Validation warns when positive scales fall outside the authoring profile. `pugc validate map.pugc --strict-scale` treats those limits as errors.
 
+Validation and build enforce 1,100 devices per map and a combined limit of 100 actions across all outgoing triggers of each device instance.
+
 ## Map assets
 
 The full asset pack is in `assets/` after `git lfs pull`. Check it with

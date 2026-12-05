@@ -1,5 +1,5 @@
 """Project structure and game placement rules shared by validation and build."""
-from collections import Counter
+from collections import Counter, defaultdict
 from math import isclose, isfinite
 import re
 
@@ -7,6 +7,8 @@ from .game_space import PROJECT_SCHEMA, SPACE, is_native, transform_key
 from .pugc_codec import LAYOUT_VERSION
 
 ZONES = ("road", "shoulder", "near", "far")
+MAX_DEVICES = 1100
+MAX_ACTIONS_PER_DEVICE = 100
 TRANSFORM_AXES = (("translation", "xyz"), ("rotation", "xyzw"), ("scale3D", "xyz"))
 HOUSE_SCALE_WARNING = "Keep enterable buildings at native scale (1, 1, 1)."
 BUILDING_NAMES = {"apartment", "barrack", "barracks", "building", "cathedral", "church", "commercial",
@@ -154,6 +156,9 @@ def budget_rows(objects, profile, zones=None):
                  for entry in entries]
     rows = []
     for rule in profile["rules"]:
+        if rule["key"] == "device":
+            limit = rule.get("limit")
+            rule = {**rule, "limit": MAX_DEVICES if limit is None else min(limit, MAX_DEVICES)}
         totals = {zone: 0 for zone in (*ZONES, "unclassified")}
         count = unpriced = 0
         for index, (obj, meta, has_price) in enumerate(zip(objects, entries, priceable)):
@@ -262,13 +267,18 @@ def validate(data, profile, zones=None, allowed_ids=None, *, originals=None, lab
     rows = budget_rows(safe_objects, profile, zones)
     original_rows = (budget_rows([obj for obj in originals if obj is not None], profile)
                      if originals is not None else [])
+    device_budget_over = False
     for index, row in enumerate(rows):
         if row["remaining"] is not None and row["remaining"] < 0:
             message = f"{row['label']}: {row['weight']}/{row['limit']} placement weight"
-            if original_rows and row["weight"] <= original_rows[index]["weight"]:
+            exceeds_device_cap = row["key"] == "device" and row["weight"] > MAX_DEVICES
+            device_budget_over |= exceeds_device_cap
+            if not exceeds_device_cap and original_rows and row["weight"] <= original_rows[index]["weight"]:
                 warnings.append(f"{message} (inherited)")
             else:
                 errors.append(message)
+    if devices > MAX_DEVICES and not device_budget_over:
+        errors.append(f"Devices: {devices}/{MAX_DEVICES} placements")
     events = data.get("deviceEventList")
     if isinstance(events, list):
         errors.extend(_device_event_errors(events, device_instances))
@@ -283,7 +293,11 @@ def validate(data, profile, zones=None, allowed_ids=None, *, originals=None, lab
 
 def _device_event_errors(events, device_instances):
     errors = []
-    indexes = {index for _, index in device_instances}
+    by_index = defaultdict(list)
+    for identity in device_instances:
+        by_index[identity[1]].append(identity)
+    counts = Counter()
+    first_group = {}
     for index, event in enumerate(events):
         if not isinstance(event, dict):
             continue
@@ -294,11 +308,25 @@ def _device_event_errors(events, device_instances):
         for path, endpoint in references:
             if isinstance(endpoint, dict) and "deviceInstanceId" in endpoint:
                 device = endpoint["deviceInstanceId"]
+                counts_actions = path == "eventId" and isinstance(relations, list) and bool(relations)
                 if isinstance(device, dict):
-                    parts = (device.get("objectId"), device.get("deviceIndex"))
-                    known = all(type(part) is int for part in parts) and parts in device_instances
+                    identity = (device.get("objectId"), device.get("deviceIndex"))
+                    known = all(type(part) is int for part in identity) and identity in device_instances
                 else:
-                    known = type(device) is int and device in indexes
+                    matches = by_index[device] if type(device) is int else ()
+                    if counts_actions and len(matches) > 1:
+                        errors.append(f"deviceEventList[{index}].{path}.deviceInstanceId: ambiguous device index {device}")
+                        continue
+                    known = bool(matches)
+                    identity = matches[0] if known else None
                 if not known:
                     errors.append(f"deviceEventList[{index}].{path}.deviceInstanceId: unknown device {device!r}")
+                elif counts_actions:
+                    counts[identity] += len(relations)
+                    first_group.setdefault(identity, index)
+    for (object_id, device_index), count in counts.items():
+        if count > MAX_ACTIONS_PER_DEVICE:
+            index = first_group[(object_id, device_index)]
+            errors.append(f"deviceEventList[{index}].relationEventId: device {object_id}:{device_index} "
+                          f"has {count}/{MAX_ACTIONS_PER_DEVICE} actions across its triggers")
     return errors
