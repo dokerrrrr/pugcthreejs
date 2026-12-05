@@ -119,8 +119,9 @@ def render_flight(args, scene, *, inputs):
                                   "-framerate", str(fps), "-i", str(directory / "%08d.png"), "-c:v", "libx264",
                                   "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(staged)],
                                  capture_output=True, text=True)
-        if process.returncode:
-            raise cli.CliError(cli.RESOURCE, "video_encode_failed", process.stderr.strip(),
+        if process.returncode or not staged.is_file() or not staged.stat().st_size:
+            raise cli.CliError(cli.RESOURCE, "video_encode_failed",
+                               process.stderr.strip() or "FFmpeg did not produce a video.",
                                "Check FFmpeg and its libx264 encoder.", path=output)
         with staged.open("r+b") as stream:
             os.fsync(stream.fileno())

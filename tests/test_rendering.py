@@ -3,6 +3,7 @@ import base64
 from contextlib import nullcontext
 import json
 from pathlib import Path
+from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
@@ -50,6 +51,33 @@ class RendererProtocolTest(unittest.TestCase):
             page.locator.assert_not_called()
 
 class FlightDiagnosticTest(unittest.TestCase):
+    def test_encoders_without_a_video_preserve_the_previous_movie(self):
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "path.json"
+            output = path.with_name("flight.mp4")
+            output.write_bytes(b"previous")
+            pose = {"eye_cm": [0, 0, 1000], "target_cm": [0, 1000, 100]}
+            path.write_text(json.dumps({
+                "fps": 4, "keyframes": [{"time_s": 0, **pose}, {"time_s": 0.5, **pose}]
+            }), encoding="utf-8")
+            args = SimpleNamespace(path=path, size=(192, 108), ffmpeg=None, out=output, chromium=None)
+
+            for create_empty in (False, True):
+                with self.subTest(create_empty=create_empty):
+                    def encode(command, **kwargs):
+                        if create_empty:
+                            Path(command[-1]).touch()
+                        return CompletedProcess(command, 0, "", "")
+
+                    with (patch("pugc_toolkit.camera_motion.shutil.which", return_value="ffmpeg"),
+                          patch("pugc_toolkit.camera_motion.renderer", return_value=nullcontext((Mock(), ("/scene/0",)))),
+                          patch("pugc_toolkit.camera_motion.subprocess.run", side_effect=encode)):
+                        with self.assertRaises(cli.CliError) as caught:
+                            render_flight(args, None, inputs=())
+                    self.assertEqual(caught.exception.diagnostic["code"], "video_encode_failed")
+                    self.assertEqual(output.read_bytes(), b"previous")
+                    self.assertEqual(list(path.parent.glob(".pugc-flight-*")), [])
+
     def test_capture_failure_names_frame_and_preserves_existing_movie(self):
         with TemporaryDirectory() as temporary:
             path = Path(temporary) / "path.json"
