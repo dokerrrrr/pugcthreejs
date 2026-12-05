@@ -43,13 +43,30 @@ jobs:
           node-version: '24'
       - run: |
           npm --prefix web ci
-          npm --prefix web run build
+          npm --prefix web run build -- --check
           python -m pip install build
           python -m build
+          python - <<'PYCI'
+          from pathlib import Path
+          from zipfile import ZipFile
+          wheel, = Path("dist").glob("*.whl")
+          with ZipFile(wheel) as archive:
+              assert "pugc_toolkit/web/render.js" not in archive.namelist()
+          PYCI
           python -m pip install "$(echo "$GITHUB_WORKSPACE"/dist/*.whl)[render]"
           python -m playwright install --with-deps chromium
+      - name: Install FFmpeg for flight acceptance
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -hide_banner -encoders | grep -w libx264
+          ffprobe -version
       - name: Check Chromium and WebGL
         run: pugc --json doctor --render
+      - name: Decode a real Chromium preview and camera flight
+        run: |
+          python -m unittest discover -s tests -p test_rendering.py -v
+          python tests/render_acceptance.py
       - uses: actions/upload-artifact@v4
         with:
           name: toolkit-distributions

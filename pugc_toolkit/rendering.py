@@ -1,16 +1,15 @@
 """Render a scene in Chromium for automated previews and visualization."""
+from base64 import b64decode
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 from . import cli_protocol as cli
-from .web_service import STATIC, SceneStore, background_server
+from .web_assets import load_web_bundle
+from .web_service import SceneStore, background_server
 
 
 @contextmanager
 def browser_page(*, chromium=None, timeout=30_000):
-    if not (STATIC / "render.html").is_file():
-        raise cli.CliError(cli.RESOURCE, "web_assets_missing", "Compiled Three.js assets are missing.",
-                           "Build the web bundle or install a built wheel.")
     try:
         from playwright.sync_api import Error, sync_playwright
     except ModuleNotFoundError as exc:
@@ -33,6 +32,7 @@ def browser_page(*, chromium=None, timeout=30_000):
 
 
 def check_chromium(chromium=None):
+    load_web_bundle()
     with browser_page(chromium=chromium, timeout=15_000) as page:
         from playwright.sync_api import Error
 
@@ -52,26 +52,44 @@ def check_chromium(chromium=None):
 
 class Renderer:
     def __init__(self, page, endpoint):
+        from playwright.sync_api import Error
+
         self.page = page
-        self.page.goto(f"{endpoint}/render.html", wait_until="load")
-        self.page.wait_for_function("typeof window.pugcRender === 'function'", timeout=15000)
+        errors = []
+
+        def on_error(error):
+            errors.append(error)
+
+        self.page.on("pageerror", on_error)
+        try:
+            self.page.goto(f"{endpoint}/render.html", wait_until="load")
+            self.page.wait_for_function("typeof window.pugcRender === 'function'", timeout=15000)
+        except Error as exc:
+            detail = str(errors[-1]) if errors else str(exc)
+            raise cli.CliError(cli.RESOURCE, "render_unavailable", detail,
+                               "Check Chromium WebGL and rebuild or reinstall the web bundle.") from exc
+        finally:
+            self.page.remove_listener("pageerror", on_error)
 
     def frame(self, url, output, *, resolution=(1280, 720), camera=None, preset="iso", ids=None, island=False):
         from playwright.sync_api import Error
 
         width, height = resolution
-        viewport = {"width": width, "height": height}
-        if self.page.viewport_size != viewport:
-            self.page.set_viewport_size(viewport)
         try:
-            stats = self.page.evaluate("request => window.pugcRender(request)", {
+            frame = self.page.evaluate("request => window.pugcRender(request)", {
                 "url": url, "camera": camera, "preset": preset, "width": width, "height": height,
-                "ids": ids, "island": island,
+                "ids": ids, "island": island, "png": True,
             })
-            self.page.locator("canvas").screenshot(path=output, animations="disabled", timeout=15000)
-        except Error as exc:
+            png = b64decode(frame["png"], validate=True)
+            if not png.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError("Browser did not return a PNG frame")
+            stats = frame["stats"]
+            if not isinstance(stats, dict):
+                raise ValueError("Browser did not return frame metrics")
+        except (Error, KeyError, TypeError, ValueError) as exc:
             raise cli.CliError(cli.RESOURCE, "render_failed", str(exc),
                                "Check Chromium WebGL and the scene resources.", path=output) from exc
+        Path(output).write_bytes(png)
         return stats
 
 
