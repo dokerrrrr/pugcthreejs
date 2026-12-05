@@ -5,6 +5,7 @@
     "catalog": "data/catalog/objects.json + data/catalog/devices.json",
     "source": "PUBG_IDA fmodel clean catalog",
     "budget": "data/catalog/placementBudget.json (manual-ingame-observed)",
+    "device_budget": "Toolkit limit; IDs 50–52 and their weights from the pugclogic catalog",
     "repository": "https://github.com/PlzDntKilMeh/pugc-editor",
     "scale": "docs/UGC_WORKFLOW_RU.md, policy of this toolkit"
   },
@@ -27,7 +28,7 @@
       "key": "device",
       "label": "Devices",
       "objectType": "Device",
-      "limit": 1000
+      "limit": 1100
     },
     {
       "key": "LargeHouse",
@@ -109,6 +110,9 @@
     "47": {"type": "Device", "category": "None", "weight": 1, "name": "BP_CheckPointModActor", "thumbnail": "TslGame/Content/Blueprints/Mod/UI/Textures/DeviceIcon/T_ModDevice_CheckPoint.webp"},
     "48": {"type": "Device", "category": "None", "weight": 1, "name": "BP_DummyActor", "thumbnail": "TslGame/Content/Blueprints/Mod/UI/Textures/DeviceIcon/T_ModDevice_CheckPointManager.webp"},
     "49": {"type": "Device", "category": "None", "weight": 1, "name": "BP_BillboardModActor", "thumbnail": "TslGame/Content/Blueprints/Mod/UI/Textures/DeviceIcon/T_ModDevice_Billboard.webp"},
+    "50": {"type": "Device", "category": "None", "weight": 1, "name": "Variable Device"},
+    "51": {"type": "Device", "category": "None", "weight": 1, "name": "Condition Device"},
+    "52": {"type": "Device", "category": "None", "weight": 1, "name": "Variable Operation Device"},
     "10001": {"type": "Prop", "category": "SmallHouse", "weight": 1, "name": "BP_Baltic_Unique_Church_ModHouse", "thumbnail": "TslGame/Content/Assets/Mod/Thumbnail/T_BP_Baltic_Unique_Church.webp"},
     "10002": {"type": "Prop", "category": "LargeHouse", "weight": 1, "name": "BP_Baltic_Unique_Factory_ModHouse", "thumbnail": "TslGame/Content/Assets/Mod/Thumbnail/T_BP_Baltic_Unique_Factory.webp"},
     "10003": {"type": "Prop", "category": "LargeHouse", "weight": 1, "name": "BP_Baltic_Unique_Hospital_01_ModHouse", "thumbnail": "TslGame/Content/Assets/Mod/Thumbnail/T_BP_Baltic_Unique_Hospital_01_ModHouse.webp"},
