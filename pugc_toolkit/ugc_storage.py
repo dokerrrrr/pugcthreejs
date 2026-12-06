@@ -96,12 +96,23 @@ def _backup(source, destination):
     shutil.copymode(source, destination)
 
 
-def atomic_write(path, data):
+@contextmanager
+def atomic_writer(path, *, encoding=None):
+    """Write to a staged file and replace the destination when the write succeeds."""
     path = Path(path).resolve()
     with TemporaryDirectory(prefix=".ugc-write-", dir=path.parent) as directory:
         staged = Path(directory) / path.name
-        _write_bytes(staged, data)
+        mode = "xb" if encoding is None else "x"
+        with staged.open(mode, encoding=encoding) as stream:
+            yield stream
+            stream.flush()
+            os.fsync(stream.fileno())
         install_staged(staged, path)
+
+
+def atomic_write(path, data):
+    with atomic_writer(path) as stream:
+        stream.write(data)
 
 
 def install_staged(staged, path):

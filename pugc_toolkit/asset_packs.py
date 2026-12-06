@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZipFile, ZipInfo
 
 from . import cli_protocol as cli
-from .resources import ASSET_DIR, CATALOG, MESHES, ROOT, TEXTURES
+from .resources import ASSET_DIR, CATALOG, MESHES, PACKAGE_ROOT, ROOT, TEXTURES
 from .ugc_storage import install_staged, lock_outputs, output_paths
 
 FULL_REVISION = "c3ab056057d9eb04f401839619bbd35641c863e4"
@@ -89,9 +89,13 @@ def inspect_pack(path, kind):
     return result
 
 
+def _protected_toolkit_path(path):
+    return path.is_relative_to(ROOT) and (ROOT == PACKAGE_ROOT or not path.is_relative_to(ROOT / "work"))
+
+
 def _suggestion(kind, path):
     path = Path(path)
-    if path.is_relative_to(ROOT):
+    if _protected_toolkit_path(path.resolve()):
         path = Path("/path/to/user-data") / path.name
     command = ["pugc", "fetch-pack", kind, "--out", str(path), "--refresh"]
     if kind == "small":
@@ -196,8 +200,8 @@ def _fetch_lfs_batch(checkout, kinds, storage):
 
 
 def _check_output_location(output, checkout, field):
-    if output.is_relative_to(ROOT) or (checkout is not None and output.is_relative_to(Path(checkout).resolve())):
-        raise cli.CliError(cli.USAGE, "invalid_arguments", "Choose an output outside the toolkit directory.",
+    if _protected_toolkit_path(output) or (checkout is not None and output.is_relative_to(Path(checkout).resolve())):
+        raise cli.CliError(cli.USAGE, "invalid_arguments", "The output path is inside a protected directory.",
                            f"Pass a user data path with {field}.", path=output, field=field)
 
 

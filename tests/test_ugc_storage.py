@@ -12,7 +12,7 @@ sys.path.insert(0, str(TOOLS))
 
 from pugc_toolkit.game_space import transform_cm
 from ugc_project import build, load_json, native_project_from_map, place, raw_with_receipt, save_json
-from ugc_storage import PublicationError
+from ugc_storage import PublicationError, atomic_writer
 
 
 class PublicationTest(unittest.TestCase):
@@ -38,6 +38,16 @@ class PublicationTest(unittest.TestCase):
 
     def snapshot(self):
         return tuple(path.read_bytes() for path in (self.binary, self.sidecar, self.raw))
+
+    def test_failed_streamed_write_keeps_previous_file(self):
+        output = self.workspace / "model.obj"
+        output.write_text("previous OBJ", encoding="utf-8")
+        with self.assertRaisesRegex(OSError, "injected write failure"):
+            with atomic_writer(output, encoding="utf-8") as stream:
+                stream.write("partial OBJ")
+                raise OSError("injected write failure")
+        self.assertEqual(output.read_text(encoding="utf-8"), "previous OBJ")
+        self.assertFalse(list(self.workspace.glob(".ugc-write-*")))
 
     def test_output_aliases_and_import_source_are_protected(self):
         original_project = self.project.read_bytes()

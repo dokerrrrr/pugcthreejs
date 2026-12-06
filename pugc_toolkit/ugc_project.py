@@ -21,7 +21,7 @@ from .legacy_layout import legacy_transform, rebase_legacy_transform
 from .pugc_codec import (CONTAINER_VERSION, LAYOUT_VERSION, PugcError, convert_layout,
                          decode_raw, encode_raw, read_game, read_pugc_bytes)
 from .resources import CATALOG, MESHES, PROFILE, ROOT, TEMPLATE, TEXTURES
-from .ugc_storage import (PublicationError, atomic_write, json_bytes, lock_outputs, output_paths,
+from .ugc_storage import (PublicationError, atomic_write, atomic_writer, json_bytes, lock_outputs, output_paths,
                          publish_outputs, recover_outputs, require_no_transaction)
 from .ugc_validation import (HOUSE_SCALE_WARNING, ZONES, finite as _finite_number, game_header_diagnostics,
                              project_errors, scaled_building, validate)
@@ -440,7 +440,7 @@ def approve_road(project):
 
 
 def export_obj(geometry, output):
-    with Path(output).open("w", encoding="utf8") as stream:
+    with atomic_writer(output, encoding="utf8") as stream:
         for x, y, z in geometry.vertices:
             stream.write(f"v {x:.8g} {y:.8g} {z:.8g}\n")
         for a, b, c in geometry.triangles:
@@ -636,7 +636,7 @@ def _run(args, parser, commands):
     if command == "fetch-assets":
         return asset_bundle.run(args)
     if command in {"search", "asset"}:
-        from contextlib import nullcontext
+        from contextlib import ExitStack, nullcontext
         from zipfile import ZipFile
 
         if command == "search":
@@ -651,8 +651,10 @@ def _run(args, parser, commands):
                 sub.error("--tolerance requires --dimensions and a finite nonnegative value in metres")
         profile = load_json(args.profile)
         profiles = profile["objects"]
-        index = load_json(CATALOG / "texture_id_index.json")
-        materials = load_json(CATALOG / "texture_material_candidates.json")
+        index_path = CATALOG / "texture_id_index.json"
+        materials_path = CATALOG / "texture_material_candidates.json"
+        index = load_json(index_path)
+        materials = load_json(materials_path)
         bindings = load_json(args.bindings) if args.bindings is not None else {}
         if not isinstance(bindings, dict) or not all(isinstance(value, str) and value for value in bindings.values()):
             sub.error("--bindings requires a JSON object mapping material paths to nonempty ZIP entry paths")
@@ -675,7 +677,7 @@ def _run(args, parser, commands):
                                        "Install the toolkit with the [geometry] extra.") from exc
                 parser.error(message)
             library_context = MeshLibrary(archive, authoring=True)
-        with library_context as library:
+        with library_context as library, ExitStack() as export_locks:
             if command == "search":
                 search = search_catalog(args.purpose, args.dimensions, args.limit, profiles, index, library,
                                         tolerance=args.tolerance, max_weight=args.max_weight, **card_options)
@@ -701,11 +703,22 @@ def _run(args, parser, commands):
                                        field="objectId", object_id=args.objectId)
                 result = asset_card(args.objectId, profiles, index, library, **card_options)
                 artifacts = {}
+                requested = {key: path for key, path in (("obj", args.obj), ("thumbnail", args.thumbnail)) if path}
+                if requested:
+                    try:
+                        paths = output_paths(requested.values(), inputs=(archive, args.textures, args.profile,
+                                                                          args.bindings, index_path, materials_path))
+                        destinations = dict(zip(requested, paths, strict=True))
+                        export_locks.enter_context(lock_outputs(paths))
+                    except PublicationError as exc:
+                        if args.json:
+                            return cli.from_error(exc)
+                        sub.error(str(exc))
                 if args.obj:
                     if args.json and args.objectId not in library.ids:
                         return cli.response(diagnostics=[cli.missing_mesh(archive, object_id=args.objectId)],
                                             exit_code=cli.RESOURCE)
-                    export_obj(library.geometry(args.objectId), args.obj)
+                    export_obj(library.geometry(args.objectId), destinations["obj"])
                     result["whole_model_obj"] = str(args.obj)
                     artifacts["obj"] = args.obj
                 if args.thumbnail:
@@ -718,7 +731,7 @@ def _run(args, parser, commands):
                                                field="thumbnail", object_id=args.objectId)
                         with ZipFile(args.textures) as textures:
                             thumbnail = textures.read(result["thumbnail"])
-                        Path(args.thumbnail).write_bytes(thumbnail)
+                        atomic_write(destinations["thumbnail"], thumbnail)
                     except cli.INPUT_ERRORS as exc:
                         if not args.json:
                             raise
