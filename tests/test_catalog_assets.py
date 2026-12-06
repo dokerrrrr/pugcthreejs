@@ -1,10 +1,13 @@
+import gzip
 import json
 import os
 from pathlib import Path
+import struct
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -75,3 +78,36 @@ class CatalogCliTest(unittest.TestCase):
         displayed = self.cli("asset", "12005", "--bindings", bindings)["data"]["materials"][0]
         self.assertEqual((displayed["texture"], displayed["binding"], displayed["confidence"]),
                          ("chosen.webp", "confirmed", None))
+
+    def test_asset_exports_protect_input_archives_and_use_distinct_destinations(self):
+        meshes = self.work / "meshes.zip"
+        textures = self.work / "textures.zip"
+        obj = self.work / "model.obj"
+        image = self.work / "thumbnail.webp"
+        entry = self.cli("asset", "12005")["data"]["thumbnail"]
+        mesh = (struct.pack("<III", 0xFFFFFFFE, 1, 3)
+                + struct.pack("<24f", 0, 0, 0, 1, 0, 0, 0, 1, 0, *([0] * 15))
+                + struct.pack("<III", 0, 1, 0)
+                + struct.pack("<16f", 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1))
+        with ZipFile(meshes, "w") as archive:
+            archive.writestr("bp-mesh/12005.bin.gz", gzip.compress(mesh))
+        with ZipFile(textures, "w") as archive:
+            archive.writestr(entry, b"sample thumbnail")
+        original = meshes.read_bytes(), textures.read_bytes()
+        alias = self.work / "texture-alias"
+        alias.hardlink_to(textures)
+        obj.write_text("previous OBJ", encoding="utf-8")
+        command = ("asset", "12005", "--meshes", meshes, "--textures", textures)
+        for options in (("--obj", meshes), ("--thumbnail", textures), ("--thumbnail", alias),
+                        ("--obj", obj, "--thumbnail", obj), ("--obj", obj, "--thumbnail", textures)):
+            with self.subTest(options=options):
+                failed = self.cli(*command, *options, code=5)
+                self.assertEqual(failed["diagnostics"][0]["code"], "file_operation_failed")
+                self.assertEqual(failed["artifacts"], {})
+                self.assertEqual((meshes.read_bytes(), textures.read_bytes()), original)
+                self.assertEqual(obj.read_text(encoding="utf-8"), "previous OBJ")
+        exported = self.cli(*command, "--obj", obj, "--thumbnail", image)
+        self.assertEqual(exported["artifacts"], {"obj": str(obj), "thumbnail": str(image)})
+        self.assertTrue(obj.read_text(encoding="utf-8").endswith("f 1 2 3\n"))
+        self.assertEqual(image.read_bytes(), b"sample thumbnail")
+        self.assertEqual((meshes.read_bytes(), textures.read_bytes()), original)

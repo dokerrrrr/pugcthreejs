@@ -100,6 +100,25 @@ class AssetPacksTest(unittest.TestCase):
             self.assertEqual(previous, output.read_bytes())
             self.assertEqual(list(output.parent.glob(".pugc-pack-*")), [])
 
+    def test_small_pack_installs_in_source_work_directory(self):
+        checkout = self.work / "toolkit"
+        source = self.work / "source.zip"
+        name, mesh = "bp-mesh/12005.bin.gz", b"test mesh"
+        archive(source, {name: mesh})
+        with patch.multiple(asset_packs, ROOT=checkout, PACKAGE_ROOT=checkout / "pugc_toolkit",
+                            SMALL_ENTRIES={name: sha256(mesh).hexdigest()}):
+            output = checkout / "work" / "route-meshes.zip"
+            cached = asset_packs.fetch("small", output, archive=source, offline=True)
+            self.assertEqual(cached["data"]["cache"], "installed")
+            with ZipFile(output) as installed:
+                self.assertEqual(installed.read(name), mesh)
+            for protected in (checkout / "assets" / output.name, checkout / "pugc_toolkit" / output.name):
+                with self.subTest(protected=protected):
+                    with self.assertRaises(CliError) as raised:
+                        asset_packs.fetch("small", protected, archive=source, offline=True)
+                    self.assertEqual(raised.exception.diagnostic["code"], "invalid_arguments")
+                    self.assertFalse(protected.exists())
+
     def test_full_fetch_batches_missing_packs_and_reuses_verified_results(self):
         kinds = asset_packs.FULL_KINDS
         names = {kind: asset_packs.FILENAMES[kind] for kind in kinds}

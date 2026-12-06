@@ -60,6 +60,7 @@ demo writes the corrected map and sidecar, paired frames from the
 
 The checked-out assets include `mod_main_level.glb` and the full mesh archive.
 The command above extracts the nine tutorial meshes to `work/route-meshes.zip`.
+The source checkout's `work/` directory is ignored by Git.
 An existing island cache in `$XDG_CACHE_HOME/pugc-toolkit`
 or `~/.cache/pugc-toolkit` also works. Use `--base-level` to select a
 specific GLB. `fetch-pack small` can also extract the nine required
