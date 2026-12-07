@@ -6,6 +6,7 @@
     {"$ref": "#/$defs/project"},
     {"$ref": "#/$defs/receipt"},
     {"$ref": "#/$defs/edit"},
+    {"$ref": "#/$defs/verification"},
     {"$ref": "#/$defs/response"}
   ],
   "$defs": {
@@ -121,6 +122,34 @@
       "properties": {
         "schema": {"const": 1}, "base_sha256": {"$ref": "#/$defs/hash"},
         "operations": {"type": "array", "items": {"$ref": "#/$defs/operation"}}
+      }
+    },
+    "verification": {
+      "type": "object", "required": ["schema", "checks"], "additionalProperties": false,
+      "properties": {
+        "schema": {"const": 1},
+        "checks": {"type": "array", "minItems": 1, "items": {"oneOf": [
+          {"$ref": "#/$defs/gapCheck"}, {"$ref": "#/$defs/boundsCheck"}
+        ]}}
+      }
+    },
+    "gapCheck": {
+      "type": "object", "required": ["id", "type", "anchor", "other", "expected_cm"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/name"}, "type": {"const": "gap"},
+        "anchor": {"$ref": "#/$defs/name"}, "other": {"$ref": "#/$defs/name"},
+        "axis": {"enum": ["+X", "-X", "+Y", "-Y"]}, "support": {"$ref": "#/$defs/support"},
+        "expected_cm": {"type": "number", "minimum": 0}, "tolerance_cm": {"type": "number", "minimum": 0}
+      }
+    },
+    "boundsCheck": {
+      "type": "object", "required": ["id", "type", "ids", "expected_cm"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/name"}, "type": {"const": "bounds"},
+        "ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/name"}},
+        "expected_cm": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/triple"}},
+        "tolerance_cm": {"type": "number", "minimum": 0}
       }
     },
     "diagnostic": {

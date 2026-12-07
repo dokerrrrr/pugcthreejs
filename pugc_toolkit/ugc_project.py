@@ -449,6 +449,7 @@ def export_obj(geometry, output):
 
 def _parser(prog, machine):
     from . import asset_bundle, asset_packs, batch_edit, blender_cli, inspect_project, measurement_cli, three_cli, validate_pugc
+    from . import verify_map
 
     parser_type = cli.MachineParser if machine else argparse.ArgumentParser
     parser = parser_type(prog=prog, description=__doc__, allow_abbrev=False)
@@ -538,6 +539,7 @@ def _parser(prog, machine):
 
     check = commands.add_parser("validate", help="Validate a project or a written PUGC map")
     validate_pugc.add_arguments(check)
+    verify_map.add_arguments(commands.add_parser("verify", help="Validate a saved PUGC and check geometry requirements"))
     blender = commands.add_parser("blender", help="Run an optional geometry workflow in Blender")
     blender_cli.add_arguments(blender)
     measurement_cli.add_commands(commands)
@@ -601,6 +603,7 @@ def main(argv=None, *, prog=None):
 
 def _run(args, parser, commands):
     from . import asset_bundle, asset_packs, batch_edit, blender_cli, inspect_project, measurement_cli, three_cli, validate_pugc
+    from . import verify_map
 
     command = args.command
     sub = commands[command]
@@ -629,6 +632,8 @@ def _run(args, parser, commands):
         return 0
     if command == "validate":
         return validate_pugc.run(args, sub)
+    if command == "verify":
+        return verify_map.run(args)
     if command == "blender":
         return blender_cli.run(args, sub)
     if command == "edit":

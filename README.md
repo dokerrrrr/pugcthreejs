@@ -83,6 +83,10 @@ pugc --json validate map.pugc
 pugc --json measure-gap map.pugc gate-a gate-b --expected-cm 600 --support terrain --meshes /path/to/route-meshes.zip
 ```
 
+Use `pugc --json verify map.pugc checks.json --meshes /path/to/route-meshes.zip`
+to check several requirements against the saved map in one run. See the
+[checks file format](docs/API.md#verify-a-saved-map).
+
 Schema 2 projects and receipts use `coordinate_space: game-xyz-cm`.
 `pugc import` preserves game-record order and accepts a 1.x or 2.x receipt
 or no receipt. `pugc migrate old.json project.json` upgrades an older

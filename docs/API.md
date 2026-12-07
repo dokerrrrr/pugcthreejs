@@ -65,6 +65,41 @@ At other scales, `place`, `edit`, `validate`, and `build` return a
 The Toolkit identifies buildings by model category and name. Override
 that classification with `enterable: true` or `enterable: false` in the profile.
 
+## Verify a saved map
+
+Run `pugc --json verify map.pugc checks.json --meshes work/parts.zip`.
+The command reads the binary and its companion JSON once, validates the
+map, then reports each geometry check against the same `pugc_sha256`.
+Use `--receipt` to specify a companion file explicitly. Maps without one
+use placement IDs such as `objects[0]`.
+
+The gate demo in the README can be checked with this request.
+
+```json
+{
+  "schema": 1,
+  "checks": [
+    {"id": "opening", "type": "gap", "anchor": "gate-a", "other": "gate-b",
+     "axis": "+X", "expected_cm": 600, "support": "terrain", "tolerance_cm": 1},
+    {"id": "gate-envelope", "type": "bounds", "ids": ["gate-a", "gate-b"],
+     "expected_cm": [[50564, 50989, 1064], [51276, 51045, 1361]],
+     "tolerance_cm": 1}
+  ]
+}
+```
+
+Use a unique ID for each check. A gap uses the same opposing support
+planes as `measure-gap`. The axis defaults to `+X`. Set `support` to
+`terrain` or `water` to check contact at both placements within the
+same tolerance. A bounds check compares the enclosing box of the listed
+mesh instances with the expected lower and upper XYZ corners. All values
+use game centimeters and the default tolerance is 1 cm.
+
+Each check returns `pass`, `fail`, or `unavailable`. Code 2 reports
+failed conditions. Code 4 reports incomplete coverage and retains results
+for conditions the command could check. A map or checks file that fails
+validation stops the run before geometry checks.
+
 ## Asset bundle
 
 `fetch-assets` takes one of `--project`, `--ids`, and `--ids-file`.
@@ -141,4 +176,4 @@ returned in `artifacts.video`.
 {"schema":1,"status":"error","exit_code":5,"data":{},"artifacts":{},"diagnostics":[{"code":"revision_conflict","message":"Project SHA-256 changed.","action":"Read the current project and prepare a fresh request.","severity":"error","path":"/work/project.json","field":"base_sha256","instance_id":null,"object_id":null}]}
 ```
 
-[JSON Schema for projects, receipts, batch edits, and responses](schemas/game-space-v2.schema.json)
+[JSON Schema for projects, receipts, batch edits, verification requests, and responses](schemas/game-space-v2.schema.json)

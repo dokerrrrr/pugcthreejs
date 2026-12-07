@@ -129,6 +129,49 @@ class CatalogCliTest(unittest.TestCase):
         self.assertTrue(verified["fits"])
         self.assertEqual(verified["pugc_sha256"], built["pugc_sha256"])
 
+        checks = self.work / "checks.json"
+        beam_bounds = {"id": "beam-size", "type": "bounds", "ids": ["beam"],
+                       "expected_cm": [target_min, [50300, 50050, 1150]]}
+        joined_bounds = {"id": "span-size", "type": "bounds", "ids": ["beam", "rail"],
+                         "expected_cm": [target_min, [50600, 50050, 1150]]}
+        seam = {"id": "seam", "type": "gap", "anchor": "beam", "other": "rail", "expected_cm": 0}
+        request_checks = {"schema": 1, "checks": [beam_bounds, joined_bounds, seam]}
+        checks.write_text(json.dumps(request_checks), encoding="utf-8")
+        verification = self.cli("verify", binary, checks, "--meshes", meshes)["data"]
+        self.assertEqual(verification["pugc_sha256"], built["pugc_sha256"])
+        self.assertEqual([row["status"] for row in verification["checks"]], ["pass", "pass", "pass"])
+        self.assertEqual(verification["checks"][1]["bounds_cm"], joined_bounds["expected_cm"])
+
+        receipt = json.loads(binary.with_suffix(".pugc.json").read_text(encoding="utf-8"))
+        receipt["pugc_sha256"] = "0" * 64
+        stale_receipt = self.work / "stale.pugc.json"
+        stale_receipt.write_text(json.dumps(receipt), encoding="utf-8")
+        wrong_map = self.cli("verify", binary, checks, "--receipt", stale_receipt, "--meshes", meshes, code=1)
+        self.assertEqual(wrong_map["diagnostics"][0]["code"], "invalid_map")
+
+        seam["expected_cm"] = 10
+        checks.write_text(json.dumps(request_checks), encoding="utf-8")
+        failed = self.cli("verify", binary, checks, "--meshes", meshes, code=2)
+        self.assertEqual(failed["diagnostics"][0]["code"], "gap_mismatch")
+        self.assertEqual(failed["data"]["checks"][2]["gap_cm"], 0)
+
+        with ZipFile(meshes, "w") as archive:
+            archive.writestr("bp-mesh/12005.bin.gz", upright)
+        request_checks["checks"].append({**beam_bounds, "id": "wrong-id", "ids": ["missing"]})
+        checks.write_text(json.dumps(request_checks), encoding="utf-8")
+        partial = self.cli("verify", binary, checks, "--meshes", meshes, code=4)
+        self.assertEqual(partial["data"]["coverage"], "partial")
+        self.assertEqual([row["status"] for row in partial["data"]["checks"]],
+                         ["pass", "unavailable", "unavailable", "fail"])
+        self.assertEqual([item["code"] for item in partial["diagnostics"]],
+                         ["mesh_missing", "mesh_missing", "placement_missing"])
+
+        seam["axis"] = "+Z"
+        checks.write_text(json.dumps(request_checks), encoding="utf-8")
+        invalid = self.cli("verify", binary, checks, "--meshes", meshes, code=1)
+        self.assertEqual(invalid["diagnostics"][0]["code"], "invalid_checks")
+        self.assertEqual(invalid["diagnostics"][0]["field"], "checks[2].axis")
+
     def test_profile_exception_and_material_evidence(self):
         apple = self.cli("asset", "24")["data"]
         self.assertTrue(apple["geometry_indexed"])

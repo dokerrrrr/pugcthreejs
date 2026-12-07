@@ -4,6 +4,7 @@ import json
 from math import isfinite
 
 from . import cli_protocol as cli
+from .game_space import HORIZONTAL_AXES
 from .resources import MESHES
 
 
@@ -31,7 +32,7 @@ def add_commands(commands):
     measure.add_argument("pugc", type=Path)
     measure.add_argument("anchor")
     measure.add_argument("other")
-    measure.add_argument("--axis", choices=("+X", "-X", "+Y", "-Y"), default="+X")
+    measure.add_argument("--axis", choices=HORIZONTAL_AXES, default="+X")
     measure.add_argument("--expected-cm", type=float)
     measure.add_argument("--tolerance-cm", type=float, default=1)
     measure.add_argument("--support", choices=("terrain", "water"))

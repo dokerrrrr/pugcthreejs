@@ -1,18 +1,19 @@
 """Measure and place native meshes and terrain in game XYZ centimetres."""
 from dataclasses import dataclass
 from functools import lru_cache
+from math import isfinite
 from pathlib import Path
 
 import numpy as np
 
 from . import cli_protocol as cli
 from .base_level import WATER_Z_M, resolve_base_level
-from .game_space import TRANSFORM, game_rotation_matrix
+from .game_space import HORIZONTAL_AXES, TRANSFORM, game_rotation_matrix
 from .mesh_library import MeshLibrary
 from .scene import file_sha256
 from .ugc_project import raw_with_receipt, xyz
 
-AXES = ("+X", "-X", "+Y", "-Y")
+AXES = HORIZONTAL_AXES
 
 
 def oriented_vertices(mesh, transform):
@@ -163,22 +164,22 @@ def gap(first, second, axis):
             "cross_axis_overlap_cm": overlap, "method": "opposing support planes of native vertices"}
 
 
+def placements_by_id(raw, receipt):
+    return {meta["id"]: {**meta, TRANSFORM: record[TRANSFORM]}
+            for meta, record in zip(receipt["instances"], raw["objects"], strict=True)}
+
+
 def written_placements(path, receipt_path=None):
     raw, receipt = raw_with_receipt(path, receipt_path)
-    return {meta["id"]: {**meta, TRANSFORM: record[TRANSFORM]}
-            for meta, record in zip(receipt["instances"], raw["objects"], strict=True)}, receipt["pugc_sha256"]
+    return placements_by_id(raw, receipt), receipt["pugc_sha256"]
 
 
-def verify_gap(path, first, second, axis, geometry, *, expected=None, tolerance=1, support=None, receipt=None):
-    entries, digest = written_placements(path, receipt)
-    if first == second or first not in entries or second not in entries:
-        raise ValueError("Select two different placement IDs")
+def measure_gap(a, b, axis, geometry, *, expected=None, tolerance=1, support=None):
     for value in (expected, tolerance):
-        if value is not None and (not np.isfinite(value) or value < 0):
+        if value is not None and (not isfinite(value) or value < 0):
             raise ValueError("Expected nonnegative finite widths and tolerances")
-    a, b = entries[first], entries[second]
     result = gap(world_vertices(geometry.mesh(a), a[TRANSFORM]), world_vertices(geometry.mesh(b), b[TRANSFORM]), axis)
-    result.update(pugc_sha256=digest, ids=[first, second], tolerance_cm=tolerance, coverage="complete")
+    result.update(ids=[a["id"], b["id"]], tolerance_cm=tolerance, coverage="complete")
     result["fits"] = result["cross_axis_overlap_cm"] > 0 and (
         expected is None or abs(result["gap_cm"] - expected) <= tolerance)
     if support is not None:
@@ -192,3 +193,22 @@ def verify_gap(path, first, second, axis, geometry, *, expected=None, tolerance=
         result["contacts"] = checks
         result["fits"] &= all(abs(row["clearance_cm"]) <= tolerance for row in checks)
     return result
+
+
+def verify_gap(path, first, second, axis, geometry, *, expected=None, tolerance=1, support=None, receipt=None):
+    entries, digest = written_placements(path, receipt)
+    if first == second or first not in entries or second not in entries:
+        raise ValueError("Select two different placement IDs")
+    result = measure_gap(entries[first], entries[second], axis, geometry,
+                         expected=expected, tolerance=tolerance, support=support)
+    return {**result, "pugc_sha256": digest}
+
+
+def assembly_bounds(placements, geometry):
+    """Return the lower and upper game-space corners of the selected native meshes."""
+    lower, upper = [], []
+    for item in placements:
+        points = world_vertices(geometry.mesh(item), item[TRANSFORM])
+        lower.append(points.min(axis=0))
+        upper.append(points.max(axis=0))
+    return [np.min(lower, axis=0).tolist(), np.max(upper, axis=0).tolist()]

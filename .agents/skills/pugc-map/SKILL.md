@@ -23,10 +23,11 @@ description: Create, edit, and verify static PUBG UGC maps with the pugc CLI. Us
    horizontal joins. Run `edit --dry-run` and apply the checked batch.
    If the revision changes, read the project again and recompute affected
    placements.
-5. Build and validate the saved `.pugc`. Use `measure-gap` for a specified
-   clearance or `preview` from views that show the joints and usable
-   surfaces. Match measurements and frames by `pugc_sha256` and report
-   any incomplete mesh coverage.
+5. Build the `.pugc`. Record the requested gaps and assembly bounds in
+   a [checks file](../../../docs/API.md#verify-a-saved-map) and run
+   `pugc --json verify map.pugc checks.json --meshes parts.zip`.
+   Use `validate` for a format check alone and `preview` to inspect
+   joints and usable surfaces. Match reports and frames by `pugc_sha256`.
 
 Read the [CLI contract](../../../docs/API.md#assemble-from-parts) for the
 batch fields and the [map rules](../../../AGENTS.md) for placement
