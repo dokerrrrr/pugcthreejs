@@ -1,5 +1,5 @@
 """Search whole catalog entries and report the evidence behind each asset card."""
-from math import hypot
+from math import hypot, isfinite, sqrt
 import re
 
 from .ugc_validation import enterable_building
@@ -12,6 +12,18 @@ ALIASES = {
     "пол": "floor", "забор": "fence", "дверь": "door", "башня": "tower",
 }
 
+# Each row gives the signed source axes in game XYZ order and the matching
+# game quaternion. Prefer the native pose, then a turn that keeps Z up.
+_QUARTER_TURN_COMPONENT = sqrt(.5)
+_SHAPE_ROTATIONS = (
+    ((1, 2, 3), (0, 0, 0, 1)),
+    ((-2, 1, 3), (0, 0, _QUARTER_TURN_COMPONENT, _QUARTER_TURN_COMPONENT)),
+    ((1, -3, 2), (_QUARTER_TURN_COMPONENT, 0, 0, _QUARTER_TURN_COMPONENT)),
+    ((3, 2, -1), (0, _QUARTER_TURN_COMPONENT, 0, _QUARTER_TURN_COMPONENT)),
+    ((3, 1, 2), (.5, .5, .5, .5)),
+    ((2, 3, 1), (-.5, -.5, -.5, .5)),
+)
+
 
 def _tokens(value):
     words = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", value)
@@ -21,9 +33,11 @@ def _tokens(value):
 def _geometry(object_id, record, library):
     if library is not None and object_id in library.ids:
         mesh = library.load(object_id, 1)[0]
-        return mesh["dimensions"], "complete_mesh", mesh["materials"]
+        details = mesh["dimensions"], "complete_mesh", mesh["materials"]
+        return details, (mesh["bounds_min"], mesh["bounds_max"])
     dimensions = record.get("dimensions_m")
-    return dimensions, "catalog_sample" if dimensions is not None else None, record.get("mesh_materials", [])
+    details = dimensions, "catalog_sample" if dimensions is not None else None, record.get("mesh_materials", [])
+    return details, None
 
 
 def _materials(names, candidates, bindings):
@@ -49,7 +63,9 @@ def asset_card(object_id, profiles, index, library=None, *, profile=None, materi
     card, mesh = profiles.get(oid, {}), index.get(oid, {})
     profile = profile or {}
     candidates = {row["source_material"]: row for row in (materials or {}).get(oid, [])}
-    dimensions, dimensions_source, names = geometry if geometry is not None else _geometry(object_id, mesh, library)
+    if geometry is None:
+        geometry, _ = _geometry(object_id, mesh, library)
+    dimensions, dimensions_source, names = geometry
     official_thumbnail = card.get("thumbnail")
     return {
         **card, "objectId": object_id, "category": card.get("category"), "weight": card.get("weight"),
@@ -82,6 +98,14 @@ def _match(oid, tokens, profiles, index):
     return 1 if all(token in target for token in tokens) else None
 
 
+def _dimension_error(size, target, tolerance):
+    distances = [abs(actual - wanted) for actual, wanted in zip(size, target, strict=True)]
+    maximum = max(distances)
+    if tolerance is not None and maximum > tolerance:
+        return None
+    return hypot(*(delta / max(wanted, .1) for delta, wanted in zip(distances, target, strict=True))), maximum
+
+
 def search_catalog(purpose, dims, limit, profiles, index, library=None, *, tolerance=None, max_weight=None, **card_options):
     raw = _tokens(purpose)
     unsupported = sorted({token for token in raw if not token.isascii() and token not in ALIASES})
@@ -106,14 +130,14 @@ def search_catalog(purpose, dims, limit, profiles, index, library=None, *, toler
                 continue
         error, geometry = 0, None
         if dims is not None:
-            geometry = _geometry(object_id, index.get(oid, {}), library)
+            geometry, _ = _geometry(object_id, index.get(oid, {}), library)
             size = geometry[0]
             if size is None:
                 continue
-            distances = [abs(actual - wanted) for actual, wanted in zip(size, dims, strict=True)]
-            if tolerance is not None and max(distances) > tolerance:
+            errors = _dimension_error(size, dims, tolerance)
+            if errors is None:
                 continue
-            error = hypot(*(delta / max(wanted, .1) for delta, wanted in zip(distances, dims, strict=True)))
+            error, _ = errors
         rows.append((error, rank, object_id, geometry))
     results = [
         asset_card(oid, profiles, index, library, geometry=geometry, **card_options)
@@ -121,6 +145,57 @@ def search_catalog(purpose, dims, limit, profiles, index, library=None, *, toler
     ]
     return {"query_status": "empty" if not tokens else "matched" if results else "no_matches",
             "unsupported_terms": [], "results": results}
+
+
+def _shape_fit(size, target, tolerance, upright):
+    fits = []
+    for axes, rotation in (_SHAPE_ROTATIONS[:2] if upright else _SHAPE_ROTATIONS):
+        oriented = [size[abs(axis) - 1] for axis in axes]
+        errors = _dimension_error(oriented, target, tolerance)
+        if errors is not None:
+            score, maximum = errors
+            fits.append((score, axes, {"dimensions_m": oriented, "rotation_xyzw": rotation, "max_error_m": maximum}))
+    return min(fits, key=lambda item: item[0], default=None)
+
+
+def _oriented_bounds_cm(bounds, axes):
+    minimum, maximum = bounds
+    low, high = [], []
+    for axis in axes:
+        index = abs(axis) - 1
+        lower, upper = (minimum[index], maximum[index]) if axis > 0 else (-maximum[index], -minimum[index])
+        low.append(100 * lower)
+        high.append(100 * upper)
+    return [low, high]
+
+
+def search_shapes(dims, limit, profiles, index, library=None, *, tolerance=None, max_weight=None, **card_options):
+    """Fit the bounds of static props using native scale and right-angle rotations."""
+    rows = []
+    for oid, meta in profiles.items():
+        if meta.get("type") != "Prop":
+            continue
+        weight = meta.get("weight")
+        if max_weight is not None and (weight is None or weight > max_weight):
+            continue
+        object_id = int(oid)
+        if library is not None and object_id not in library.ids:
+            continue
+        geometry, bounds = _geometry(object_id, index.get(oid, {}), library)
+        size = geometry[0]
+        if not size or not any(size) or not all(isfinite(value) for value in size):
+            continue
+        match = _shape_fit(size, dims, tolerance, enterable_building(meta))
+        if match is not None:
+            score, axes, fit = match
+            rows.append((score, object_id, geometry, bounds, axes, fit))
+    results = []
+    for _, object_id, geometry, bounds, axes, fit in sorted(rows, key=lambda row: row[:2])[:limit]:
+        if bounds is not None:
+            fit["bounds_cm"] = _oriented_bounds_cm(bounds, axes)
+        card = asset_card(object_id, profiles, index, library, geometry=geometry, **card_options)
+        results.append({**card, "fit": fit})
+    return {"query_status": "matched" if results else "no_matches", "unsupported_terms": [], "results": results}
 
 
 def search_assets(purpose, dims, limit, profiles, index, library=None):

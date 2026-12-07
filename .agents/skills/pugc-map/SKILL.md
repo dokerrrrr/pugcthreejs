@@ -1,0 +1,33 @@
+---
+name: pugc-map
+description: Create, edit, and verify static PUBG UGC maps with the pugc CLI. Use when laying out a map, fitting native props by shape, or assembling original structures from several objects.
+---
+
+# Build and check a map
+
+1. Start with `pugc init` or `pugc import`. Inspect the site with
+   `pugc --json area` and read `data.project_sha256` with
+   `pugc --json inspect`. Use game XYZ centimeters for placements.
+2. Express the design as parts and measured gaps. For a beam, deck, or
+   support, search by the dimensions it needs in the finished assembly.
+   Use `pugc --json search --shape 3 .56 .56 --tolerance .2 --limit 8`
+   for a 3 m beam. A pillar turned sideways can serve that role.
+   Consider repeated, rotated, or combined props across categories.
+3. Repeat the search with `--meshes` for candidates in the local pack.
+   Use `fit.rotation_xyzw` for the proposed pose and `fit.bounds_cm`
+   for pivot offsets at native scale. Inspect the actual surfaces with
+   `asset --obj` or previews when a part's silhouette, openings, or
+   contact surfaces matter.
+4. Give each part a placement ID and all parts a shared `assembly`.
+   Use batch `add` for explicit positions and `place_relative` for
+   horizontal joins. Run `edit --dry-run` and apply the checked batch.
+   If the revision changes, read the project again and recompute affected
+   placements.
+5. Build and validate the saved `.pugc`. Use `measure-gap` for a specified
+   clearance or `preview` from views that show the joints and usable
+   surfaces. Match measurements and frames by `pugc_sha256` and report
+   any incomplete mesh coverage.
+
+Read the [CLI contract](../../../docs/API.md#assemble-from-parts) for the
+batch fields and the [map rules](../../../AGENTS.md) for placement
+constraints.

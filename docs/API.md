@@ -20,6 +20,21 @@ instance weight, and a result limit. `inspect` accepts `--id`, `--assembly`,
 With `--meshes`, the selection uses native geometry bounds.
 `--terrain` also returns ground elevations at the selected pivots.
 
+Use `pugc --json search --shape 3 .56 .56 --tolerance .2` to fit a
+part's game-axis dimensions in meters across all static prop categories.
+The example can find an upright pillar and suggest laying it sideways
+as a beam. The search tests right-angle orientations at native scale.
+Enterable buildings stay upright. The tolerance applies to each axis.
+
+Each result's `fit` gives the oriented `dimensions_m`, the maximum size
+error `max_error_m`, and a game-space `rotation_xyzw` for a batch edit.
+The initial search uses catalog samples. With `--meshes`, it searches
+the props present in that ZIP using their complete mesh bounds and adds
+`fit.bounds_cm` as lower and upper XYZ corners relative to the pivot.
+Subtract the lower corner from the desired minimum corner to get
+`at_cm` for a native-scale part. Confirm joins and visible surfaces
+using the complete meshes.
+
 Use the current project SHA-256 in the request. `seat` sets the Z
 coordinate of an existing support. `place_relative` adds an instance
 along a signed game axis. A plane at the outermost vertex of each

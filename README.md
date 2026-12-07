@@ -73,6 +73,7 @@ with `--archive`. The Toolkit verifies the island and mesh checksums.
 pugc --json capabilities
 pugc init project.json --name "New Map"
 pugc --json search wall --dimensions .6 .6 3 --tolerance .35 --max-weight 1 --limit 8
+pugc --json search --shape 3 .56 .56 --tolerance .2 --limit 8
 pugc place project.json gate-a 12005 --at-cm 50600 51000 0 --yaw-deg 0 --assembly Gate
 pugc --json inspect project.json --id gate-a
 pugc --json edit project.json request.json --dry-run --meshes /path/to/route-meshes.zip

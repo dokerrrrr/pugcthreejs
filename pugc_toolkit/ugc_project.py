@@ -15,7 +15,7 @@ import traceback
 
 from . import __version__
 from . import cli_protocol as cli
-from .catalog_assets import asset_card, coverage, search_assets, search_catalog
+from .catalog_assets import asset_card, coverage, search_assets, search_catalog, search_shapes
 from .game_space import PROJECT_SCHEMA, SPACE, TRANSFORM, is_native, native_records, transform_key
 from .legacy_layout import legacy_transform, rebase_legacy_transform
 from .pugc_codec import (CONTAINER_VERSION, LAYOUT_VERSION, PugcError, convert_layout,
@@ -517,8 +517,12 @@ def _parser(prog, machine):
     action("approve-road", "project")
     batch_edit.add_arguments(commands.add_parser("edit", help="Validate and apply a batch of edits by instance ID"))
     inspect_project.add_arguments(commands.add_parser("inspect", help="Summarize a project and query placements"))
-    search = action("search", "purpose")
-    search.add_argument("--dimensions", type=float, nargs=3, help="Target dimensions in metres")
+    search = action("search")
+    query = search.add_mutually_exclusive_group(required=True)
+    query.add_argument("purpose", nargs="?", help="Catalog term, category or object ID")
+    query.add_argument("--shape", type=float, nargs=3, metavar=("X", "Y", "Z"),
+                       help="Fit static props to game-axis dimensions in metres across categories")
+    search.add_argument("--dimensions", type=float, nargs=3, help="Target dimensions for a catalog term in metres")
     search.add_argument("--tolerance", type=float, help="Maximum difference per dimension, in metres")
     search.add_argument("--max-weight", type=float, help="Maximum profile weight per candidate")
     search.add_argument("--limit", type=int, default=15)
@@ -639,16 +643,19 @@ def _run(args, parser, commands):
         from contextlib import ExitStack, nullcontext
         from zipfile import ZipFile
 
+        shape_search = command == "search" and args.shape is not None
         if command == "search":
+            if shape_search and args.dimensions is not None:
+                sub.error("Use --dimensions with a catalog search term.")
             if args.max_weight is not None and (not isfinite(args.max_weight) or args.max_weight < 0):
                 sub.error("--max-weight requires a finite nonnegative value")
             if not 1 <= args.limit <= 100:
                 sub.error("--limit must be between 1 and 100")
-            if args.dimensions is not None and not all(isfinite(size) and size > 0 for size in args.dimensions):
-                sub.error("--dimensions requires three positive finite sizes in metres")
-            if args.tolerance is not None and (args.dimensions is None or not isfinite(args.tolerance)
-                                               or args.tolerance < 0):
-                sub.error("--tolerance requires --dimensions and a finite nonnegative value in metres")
+            sizes = args.shape if shape_search else args.dimensions
+            if sizes is not None and not all(isfinite(size) and size > 0 for size in sizes):
+                sub.error("Expected three positive finite sizes in metres.")
+            if args.tolerance is not None and (sizes is None or not isfinite(args.tolerance) or args.tolerance < 0):
+                sub.error("--tolerance requires --dimensions or --shape and a finite nonnegative value in metres")
         profile = load_json(args.profile)
         profiles = profile["objects"]
         index_path = CATALOG / "texture_id_index.json"
@@ -676,11 +683,15 @@ def _run(args, parser, commands):
                     raise cli.CliError(cli.RESOURCE, "numpy_missing", message,
                                        "Install the toolkit with the [geometry] extra.") from exc
                 parser.error(message)
-            library_context = MeshLibrary(archive, authoring=True)
+            library_context = MeshLibrary(archive, authoring=not shape_search)
         with library_context as library, ExitStack() as export_locks:
             if command == "search":
-                search = search_catalog(args.purpose, args.dimensions, args.limit, profiles, index, library,
-                                        tolerance=args.tolerance, max_weight=args.max_weight, **card_options)
+                search_options = {"tolerance": args.tolerance, "max_weight": args.max_weight, **card_options}
+                if shape_search:
+                    search = search_shapes(args.shape, args.limit, profiles, index, library, **search_options)
+                else:
+                    search = search_catalog(args.purpose, args.dimensions, args.limit, profiles, index, library,
+                                            **search_options)
                 result = search["results"]
                 diagnostics = []
                 if search["query_status"] == "unsupported_term":
@@ -688,7 +699,7 @@ def _run(args, parser, commands):
                                                    if entry.get("category")}))
                     diagnostics.append(cli.diagnostic(
                         "unsupported_search_term", "The query contains an unsupported search term.",
-                        f"Search by object ID, use a documented term, or choose a category: {categories}.",
+                        f"Search by object ID, use --shape X Y Z, or choose a category: {categories}.",
                         field="purpose", severity="warning",
                     ))
                 if args.json:
