@@ -73,6 +73,8 @@ with `--archive`. The Toolkit verifies the island and mesh checksums.
 pugc --json capabilities
 pugc init project.json --name "New Map"
 pugc --json search wall --dimensions .6 .6 3 --tolerance .35 --max-weight 1 --limit 8
+pugc --json search --shape 3 .56 .56 --tolerance .2 --limit 8
+pugc --json search --shape 3.3 .60 .45 --scale-range .75 1.5 --tolerance .02 --meshes /path/to/route-meshes.zip
 pugc place project.json gate-a 12005 --at-cm 50600 51000 0 --yaw-deg 0 --assembly Gate
 pugc --json inspect project.json --id gate-a
 pugc --json edit project.json request.json --dry-run --meshes /path/to/route-meshes.zip
@@ -81,6 +83,10 @@ pugc build project.json map.pugc
 pugc --json validate map.pugc
 pugc --json measure-gap map.pugc gate-a gate-b --expected-cm 600 --support terrain --meshes /path/to/route-meshes.zip
 ```
+
+Use `pugc --json verify map.pugc checks.json --meshes /path/to/route-meshes.zip`
+to check several requirements against the saved map in one run. See the
+[checks file format](docs/API.md#verify-a-saved-map).
 
 Schema 2 projects and receipts use `coordinate_space: game-xyz-cm`.
 `pugc import` preserves game-record order and accepts a 1.x or 2.x receipt

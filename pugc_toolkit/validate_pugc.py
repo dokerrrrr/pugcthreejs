@@ -12,14 +12,25 @@ from .ugc_storage import PublicationError
 from .ugc_validation import validate
 
 
-def add_arguments(parser):
-    parser.add_argument("pugc", nargs="?")
-    parser.add_argument("--project", help="Estimate the budget before building a PUGC")
+def add_saved_map_options(parser):
     parser.add_argument("--profile", default=PROFILE)
     parser.add_argument("--receipt")
     parser.add_argument("--strict-scale", action="store_true",
                         help="Enforce authoring scale limits when validating a saved map")
     parser.add_argument("--allowed-ids", nargs="*", type=int)
+
+
+def add_arguments(parser):
+    parser.add_argument("pugc", nargs="?")
+    parser.add_argument("--project", help="Estimate the budget before building a PUGC")
+    add_saved_map_options(parser)
+
+
+def saved_map_report(data, receipt, profile, allowed_ids=None, *, strict_scale=False):
+    zones = [entry.get("zone") for entry in receipt["instances"]]
+    labels = ([f"objects[{i}] ({entry['id']!r})" for i, entry in enumerate(receipt["instances"])]
+              if "schema" in receipt else None)
+    return validate(data, profile, zones, allowed_ids, labels=labels, strict_scale=strict_scale)
 
 
 def run(args, parser):
@@ -53,10 +64,7 @@ def run(args, parser):
                 parser.error(str(exc))
             raise
         digest = receipt["pugc_sha256"]
-        zones = [entry.get("zone") for entry in receipt["instances"]]
-        labels = ([f"objects[{i}] ({entry['id']!r})" for i, entry in enumerate(receipt["instances"])]
-                  if "schema" in receipt else None)
-        result = validate(data, profile, zones, args.allowed_ids, labels=labels, strict_scale=args.strict_scale)
+        result = saved_map_report(data, receipt, profile, args.allowed_ids, strict_scale=args.strict_scale)
     result.update(filename=args.pugc or args.project, pugc_sha256=digest)
     if machine:
         return cli.validation_response(result, result["filename"], "invalid_project" if args.project else "invalid_map")

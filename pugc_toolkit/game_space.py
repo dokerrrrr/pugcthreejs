@@ -5,6 +5,7 @@ from math import cos, radians, sin
 PROJECT_SCHEMA = 2
 SPACE = "game-xyz-cm"
 TRANSFORM = "spawnTransform"
+HORIZONTAL_AXES = ("+X", "-X", "+Y", "-Y")
 
 
 def is_native(project):

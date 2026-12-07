@@ -20,6 +20,34 @@ instance weight, and a result limit. `inspect` accepts `--id`, `--assembly`,
 With `--meshes`, the selection uses native geometry bounds.
 `--terrain` also returns ground elevations at the selected pivots.
 
+Use `pugc --json search --shape 3 .56 .56 --tolerance .2` to fit a
+part's game-axis dimensions in meters across all static prop categories.
+The example can find an upright pillar and suggest laying it sideways
+as a beam. The search tests right-angle orientations at native scale.
+Enterable buildings stay upright. The tolerance applies to each axis.
+
+Each result's `fit` gives the oriented `dimensions_m`, the maximum size
+error `max_error_m`, and a game-space `rotation_xyzw` for a batch edit.
+Add `--scale-range MIN MAX` to allow each local scale component to vary.
+For example, `--shape 3.3 .60 .45 --scale-range .75 1.5 --tolerance .02`
+fits a slightly longer, thinner beam. The factors follow the profile's
+minimum and decimal precision. Enterable buildings use native scale.
+Within the tolerance, the search prefers less unequal stretching and
+then less resizing. Without a tolerance it prioritizes size accuracy.
+Copy `fit.scale` and `fit.rotation_xyzw` into the batch edit fields.
+
+The initial search uses catalog samples. With `--meshes`, it searches
+the props present in that ZIP using their complete mesh bounds and adds
+`fit.bounds_cm` as lower and upper XYZ corners after scaling and
+rotation, relative to the pivot. Subtract the lower corner from the
+desired minimum corner to get `at_cm`. Confirm joins and visible
+surfaces using the complete meshes.
+
+Measured bounds are cached by archive SHA-256 under
+`$XDG_CACHE_HOME/pugc-toolkit/mesh-bounds` or
+`~/.cache/pugc-toolkit/mesh-bounds`. Repeat searches reuse these
+measurements and a changed archive is measured separately.
+
 Use the current project SHA-256 in the request. `seat` sets the Z
 coordinate of an existing support. `place_relative` adds an instance
 along a signed game axis. A plane at the outermost vertex of each
@@ -49,6 +77,41 @@ At other scales, `place`, `edit`, `validate`, and `build` return a
 `house_scale` warning. A successful operation still has status `ok`.
 The Toolkit identifies buildings by model category and name. Override
 that classification with `enterable: true` or `enterable: false` in the profile.
+
+## Verify a saved map
+
+Run `pugc --json verify map.pugc checks.json --meshes work/parts.zip`.
+The command reads the binary and its companion JSON once, validates the
+map, then reports each geometry check against the same `pugc_sha256`.
+Use `--receipt` to specify a companion file explicitly. Maps without one
+use placement IDs such as `objects[0]`.
+
+The gate demo in the README can be checked with this request.
+
+```json
+{
+  "schema": 1,
+  "checks": [
+    {"id": "opening", "type": "gap", "anchor": "gate-a", "other": "gate-b",
+     "axis": "+X", "expected_cm": 600, "support": "terrain", "tolerance_cm": 1},
+    {"id": "gate-envelope", "type": "bounds", "ids": ["gate-a", "gate-b"],
+     "expected_cm": [[50564, 50989, 1064], [51276, 51045, 1361]],
+     "tolerance_cm": 1}
+  ]
+}
+```
+
+Use a unique ID for each check. A gap uses the same opposing support
+planes as `measure-gap`. The axis defaults to `+X`. Set `support` to
+`terrain` or `water` to check contact at both placements within the
+same tolerance. A bounds check compares the enclosing box of the listed
+mesh instances with the expected lower and upper XYZ corners. All values
+use game centimeters and the default tolerance is 1 cm.
+
+Each check returns `pass`, `fail`, or `unavailable`. Code 2 reports
+failed conditions. Code 4 reports incomplete coverage and retains results
+for conditions the command could check. A map or checks file that fails
+validation stops the run before geometry checks.
 
 ## Asset bundle
 
@@ -126,4 +189,4 @@ returned in `artifacts.video`.
 {"schema":1,"status":"error","exit_code":5,"data":{},"artifacts":{},"diagnostics":[{"code":"revision_conflict","message":"Project SHA-256 changed.","action":"Read the current project and prepare a fresh request.","severity":"error","path":"/work/project.json","field":"base_sha256","instance_id":null,"object_id":null}]}
 ```
 
-[JSON Schema for projects, receipts, batch edits, and responses](schemas/game-space-v2.schema.json)
+[JSON Schema for projects, receipts, batch edits, verification requests, and responses](schemas/game-space-v2.schema.json)

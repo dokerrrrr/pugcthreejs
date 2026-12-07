@@ -2,14 +2,29 @@ import gzip
 import json
 import os
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def native_mesh(lower, upper):
+    min_x, min_y, min_z = lower
+    max_x, max_y, max_z = upper
+    # The archive stores view XYZ, with game Y in its third component.
+    vertices = (min_x, min_z, min_y, max_x, min_z, max_y, min_x, max_z, min_y)
+    return gzip.compress(
+        struct.pack("<III", 0xFFFFFFFE, 1, 3)
+        + struct.pack("<24f", *vertices, *([0] * 15))
+        + struct.pack("<III", 0, 1, 0)
+        + struct.pack("<16f", 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+    )
 
 
 class CatalogCliTest(unittest.TestCase):
@@ -20,7 +35,8 @@ class CatalogCliTest(unittest.TestCase):
 
     def cli(self, *args, code=0):
         result = subprocess.run([sys.executable, "-B", "-m", "pugc_toolkit", "--json", *args],
-                                cwd=self.work, env={**os.environ, "PYTHONPATH": str(ROOT)},
+                                cwd=self.work, env={**os.environ, "PYTHONPATH": str(ROOT),
+                                                    "XDG_CACHE_HOME": str(self.work / "cache")},
                                 capture_output=True, text=True, timeout=20)
         self.assertEqual(result.returncode, code, (result.stdout, result.stderr))
         return json.loads(result.stdout)
@@ -58,10 +74,182 @@ class CatalogCliTest(unittest.TestCase):
         missing = self.cli("search", "10247", "--dimensions", "1", "1", "1", "--tolerance", "0.1")["data"]
         self.assertEqual(missing["query_status"], "no_matches")
         for args in (("--limit", "0"), ("--limit", "-1"), ("--dimensions", "nan", "1", "1"),
-                     ("--dimensions", "0", "1", "1"), ("--tolerance", "1")):
+                     ("--dimensions", "0", "1", "1"), ("--tolerance", "1"), ("--shape", "1", "1", "1")):
             with self.subTest(args=args):
                 self.assertEqual(self.cli("search", "wall", *args, code=64)["diagnostics"][0]["code"],
                                  "invalid_arguments")
+
+    def test_shape_search_can_use_catalog_samples(self):
+        result = self.cli("search", "--shape", "3", ".56", ".56", "--tolerance", ".2")["data"]
+        self.assertEqual(result["query_status"], "matched")
+        pillar = next(row for row in result["results"] if row["objectId"] == 12005)
+        self.assertEqual(pillar["dimensions_source"], "catalog_sample")
+        self.assertNotIn("bounds_cm", pillar["fit"])
+        self.assertAlmostEqual(pillar["fit"]["dimensions_m"][0], pillar["dimensions_m"][2])
+        for args in ((), ("--shape", "1", "inf", "1"), ("--shape", "1", "1", "1", "--dimensions", "1", "1", "1"),
+                     ("wall", "--scale-range", "1", "2"), ("--shape", "1", "1", "1", "--scale-range", "2", "1"),
+                     ("--shape", "1", "1", "1", "--scale-range", "1.001", "1.009")):
+            with self.subTest(args=args):
+                self.assertEqual(self.cli("search", *args, code=64)["diagnostics"][0]["code"], "invalid_arguments")
+
+    def test_scale_rounding_preserves_the_best_fit_at_tolerance_boundaries(self):
+        from pugc_toolkit.catalog_assets import _shape_fit, shape_scale_limits
+
+        limits = shape_scale_limits((.8, 1.29), {"scale_min": .85, "scale_decimal_places": 1})
+        self.assertEqual(limits, (.9, 1.2, 1))
+        _, _, fit = _shape_fit((2, 1, 1), (2.2, 1, 1.2), .2, False, limits)
+        self.assertEqual(fit["scale"], [1.1, 1.1, 1.1])
+
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL required to verify an exported map")
+    def test_shape_scales_in_local_axes_and_prefers_uniform_fits(self):
+        meshes = self.work / "scaled-parts.zip"
+        upright = native_mesh((-.5, .25, -.75), (0, .5, 2.25))
+        with ZipFile(meshes, "w") as archive:
+            archive.writestr("bp-mesh/12005.bin.gz", upright)
+            archive.writestr("bp-mesh/10049.bin.gz", upright)
+            archive.writestr("bp-mesh/16052.bin.gz", native_mesh((0, 0, 0), (1.8, .1, .375)))
+        query = ("search", "--shape", "3.6", ".2", ".75", "--tolerance", ".0001", "--meshes", meshes)
+        self.assertEqual(self.cli(*query)["data"]["query_status"], "no_matches")
+        results = self.cli(*query, "--scale-range", ".75", "2")["data"]["results"]
+        self.assertEqual([row["objectId"] for row in results], [16052, 12005])
+        self.assertEqual(results[0]["fit"]["scale"], [2, 2, 2])
+        self.assertEqual(self.cli(*query, "--scale-range", ".81", "1.9")["data"]["query_status"], "no_matches")
+
+        beam = results[1]
+        fit = beam["fit"]
+        self.assertEqual(fit["scale"], [1.5, .8, 1.2])
+        project, request, binary = (self.work / name for name in ("project.json", "edit.json", "scaled.pugc"))
+        self.cli("init", project, "--name", "Scaled beam")
+        revision = self.cli("inspect", project)["data"]["project_sha256"]
+        target_min = [51000, 51000, 1100]
+        pivot = [target - offset for target, offset in zip(target_min, fit["bounds_cm"][0], strict=True)]
+        request.write_text(json.dumps({"schema": 1, "base_sha256": revision, "operations": [
+            {"op": "add", "id": "beam", "fields": {"objectId": beam["objectId"], "at_cm": pivot,
+             "scale": fit["scale"], "rotation_xyzw": fit["rotation_xyzw"], "assembly": "Span"}},
+        ]}), encoding="utf-8")
+        self.cli("edit", project, request, "--dry-run")
+        self.cli("edit", project, request)
+        built = self.cli("build", project, binary)["data"]
+        checks = self.work / "checks.json"
+        checks.write_text(json.dumps({"schema": 1, "checks": [
+            {"id": "size", "type": "bounds", "ids": ["beam"],
+             "expected_cm": [target_min, [51360, 51020, 1175]], "tolerance_cm": .0001},
+        ]}), encoding="utf-8")
+        verified = self.cli("verify", binary, checks, "--strict-scale", "--meshes", meshes)["data"]
+        self.assertEqual(verified["pugc_sha256"], built["pugc_sha256"])
+        self.assertEqual(verified["checks"][0]["status"], "pass")
+
+    def test_measured_bounds_cache_reuses_and_invalidates_archive_records(self):
+        from pugc_toolkit.mesh_bounds_cache import mesh_summaries
+        from pugc_toolkit.mesh_library import MeshLibrary
+
+        meshes = self.work / "parts.zip"
+        self.enterContext(patch.dict(os.environ, {"XDG_CACHE_HOME": str(self.work / "cache")}))
+        with ZipFile(meshes, "w") as archive:
+            archive.writestr("bp-mesh/12005.bin.gz", native_mesh((0, 0, 0), (1, 2, 3)))
+        with MeshLibrary(meshes) as library:
+            measured = mesh_summaries(library, [12005])
+        self.assertEqual(measured[12005]["dimensions"], [1, 2, 3])
+        with MeshLibrary(meshes) as library, patch.object(library, "load", side_effect=AssertionError("cache miss")):
+            self.assertEqual(mesh_summaries(library, [12005]), measured)
+
+        index, = (self.work / "cache").glob("pugc-toolkit/mesh-bounds/*.json")
+        index.write_text("invalid JSON", encoding="utf-8")
+        with MeshLibrary(meshes) as library:
+            self.assertEqual(mesh_summaries(library, [12005]), measured)
+        self.assertEqual(json.loads(index.read_bytes())["meshes"]["12005"], measured[12005])
+        with MeshLibrary(meshes, authoring=True) as library:
+            self.assertEqual(mesh_summaries(library, [12005])[12005]["bounds_min"][0], -1)
+        with MeshLibrary(meshes) as library:
+            self.assertEqual(mesh_summaries(library, [12005]), measured)
+        with ZipFile(meshes, "w") as archive:
+            archive.writestr("bp-mesh/12005.bin.gz", native_mesh((0, 0, 0), (2, 3, 4)))
+        with MeshLibrary(meshes) as library:
+            self.assertEqual(mesh_summaries(library, [12005])[12005]["dimensions"], [2, 3, 4])
+
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL required to verify an exported map")
+    def test_shape_fits_drive_a_mixed_prop_assembly(self):
+        meshes = self.work / "parts.zip"
+        upright = native_mesh((-.5, .25, -.75), (0, .5, 2.25))
+        horizontal = native_mesh((0, .25, 0), (3, .5, .5))
+        with ZipFile(meshes, "w") as archive:
+            for object_id, mesh in ((12005, upright), (16052, horizontal), (10049, upright), (2, horizontal)):
+                archive.writestr(f"bp-mesh/{object_id}.bin.gz", mesh)
+
+        matches = self.cli("search", "--shape", "3", ".25", ".5", "--tolerance", "0", "--meshes", meshes)
+        candidates = matches["data"]["results"]
+        self.assertEqual([row["objectId"] for row in candidates], [12005, 16052])
+        self.assertEqual({row["category"] for row in candidates}, {"Wall", "Prop"})
+        beam, rail = candidates
+        self.assertEqual(beam["dimensions_source"], "complete_mesh")
+        self.assertEqual(beam["fit"]["dimensions_m"], [3, .25, .5])
+        self.assertEqual(beam["fit"]["bounds_cm"], [[-75, 25, 0], [225, 50, 50]])
+
+        project, request, binary = (self.work / name for name in ("project.json", "edit.json", "assembly.pugc"))
+        self.cli("init", project, "--name", "Mixed prop assembly")
+        revision = self.cli("inspect", project)["data"]["project_sha256"]
+        target_min = [50000, 50025, 1100]
+        pivot = [target - offset for target, offset in zip(target_min, beam["fit"]["bounds_cm"][0], strict=True)]
+        request.write_text(json.dumps({"schema": 1, "base_sha256": revision, "operations": [
+            {"op": "add", "id": "beam", "fields": {"objectId": beam["objectId"], "at_cm": pivot,
+             "rotation_xyzw": beam["fit"]["rotation_xyzw"], "assembly": "Span"}},
+            {"op": "place_relative", "id": "rail", "objectId": rail["objectId"], "anchor_id": "beam",
+             "axis": "+X", "gap_cm": 0, "rotation_xyzw": rail["fit"]["rotation_xyzw"], "assembly": "Span"},
+        ]}), encoding="utf-8")
+
+        preview = self.cli("edit", project, request, "--dry-run", "--meshes", meshes)["data"]
+        applied = self.cli("edit", project, request, "--meshes", meshes)["data"]
+        self.assertEqual(preview["result_sha256"], applied["result_sha256"])
+        placed = self.cli("inspect", project, "--assembly", "Span", "--meshes", meshes)["data"]["placements"]
+        self.assertEqual(placed[0]["bounds_cm"][0], target_min)
+        self.assertEqual(placed[0]["bounds_cm"][1][0], placed[1]["bounds_cm"][0][0])
+        built = self.cli("build", project, binary)["data"]
+        verified = self.cli("measure-gap", binary, "beam", "rail", "--expected-cm", "0", "--meshes", meshes)["data"]
+        self.assertTrue(verified["fits"])
+        self.assertEqual(verified["pugc_sha256"], built["pugc_sha256"])
+
+        checks = self.work / "checks.json"
+        beam_bounds = {"id": "beam-size", "type": "bounds", "ids": ["beam"],
+                       "expected_cm": [target_min, [50300, 50050, 1150]]}
+        joined_bounds = {"id": "span-size", "type": "bounds", "ids": ["beam", "rail"],
+                         "expected_cm": [target_min, [50600, 50050, 1150]]}
+        seam = {"id": "seam", "type": "gap", "anchor": "beam", "other": "rail", "expected_cm": 0}
+        request_checks = {"schema": 1, "checks": [beam_bounds, joined_bounds, seam]}
+        checks.write_text(json.dumps(request_checks), encoding="utf-8")
+        verification = self.cli("verify", binary, checks, "--meshes", meshes)["data"]
+        self.assertEqual(verification["pugc_sha256"], built["pugc_sha256"])
+        self.assertEqual([row["status"] for row in verification["checks"]], ["pass", "pass", "pass"])
+        self.assertEqual(verification["checks"][1]["bounds_cm"], joined_bounds["expected_cm"])
+
+        receipt = json.loads(binary.with_suffix(".pugc.json").read_text(encoding="utf-8"))
+        receipt["pugc_sha256"] = "0" * 64
+        stale_receipt = self.work / "stale.pugc.json"
+        stale_receipt.write_text(json.dumps(receipt), encoding="utf-8")
+        wrong_map = self.cli("verify", binary, checks, "--receipt", stale_receipt, "--meshes", meshes, code=1)
+        self.assertEqual(wrong_map["diagnostics"][0]["code"], "invalid_map")
+
+        seam["expected_cm"] = 10
+        checks.write_text(json.dumps(request_checks), encoding="utf-8")
+        failed = self.cli("verify", binary, checks, "--meshes", meshes, code=2)
+        self.assertEqual(failed["diagnostics"][0]["code"], "gap_mismatch")
+        self.assertEqual(failed["data"]["checks"][2]["gap_cm"], 0)
+
+        with ZipFile(meshes, "w") as archive:
+            archive.writestr("bp-mesh/12005.bin.gz", upright)
+        request_checks["checks"].append({**beam_bounds, "id": "wrong-id", "ids": ["missing"]})
+        checks.write_text(json.dumps(request_checks), encoding="utf-8")
+        partial = self.cli("verify", binary, checks, "--meshes", meshes, code=4)
+        self.assertEqual(partial["data"]["coverage"], "partial")
+        self.assertEqual([row["status"] for row in partial["data"]["checks"]],
+                         ["pass", "unavailable", "unavailable", "fail"])
+        self.assertEqual([item["code"] for item in partial["diagnostics"]],
+                         ["mesh_missing", "mesh_missing", "placement_missing"])
+
+        seam["axis"] = "+Z"
+        checks.write_text(json.dumps(request_checks), encoding="utf-8")
+        invalid = self.cli("verify", binary, checks, "--meshes", meshes, code=1)
+        self.assertEqual(invalid["diagnostics"][0]["code"], "invalid_checks")
+        self.assertEqual(invalid["diagnostics"][0]["field"], "checks[2].axis")
 
     def test_profile_exception_and_material_evidence(self):
         apple = self.cli("asset", "24")["data"]

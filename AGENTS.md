@@ -7,6 +7,9 @@
   A positive `yaw_deg` rotates +X toward +Y.
 - Find a native `objectId` with `pugc search`. The placement ID identifies
   which instance of a shared model to edit.
+- For custom structures, break the design into parts and use
+  `pugc --json search --shape X Y Z` to find props across categories.
+  See [the map workflow](.agents/skills/pugc-map/SKILL.md) for fitting and assembling them.
 - Use scale `[1, 1, 1]` for houses and other buildings with accessible
   interiors so doors, floors, and stairs keep their dimensions.
   `house_scale` flags a deviation. Make a deliberate exception only
