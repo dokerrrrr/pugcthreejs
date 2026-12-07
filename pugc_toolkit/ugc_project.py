@@ -15,7 +15,7 @@ import traceback
 
 from . import __version__
 from . import cli_protocol as cli
-from .catalog_assets import asset_card, coverage, search_assets, search_catalog, search_shapes
+from .catalog_assets import asset_card, coverage, search_assets, search_catalog, search_shapes, shape_scale_limits
 from .game_space import PROJECT_SCHEMA, SPACE, TRANSFORM, is_native, native_records, transform_key
 from .legacy_layout import legacy_transform, rebase_legacy_transform
 from .pugc_codec import (CONTAINER_VERSION, LAYOUT_VERSION, PugcError, convert_layout,
@@ -525,6 +525,8 @@ def _parser(prog, machine):
                        help="Fit static props to game-axis dimensions in metres across categories")
     search.add_argument("--dimensions", type=float, nargs=3, help="Target dimensions for a catalog term in metres")
     search.add_argument("--tolerance", type=float, help="Maximum difference per dimension, in metres")
+    search.add_argument("--scale-range", type=float, nargs=2, metavar=("MIN", "MAX"),
+                        help="Allow --shape to fit each local scale component within this range")
     search.add_argument("--max-weight", type=float, help="Maximum profile weight per candidate")
     search.add_argument("--limit", type=int, default=15)
     card = action("asset")
@@ -652,6 +654,8 @@ def _run(args, parser, commands):
         if command == "search":
             if shape_search and args.dimensions is not None:
                 sub.error("Use --dimensions with a catalog search term.")
+            if args.scale_range is not None and not shape_search:
+                sub.error("--scale-range requires --shape.")
             if args.max_weight is not None and (not isfinite(args.max_weight) or args.max_weight < 0):
                 sub.error("--max-weight requires a finite nonnegative value")
             if not 1 <= args.limit <= 100:
@@ -662,6 +666,12 @@ def _run(args, parser, commands):
             if args.tolerance is not None and (sizes is None or not isfinite(args.tolerance) or args.tolerance < 0):
                 sub.error("--tolerance requires --dimensions or --shape and a finite nonnegative value in metres")
         profile = load_json(args.profile)
+        scale_limits = None
+        if shape_search and args.scale_range is not None:
+            try:
+                scale_limits = shape_scale_limits(args.scale_range, profile)
+            except ValueError as exc:
+                sub.error(str(exc))
         profiles = profile["objects"]
         index_path = CATALOG / "texture_id_index.json"
         materials_path = CATALOG / "texture_material_candidates.json"
@@ -693,7 +703,8 @@ def _run(args, parser, commands):
             if command == "search":
                 search_options = {"tolerance": args.tolerance, "max_weight": args.max_weight, **card_options}
                 if shape_search:
-                    search = search_shapes(args.shape, args.limit, profiles, index, library, **search_options)
+                    search = search_shapes(args.shape, args.limit, profiles, index, library, scale_limits=scale_limits,
+                                           cache_meshes=True, **search_options)
                 else:
                     search = search_catalog(args.purpose, args.dimensions, args.limit, profiles, index, library,
                                             **search_options)

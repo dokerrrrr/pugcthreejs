@@ -1,14 +1,19 @@
 """Read complete instanced UGC meshes in XYZ metres."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import lru_cache
 import gzip
+from hashlib import file_digest
 import json
+import os
 import struct
 import zipfile
 
 import numpy as np
+
+from . import cli_protocol as cli
 
 
 @dataclass(frozen=True)
@@ -129,6 +134,30 @@ class MeshLibrary:
 
     def metadata(self, object_id):
         return json.loads(self._z.read(f"bp-mesh/{int(object_id)}.json"))
+
+    @property
+    def coordinate_basis(self):
+        if self._view:
+            return "view"
+        return "authoring" if self._authoring else "game"
+
+    @contextmanager
+    def archive_snapshot(self):
+        """Fingerprint the same open file from which mesh data will be read."""
+        stream = self._z.fp
+        before = os.fstat(stream.fileno())
+        offset = stream.tell()
+        try:
+            stream.seek(0)
+            digest = file_digest(stream, "sha256").hexdigest()
+        finally:
+            stream.seek(offset)
+        yield digest
+        after = os.fstat(stream.fileno())
+        if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (
+                after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+            raise cli.CliError(cli.RESOURCE, "archive_changed", "The mesh ZIP changed during the search.",
+                               "Retry with a stable local mesh ZIP.", path=self.zip_path, field="--meshes")
 
     def load(self, object_id, cap_vertices=100000):
         """Compatibility API returning complete bounds and optionally sampled points."""

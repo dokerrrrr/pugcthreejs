@@ -14,10 +14,11 @@ description: Create, edit, and verify static PUBG UGC maps with the pugc CLI. Us
    for a 3 m beam. A pillar turned sideways can serve that role.
    Consider repeated, rotated, or combined props across categories.
 3. Repeat the search with `--meshes` for candidates in the local pack.
-   Use `fit.rotation_xyzw` for the proposed pose and `fit.bounds_cm`
-   for pivot offsets at native scale. Inspect the actual surfaces with
-   `asset --obj` or previews when a part's silhouette, openings, or
-   contact surfaces matter.
+   Add `--scale-range .75 1.5` when that amount of resizing suits the
+   design. Use `fit.rotation_xyzw` and any returned `fit.scale` in the
+   edit. Use `fit.bounds_cm` for pivot offsets after the transform.
+   Inspect the actual surfaces with `asset --obj` or previews when a
+   part's silhouette, openings, or contact surfaces matter.
 4. Give each part a placement ID and all parts a shared `assembly`.
    Use batch `add` for explicit positions and `place_relative` for
    horizontal joins. Run `edit --dry-run` and apply the checked batch.

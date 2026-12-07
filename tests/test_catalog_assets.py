@@ -8,6 +8,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +35,8 @@ class CatalogCliTest(unittest.TestCase):
 
     def cli(self, *args, code=0):
         result = subprocess.run([sys.executable, "-B", "-m", "pugc_toolkit", "--json", *args],
-                                cwd=self.work, env={**os.environ, "PYTHONPATH": str(ROOT)},
+                                cwd=self.work, env={**os.environ, "PYTHONPATH": str(ROOT),
+                                                    "XDG_CACHE_HOME": str(self.work / "cache")},
                                 capture_output=True, text=True, timeout=20)
         self.assertEqual(result.returncode, code, (result.stdout, result.stderr))
         return json.loads(result.stdout)
@@ -84,9 +86,86 @@ class CatalogCliTest(unittest.TestCase):
         self.assertEqual(pillar["dimensions_source"], "catalog_sample")
         self.assertNotIn("bounds_cm", pillar["fit"])
         self.assertAlmostEqual(pillar["fit"]["dimensions_m"][0], pillar["dimensions_m"][2])
-        for args in ((), ("--shape", "1", "inf", "1"), ("--shape", "1", "1", "1", "--dimensions", "1", "1", "1")):
+        for args in ((), ("--shape", "1", "inf", "1"), ("--shape", "1", "1", "1", "--dimensions", "1", "1", "1"),
+                     ("wall", "--scale-range", "1", "2"), ("--shape", "1", "1", "1", "--scale-range", "2", "1"),
+                     ("--shape", "1", "1", "1", "--scale-range", "1.001", "1.009")):
             with self.subTest(args=args):
                 self.assertEqual(self.cli("search", *args, code=64)["diagnostics"][0]["code"], "invalid_arguments")
+
+    def test_scale_rounding_preserves_the_best_fit_at_tolerance_boundaries(self):
+        from pugc_toolkit.catalog_assets import _shape_fit, shape_scale_limits
+
+        limits = shape_scale_limits((.8, 1.29), {"scale_min": .85, "scale_decimal_places": 1})
+        self.assertEqual(limits, (.9, 1.2, 1))
+        _, _, fit = _shape_fit((2, 1, 1), (2.2, 1, 1.2), .2, False, limits)
+        self.assertEqual(fit["scale"], [1.1, 1.1, 1.1])
+
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL required to verify an exported map")
+    def test_shape_scales_in_local_axes_and_prefers_uniform_fits(self):
+        meshes = self.work / "scaled-parts.zip"
+        upright = native_mesh((-.5, .25, -.75), (0, .5, 2.25))
+        with ZipFile(meshes, "w") as archive:
+            archive.writestr("bp-mesh/12005.bin.gz", upright)
+            archive.writestr("bp-mesh/10049.bin.gz", upright)
+            archive.writestr("bp-mesh/16052.bin.gz", native_mesh((0, 0, 0), (1.8, .1, .375)))
+        query = ("search", "--shape", "3.6", ".2", ".75", "--tolerance", ".0001", "--meshes", meshes)
+        self.assertEqual(self.cli(*query)["data"]["query_status"], "no_matches")
+        results = self.cli(*query, "--scale-range", ".75", "2")["data"]["results"]
+        self.assertEqual([row["objectId"] for row in results], [16052, 12005])
+        self.assertEqual(results[0]["fit"]["scale"], [2, 2, 2])
+        self.assertEqual(self.cli(*query, "--scale-range", ".81", "1.9")["data"]["query_status"], "no_matches")
+
+        beam = results[1]
+        fit = beam["fit"]
+        self.assertEqual(fit["scale"], [1.5, .8, 1.2])
+        project, request, binary = (self.work / name for name in ("project.json", "edit.json", "scaled.pugc"))
+        self.cli("init", project, "--name", "Scaled beam")
+        revision = self.cli("inspect", project)["data"]["project_sha256"]
+        target_min = [51000, 51000, 1100]
+        pivot = [target - offset for target, offset in zip(target_min, fit["bounds_cm"][0], strict=True)]
+        request.write_text(json.dumps({"schema": 1, "base_sha256": revision, "operations": [
+            {"op": "add", "id": "beam", "fields": {"objectId": beam["objectId"], "at_cm": pivot,
+             "scale": fit["scale"], "rotation_xyzw": fit["rotation_xyzw"], "assembly": "Span"}},
+        ]}), encoding="utf-8")
+        self.cli("edit", project, request, "--dry-run")
+        self.cli("edit", project, request)
+        built = self.cli("build", project, binary)["data"]
+        checks = self.work / "checks.json"
+        checks.write_text(json.dumps({"schema": 1, "checks": [
+            {"id": "size", "type": "bounds", "ids": ["beam"],
+             "expected_cm": [target_min, [51360, 51020, 1175]], "tolerance_cm": .0001},
+        ]}), encoding="utf-8")
+        verified = self.cli("verify", binary, checks, "--strict-scale", "--meshes", meshes)["data"]
+        self.assertEqual(verified["pugc_sha256"], built["pugc_sha256"])
+        self.assertEqual(verified["checks"][0]["status"], "pass")
+
+    def test_measured_bounds_cache_reuses_and_invalidates_archive_records(self):
+        from pugc_toolkit.mesh_bounds_cache import mesh_summaries
+        from pugc_toolkit.mesh_library import MeshLibrary
+
+        meshes = self.work / "parts.zip"
+        self.enterContext(patch.dict(os.environ, {"XDG_CACHE_HOME": str(self.work / "cache")}))
+        with ZipFile(meshes, "w") as archive:
+            archive.writestr("bp-mesh/12005.bin.gz", native_mesh((0, 0, 0), (1, 2, 3)))
+        with MeshLibrary(meshes) as library:
+            measured = mesh_summaries(library, [12005])
+        self.assertEqual(measured[12005]["dimensions"], [1, 2, 3])
+        with MeshLibrary(meshes) as library, patch.object(library, "load", side_effect=AssertionError("cache miss")):
+            self.assertEqual(mesh_summaries(library, [12005]), measured)
+
+        index, = (self.work / "cache").glob("pugc-toolkit/mesh-bounds/*.json")
+        index.write_text("invalid JSON", encoding="utf-8")
+        with MeshLibrary(meshes) as library:
+            self.assertEqual(mesh_summaries(library, [12005]), measured)
+        self.assertEqual(json.loads(index.read_bytes())["meshes"]["12005"], measured[12005])
+        with MeshLibrary(meshes, authoring=True) as library:
+            self.assertEqual(mesh_summaries(library, [12005])[12005]["bounds_min"][0], -1)
+        with MeshLibrary(meshes) as library:
+            self.assertEqual(mesh_summaries(library, [12005]), measured)
+        with ZipFile(meshes, "w") as archive:
+            archive.writestr("bp-mesh/12005.bin.gz", native_mesh((0, 0, 0), (2, 3, 4)))
+        with MeshLibrary(meshes) as library:
+            self.assertEqual(mesh_summaries(library, [12005])[12005]["dimensions"], [2, 3, 4])
 
     @unittest.skipUnless(shutil.which("openssl"), "OpenSSL required to verify an exported map")
     def test_shape_fits_drive_a_mixed_prop_assembly(self):

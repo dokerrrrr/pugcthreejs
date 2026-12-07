@@ -1,8 +1,9 @@
 """Search whole catalog entries and report the evidence behind each asset card."""
-from math import hypot, isfinite, sqrt
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
+from math import hypot, inf, isfinite, log, nextafter, sqrt
 import re
 
-from .ugc_validation import enterable_building
+from .ugc_validation import enterable_building, finite
 
 ALIASES = {
     "стена": "wall", "стены": "wall", "walls": "wall",
@@ -30,9 +31,9 @@ def _tokens(value):
     return re.findall(r"[^\W_]+", words.casefold())
 
 
-def _geometry(object_id, record, library):
+def _geometry(object_id, record, library, summary=None):
     if library is not None and object_id in library.ids:
-        mesh = library.load(object_id, 1)[0]
+        mesh = library.load(object_id, 1)[0] if summary is None else summary
         details = mesh["dimensions"], "complete_mesh", mesh["materials"]
         return details, (mesh["bounds_min"], mesh["bounds_max"])
     dimensions = record.get("dimensions_m")
@@ -147,31 +148,119 @@ def search_catalog(purpose, dims, limit, profiles, index, library=None, *, toler
             "unsupported_terms": [], "results": results}
 
 
-def _shape_fit(size, target, tolerance, upright):
+def _round_bound(value, places, direction):
+    decimal = Decimal(str(value))
+    if decimal.as_tuple().exponent >= -places:
+        return value
+    return float(decimal.quantize(Decimal(1).scaleb(-places), rounding=direction))
+
+
+def shape_scale_limits(scale_range, profile):
+    minimum, maximum = scale_range
+    if not all(finite(value) and value > 0 for value in scale_range) or minimum > maximum:
+        raise ValueError("--scale-range expects positive finite MIN and MAX in ascending order.")
+    profile_min = profile.get("scale_min")
+    places = profile.get("scale_decimal_places")
+    if not finite(profile_min) or type(places) is not int or places < 0:
+        raise ValueError("The placement profile must specify a valid scale_min and scale_decimal_places.")
+    lower = _round_bound(max(minimum, profile_min), places, ROUND_CEILING)
+    upper = _round_bound(maximum, places, ROUND_FLOOR)
+    if lower > upper:
+        raise ValueError("--scale-range contains no scale allowed by this placement profile.")
+    return lower, upper, places
+
+
+def _clamp(value, lower, upper):
+    return max(lower, min(upper, value))
+
+
+def _scale_choices(size, target, tolerance, limits):
+    lower, upper, places = limits
+    nearest = tuple(round(_clamp(wanted / extent if extent else 1, lower, upper), places)
+                    for extent, wanted in zip(size, target, strict=True))
+    if tolerance is None:
+        return (nearest,)
+
+    windows = []
+    for extent, wanted in zip(size, target, strict=True):
+        low, high = lower, upper
+        if extent:
+            low = max(lower, nextafter((wanted - tolerance) / extent, -inf))
+            high = min(upper, nextafter((wanted + tolerance) / extent, inf))
+        if low > high:
+            return (nearest,)
+        low = _round_bound(low, places, ROUND_CEILING)
+        high = _round_bound(high, places, ROUND_FLOOR)
+        # Confirm the rounded endpoints under the same floating-point
+        # comparison used for the returned dimensions.
+        if low < high and abs(extent * low - wanted) > tolerance:
+            low = _round_bound(nextafter(low, inf), places, ROUND_CEILING)
+        if low < high and abs(extent * high - wanted) > tolerance:
+            high = _round_bound(nextafter(high, -inf), places, ROUND_FLOOR)
+        if low > high or any(abs(extent * factor - wanted) > tolerance for factor in (low, high)):
+            return (nearest,)
+        windows.append((low, high))
+    common_low = max(lo for lo, _ in windows)
+    common_high = min(hi for _, hi in windows)
+    if common_low <= common_high:
+        preferred = _clamp(1, common_low, common_high)
+        least_distorted = (preferred,) * 3
+    else:
+        # The limiting endpoints fix the least possible stretch ratio. Pick
+        # the closest size within that span for each remaining axis.
+        least_distorted = tuple(
+            _clamp(value, max(lo, common_high), min(hi, common_low))
+            for value, (lo, hi) in zip(nearest, windows, strict=True)
+        )
+    return (least_distorted, nearest) if least_distorted != nearest else (nearest,)
+
+
+def _shape_fit(size, target, tolerance, upright, scale_limits=None):
+    if upright and scale_limits is not None and not scale_limits[0] <= 1 <= scale_limits[1]:
+        return None
     fits = []
     for axes, rotation in (_SHAPE_ROTATIONS[:2] if upright else _SHAPE_ROTATIONS):
-        oriented = [size[abs(axis) - 1] for axis in axes]
-        errors = _dimension_error(oriented, target, tolerance)
-        if errors is not None:
-            score, maximum = errors
-            fits.append((score, axes, {"dimensions_m": oriented, "rotation_xyzw": rotation, "max_error_m": maximum}))
+        native_axes = [abs(axis) - 1 for axis in axes]
+        oriented = [size[index] for index in native_axes]
+        choices = ((1, 1, 1),) if scale_limits is None or upright else _scale_choices(
+            oriented, target, tolerance, scale_limits)
+        for factors in choices:
+            placed = [extent * factor for extent, factor in zip(oriented, factors, strict=True)]
+            if not all(map(isfinite, placed)):
+                continue
+            errors = _dimension_error(placed, target, tolerance)
+            if errors is None:
+                continue
+            error, maximum = errors
+            fit = {"dimensions_m": placed, "rotation_xyzw": rotation, "max_error_m": maximum}
+            score = (error,)
+            if scale_limits is not None:
+                local_scale = [1, 1, 1]
+                for index, factor in zip(native_axes, factors, strict=True):
+                    local_scale[index] = factor
+                fit["scale"] = local_scale
+                logs = [log(factor) for factor in factors]
+                deformation = (max(logs) - min(logs), max(map(abs, logs)))
+                score = (*deformation, error) if tolerance is not None else (error, *deformation)
+            fits.append((score, axes, fit))
     return min(fits, key=lambda item: item[0], default=None)
 
 
-def _oriented_bounds_cm(bounds, axes):
+def _oriented_bounds_cm(bounds, axes, scale=(1, 1, 1)):
     minimum, maximum = bounds
     low, high = [], []
     for axis in axes:
         index = abs(axis) - 1
         lower, upper = (minimum[index], maximum[index]) if axis > 0 else (-maximum[index], -minimum[index])
-        low.append(100 * lower)
-        high.append(100 * upper)
+        low.append(lower * scale[index] * 100)
+        high.append(upper * scale[index] * 100)
     return [low, high]
 
 
-def search_shapes(dims, limit, profiles, index, library=None, *, tolerance=None, max_weight=None, **card_options):
-    """Fit the bounds of static props using native scale and right-angle rotations."""
-    rows = []
+def search_shapes(dims, limit, profiles, index, library=None, *, tolerance=None, max_weight=None,
+                  scale_limits=None, cache_meshes=False, **card_options):
+    """Fit static prop bounds using right-angle rotations and optional local scale."""
+    candidates = []
     for oid, meta in profiles.items():
         if meta.get("type") != "Prop":
             continue
@@ -181,18 +270,31 @@ def search_shapes(dims, limit, profiles, index, library=None, *, tolerance=None,
         object_id = int(oid)
         if library is not None and object_id not in library.ids:
             continue
-        geometry, bounds = _geometry(object_id, index.get(oid, {}), library)
+        candidates.append((oid, object_id, meta))
+    summaries = {}
+    if library is not None and cache_meshes:
+        from .mesh_bounds_cache import mesh_summaries
+
+        summaries = mesh_summaries(library, [object_id for _, object_id, _ in candidates])
+    rows = []
+    for oid, object_id, meta in candidates:
+        geometry, bounds = _geometry(object_id, index.get(oid, {}), library, summaries.get(object_id))
         size = geometry[0]
-        if not size or not any(size) or not all(isfinite(value) for value in size):
+        if scale_limits is not None and bounds is not None:
+            size = [hi - lo for lo, hi in zip(*bounds, strict=True)]
+        if not size or not any(size) or not all(isfinite(value) and value >= 0 for value in size):
             continue
-        match = _shape_fit(size, dims, tolerance, enterable_building(meta))
+        match = _shape_fit(size, dims, tolerance, enterable_building(meta), scale_limits)
         if match is not None:
             score, axes, fit = match
-            rows.append((score, object_id, geometry, bounds, axes, fit))
+            if bounds is not None:
+                transformed = _oriented_bounds_cm(bounds, axes, fit.get("scale", (1, 1, 1)))
+                if not all(isfinite(value) for corner in transformed for value in corner):
+                    continue
+                fit["bounds_cm"] = transformed
+            rows.append((score, object_id, geometry, fit))
     results = []
-    for _, object_id, geometry, bounds, axes, fit in sorted(rows, key=lambda row: row[:2])[:limit]:
-        if bounds is not None:
-            fit["bounds_cm"] = _oriented_bounds_cm(bounds, axes)
+    for _, object_id, geometry, fit in sorted(rows, key=lambda row: row[:2])[:limit]:
         card = asset_card(object_id, profiles, index, library, geometry=geometry, **card_options)
         results.append({**card, "fit": fit})
     return {"query_status": "matched" if results else "no_matches", "unsupported_terms": [], "results": results}

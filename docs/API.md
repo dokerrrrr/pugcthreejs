@@ -28,12 +28,25 @@ Enterable buildings stay upright. The tolerance applies to each axis.
 
 Each result's `fit` gives the oriented `dimensions_m`, the maximum size
 error `max_error_m`, and a game-space `rotation_xyzw` for a batch edit.
+Add `--scale-range MIN MAX` to allow each local scale component to vary.
+For example, `--shape 3.3 .60 .45 --scale-range .75 1.5 --tolerance .02`
+fits a slightly longer, thinner beam. The factors follow the profile's
+minimum and decimal precision. Enterable buildings use native scale.
+Within the tolerance, the search prefers less unequal stretching and
+then less resizing. Without a tolerance it prioritizes size accuracy.
+Copy `fit.scale` and `fit.rotation_xyzw` into the batch edit fields.
+
 The initial search uses catalog samples. With `--meshes`, it searches
 the props present in that ZIP using their complete mesh bounds and adds
-`fit.bounds_cm` as lower and upper XYZ corners relative to the pivot.
-Subtract the lower corner from the desired minimum corner to get
-`at_cm` for a native-scale part. Confirm joins and visible surfaces
-using the complete meshes.
+`fit.bounds_cm` as lower and upper XYZ corners after scaling and
+rotation, relative to the pivot. Subtract the lower corner from the
+desired minimum corner to get `at_cm`. Confirm joins and visible
+surfaces using the complete meshes.
+
+Measured bounds are cached by archive SHA-256 under
+`$XDG_CACHE_HOME/pugc-toolkit/mesh-bounds` or
+`~/.cache/pugc-toolkit/mesh-bounds`. Repeat searches reuse these
+measurements and a changed archive is measured separately.
 
 Use the current project SHA-256 in the request. `seat` sets the Z
 coordinate of an existing support. `place_relative` adds an instance
