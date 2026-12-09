@@ -8,21 +8,21 @@ Three.js opens drafts and saved maps. [Original Toolkit 1.0.1](https://github.co
 
 Python 3.11 or later and OpenSSL are required. Building the browser renderer
 from source requires Node.js 22 or later. The wheel includes the compiled renderer.
+Install the toolkit in its own virtual environment if you use other PUGC toolkits.
 The meshes, textures, and starting island are stored in this repository with
 Git LFS. After cloning, download them and point the installed toolkit to them:
 
 ```sh
 git lfs install
 git lfs pull
-export PUGC_ASSET_DIR="$PWD/assets"
+export PUGCTHREEJS_ASSET_DIR="$PWD/assets"
 ```
 
 Run these commands from the repository root. The asset archives are about
 656 MiB together; the island adds about 11 MiB. A wheel does not contain
-these large files, so keep the checkout and set `PUGC_ASSET_DIR` when using it.
-The mesh and texture archives are copies of the packs in `pugcblender`.
-The island is a checksum-pinned copy in this repository. The installed
-toolkit uses local copies and requires no access to the upstream scene editor.
+these large files, so keep the checkout and set `PUGCTHREEJS_ASSET_DIR` when
+using it. To reuse files from an earlier installation, set that variable to
+their directory. The toolkit still accepts `PUGC_ASSET_DIR` as a fallback.
 
 ```sh
 npm --prefix web ci
@@ -61,8 +61,8 @@ demo writes the corrected map and sidecar, paired frames from the
 The checked-out assets include `mod_main_level.glb` and the full mesh archive.
 The command above extracts the nine tutorial meshes to `work/route-meshes.zip`.
 The source checkout's `work/` directory is ignored by Git.
-An existing island cache in `$XDG_CACHE_HOME/pugc-toolkit`
-or `~/.cache/pugc-toolkit` also works. Use `--base-level` to select a
+An island cache in `$XDG_CACHE_HOME/pugcthreejs`
+or `~/.cache/pugcthreejs` also works. Use `--base-level` to select a
 specific GLB. `fetch-pack small` can also extract the nine required
 meshes from `ugc_meshes_all.zip` in that directory or a ZIP specified
 with `--archive`. The Toolkit verifies the island and mesh checksums.
@@ -117,9 +117,10 @@ Validation and build enforce 1,100 devices per map and a combined limit of 100 a
 ## Map assets
 
 The full asset pack is in `assets/` after `git lfs pull`. Check it with
-`pugc --json doctor --mode full --cache-dir "$PUGC_ASSET_DIR" --island`.
-To retrieve the pack into a separate directory from a `pugcblender` checkout,
-use `pugc fetch-pack full --checkout DIR --cache-dir DEST`.
+`pugc --json doctor --mode full --cache-dir "$PUGCTHREEJS_ASSET_DIR" --island`.
+With a full checkout of this repository, use
+`pugc fetch-pack full --checkout DIR --cache-dir DEST` to retrieve the
+mesh and texture packs into a directory outside the checkout.
 
 ```sh
 pugc --json fetch-assets --project project.json --out work/map-assets.zip
@@ -129,7 +130,7 @@ pugc --json fetch-assets --ids 12005 16052 10002 --out work/selected-assets.zip
 `fetch-assets` also accepts a saved `.pugc` through `--project` or a list
 of IDs through `--ids-file`. Pass local ZIPs through `--meshes` and
 `--textures`, or put `ugc_meshes_all.zip` and `PUGC_Textures_Ready.zip`
-in `PUGC_ASSET_DIR`. The result contains meshes, textures, masks derived
+in `PUGCTHREEJS_ASSET_DIR`. The result contains meshes, textures, masks derived
 from alpha channels, and a material manifest. To render it, pass it
 through `--meshes` with `--mode textured`. The same ZIP can be passed
 to `fetch-assets --meshes` to extract a subset of textured assets.
