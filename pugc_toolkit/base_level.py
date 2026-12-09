@@ -6,11 +6,13 @@ from pathlib import Path
 from . import cli_protocol as cli
 from .resources import ASSET_DIR
 
-# Origin links recorded in reports for provenance.
+# The editor URL identifies the original scene in reports. The asset lives here.
 SCENE_EDITOR_URL = "https://plzdntkilmeh.github.io/pugc-editor/scene-editor.html"
-ISLAND_REVISION = "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b"
+ISLAND_NAME = "mod_main_level.glb"
+LEGACY_ISLAND_CACHE_NAME = "mod_main_level-3bd69a10.glb"
+ISLAND_ASSET_REVISION = "2af44de0fbabe8e93cc14dbb8545f2f899ad8c38"
 ISLAND_URL = (
-    f"https://raw.githubusercontent.com/PlzDntKilMeh/pugc-editor/{ISLAND_REVISION}/cache/mod_main_level.glb"
+    f"https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/{ISLAND_ASSET_REVISION}/assets/{ISLAND_NAME}"
 )
 ISLAND_SHA256 = "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd"
 ISLAND_SIZE = 11_579_416
@@ -36,7 +38,7 @@ def resolve_base_level(args, parser):
         candidates = (args.base_level,)
     else:
         cache = Path(os.getenv("XDG_CACHE_HOME") or Path.home() / ".cache") / "pugc-toolkit"
-        candidates = (ASSET_DIR / "mod_main_level.glb", cache / f"mod_main_level-{ISLAND_REVISION[:8]}.glb")
+        candidates = (ASSET_DIR / ISLAND_NAME, cache / ISLAND_NAME, cache / LEGACY_ISLAND_CACHE_NAME)
     path = candidates[0].expanduser().resolve()
     try:
         for candidate in candidates:
