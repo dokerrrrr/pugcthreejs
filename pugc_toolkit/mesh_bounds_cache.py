@@ -1,8 +1,7 @@
 """Reuse measured game-space bounds for an unchanged mesh archive."""
 import json
-import os
-from pathlib import Path
 
+from .resources import user_cache_dir
 from .ugc_storage import PublicationError, atomic_write, json_bytes, lock_outputs, output_paths
 from .ugc_validation import finite
 
@@ -11,9 +10,8 @@ FIELDS = ("dimensions", "bounds_min", "bounds_max", "materials")
 
 
 def _cache_path(digest, basis):
-    root = Path(os.getenv("XDG_CACHE_HOME") or Path.home() / ".cache")
     name = digest if basis == "game" else f"{digest}-{basis}"
-    return root / "pugc-toolkit" / "mesh-bounds" / f"{name}.json"
+    return user_cache_dir() / "mesh-bounds" / f"{name}.json"
 
 
 def _read(path, digest):

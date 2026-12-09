@@ -1,10 +1,9 @@
 """Source and coordinates for the environment shared by PUGC visualizations."""
 from hashlib import sha256
-import os
 from pathlib import Path
 
 from . import cli_protocol as cli
-from .resources import ASSET_DIR
+from .resources import ASSET_DIR, user_cache_dir
 
 # The editor URL identifies the original scene in reports. The asset lives here.
 SCENE_EDITOR_URL = "https://plzdntkilmeh.github.io/pugc-editor/scene-editor.html"
@@ -37,7 +36,7 @@ def resolve_base_level(args, parser):
     if args.base_level is not None:
         candidates = (args.base_level,)
     else:
-        cache = Path(os.getenv("XDG_CACHE_HOME") or Path.home() / ".cache") / "pugc-toolkit"
+        cache = user_cache_dir()
         candidates = (ASSET_DIR / ISLAND_NAME, cache / ISLAND_NAME, cache / LEGACY_ISLAND_CACHE_NAME)
     path = candidates[0].expanduser().resolve()
     try:
@@ -48,7 +47,7 @@ def resolve_base_level(args, parser):
         raise ValueError("File is missing or its SHA-256 differs from the pinned island GLB")
     except (OSError, ValueError) as exc:
         message = f"Cannot load the starting island ({path}): {exc}"
-        action = "Pass a verified GLB with --base-level or place mod_main_level.glb in PUGC_ASSET_DIR."
+        action = "Pass a verified GLB with --base-level or place mod_main_level.glb in PUGCTHREEJS_ASSET_DIR."
         if isinstance(parser, cli.MachineParser):
             raise cli.CliError(cli.RESOURCE, "base_level_unavailable", message, action,
                                path=path, field="--base-level") from exc

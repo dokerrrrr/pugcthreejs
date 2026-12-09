@@ -44,8 +44,8 @@ desired minimum corner to get `at_cm`. Confirm joins and visible
 surfaces using the complete meshes.
 
 Measured bounds are cached by archive SHA-256 under
-`$XDG_CACHE_HOME/pugc-toolkit/mesh-bounds` or
-`~/.cache/pugc-toolkit/mesh-bounds`. Repeat searches reuse these
+`$XDG_CACHE_HOME/pugcthreejs/mesh-bounds` or
+`~/.cache/pugcthreejs/mesh-bounds`. Repeat searches reuse these
 measurements and a changed archive is measured separately.
 
 Use the current project SHA-256 in the request. `seat` sets the Z
@@ -118,7 +118,7 @@ validation stops the run before geometry checks.
 `fetch-assets` takes one of `--project`, `--ids`, and `--ids-file`.
 The ID file can be a JSON array of integers or text separated by whitespace
 and commas. `--meshes` and `--textures` specify local ZIPs and override
-files from `PUGC_ASSET_DIR`. Use `--bindings` to specify exact texture
+files from `PUGCTHREEJS_ASSET_DIR`. Use `--bindings` to specify exact texture
 paths for individual materials.
 
 `data.models` lists mesh availability and bindings by `objectId`.

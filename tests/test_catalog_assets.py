@@ -153,7 +153,7 @@ class CatalogCliTest(unittest.TestCase):
         with MeshLibrary(meshes) as library, patch.object(library, "load", side_effect=AssertionError("cache miss")):
             self.assertEqual(mesh_summaries(library, [12005]), measured)
 
-        index, = (self.work / "cache").glob("pugc-toolkit/mesh-bounds/*.json")
+        index, = (self.work / "cache").glob("pugcthreejs/mesh-bounds/*.json")
         index.write_text("invalid JSON", encoding="utf-8")
         with MeshLibrary(meshes) as library:
             self.assertEqual(mesh_summaries(library, [12005]), measured)

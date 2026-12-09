@@ -66,9 +66,9 @@ From the checkout, run the geometry checks with an output directory
 outside the repository.
 
 ```sh
-export PUGC_ASSET_DIR=/path/to/local-fixtures
+export PUGCTHREEJS_ASSET_DIR=/path/to/local-fixtures
 python -B tests/three_acceptance.py --work /path/to/results \
-  --meshes "$PUGC_ASSET_DIR/route-meshes.zip"
+  --meshes "$PUGCTHREEJS_ASSET_DIR/route-meshes.zip"
 ```
 
 GitHub Actions runs unit tests, builds the packages, and checks Chromium

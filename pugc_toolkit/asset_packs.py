@@ -13,7 +13,7 @@ from . import cli_protocol as cli
 from .resources import ASSET_DIR, CATALOG, MESHES, PACKAGE_ROOT, ROOT, TEXTURES
 from .ugc_storage import install_staged, lock_outputs, output_paths
 
-FULL_REVISION = "c3ab056057d9eb04f401839619bbd35641c863e4"
+FULL_REVISION = "660651e7cda663d6742a6e40b8d8089f32b12b29"
 SMALL_HASHES = {
     10048: "c82eb0efdae49e4e7bdd167f50091532fd9d9311b0def130a3a37d8ededf09ec",
     10053: "9d78615280d830f2f3e9097a264ae90db9d946e9edf227ab960ca1d8fcfa5dcf",
@@ -230,7 +230,8 @@ def _download_error(output, returncode):
 def _install_pack(kind, output, *, archive=None, checkout=None, downloaded=None, offline=False):
     if archive is None and downloaded is None and (offline or checkout is None or kind == "small"):
         raise cli.CliError(cli.RESOURCE, "archive_missing", "No verified local pack or archive was found.",
-                           _suggestion(kind, output) if not offline else "Pass an existing ZIP with --archive or set PUGC_ASSET_DIR.",
+                           _suggestion(kind, output) if not offline else
+                           "Pass an existing ZIP with --archive or set PUGCTHREEJS_ASSET_DIR.",
                            path=output, field="--archive")
     with TemporaryDirectory(prefix=".pugc-pack-", dir=output.parent) as directory:
         staged = Path(directory) / output.name
