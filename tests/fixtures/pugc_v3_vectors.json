@@ -1,0 +1,50 @@
+{
+  "source": "Synthetic samples encoded by pugc-editor at 3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+  "vectors": [
+    {
+      "data": {
+        "name": "Карта",
+        "dataVersion": 3,
+        "objects": [],
+        "unknown": [
+          17,
+          {
+            "label": "α"
+          }
+        ]
+      },
+      "pugc_base64": "LnB1Z2MDAAAAEr7sZ7ybpLHqoLXjGUm6Fa0Ep6CCk3sj7K8ooIDxy4Ploi3NhnHU4dtwYi4xUpPLu4vL4fMPj51ElNuDjAPzQK5DOOTYQBnhpxPSnkhtcqPHjRy0cHALzJo3mdfDs4vvgRR5WETYRxss8wdGhJKl9cOfmoJiAAAALuszHQ=="
+    },
+    {
+      "data": {
+        "name": "Game coordinates",
+        "dataVersion": 3,
+        "objects": [
+          {
+            "objectId": 15006,
+            "deviceIndex": -1,
+            "spawnTransform": {
+              "translation": {
+                "x": 49123.123456789,
+                "y": -2789,
+                "z": 1170
+              },
+              "rotation": {
+                "x": 0.1,
+                "y": 0.2,
+                "z": 0.3,
+                "w": 0.9
+              },
+              "scale3D": {
+                "x": 0.8,
+                "y": 1.25,
+                "z": 0.35
+              }
+            }
+          }
+        ]
+      },
+      "pugc_base64": "LnB1Z2MDAAAAEr7sZyFOCrZyYgvK7tPqTFRnx4zFHAVug29dUZ8ckgj92G3/3+51/gp45LQr/Gpom+Lk8J0mq6oaeC13ltRQvei7TcQGDyJEbq91wFHoASZckY5w9hedFwP4su/DRKXl0xxDjA2VTq1+o+Rzln3tFM+IRoiH1SaFkoPAeIABtngqmsZ7YHf6ZbtrbKBH2Mf3TdJ95Sb2NdgcI1dhA4RWYJVm2KZTeZjLg7ap1fUye6ewIVVCgUyUtIJsgLm+9ORrqKzvSglbO1zbNclhPWiKJvMP5pPBAAAAiYAnow=="
+    }
+  ]
+}

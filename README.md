@@ -20,9 +20,9 @@ export PUGC_ASSET_DIR="$PWD/assets"
 Run these commands from the repository root. The asset archives are about
 656 MiB together; the island adds about 11 MiB. A wheel does not contain
 these large files, so keep the checkout and set `PUGC_ASSET_DIR` when using it.
-The mesh and texture archives are copied from `pugcblender`; the island is
-the checksum-pinned file from the scene editor recorded in
-`pugc_toolkit/base_level.py`.
+The mesh and texture archives are copies of the packs in `pugcblender`.
+The island is a checksum-pinned copy in this repository. The installed
+toolkit uses local copies and requires no access to the upstream scene editor.
 
 ```sh
 npm --prefix web ci

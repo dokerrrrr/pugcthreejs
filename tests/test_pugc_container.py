@@ -1,3 +1,4 @@
+from base64 import b64decode
 import binascii
 import json
 import os
@@ -30,6 +31,13 @@ def wrapped_payload(payload):
 
 
 class ContainerTest(unittest.TestCase):
+    def test_decodes_reference_containers_without_the_browser_codec(self):
+        fixture = ROOT / "tests/fixtures/pugc_v3_vectors.json"
+        vectors = json.loads(fixture.read_text(encoding="utf-8"))["vectors"]
+        for sample in vectors:
+            with self.subTest(name=sample["data"]["name"]):
+                self.assertEqual(decode_raw(b64decode(sample["pugc_base64"])), sample["data"])
+
     def test_header_footer_and_crc_diagnostics(self):
         data = encode_raw({"name": "Fixture", "dataVersion": 3, "objects": []})
         for corrupted, message in (
