@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import struct
+import sys
 from zipfile import BadZipFile, is_zipfile
 
 from .pugc_codec import OpenSSLUnavailable, PugcError
@@ -42,6 +43,17 @@ class CliError(ValueError):
 
 class HelpRequested(Exception):
     pass
+
+
+def request_path(value):
+    """Argparse type for a JSON request file, with '-' denoting standard input."""
+    return None if value == "-" else Path(value)
+
+
+def read_request(path):
+    if path is None:
+        return json.load(sys.stdin)
+    return json.loads(Path(path).read_bytes())
 
 
 class MachineParser(argparse.ArgumentParser):

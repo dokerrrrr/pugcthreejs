@@ -20,6 +20,11 @@ description: Create, edit, and verify static PUBG UGC maps with the pugc CLI. Us
    Inspect the actual surfaces with `asset --obj` or previews when a
    part's silhouette, openings, or contact surfaces matter.
 4. Give each part a placement ID and all parts a shared `assembly`.
+   For repeated structures, use a `compose` recipe with an `array`
+   operation. Set counts and game XYZ step vectors, and add a `position`,
+   `gap` or `bounds` check for the intended result. Preview with
+   `pugc --json compose BASE RECIPE`, then publish with `--out MAP.pugc`.
+   For edits to the project itself, use the batch workflow below.
    Use batch `add` for explicit positions and `place_relative` for
    horizontal joins. Run `edit --dry-run` and apply the checked batch.
    If the revision changes, read the project again and recompute affected

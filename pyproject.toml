@@ -20,14 +20,16 @@ benchmark = ["pubg-ugc-toolkit[render]", "tiktoken==0.12.0"]
 research = ["numpy>=1.24", "scipy>=1.11", "shapely>=2.0"]
 
 [tool.setuptools]
-packages = ["pugc_toolkit", "pugc_toolkit.catalog"]
+packages = ["pugc_toolkit", "pugc_toolkit.catalog", "pugc_toolkit.schemas"]
 include-package-data = false
 
 [tool.setuptools.package-dir]
 "pugc_toolkit.catalog" = "catalog"
+"pugc_toolkit.schemas" = "docs/schemas"
 
 [tool.setuptools.package-data]
 pugc_toolkit = ["web/render.html", "web/render.js.LEGAL.txt", "web/bundle.json", "web/render.js.gz.*"]
+"pugc_toolkit.schemas" = ["game-space-v2.schema.json"]
 "pugc_toolkit.catalog" = [
     "legacy_layout_centres.json",
     "pack_contents.json",

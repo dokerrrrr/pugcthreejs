@@ -20,6 +20,12 @@
 - Read `project_sha256` with `pugc --json inspect`. Check the batch with
   `edit --dry-run` before applying it. On `revision_conflict`, inspect
   the changed instances again and prepare a fresh request.
+- For a repeatable layout, use the revision from `init`, `import` or
+  `inspect` in a `compose` recipe. Use `array` for repeated parts, and
+  include position, gap or bounds checks. Preview with `pugc --json
+  compose BASE RECIPE`, then publish with `--out MAP.pugc`.
+  Discover the request fields with `pugc schema compose` and existing
+  placement IDs with `pugc --json inspect BASE --list`.
 - Build the map and verify the saved binary. Keep the `.pugc` and
   `.pugc.json` together. Match the measurement and frame by `pugc_sha256`.
 - Use native shapes and textures for static maps. The preview includes

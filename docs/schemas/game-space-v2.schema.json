@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/sashakykyshka17-pixel/pugcthreejs/blob/main/docs/schemas/game-space-v2.schema.json",
+  "$id": "https://github.com/dokerrrrr/pugcthreejs/blob/main/docs/schemas/game-space-v2.schema.json",
   "title": "PUGC game-space project and agent protocol",
   "oneOf": [
     {"$ref": "#/$defs/project"},
     {"$ref": "#/$defs/receipt"},
-    {"$ref": "#/$defs/edit"},
+    {"$ref": "#/$defs/compose"},
     {"$ref": "#/$defs/verification"},
     {"$ref": "#/$defs/response"}
   ],
@@ -87,9 +87,19 @@
       "oneOf": [
         {
           "type": "object", "required": ["op", "id", "fields"], "additionalProperties": false,
-          "properties": {"op": {"const": "add"}, "id": {"$ref": "#/$defs/name"}, "fields": {
-            "allOf": [{"$ref": "#/$defs/fields"}, {"required": ["objectId", "assembly", "at_cm"]}]
-          }}
+          "properties": {"op": {"const": "add"}, "id": {"$ref": "#/$defs/name"}, "fields": {"$ref": "#/$defs/addFields"}}
+        },
+        {
+          "type": "object", "required": ["op", "id", "fields", "axes"], "additionalProperties": false,
+          "description": "Expand static placements in game XYZ centimetres. IDs append zero-based indices to the prefix, with hyphens. The last axis changes fastest. A request may expand up to 10000 placements in arrays.",
+          "properties": {
+            "op": {"const": "array"}, "id": {"$ref": "#/$defs/name"}, "fields": {"$ref": "#/$defs/addFields"},
+            "support": {"$ref": "#/$defs/support"},
+            "axes": {"type": "array", "minItems": 1, "maxItems": 3, "items": {
+              "type": "object", "required": ["count", "step_cm"], "additionalProperties": false,
+              "properties": {"count": {"type": "integer", "minimum": 1, "maximum": 10000}, "step_cm": {"$ref": "#/$defs/triple"}}
+            }}
+          }
         },
         {
           "type": "object", "required": ["op", "id", "fields"], "additionalProperties": false,
@@ -117,6 +127,9 @@
         }
       ]
     },
+    "addFields": {
+      "allOf": [{"$ref": "#/$defs/fields"}, {"required": ["objectId", "assembly", "at_cm"]}]
+    },
     "edit": {
       "type": "object", "required": ["schema", "base_sha256", "operations"], "additionalProperties": false,
       "properties": {
@@ -128,9 +141,28 @@
       "type": "object", "required": ["schema", "checks"], "additionalProperties": false,
       "properties": {
         "schema": {"const": 1},
-        "checks": {"type": "array", "minItems": 1, "items": {"oneOf": [
-          {"$ref": "#/$defs/gapCheck"}, {"$ref": "#/$defs/boundsCheck"}
-        ]}}
+        "checks": {"$ref": "#/$defs/checks"}
+      }
+    },
+    "compose": {
+      "type": "object", "required": ["schema", "base_sha256", "operations"], "additionalProperties": false,
+      "description": "Preview a map from a fixed base project, or publish the candidate and receipt when all checks pass.",
+      "properties": {
+        "schema": {"const": 1}, "base_sha256": {"$ref": "#/$defs/hash", "description": "Use data.project_sha256 from init, import or inspect."},
+        "operations": {"type": "array", "items": {"$ref": "#/$defs/operation"}},
+        "checks": {"$ref": "#/$defs/checks"}
+      }
+    },
+    "checks": {
+      "type": "array", "minItems": 1, "items": {"oneOf": [
+        {"$ref": "#/$defs/gapCheck"}, {"$ref": "#/$defs/boundsCheck"}, {"$ref": "#/$defs/positionCheck"}
+      ]}
+    },
+    "positionCheck": {
+      "type": "object", "required": ["id", "type", "instance", "expected_cm"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/name"}, "type": {"const": "position"}, "instance": {"$ref": "#/$defs/name"},
+        "expected_cm": {"$ref": "#/$defs/triple"}, "tolerance_cm": {"type": "number", "minimum": 0}
       }
     },
     "gapCheck": {

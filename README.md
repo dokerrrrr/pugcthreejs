@@ -4,6 +4,10 @@ A local toolkit for creating, editing, and verifying static PUBG UGC maps.
 Python preserves native `spawnTransform` values and writes PUGC v3 files.
 Three.js opens drafts and saved maps. [Original Toolkit 1.0.1](https://github.com/sashakykyshka17-pixel/test-private-repository/tree/a660066f7133edaea76805338c05bec4d72cfd5b)
 
+Version 1.1 lets an agent describe a layout and its acceptance checks in
+one JSON request. `pugc compose` previews the resulting binary or publishes
+the map and receipt after checking them. [Download the previous version](#previous-version)
+
 ## Installation
 
 Python 3.11 or later and OpenSSL are required. Building the browser renderer
@@ -68,6 +72,54 @@ meshes from `ugc_meshes_all.zip` in that directory or a ZIP specified
 with `--archive`. The Toolkit verifies the island and mesh checksums.
 
 ## Agent CLI
+
+### Make a layout from one request
+
+This example builds two rows of five columns using the base installation
+and OpenSSL. Run it in an empty working directory. Positions and offsets
+are game XYZ centimetres, with Z up.
+
+```python
+import json
+from pathlib import Path
+import subprocess
+
+base = json.loads(subprocess.check_output(
+    ["pugc", "--json", "init", "base.json", "--name", "Colonnade"]
+))["data"]
+recipe = {
+    "schema": 1, "base_sha256": base["project_sha256"],
+    "operations": [{
+        "op": "array", "id": "post",
+        "fields": {"objectId": 12005, "assembly": "Colonnade", "at_cm": [50000, 51000, 1200]},
+        "axes": [{"count": 2, "step_cm": [0, 600, 0]}, {"count": 5, "step_cm": [200, 0, 0]}]
+    }],
+    "checks": [{"id": "last-pivot", "type": "position", "instance": "post-1-4",
+                "expected_cm": [50800, 51600, 1200], "tolerance_cm": 0}]
+}
+Path("layout.json").write_text(json.dumps(recipe, indent=2), encoding="utf-8")
+```
+
+```sh
+pugc --json compose base.json layout.json
+pugc --json compose base.json layout.json --out colonnade.pugc
+```
+
+Both calls encode and reopen the map. For a revision with the same inputs,
+their `data.pugc_sha256` values match. Edit the recipe and rerun it to
+try another arrangement. For a base made with `pugc import`, use
+`inspect --list --limit 20` to discover its placement IDs.
+
+With the geometry extra and native meshes, add `"support": "terrain"`
+to the array to seat each column on the island. Use `gap` and `bounds`
+checks to test the space between mesh faces and the size of the assembly.
+The checks run before the output files are replaced.
+
+`pugc schema compose` prints the standalone request schema. An agent can
+send a request on standard input with `pugc --json compose base.json -`.
+[Recipe and response contract](docs/API.md#compose-a-layout)
+
+### Individual commands
 
 ```sh
 pugc --json capabilities
@@ -167,3 +219,16 @@ longer with software WebGL. If capture fails in a flythrough, the diagnostic
 reports the frame and camera time, and the existing MP4 is not replaced.
 
 [Site and camera path formats](docs/API.md#site-and-camera) · [Acceptance results and benchmarks](docs/ACCEPTANCE.md)
+
+## Previous version
+
+The complete pre-1.1 source is pinned at `cbffb2b`. With Git LFS installed,
+clone the saved branch to retrieve its meshes, textures and starting island.
+
+```sh
+git clone --single-branch --branch archive/before-agent-workflow-cbffb2b https://github.com/dokerrrrr/pugcthreejs.git pugcthreejs-before-1.1
+```
+
+For a ZIP download, extract the source and place the three asset downloads
+in its `assets/` directory, replacing the Git LFS pointers.
+[Source ZIP](https://github.com/dokerrrrr/pugcthreejs/archive/cbffb2beeadaea3757557f82d7c2f866696f474d.zip) · [Meshes](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/ugc_meshes_all.zip) · [Textures](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/PUGC_Textures_Ready.zip) · [Island](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/mod_main_level.glb)

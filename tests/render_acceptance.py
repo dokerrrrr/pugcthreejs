@@ -38,9 +38,15 @@ def smoke(directory, pugc, chromium):
     def cli(*args):
         return json.loads(run(pugc, "--json", *args, cwd=directory))["data"]
 
-    cli("init", "project.json", "--name", "Render acceptance")
-    cli("place", "project.json", "marker", "12005", "--at-cm", "0", "0", "0", "--assembly", "fixture")
-    cli("build", "project.json", "map.pugc")
+    assert "operations" in cli("schema", "compose")["properties"]
+    base = cli("init", "project.json", "--name", "Render acceptance")
+    recipe = {"schema": 1, "base_sha256": base["project_sha256"],
+              "operations": [{"op": "add", "id": "marker", "fields": {
+                  "objectId": 12005, "at_cm": [0, 0, 0], "assembly": "fixture"}}],
+              "checks": [{"id": "origin", "type": "position", "instance": "marker", "expected_cm": [0, 0, 0]}]}
+    (directory / "recipe.json").write_text(json.dumps(recipe), encoding="utf-8")
+    built = cli("compose", "project.json", "recipe.json", "--out", "map.pugc")
+    assert built["checks"][0]["status"] == "pass"
     options = ("map.pugc", "--meshes", str(scene), "--no-island")
     if chromium:
         options += ("--chromium", str(chromium))
@@ -48,6 +54,7 @@ def smoke(directory, pugc, chromium):
     end = {**start, "eye_cm": [180, 800, 240], "target_cm": [180, 0, 240]}
     (directory / "camera.json").write_text(json.dumps(start), encoding="utf-8")
     preview = cli("preview", *options, "--camera-file", "camera.json", "--size", "192", "108", "--out", "frame.png")
+    assert preview["pugc_sha256"] == built["pugc_sha256"]
     assert preview["render"]["triangles"] == 1, preview
     with Image.open(directory / "frame.png") as png:
         assert png.size == (192, 108), png.size
