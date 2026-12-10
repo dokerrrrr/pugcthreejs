@@ -26,11 +26,13 @@ _VALIDATION_LOCATION = re.compile(
 
 
 def diagnostic(code, message, action, *, path=None, field=None, instance_id=None, object_id=None,
-               severity="error"):
+               severity="error", check_id=None, expected_sha256=None, current_sha256=None):
+    details = {"check_id": check_id, "expected_sha256": expected_sha256, "current_sha256": current_sha256}
     return {
         "code": code, "message": message, "action": action, "severity": severity,
         "path": str(Path(path).absolute()) if path is not None else None,
         "field": field, "instance_id": instance_id, "object_id": object_id,
+        **{key: value for key, value in details.items() if value is not None},
     }
 
 

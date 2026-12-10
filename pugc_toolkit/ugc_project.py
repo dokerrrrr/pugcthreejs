@@ -16,7 +16,7 @@ import traceback
 from . import __version__
 from . import cli_protocol as cli
 from .catalog_assets import asset_card, coverage, search_assets, search_catalog, search_shapes, shape_scale_limits
-from .game_space import PROJECT_SCHEMA, SPACE, TRANSFORM, is_native, native_records, transform_key
+from .game_space import PROJECT_SCHEMA, SPACE, TRANSFORM, is_native, native_records, prepend_yaw, transform_key
 from .legacy_layout import legacy_transform, rebase_legacy_transform
 from .pugc_codec import (CONTAINER_VERSION, LAYOUT_VERSION, PugcError, convert_layout,
                          decode_raw, encode_raw, read_game, read_pugc_bytes)
@@ -438,9 +438,7 @@ def rotate_assembly(project, name, center_m, yaw):
         x, y, z = xyz(t["translation"])
         dx, dy = x - x0, y - y0
         t["translation"] = vector((x0 + c * dx - s * dy, y0 + s * dx + c * dy, z))
-        q = t["rotation"]
-        t["rotation"] = dict(x=half_c*q["x"] - half_s*q["y"], y=half_s*q["x"] + half_c*q["y"],
-                             z=half_c*q["z"] + half_s*q["w"], w=half_c*q["w"] - half_s*q["z"])
+        t["rotation"] = prepend_yaw(t["rotation"], half_s, half_c)
 
 
 def approve_road(project):
@@ -641,6 +639,7 @@ def _run(args, parser, commands):
                           "chromium_on_path": any(shutil.which(name) for name in ("chromium", "google-chrome")),
                           "web_bundle": web_bundle_available()},
             "scene_schema": 1, "receipt_schema": PROJECT_SCHEMA, "schema_topics": list(schema_cli.TOPICS),
+            "check_types": list(verify_map.CHECK_FIELDS),
         }
         if args.json:
             return cli.response(result)

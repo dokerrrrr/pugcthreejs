@@ -4,14 +4,14 @@ from dataclasses import dataclass
 from hashlib import sha256
 from itertools import product
 import json
-from math import prod
+from math import cos, prod, radians, sin
 from pathlib import Path
 import re
 
 from . import cli_protocol as cli
-from .game_space import HORIZONTAL_AXES, TRANSFORM, transform_cm, transform_key
+from .game_space import HORIZONTAL_AXES, TRANSFORM, prepend_yaw, transform_cm, transform_key
 from .resources import PROFILE, load_placement_geometry
-from .ugc_project import BuildValidationError, check_project_output, load_json
+from .ugc_project import BuildValidationError, check_project_output, load_json, xyz
 from .ugc_storage import atomic_write, json_bytes, lock_outputs, output_paths
 from .ugc_validation import ZONES, finite, project_errors
 
@@ -24,7 +24,7 @@ TRANSFORMS = {
 METADATA = {"objectId", "assembly", "zone", "source", "role"}
 DEFAULT_FIELDS = {"zone": "near", "rotation_xyzw": [0, 0, 0, 1], "scale": [1, 1, 1]}
 MISSING = object()
-MAX_ARRAY_PLACEMENTS = 10_000
+MAX_GENERATED_PLACEMENTS = 10_000
 
 
 def add_arguments(parser):
@@ -59,42 +59,94 @@ def _triple(values):
     return isinstance(values, list) and len(values) == 3 and all(map(finite, values))
 
 
-def _expand_arrays(operations, path, transform_field):
+def _array_axes(op, path, label):
+    required = {"op", "id", "fields", "axes"}
+    if not required <= op.keys() or op.keys() - required - {"support"}:
+        _invalid(path, label, "An array requires op, id, fields and axes, with optional support.")
+    if "support" in op and op["support"] not in ("terrain", "water"):
+        _invalid(path, f"{label}.support", "Expected terrain or water.")
+    prefix, fields, axes = op["id"], op["fields"], op["axes"]
+    if not isinstance(prefix, str) or not prefix:
+        _invalid(path, f"{label}.id", "Expected a nonempty placement ID prefix.")
+    if not isinstance(fields, dict) or not _triple(fields.get("at_cm")):
+        _invalid(path, f"{label}.fields.at_cm", "Expected a game XYZ origin in centimetres.")
+    if not isinstance(axes, list) or not 1 <= len(axes) <= 3:
+        _invalid(path, f"{label}.axes", "Expected one to three array axes.")
+    for index, axis in enumerate(axes):
+        if (not isinstance(axis, dict) or axis.keys() != {"count", "step_cm"}
+                or type(axis["count"]) is not int or axis["count"] < 1 or not _triple(axis["step_cm"])):
+            _invalid(path, f"{label}.axes[{index}]", "Expected a positive integer count and XYZ step_cm.")
+    return axes
+
+
+def _array_operations(op, axes, label):
+    prefix, fields = op["id"], op["fields"]
+    for indices in product(*(range(axis["count"]) for axis in axes)):
+        point = list(fields["at_cm"])
+        for step_index, axis in zip(indices, axes, strict=True):
+            point = [start + step_index * step for start, step in zip(point, axis["step_cm"], strict=True)]
+        key = "-".join([prefix, *map(str, indices)])
+        origin = {"operation": label, "array_indices": list(indices)}
+        yield label, {"op": "add", "id": key, "fields": {**fields, "at_cm": point}}, origin
+        if "support" in op:
+            yield label, {"op": "seat", "id": key, "support": op["support"]}, origin
+
+
+def _assembly_placement(op, assemblies, path, label):
+    required = {"op", "id", "assembly", "at_cm"}
+    if not required <= op.keys() or op.keys() - required - {"yaw_deg"}:
+        _invalid(path, label, "A copy requires op, id, assembly and at_cm, with optional yaw_deg.")
+    if not isinstance(op["id"], str) or not op["id"]:
+        _invalid(path, f"{label}.id", "Expected a nonempty copy ID.")
+    name = op["assembly"]
+    if not isinstance(name, str) or name not in assemblies:
+        _invalid(path, f"{label}.assembly", "Select a named local assembly.")
+    if not _triple(op["at_cm"]):
+        _invalid(path, f"{label}.at_cm", "Expected a game XYZ origin in centimetres.")
+    if not finite(op.get("yaw_deg", 0)):
+        _invalid(path, f"{label}.yaw_deg", "Expected a finite game yaw.")
+    return assemblies[name]
+
+
+def _assembly_operations(op, parts, label):
+    x, y, z = op["at_cm"]
+    angle = radians(op.get("yaw_deg", 0))
+    sine, cosine = sin(angle), cos(angle)
+    half_sine, half_cosine = sin(angle / 2), cos(angle / 2)
+    for part_path, part in parts:
+        local = part[TRANSFORM]
+        dx, dy, dz = xyz(local["translation"])
+        rotation = prepend_yaw(local["rotation"], half_sine, half_cosine)
+        fields = {key: value for key, value in part.items() if key in METADATA}
+        fields.update(assembly=op["id"], at_cm=[x + cosine * dx - sine * dy, y + sine * dx + cosine * dy, z + dz],
+                      rotation_xyzw=[rotation[axis] for axis in "xyzw"], scale=xyz(local["scale3D"]))
+        key = f"{op['id']}/{part['id']}"
+        yield part_path, {"op": "add", "id": key, "fields": fields}, {"operation": label, "part": part_path}
+
+
+def _expand_operations(operations, path, transform_field, assemblies):
     generated = 0
     for index, op in enumerate(operations):
-        if not isinstance(op, dict) or op.get("op") != "array":
-            yield index, op
-            continue
         label = f"operations[{index}]"
-        if transform_field != TRANSFORM:
-            _invalid(path, label, "Migrate the project to game space before using an array.")
-        required = {"op", "id", "fields", "axes"}
-        if not required <= op.keys() or op.keys() - required - {"support"}:
-            _invalid(path, label, "An array requires op, id, fields and axes, with optional support.")
-        if "support" in op and op["support"] not in ("terrain", "water"):
-            _invalid(path, f"{label}.support", "Expected terrain or water.")
-        prefix, fields, axes = op["id"], op["fields"], op["axes"]
-        if not isinstance(prefix, str) or not prefix:
-            _invalid(path, f"{label}.id", "Expected a nonempty placement ID prefix.")
-        if not isinstance(fields, dict) or not _triple(fields.get("at_cm")):
-            _invalid(path, f"{label}.fields.at_cm", "Expected a game XYZ origin in centimetres.")
-        if not isinstance(axes, list) or not 1 <= len(axes) <= 3:
-            _invalid(path, f"{label}.axes", "Expected one to three array axes.")
-        for axis_index, axis in enumerate(axes):
-            if (not isinstance(axis, dict) or axis.keys() != {"count", "step_cm"}
-                    or type(axis["count"]) is not int or axis["count"] < 1 or not _triple(axis["step_cm"])):
-                _invalid(path, f"{label}.axes[{axis_index}]", "Expected a positive integer count and XYZ step_cm.")
-        generated += prod(axis["count"] for axis in axes)
-        if generated > MAX_ARRAY_PLACEMENTS:
-            _invalid(path, f"{label}.axes", f"One request can expand up to {MAX_ARRAY_PLACEMENTS} array placements.")
-        for indices in product(*(range(axis["count"]) for axis in axes)):
-            point = list(fields["at_cm"])
-            for step_index, axis in zip(indices, axes, strict=True):
-                point = [start + step_index * step for start, step in zip(point, axis["step_cm"], strict=True)]
-            key = "-".join([prefix, *map(str, indices)])
-            yield index, {"op": "add", "id": key, "fields": {**fields, "at_cm": point}}
-            if "support" in op:
-                yield index, {"op": "seat", "id": key, "support": op["support"]}
+        kind = op.get("op") if isinstance(op, dict) else None
+        if kind == "array":
+            if transform_field != TRANSFORM:
+                _invalid(path, label, "Migrate the project to game space before using an array.")
+            axes = _array_axes(op, path, label)
+            generated += prod(axis["count"] for axis in axes)
+            expanded, limit_field = _array_operations(op, axes, label), f"{label}.axes"
+        elif kind == "place_assembly" and assemblies is not None:
+            if transform_field != TRANSFORM:
+                _invalid(path, label, "Migrate the project to game space before placing an assembly.")
+            parts = _assembly_placement(op, assemblies, path, label)
+            generated += len(parts)
+            expanded, limit_field = _assembly_operations(op, parts, label), label
+        else:
+            yield label, op, {"operation": label}
+            continue
+        if generated > MAX_GENERATED_PLACEMENTS:
+            _invalid(path, limit_field, f"One request can generate up to {MAX_GENERATED_PLACEMENTS} placements.")
+        yield from expanded
 
 
 def _updated(entry, fields, error, transform_field):
@@ -131,8 +183,39 @@ def _updated(entry, fields, error, transform_field):
     return updated
 
 
-def _apply_operation(entries, op, index, path, original_ids, transform_field):
-    label = f"operations[{index}]"
+def parse_assemblies(request, path):
+    if not isinstance(request, dict):
+        _invalid(path, "assemblies", "Expected an object of named assemblies.")
+    assemblies = {}
+    for name, parts in request.items():
+        label = f"assemblies[{json.dumps(name, ensure_ascii=False)}]"
+        if not name or not isinstance(parts, list) or not parts:
+            _invalid(path, label, "Each named assembly requires at least one part.")
+        ids = set()
+        normalized = []
+        for index, part in enumerate(parts):
+            part_path = f"{label}[{index}]"
+            if not isinstance(part, dict) or part.keys() != {"id", "fields"}:
+                _invalid(path, part_path, "Expected a part with id and fields.")
+            key, fields = part["id"], part["fields"]
+            if not isinstance(key, str) or not key or "/" in key or key in ids:
+                _invalid(path, f"{part_path}.id", "Expected a unique nonempty local ID without '/'.",
+                         instance_id=key if isinstance(key, str) else None)
+            ids.add(key)
+            if (not isinstance(fields, dict) or not {"at_cm", "objectId"} <= fields.keys()
+                    or {"assembly", "at_m"} & fields.keys()):
+                _invalid(path, f"{part_path}.fields", "Expected objectId and a local at_cm offset, with optional part fields.")
+
+            def error(field, message):
+                _invalid(path, f"{part_path}.fields.{field}", message, instance_id=key)
+
+            normalized.append((part_path, _updated({"id": key, TRANSFORM: transform_cm((0, 0, 0))},
+                                                   fields, error, TRANSFORM)))
+        assemblies[name] = normalized
+    return assemblies
+
+
+def _apply_operation(entries, op, label, path, original_ids, transform_field, origins):
     if not isinstance(op, dict):
         _invalid(path, label, "Expected an operation object.")
     kind, key = op.get("op"), op.get("id")
@@ -145,6 +228,9 @@ def _apply_operation(entries, op, index, path, original_ids, transform_field):
         _invalid(path, label, "Check operation keys in the edit command reference.", instance_id=key)
     if (key in entries) == (kind == "add"):
         message = "Instance already exists." if kind == "add" else "Instance does not exist."
+        part = origins.get(key, {}).get("part")
+        if part and part != label:
+            _invalid(path, f"{part}.id", f"{message} Conflicting operation: {label}.", instance_id=key)
         _invalid(path, f"{label}.id", message, instance_id=key)
     if kind == "add" and key in original_ids:
         _invalid(path, f"{label}.id", "An original ID cannot be reused after deletion in the same batch.",
@@ -199,10 +285,9 @@ def edit(project_path, request_path, *, dry_run=False, profile=PROFILE, allowed_
                         meshes=meshes, base_level=base_level)
 
 
-def _geometry_operation(operation, entries, geometry, index, path, original_ids, transform_field):
+def _geometry_operation(operation, entries, geometry, label, path, original_ids, transform_field, origins):
     from copy import deepcopy
 
-    label = f"operations[{index}]"
     if transform_field != TRANSFORM:
         _invalid(path, label, "Migrate the project to game space before using relative operations.")
     kind, key = operation["op"], operation.get("id")
@@ -226,7 +311,7 @@ def _geometry_operation(operation, entries, geometry, index, path, original_ids,
     fields = {key: operation[key] for key in ("objectId", "assembly", "zone", "yaw_deg", "rotation_xyzw", "scale")
               if key in operation}
     normalized = {"op": "add", "id": key, "fields": {**fields, "at_cm": [0, 0, 0]}}
-    _apply_operation(entries, normalized, index, path, original_ids, transform_field)
+    _apply_operation(entries, normalized, label, path, original_ids, transform_field, origins)
     measure, contact = geometry.place_relative(entries[key], entries[anchor_id], axis, distance, support)
     return key, {"id": key, "anchor_id": anchor_id, TRANSFORM: entries[key][TRANSFORM],
                  "gap": measure, "contact": contact}
@@ -237,8 +322,9 @@ def read_revision(path, wanted):
     revision = sha256(original).hexdigest()
     if revision != wanted:
         raise cli.CliError(cli.FAILED, "revision_conflict", f"Expected {wanted}, found {revision}.",
-                           "Read the current project and prepare a fresh request with its SHA-256.",
-                           path=path, field="base_sha256")
+                           "Run pugc --json inspect PROJECT --id ID for each affected placement, "
+                           "prepare the request with data.project_sha256, and preview it again.",
+                           path=path, field="base_sha256", expected_sha256=wanted, current_sha256=revision)
     return original
 
 
@@ -252,7 +338,7 @@ class PreparedEdit:
 
 
 def prepare_edit(original, operations, *, request_path, profile, allowed_ids=None,
-                 meshes=None, base_level=None, geometry=None):
+                 meshes=None, base_level=None, geometry=None, origins=None, assemblies=None):
     """Apply a plan to a private snapshot; all file publication belongs to the caller."""
     try:
         project = json.loads(original)
@@ -265,15 +351,23 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
     before = {row["id"]: row for row in project["instances"]}
     after = before.copy()
     touched, measurements = [], []
-    for index, op in _expand_arrays(operations, request_path, transform_field):
+    track_origins = origins is not None or bool(assemblies)
+    if origins is None:
+        origins = {}
+    for label, op, origin in _expand_operations(operations, request_path, transform_field, assemblies):
         if isinstance(op, dict) and op.get("op") in ("place_relative", "seat"):
             if geometry is None:
                 geometry = load_placement_geometry(meshes, base_level)
-            key, measurement = _geometry_operation(op, after, geometry, index, request_path,
-                                                   before.keys(), transform_field)
+            key, measurement = _geometry_operation(op, after, geometry, label, request_path,
+                                                   before.keys(), transform_field, origins)
             measurements.append(measurement)
         else:
-            key = _apply_operation(after, op, index, request_path, before.keys(), transform_field)
+            key = _apply_operation(after, op, label, request_path, before.keys(), transform_field, origins)
+        if track_origins:
+            if op["op"] in ("add", "place_relative"):
+                origins[key] = origin
+            elif op["op"] == "delete":
+                origins.pop(key, None)
         touched.append(key)
         if key in project.get("approved_road", {}):
             previous, current = before[key], after.get(key)
@@ -281,7 +375,7 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
                                       for field in ("objectId", "zone", transform_field)):
                 raise cli.CliError(cli.INVALID, "approved_road_changed", "The edit changes an approved road.",
                                    "Keep the approved road placement in this batch.",
-                                   path=request_path, field=f"operations[{index}]", instance_id=key)
+                                   path=request_path, field=label, instance_id=key)
     changes = _changes(before, after, touched, transform_field)
     project["instances"] = list(after.values())
     payload, report = check_project_output(project, profile, allowed_ids)

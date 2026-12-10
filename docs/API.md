@@ -9,7 +9,7 @@ document with schema 1. The process exit status matches `exit_code`.
 | 1 | Invalid map, project, or request |
 | 2 | Discrepancy detected |
 | 4 | Resource unavailable or coverage incomplete |
-| 5 | Write failure or revision conflict |
+| 5 | Write failure, revision conflict, or candidate hash mismatch |
 | 64 | Invalid CLI arguments |
 
 ## Compose a layout
@@ -22,7 +22,7 @@ editing the built state directly, import the published map and receipt.
 
 Use `data.project_sha256` from `init`, `import` or `inspect` as
 `base_sha256`. The request accepts `schema: 1`, `base_sha256`,
-`operations` and optional `checks`. Each operation can refer to earlier
+`operations`, optional `checks`, and optional local `assemblies`. Each operation can refer to earlier
 placements in the same request. The operations follow the batch edit
 contract below. Checks follow the standalone verification contract.
 Use `-` as the request path for `compose`, `edit` or `verify` to read one
@@ -33,10 +33,20 @@ net counts of added, updated and deleted IDs, and individual check
 results. `data.publication` is `preview` for an in-memory result,
 `published` after successful output, or `rejected` when verification of
 the encoded candidate fails. Exit 2 reports an unmet condition, 4 reports
-missing coverage, and 5 with `revision_conflict` identifies a stale
-base. On rejection the previous published pair stays available. Fix the
-reported field and rerun the recipe. Each candidate hash identifies the
-bytes that were checked, including on rejection.
+missing coverage. Each candidate hash identifies the bytes that were
+checked, including on rejection.
+
+Publish with `--out MAP.pugc --expect-pugc-sha256 HASH` to require the
+binary from a successful preview. Use its `data.pugc_sha256` as `HASH`.
+A mismatch returns code 5 and `candidate_changed` before the staged files
+are installed. The diagnostic includes `expected_sha256` and
+`current_sha256`. Preview the current recipe again to get a fresh hash.
+
+`revision_conflict` also returns code 5 with `expected_sha256` and
+`current_sha256` in the diagnostic. Run `pugc --json inspect PROJECT --id ID`
+on the current project for each affected instance, update the operation
+using its current fields, and refresh the recipe's `base_sha256` with
+`data.project_sha256`. Preview again before publishing.
 
 `pugc schema TOPIC` prints a standalone JSON Schema for `compose`, `edit`,
 `verify`, `project`, `receipt` or `response`. The request schemas
@@ -104,7 +114,8 @@ elevation comes from the triangles under the mesh's lowest points.
 ```
 
 `add` and `update` accept `at_cm`, `rotation_xyzw` or `yaw_deg`,
-`scale`, and metadata. `delete` takes an ID. `edit --dry-run` returns
+`scale`, and metadata. A nonempty string sets `role` or `source`, and
+`null` removes the field. `delete` takes an ID. `edit --dry-run` returns
 `changes` and `result_sha256`. Applying the batch checks the revision
 under a lock. Use `scale: [1, 1, 1]` for buildings that players can enter.
 `search` and `asset` flag these models with `prefer_native_scale`.
@@ -130,6 +141,44 @@ conflicting placement and stop the batch.
 {"op":"array","id":"rail","fields":{"objectId":12005,"assembly":"Aisle","at_cm":[50000,51000,1200]},
  "axes":[{"count":2,"step_cm":[0,600,0]},{"count":10,"step_cm":[200,0,0]}]}
 ```
+
+### Place a local assembly
+
+In `compose`, declare a reusable list of parts in `assemblies` and refer
+to its name in each `place_assembly` operation.
+
+```json
+{
+  "schema": 1,
+  "base_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "assemblies": {
+    "frame": [
+      {"id": "left", "fields": {"objectId": 12005, "at_cm": [-350, 0, 0]}},
+      {"id": "right", "fields": {"objectId": 12005, "at_cm": [350, 0, 0]}},
+      {"id": "beam", "fields": {"objectId": 12005, "at_cm": [0, 0, 300], "scale": [7, 1, 0.3]}}
+    ]
+  },
+  "operations": [
+    {"op": "place_assembly", "assembly": "frame", "id": "gate-a", "at_cm": [50350, 51000, 1200]},
+    {"op": "place_assembly", "assembly": "frame", "id": "gate-b", "at_cm": [52000, 52000, 1200], "yaw_deg": 90}
+  ]
+}
+```
+
+Each part's `fields.at_cm` is its pivot offset from the assembly origin.
+The engine scales and rotates the mesh about its native pivot, applies
+the part offset, rotates the whole assembly about its local origin
+around +Z, then translates by the copy's `at_cm`. Copy yaw defaults
+to 0 degrees. The part fields accept the same model, scale, orientation,
+zone, role and source as `add`. The copy ID sets the assembly field and
+forms the prefix of each placement ID, such as `gate-b/left`. Local IDs
+must be unique within the definition and cannot contain `/`. Parts expand
+in definition order at the location of the copy operation.
+
+Later operations can edit individual parts by their generated IDs.
+ID collisions point to the source part. Copies and arrays share the
+10,000-placement expansion limit. The normal map budgets, object profile
+and approved road rules apply to generated parts.
 
 ## Verify a saved map
 
@@ -167,10 +216,54 @@ Each coordinate must be within `tolerance_cm` of its target. This check
 works in the base installation. If a mesh check in the same request lacks
 geometry, the response also includes the completed position checks.
 
+Use `clear_volume` to check whether a corridor or opening is occupied.
+The same check can run inline in `compose`. Discover supported types in
+`pugc --json capabilities` under `data.check_types`.
+
+```json
+{
+  "schema": 1,
+  "checks": [
+    {"id": "gate-center", "type": "clear_volume",
+     "min_cm": [50300, 50900, 1201], "max_cm": [50400, 51100, 1399], "tolerance_cm": 0}
+  ]
+}
+```
+
+The corners define an axis-aligned box in game XYZ centimetres. The
+nonnegative tolerance defaults to 0 and moves each face inward by that
+many centimetres. Use finite values and leave positive size on all three
+axes. A surface that touches only the boundary is allowed.
+
+The command uses static placements from the decoded map and transforms
+triangles with the saved scale, rotation and native pivot. It uses
+conservative mesh bounds to eliminate distant placements and tests the
+remaining triangles against the interior. A closed solid mesh that
+encloses the box also counts as an obstacle. Provide a readable native
+mesh ZIP and install the `[geometry]` extra. Catalog dimensions and
+pivots alone provide insufficient evidence to rule out a missing mesh.
+The result describes the native meshes of static placements. Terrain,
+devices and in-client collision and movement are outside this check.
+
+The row includes the check `id`, `obstacle_count` and up to ten
+`obstacles` in ascending `instance_id` order. Each obstacle has
+`instance_id`, `object_id` and a `reason` of `triangle_intersection`
+or `encloses_volume`. With `compose --details`, an obstacle added by the
+recipe includes `origin.operation`, such as `operations[2]`. Array
+placements add `origin.array_indices`, and copies add the definition
+path in `origin.part`. Imported placements retain their receipt IDs.
+Use `inspect --id` on an imported project to prepare a targeted `update`.
+
+When coverage is partial, the row returns `unavailable` and lists
+unresolved placements in `missing_geometry` with their instance IDs,
+object IDs and diagnostic codes. Known obstacles remain in the result.
+
 Each check returns `pass`, `fail`, or `unavailable`. Code 2 reports
 failed conditions. Code 4 reports incomplete coverage and retains results
 for conditions the command could check. A map or checks file that fails
 validation stops the run before geometry checks.
+
+[Runnable gate repair](../examples/clear_volume/demo.py) · [Acceptance results](ACCEPTANCE.md#gate-clearance-and-reusable-frames-for-issue-10)
 
 ## Asset bundle
 

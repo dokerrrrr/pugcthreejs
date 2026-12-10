@@ -1,5 +1,99 @@
 # Acceptance
 
+## Gate clearance and reusable frames for issue #10
+
+Build a wheel from the checkout and run the example in an empty working
+directory. The example writes the native-format test ZIP, the ready
+requests `empty.json`, `blocked.json`, `checks.json` and `repair.json`,
+and the verification replies. It runs every edit, build and verification
+through the installed CLI.
+
+```sh
+checkout="$PWD"
+run_dir="$(mktemp -d)"
+python -m pip wheel --no-deps . -w "$run_dir/wheel"
+python -m venv "$run_dir/venv"
+wheel="$(find "$run_dir/wheel" -name '*.whl' -print -quit)"
+"$run_dir/venv/bin/pip" install "$wheel[geometry]"
+cd "$run_dir"
+python "$checkout/examples/clear_volume/demo.py" --pugc "$run_dir/venv/bin/pugc" --work synthetic
+"$run_dir/venv/bin/pugc" fetch-pack small --archive /path/to/ugc_meshes_all.zip --out route-meshes.zip
+python "$checkout/examples/clear_volume/demo.py" --pugc "$run_dir/venv/bin/pugc" --work native --meshes route-meshes.zip
+```
+
+The wheel ran under Python 3.12.16, NumPy 2.5.5 and OpenSSL 3.5.10.
+The synthetic post has a 100 × 100 cm footprint, a 200 cm height,
+and a base-centred pivot. The native pack SHA-256 was
+`d9c28d2dd01faa2fc809815635e37019efcf0d8179994b1db6381254e754c5b5`.
+Object 12005 measured **56.2255 × 56.2255 × 295.8595 cm**. Its measured
+X bounds relative to the pivot were −36.2278 to +19.9978 cm. The gate
+used those bounds to set the two pivots 656.2255 cm apart. The native
+clearance box ran from approximately `[50270.00, 50917.09, 1091.56]`
+to `[50370.00, 51117.09, 1385.42]` cm.
+
+Both saved gates measured 600 cm between the posts before obstruction,
+with the obstruction present, and after correction. The volume check
+returned `pass`, then `fail` with only `blocker`, then `pass` after one
+`update`. The synthetic correction moved `blocker` to
+`[50350, 51300, 1200]` cm. The corrected preview, publication, separate
+`verify` and map bytes matched by SHA-256. The hashes below record one
+run. A new `init` gives the map fresh creation timestamps.
+
+| Mesh ZIP | Empty map SHA-256 | Blocked map SHA-256 | Corrected map SHA-256 |
+| --- | --- | --- | --- |
+| Synthetic | `bf1d987162b43f74b62018aee5501e6f2c50b859e3acb49b010d073c57957793` | `968b245286ae52a5c66217583c471e83f1046aac15e5789ea79a37014c43d2a6` | `07322a0777b66c5f0de40b0747bcab140a81c1de6d2a3309072ec067e2982660` |
+| Native | `f104bb41e4620d76c5c71f8e07188dbb6ba0af0a7ae820cee4a14d447212f080` | `d3bdaf3e130041552e8ccb1ad0d073e54aa8637d8c2c0e77156dcee91c55225c` | `ff48c13d9160427e39f525995e51977f37faff3f562fe588d82993f8cbf9a83e` |
+
+The measured loop starts with the obstructed binary and counts verify,
+import, inspect, preview, publish and verify. Request bytes count
+each JSON file read, and authored bytes count each distinct request
+once. Response sizes include local paths.
+
+| Gate | CLI calls | Targeted edits | Request bytes | Authored JSON bytes | Response bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Synthetic | 6 | 1 | 1,386 | 693 | 6,185 |
+| Native | 6 | 1 | 1,672 | 836 | 6,576 |
+
+The geometry tests exercise face and diagonal contact, tolerance,
+rotation with scale and an offset pivot, an opening inside the mesh
+bounds, an enclosed solid and a closed cavity. They confirm byte
+preservation of the previous pair on a blocked check, missing mesh,
+stale base or changed candidate. The base-only wheel returned code 4
+with `clear_volume: unavailable` alongside `position: pass`.
+The full local suite passed all 105 tests using the verified full mesh
+ZIP, the pinned upstream JS codec at `3bd69a10`, the bundled Blender
+source fixture, and Playwright.
+
+The two copies of a three-part frame matched explicit `add` operations
+in placement IDs, order, decoded transforms, 600 cm gaps, bounds and
+clearance results. One copy rotated 90° about Z. The test verifies
+preservation of an approved road, imported device and event, and map
+settings. Ten copies took **1,368 bytes** of compact recipe JSON. The
+same thirty placements as explicit adds took **4,638 bytes**.
+
+```sh
+cd "$checkout"
+python -m pip install '.[geometry]' 'jsonschema>=4.20,<5'
+python -B -m unittest discover -s tests -v
+PYTHONPATH=tests python -B - <<'PY'
+import json
+from test_compose import frame_recipes
+for name, recipe in zip(("assembly", "explicit"), frame_recipes("0" * 64, 10), strict=True):
+    print(name, len(json.dumps(recipe, separators=(",", ":")).encode()))
+PY
+python -B tests/benchmark_compose.py --baseline /path/to/cbffb2b/bin/pugc \
+  --pugc "$run_dir/venv/bin/pugc" --meshes "$run_dir/route-meshes.zip" --runs 5
+```
+
+The repeat of the 100-column benchmark used the two original checks and
+the verified nine-mesh pack. All five paired runs produced byte-identical
+maps and receipts. Medians were 5 calls, 11,182 authored bytes, 15,692
+response bytes and 0.428 s for explicit edits. Compose used 3 calls,
+569 authored bytes, 3,791 response bytes and 0.429 s.
+
+The geometry acceptance passed for the synthetic and native meshes.
+In-client passability is pending. This run used no PUBG client.
+
 ## Agent layout in 1.1
 
 The benchmark builds two rows of 50 native columns (object 12005) from
