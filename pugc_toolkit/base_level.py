@@ -1,9 +1,8 @@
 """Source and coordinates for the environment shared by PUGC visualizations."""
-from hashlib import sha256
 from pathlib import Path
 
 from . import cli_protocol as cli
-from .resources import ASSET_DIR, user_cache_dir
+from .resources import ASSET_DIR, file_sha256, user_cache_dir
 
 # The editor URL identifies the original scene in reports. The asset lives here.
 SCENE_EDITOR_URL = "https://plzdntkilmeh.github.io/pugc-editor/scene-editor.html"
@@ -28,10 +27,6 @@ def add_arguments(parser):
     parser.add_argument("--base-level", type=Path, help="Local copy of the verified island GLB")
 
 
-def _verified(data):
-    return len(data) == ISLAND_SIZE and sha256(data).hexdigest() == ISLAND_SHA256
-
-
 def resolve_base_level(args, parser):
     if args.base_level is not None:
         candidates = (args.base_level,)
@@ -42,7 +37,7 @@ def resolve_base_level(args, parser):
     try:
         for candidate in candidates:
             resolved = candidate.expanduser().resolve()
-            if resolved.is_file() and _verified(resolved.read_bytes()):
+            if resolved.is_file() and resolved.stat().st_size == ISLAND_SIZE and file_sha256(resolved) == ISLAND_SHA256:
                 return resolved
         raise ValueError("File is missing or its SHA-256 differs from the pinned island GLB")
     except (OSError, ValueError) as exc:

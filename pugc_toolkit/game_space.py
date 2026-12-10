@@ -47,6 +47,11 @@ def native_records(project):
     return {**project["game"], "objects": records}
 
 
+def placements_by_id(raw, receipt):
+    return {meta["id"]: {**meta, TRANSFORM: record[TRANSFORM]}
+            for meta, record in zip(receipt["instances"], raw["objects"], strict=True)}
+
+
 def game_rotation_matrix(placement):
     """Rotate a game XYZ column vector by a possibly unnormalized XYZW quaternion."""
     from .ugc_geometry import placement_matrix

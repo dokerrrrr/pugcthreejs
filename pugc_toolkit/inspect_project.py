@@ -5,7 +5,7 @@ from pathlib import Path
 
 from . import cli_protocol as cli
 from .game_space import SPACE, TRANSFORM
-from .resources import PROFILE
+from .resources import PROFILE, load_placement_geometry
 from .ugc_project import _game_records, load_json, xyz
 from .ugc_validation import ZONES, budget_rows, finite, project_errors
 
@@ -19,14 +19,15 @@ def read_project(path):
     return project, sha256(data).hexdigest()
 
 
-def project_budget(project, profile):
+def project_budget(project, profile, *, records=None):
     entries = project["instances"]
+    if records is None:
+        records = _game_records(project)["objects"]
     return [{key: row[key] for key in ("key", "label", "count", "limit", "remaining", "complete") if key in row}
-            for row in budget_rows(_game_records(project)["objects"], load_json(profile),
-                                   [entry["zone"] for entry in entries])]
+            for row in budget_rows(records, load_json(profile), [entry["zone"] for entry in entries])]
 
 
-def inspect(path, *, instance_id=None, assembly=None, zone=None, bounds=None,
+def inspect(path, *, instance_id=None, assembly=None, zone=None, bounds=None, list_all=False,
             limit=20, offset=0, profile=PROFILE, geometry=None, terrain=False):
     if not 1 <= limit <= 100 or offset < 0:
         raise ValueError("Expected a limit from 1 to 100 and a nonnegative offset")
@@ -36,16 +37,19 @@ def inspect(path, *, instance_id=None, assembly=None, zone=None, bounds=None,
     project, revision = read_project(path)
     entries = project["instances"]
     game = _game_records(project)
-    matches, omissions = [], []
-    selected = any(value is not None for value in (instance_id, assembly, zone, bounds))
+    placements, omissions = [], []
+    matches = 0
+    selected = list_all or any(value is not None for value in (instance_id, assembly, zone, bounds))
     for entry, record in zip(entries, game["objects"], strict=True) if selected else ():
         if any(value is not None and entry[key] != value
                for key, value in (("id", instance_id), ("assembly", assembly), ("zone", zone))):
             continue
         transform = record[TRANSFORM]
         position = xyz(transform["translation"])
-        row = {**{key: entry[key] for key in ("id", "objectId", "assembly", "zone")}, TRANSFORM: transform}
-        if geometry:
+        row = {**{k: entry[k] for k in ("id", "objectId", "assembly", "zone", "role", "source") if k in entry},
+               TRANSFORM: transform}
+        on_page = offset <= matches < offset + limit
+        if geometry and (bounds is not None or on_page):
             from .placement_geometry import world_vertices
 
             try:
@@ -63,8 +67,9 @@ def inspect(path, *, instance_id=None, assembly=None, zone=None, bounds=None,
             if bounds and row.get("geometry_unavailable"):
                 omissions.append({"id": row["id"], "objectId": row["objectId"], "reason": row["geometry_unavailable"]})
             continue
-        matches.append(row)
-    placements = matches[offset:offset + limit]
+        if on_page:
+            placements.append(row)
+        matches += 1
     if terrain:
         ground = []
         for row in placements:
@@ -83,7 +88,8 @@ def inspect(path, *, instance_id=None, assembly=None, zone=None, bounds=None,
     return {"name": project["game"].get("name"), "project_sha256": revision,
             "coordinate_space": SPACE, "project_schema": project["schema"],
             "instances": len(entries), "assemblies": len({entry["assembly"] for entry in entries}),
-            "budget": project_budget(project, profile), "matches": len(matches), "water_z_cm": 0,
+            "budget": project_budget(project, profile, records=game["objects"]), "matches": matches, "water_z_cm": 0,
+            "next_offset": offset + limit if offset + limit < matches else None,
             "bounds_method": "mesh_aabb" if geometry else "pivots",
             "placements": placements, "coverage": "partial" if omissions else "complete",
             **({"missing_geometry": omissions[:limit], "missing_geometry_count": len(omissions)} if omissions else {})}
@@ -91,6 +97,7 @@ def inspect(path, *, instance_id=None, assembly=None, zone=None, bounds=None,
 
 def add_arguments(parser):
     parser.add_argument("project", type=Path)
+    parser.add_argument("--list", action="store_true", help="List placements in saved order using --offset and --limit")
     parser.add_argument("--id")
     parser.add_argument("--assembly")
     parser.add_argument("--zone", choices=ZONES)
@@ -107,13 +114,10 @@ def run(args):
     try:
         geometry = None
         if args.meshes or args.terrain:
-            from .placement_geometry import PlacementGeometry
-            from .resources import MESHES
-
-            geometry = PlacementGeometry(args.meshes or MESHES, args.base_level)
+            geometry = load_placement_geometry(args.meshes, args.base_level)
         data = inspect(args.project, instance_id=args.id, assembly=args.assembly, zone=args.zone,
                        bounds=args.bounds, limit=args.limit, offset=args.offset, profile=args.profile,
-                       geometry=geometry, terrain=args.terrain)
+                       geometry=geometry, terrain=args.terrain, list_all=args.list)
         diagnostics = [cli.diagnostic(row["reason"], "Geometry coverage is incomplete.",
                                       "Supply the mesh or terrain resource.", instance_id=row["id"],
                                       object_id=row["objectId"]) for row in data.get("missing_geometry", ())]

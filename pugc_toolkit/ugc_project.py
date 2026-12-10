@@ -34,7 +34,10 @@ def load_json(path):
 
 
 def save_json(path, value):
-    atomic_write(path, json_bytes(value))
+    """Write one JSON document and return the revision of the bytes published."""
+    data = json_bytes(value)
+    atomic_write(path, data)
+    return hashlib.sha256(data).hexdigest()
 
 
 def xyz(vector):
@@ -251,7 +254,7 @@ def build(project, output, raw_json=None, *, profile=None, allowed_ids=None, ver
     return _checked_build(project, paths, profile, allowed_ids, build_version=build_version)[0]
 
 
-def _write_build(project, payload, paths):
+def _write_build(project, payload, paths, *, check=None):
     encoded = encode_raw(payload)
     excluded = {"transform", TRANSFORM, "game_original"}
     receipt = {
@@ -266,18 +269,26 @@ def _write_build(project, payload, paths):
         receipt.update(layout_version=LAYOUT_VERSION, origin_x_cm=origin, approved_road=_current_approvals(
             project.get("approved_road", {}), project["instances"], payload["objects"], origin))
     contents = [encoded, json_bytes(receipt)]
-    if len(paths) == 3:
+    if paths and len(paths) == 3:
         contents.append(json_bytes(payload))
 
-    def verify(staged):
-        data = read_pugc_bytes(staged[0])
+    def verify(data, metadata):
         reopened = decode_raw(data)
-        metadata = load_json(staged[1])
         _verify_receipt(metadata, reopened, hashlib.sha256(data).hexdigest(), project.get("origin_x_cm"))
-        if reopened != payload or metadata != receipt or (len(staged) == 3 and load_json(staged[2]) != payload):
+        if reopened != payload or metadata != receipt:
             raise PublicationError("Staged output does not match the build")
+        if check is not None:
+            check(reopened, metadata)
 
-    publish_outputs(paths, contents, verify)
+    def verify_staged(staged):
+        verify(read_pugc_bytes(staged[0]), load_json(staged[1]))
+        if len(staged) == 3 and load_json(staged[2]) != payload:
+            raise PublicationError("Staged raw JSON does not match the build")
+
+    if paths is None:
+        verify(encoded, json.loads(contents[1]))
+    else:
+        publish_outputs(paths, contents, verify_staged)
     return receipt
 
 
@@ -449,7 +460,7 @@ def export_obj(geometry, output):
 
 def _parser(prog, machine):
     from . import asset_bundle, asset_packs, batch_edit, blender_cli, inspect_project, measurement_cli, three_cli, validate_pugc
-    from . import verify_map
+    from . import compose, schema_cli, verify_map
 
     parser_type = cli.MachineParser if machine else argparse.ArgumentParser
     parser = parser_type(prog=prog, description=__doc__, allow_abbrev=False)
@@ -460,6 +471,8 @@ def _parser(prog, machine):
     parser.add_argument("--json", action="store_true", help="Emit one versioned JSON response (place before the command)")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities", help="List versions, commands and optional executables")
+    schemas = commands.add_parser("schema", help="Return a standalone game-space JSON Schema")
+    schemas.add_argument("topic", choices=schema_cli.TOPICS)
     asset_packs.add_doctor_arguments(commands.add_parser("doctor", help="Inspect asset packs without downloading"))
     asset_packs.add_fetch_arguments(commands.add_parser("fetch-pack", help="Install a verified asset pack"))
     asset_bundle.add_arguments(commands.add_parser("fetch-assets", help="Collect meshes and textures by object ID"))
@@ -517,6 +530,7 @@ def _parser(prog, machine):
     rotate.add_argument("--yaw", type=float, required=True, help="Rotation about Z in degrees")
     action("approve-road", "project")
     batch_edit.add_arguments(commands.add_parser("edit", help="Validate and apply a batch of edits by instance ID"))
+    compose.add_arguments(commands.add_parser("compose", help="Preview or publish a layout after checking its built map"))
     inspect_project.add_arguments(commands.add_parser("inspect", help="Summarize a project and query placements"))
     search = action("search")
     query = search.add_mutually_exclusive_group(required=True)
@@ -605,7 +619,7 @@ def main(argv=None, *, prog=None):
 
 def _run(args, parser, commands):
     from . import asset_bundle, asset_packs, batch_edit, blender_cli, inspect_project, measurement_cli, three_cli, validate_pugc
-    from . import verify_map
+    from . import compose, schema_cli, verify_map
 
     command = args.command
     sub = commands[command]
@@ -626,12 +640,14 @@ def _run(args, parser, commands):
                           "playwright": find_spec("playwright") is not None,
                           "chromium_on_path": any(shutil.which(name) for name in ("chromium", "google-chrome")),
                           "web_bundle": web_bundle_available()},
-            "scene_schema": 1, "receipt_schema": PROJECT_SCHEMA,
+            "scene_schema": 1, "receipt_schema": PROJECT_SCHEMA, "schema_topics": list(schema_cli.TOPICS),
         }
         if args.json:
             return cli.response(result)
         print(json.dumps(result, indent=2))
         return 0
+    if command == "schema":
+        return schema_cli.run(args)
     if command == "validate":
         return validate_pugc.run(args, sub)
     if command == "verify":
@@ -640,6 +656,8 @@ def _run(args, parser, commands):
         return blender_cli.run(args, sub)
     if command == "edit":
         return batch_edit.run(args)
+    if command == "compose":
+        return compose.run(args)
     if command == "inspect":
         return inspect_project.run(args)
     if command in {"doctor", "fetch-pack"}:
@@ -779,13 +797,14 @@ def _run(args, parser, commands):
             with lock_outputs(paths):
                 create = new_project if args.legacy_layout else new_game_project
                 project = create(args.name, args.template, version_from=args.version_from)
-                save_json(paths[0], project)
+                revision = save_json(paths[0], project)
         except (OSError, ValueError) as exc:
             if args.json:
                 return cli.from_error(exc, path=source)
             sub.error(str(exc))
         if args.json:
-            return cli.response({"name": project["game"]["name"]}, artifacts={"project": paths[0]})
+            return cli.response({"name": project["game"]["name"], "project_sha256": revision},
+                                artifacts={"project": paths[0]})
         return
     elif command == "import":
         try:
@@ -803,7 +822,7 @@ def _run(args, parser, commands):
                     project = native_project_from_map(raw, receipt if "schema" in receipt else None)
                 project["import_source"] = {"pugc": str(Path(args.pugc).resolve()),
                                             "receipt": str((args.receipt or adjacent).resolve())}
-                save_json(paths[0], project)
+                revision = save_json(paths[0], project)
         except (OSError, ValueError, LookupError, TypeError, OverflowError) as exc:
             if args.json:
                 return cli.from_error(exc, path=args.pugc, code="invalid_map")
@@ -812,7 +831,8 @@ def _run(args, parser, commands):
             sub.error(str(exc))
         if args.json:
             return cli.response({"pugc_sha256": receipt["pugc_sha256"], "instances": len(project["instances"]),
-                                 "used_receipt": "schema" in receipt}, artifacts={"project": paths[0]})
+                                 "used_receipt": "schema" in receipt, "project_sha256": revision},
+                                artifacts={"project": paths[0]})
         return
     elif command == "recover":
         try:

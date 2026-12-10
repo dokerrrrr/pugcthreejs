@@ -1,19 +1,20 @@
 """Measure and place native meshes and terrain in game XYZ centimetres."""
 from dataclasses import dataclass
 from functools import lru_cache
-from math import isfinite
+from math import floor, isfinite
 from pathlib import Path
 
 import numpy as np
 
 from . import cli_protocol as cli
 from .base_level import WATER_Z_M, resolve_base_level
-from .game_space import HORIZONTAL_AXES, TRANSFORM, game_rotation_matrix
+from .game_space import HORIZONTAL_AXES, TRANSFORM, game_rotation_matrix, placements_by_id
 from .mesh_library import MeshLibrary
-from .scene import file_sha256
+from .resources import file_sha256
 from .ugc_project import raw_with_receipt, xyz
 
 AXES = HORIZONTAL_AXES
+TERRAIN_CELL_CM = 2000
 
 
 def oriented_vertices(mesh, transform):
@@ -65,14 +66,26 @@ def projected_heights(triangles, xy):
     return np.where(valid, start[:, 2] + u * edge1[:, 2] + v * edge2[:, 2], np.nan)
 
 
+@lru_cache(maxsize=128)
+def _terrain_cell(path, digest, column, row):
+    """Cache intersecting triangles; every height still uses exact XY triangle tests."""
+    lower = np.array([column, row], dtype=float) * TERRAIN_CELL_CM
+    upper = lower + TERRAIN_CELL_CM
+    parts = []
+    for triangles, low, high in _terrain_mesh(path, digest):
+        hits = np.all((low <= upper) & (high >= lower), axis=1)
+        if hits.any():
+            parts.append((triangles[hits], low[hits], high[hits]))
+    return parts
+
+
 def terrain_height(path, x, y):
     if not np.isfinite([x, y]).all():
         raise ValueError("Expected finite game coordinates")
     point = np.asarray([x, y])
     levels = []
-    for tris, lo, hi in _terrain_mesh(path, file_sha256(path)):
-        if np.any(point < lo.min(0)) or np.any(point > hi.max(0)):
-            continue
+    cell = _terrain_cell(path, file_sha256(path), floor(x / TERRAIN_CELL_CM), floor(y / TERRAIN_CELL_CM))
+    for tris, lo, hi in cell:
         selected = tris[np.all((lo <= point) & (hi >= point), axis=1)]
         z = projected_heights(selected, point)
         levels.extend(z[np.isfinite(z)])
@@ -162,11 +175,6 @@ def gap(first, second, axis):
                     - max(first[:, cross].min(), second[:, cross].min()))
     return {"axis": axis, "gap_cm": b - a, "anchor_face_cm": sign * a, "other_face_cm": sign * b,
             "cross_axis_overlap_cm": overlap, "method": "opposing support planes of native vertices"}
-
-
-def placements_by_id(raw, receipt):
-    return {meta["id"]: {**meta, TRANSFORM: record[TRANSFORM]}
-            for meta, record in zip(receipt["instances"], raw["objects"], strict=True)}
 
 
 def written_placements(path, receipt_path=None):

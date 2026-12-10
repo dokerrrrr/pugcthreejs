@@ -1,10 +1,14 @@
 from io import BytesIO
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
 
+from pugc_toolkit import base_level, cli_protocol, placement_geometry, resources
 from pugc_toolkit.terrain_area import _surface_heights, terrain_area
 
 
@@ -49,3 +53,36 @@ class TerrainAreaTest(unittest.TestCase):
         values.fill(np.nan)
         _surface_heights(values, triangles, x, y, (0, 100))
         self.assertEqual(values[0, 0], 50)
+
+    def test_height_cells_keep_crossing_triangles_and_choose_highest_surface(self):
+        triangle = np.array([[-3000., -100., -100.], [3000., -100., 500.], [0., 3000., 200.]])
+        triangles = np.array([triangle, triangle + [0, 0, 20]])
+        xy = triangles[:, :, :2]
+        with patch.object(placement_geometry, "file_sha256", return_value="height-test"), \
+             patch.object(placement_geometry, "_terrain_mesh",
+                          return_value=[(triangles, xy.min(1), xy.max(1))]) as mesh:
+            for x in (-2100, -2000, -1, 0, 1999, 2000):
+                self.assertAlmostEqual(placement_geometry.terrain_height("test.glb", x, 0), 220 + x / 10)
+            self.assertEqual(mesh.call_count, 4)
+            with self.assertRaisesRegex(cli_protocol.CliError, "No terrain triangle"):
+                placement_geometry.terrain_height("test.glb", 2500, 2500)
+
+    def test_verified_island_cache_detects_same_size_replacements(self):
+        from argparse import Namespace
+
+        data = b"known test terrain"
+        with TemporaryDirectory() as directory, \
+             patch.multiple(base_level, ISLAND_SIZE=len(data), ISLAND_SHA256=sha256(data).hexdigest()), \
+             patch.object(resources, "file_digest", wraps=resources.file_digest) as digest:
+            path = Path(directory) / "terrain.glb"
+            path.write_bytes(data)
+            args, parser = Namespace(base_level=path), cli_protocol.MachineParser()
+            for _ in range(2):
+                self.assertEqual(base_level.resolve_base_level(args, parser), path)
+            self.assertEqual(digest.call_count, 1)
+            replacement = path.with_suffix(".new")
+            replacement.write_bytes(data[::-1])
+            replacement.replace(path)
+            with self.assertRaises(cli_protocol.CliError):
+                base_level.resolve_base_level(args, parser)
+            self.assertEqual(digest.call_count, 2)

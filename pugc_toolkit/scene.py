@@ -1,7 +1,7 @@
 """Versioned scene data for geometry checks and headless rendering."""
 from dataclasses import asdict, dataclass, field
 from functools import lru_cache
-from hashlib import file_digest, sha256
+from hashlib import sha256
 from itertools import product
 import math
 from pathlib import Path
@@ -12,24 +12,12 @@ from .base_level import ISLAND_SHA256, environment_metadata
 from .game_space import SPACE, TRANSFORM, game_to_view, is_native, view_placement_matrix
 from .inspect_project import project_budget, read_project
 from .mesh_library import MeshLibrary
-from .resources import PROFILE
+from .resources import PROFILE, file_sha256
 from .ugc_geometry import apply_matrix
 from .ugc_project import DEFAULT_ORIGIN_X_CM, _game_records, load_json, raw_with_receipt
 
 SCENE_SCHEMA = 1
 IDENTITY = np.eye(4)
-
-
-@lru_cache(maxsize=32)
-def _file_digest(path, signature):
-    with path.open("rb") as stream:
-        return file_digest(stream, "sha256").hexdigest()
-
-
-def file_sha256(path):
-    path = Path(path).resolve()
-    stat = path.stat()
-    return _file_digest(path, (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns))
 
 
 def legacy_authoring_to_view(origin):

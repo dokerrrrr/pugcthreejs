@@ -12,6 +12,37 @@ document with schema 1. The process exit status matches `exit_code`.
 | 5 | Write failure or revision conflict |
 | 64 | Invalid CLI arguments |
 
+## Compose a layout
+
+`pugc --json compose BASE.json RECIPE.json` encodes a map and checks its
+decoded game records and receipt in memory. Add `--out MAP.pugc` to run
+the checks on the staged files and publish the pair. The base project is
+an input. A repeat run starts from the same base snapshot. To continue
+editing the built state directly, import the published map and receipt.
+
+Use `data.project_sha256` from `init`, `import` or `inspect` as
+`base_sha256`. The request accepts `schema: 1`, `base_sha256`,
+`operations` and optional `checks`. Each operation can refer to earlier
+placements in the same request. The operations follow the batch edit
+contract below. Checks follow the standalone verification contract.
+Use `-` as the request path for `compose`, `edit` or `verify` to read one
+JSON document from standard input.
+
+The response reports the candidate's `pugc_sha256`, total instances,
+net counts of added, updated and deleted IDs, and individual check
+results. `data.publication` is `preview` for an in-memory result,
+`published` after successful output, or `rejected` when verification of
+the encoded candidate fails. Exit 2 reports an unmet condition, 4 reports
+missing coverage, and 5 with `revision_conflict` identifies a stale
+base. On rejection the previous published pair stays available. Fix the
+reported field and rerun the recipe. Each candidate hash identifies the
+bytes that were checked, including on rejection.
+
+`pugc schema TOPIC` prints a standalone JSON Schema for `compose`, `edit`,
+`verify`, `project`, `receipt` or `response`. The request schemas
+describe native game-space projects. With `--json`, the schema is in
+`data`. The wheel includes the contracts. [Runnable layout example](../README.md#make-a-layout-from-one-request)
+
 ## Assemble from parts
 
 `search` accepts a purpose, dimensions in meters, a tolerance, a maximum
@@ -19,6 +50,10 @@ instance weight, and a result limit. `inspect` accepts `--id`, `--assembly`,
 `--zone`, and `--bounds XMIN YMIN ZMIN XMAX YMAX ZMAX` in centimeters.
 With `--meshes`, the selection uses native geometry bounds.
 `--terrain` also returns ground elevations at the selected pivots.
+
+`inspect --list` returns a page in saved order, including each placement's
+ID, assembly, role and source when present. Use `next_offset` as the next
+`--offset` until it is null. The default page contains up to 20 placements.
 
 Use `pugc --json search --shape 3 .56 .56 --tolerance .2` to fit a
 part's game-axis dimensions in meters across all static prop categories.
@@ -78,6 +113,24 @@ At other scales, `place`, `edit`, `validate`, and `build` return a
 The Toolkit identifies buildings by model category and name. Override
 that classification with `enterable: true` or `enterable: false` in the profile.
 
+Use `array` in a game-space edit or compose request for a line, grid or
+three-dimensional arrangement. It takes the same `fields` as `add`.
+The first pivot is `fields.at_cm`. Each axis adds an integer multiple of
+its `step_cm` vector in game coordinates. The last axis changes fastest.
+Generated IDs append each zero-based index to the prefix with a hyphen,
+so the first ID below is `rail-0-0` and the last is `rail-1-9`.
+Each generated placement uses the supplied orientation and scale.
+With optional `support` set to `terrain` or `water`, the geometry
+engine sets each pivot's Z from the model's lowest vertices at that XY.
+A request can expand up to 10,000 placements across its arrays. Normal
+profile budgets apply to the finished map. Duplicate IDs report the
+conflicting placement and stop the batch.
+
+```json
+{"op":"array","id":"rail","fields":{"objectId":12005,"assembly":"Aisle","at_cm":[50000,51000,1200]},
+ "axes":[{"count":2,"step_cm":[0,600,0]},{"count":10,"step_cm":[200,0,0]}]}
+```
+
 ## Verify a saved map
 
 Run `pugc --json verify map.pugc checks.json --meshes work/parts.zip`.
@@ -107,6 +160,12 @@ planes as `measure-gap`. The axis defaults to `+X`. Set `support` to
 same tolerance. A bounds check compares the enclosing box of the listed
 mesh instances with the expected lower and upper XYZ corners. All values
 use game centimeters and the default tolerance is 1 cm.
+
+A `position` check reads a saved pivot directly from its game record.
+Use `{"id":"end","type":"position","instance":"rail-1-9","expected_cm":[51800,51600,1200]}`.
+Each coordinate must be within `tolerance_cm` of its target. This check
+works in the base installation. If a mesh check in the same request lacks
+geometry, the response also includes the completed position checks.
 
 Each check returns `pass`, `fail`, or `unavailable`. Code 2 reports
 failed conditions. Code 4 reports incomplete coverage and retains results
