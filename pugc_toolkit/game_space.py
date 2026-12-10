@@ -23,6 +23,13 @@ def transform_cm(position_cm, yaw_deg=0, scale=(1, 1, 1)):
             "scale3D": dict(zip("xyz", scale, strict=True))}
 
 
+def prepend_yaw(rotation, half_sine, half_cosine):
+    """Compose a local XYZW quaternion with a world rotation around +Z."""
+    x, y, z, w = (rotation[axis] for axis in "xyzw")
+    return dict(x=half_cosine * x - half_sine * y, y=half_cosine * y + half_sine * x,
+                z=half_cosine * z + half_sine * w, w=half_cosine * w - half_sine * z)
+
+
 def game_to_view(position_cm):
     x, y, z = position_cm
     return [x / 100, z / 100, y / 100]

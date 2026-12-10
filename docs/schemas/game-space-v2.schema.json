@@ -12,6 +12,10 @@
   "$defs": {
     "hash": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
     "name": {"type": "string", "minLength": 1},
+    "clearableName": {
+      "type": ["string", "null"], "minLength": 1,
+      "description": "A nonempty string sets this metadata field. Null removes it."
+    },
     "zone": {"enum": ["road", "near", "far", "shoulder"]},
     "xyz": {
       "type": "object", "required": ["x", "y", "z"],
@@ -78,7 +82,7 @@
       "not": {"required": ["yaw_deg", "rotation_xyzw"]},
       "properties": {
         "objectId": {"type": "integer"}, "assembly": {"$ref": "#/$defs/name"}, "zone": {"$ref": "#/$defs/zone"},
-        "source": {"type": ["string", "null"]}, "role": {"type": ["string", "null"]},
+        "source": {"$ref": "#/$defs/clearableName"}, "role": {"$ref": "#/$defs/clearableName"},
         "at_cm": {"$ref": "#/$defs/triple"}, "scale": {"$ref": "#/$defs/triple"},
         "rotation_xyzw": {"$ref": "#/$defs/quad"}, "yaw_deg": {"type": "number"}
       }
@@ -149,13 +153,39 @@
       "description": "Preview a map from a fixed base project, or publish the candidate and receipt when all checks pass.",
       "properties": {
         "schema": {"const": 1}, "base_sha256": {"$ref": "#/$defs/hash", "description": "Use data.project_sha256 from init, import or inspect."},
-        "operations": {"type": "array", "items": {"$ref": "#/$defs/operation"}},
+        "operations": {"type": "array", "items": {"oneOf": [
+          {"$ref": "#/$defs/operation"}, {"$ref": "#/$defs/placeAssembly"}
+        ]}},
+        "assemblies": {
+          "type": "object", "propertyNames": {"$ref": "#/$defs/name"},
+          "additionalProperties": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/assemblyPart"}}
+        },
         "checks": {"$ref": "#/$defs/checks"}
+      }
+    },
+    "assemblyPart": {
+      "type": "object", "required": ["id", "fields"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/name", "pattern": "^[^/]+$"},
+        "fields": {"allOf": [
+          {"$ref": "#/$defs/fields"},
+          {"required": ["objectId", "at_cm"], "not": {"required": ["assembly"]}}
+        ], "description": "at_cm is the part's local XYZ pivot offset from the copy origin."}
+      }
+    },
+    "placeAssembly": {
+      "type": "object", "required": ["op", "id", "assembly", "at_cm"], "additionalProperties": false,
+      "description": "Expand a named local assembly in part order. Rotate its offsets and local orientations about +Z, then translate by at_cm. IDs use copy-id/part-id. Arrays and assembly copies share the 10000-placement expansion cap.",
+      "properties": {
+        "op": {"const": "place_assembly"}, "id": {"$ref": "#/$defs/name"},
+        "assembly": {"$ref": "#/$defs/name"}, "at_cm": {"$ref": "#/$defs/triple"},
+        "yaw_deg": {"type": "number", "default": 0}
       }
     },
     "checks": {
       "type": "array", "minItems": 1, "items": {"oneOf": [
-        {"$ref": "#/$defs/gapCheck"}, {"$ref": "#/$defs/boundsCheck"}, {"$ref": "#/$defs/positionCheck"}
+        {"$ref": "#/$defs/gapCheck"}, {"$ref": "#/$defs/boundsCheck"},
+        {"$ref": "#/$defs/positionCheck"}, {"$ref": "#/$defs/clearVolumeCheck"}
       ]}
     },
     "positionCheck": {
@@ -184,13 +214,55 @@
         "tolerance_cm": {"type": "number", "minimum": 0}
       }
     },
+    "clearVolumeCheck": {
+      "type": "object", "required": ["id", "type", "min_cm", "max_cm"], "additionalProperties": false,
+      "description": "Check the open interior of an axis-aligned game XYZ box against transformed static meshes. All coordinates and the nonnegative tolerance must be finite. Tolerance moves each face inward. The resulting width on every axis must be positive. Boundary contact is allowed.",
+      "properties": {
+        "id": {"$ref": "#/$defs/name"}, "type": {"const": "clear_volume"},
+        "min_cm": {"$ref": "#/$defs/triple"}, "max_cm": {"$ref": "#/$defs/triple"},
+        "tolerance_cm": {"type": "number", "minimum": 0, "default": 0}
+      }
+    },
+    "clearVolumeResult": {
+      "type": "object",
+      "required": ["id", "type", "min_cm", "max_cm", "tolerance_cm", "status", "coverage", "obstacle_count", "obstacles", "missing_geometry"],
+      "description": "Static mesh obstacles are counted and the first ten placements appear in instance ID order. Missing geometry gives partial coverage and leaves known obstacles in the result.",
+      "properties": {
+        "id": {"$ref": "#/$defs/name"}, "type": {"const": "clear_volume"},
+        "min_cm": {"$ref": "#/$defs/triple"}, "max_cm": {"$ref": "#/$defs/triple"},
+        "tolerance_cm": {"type": "number", "minimum": 0},
+        "status": {"enum": ["pass", "fail", "unavailable"]}, "coverage": {"enum": ["complete", "partial"]},
+        "obstacle_count": {"type": "integer", "minimum": 0},
+        "obstacles": {"type": "array", "maxItems": 10, "items": {
+          "type": "object", "required": ["instance_id", "object_id", "reason"],
+          "properties": {
+            "instance_id": {"$ref": "#/$defs/name"}, "object_id": {"type": "integer"},
+            "reason": {"enum": ["triangle_intersection", "encloses_volume"]},
+            "origin": {
+              "type": "object", "required": ["operation"],
+              "properties": {
+                "operation": {"type": "string"},
+                "array_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+                "part": {"type": "string"}
+              }
+            }
+          }
+        }},
+        "missing_geometry": {"type": "array", "items": {
+          "type": "object", "required": ["instance_id", "object_id", "code"],
+          "properties": {"instance_id": {"$ref": "#/$defs/name"}, "object_id": {"type": "integer"}, "code": {"type": "string"}}
+        }}
+      }
+    },
     "diagnostic": {
       "type": "object", "required": ["code", "message", "action", "severity", "path", "field", "instance_id", "object_id"],
       "properties": {
         "code": {"type": "string"}, "message": {"type": "string"}, "action": {"type": "string"},
         "severity": {"enum": ["warning", "error"]}, "path": {"type": ["string", "null"]},
         "field": {"type": ["string", "null"]}, "instance_id": {"type": ["string", "null"]},
-        "object_id": {"type": ["integer", "null"]}
+        "object_id": {"type": ["integer", "null"]},
+        "check_id": {"$ref": "#/$defs/name"},
+        "expected_sha256": {"$ref": "#/$defs/hash"}, "current_sha256": {"$ref": "#/$defs/hash"}
       }
     },
     "response": {
@@ -198,7 +270,12 @@
       "properties": {
         "schema": {"const": 1}, "status": {"enum": ["ok", "error"]},
         "exit_code": {"enum": [0, 1, 2, 4, 5, 64]},
-        "data": {"type": "object"},
+        "data": {"type": "object", "properties": {
+          "checks": {"if": {"type": "array"}, "then": {"items": {
+            "if": {"type": "object", "required": ["type"], "properties": {"type": {"const": "clear_volume"}}},
+            "then": {"$ref": "#/$defs/clearVolumeResult"}
+          }}}
+        }},
         "artifacts": {"type": "object", "additionalProperties": {"oneOf": [
           {"type": "string"}, {"type": "array", "items": {"type": "string"}}
         ]}},

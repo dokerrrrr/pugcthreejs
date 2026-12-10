@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install '.[geometry]'
+      - run: python -m pip install '.[geometry]' 'jsonschema>=4.20,<5'
       - run: python -B -m unittest discover -s tests -v
       - run: |
           python -m venv "$RUNNER_TEMP/base"
@@ -67,6 +67,10 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_rendering.py -v
           python tests/render_acceptance.py
+      - name: Repair and verify a saved gate with the installed wheel
+        run: |
+          cd "$RUNNER_TEMP"
+          python "$GITHUB_WORKSPACE/examples/clear_volume/demo.py" --work "$RUNNER_TEMP/clear-gate"
       - uses: actions/upload-artifact@v4
         with:
           name: toolkit-distributions

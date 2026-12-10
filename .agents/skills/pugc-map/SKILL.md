@@ -20,21 +20,30 @@ description: Create, edit, and verify static PUBG UGC maps with the pugc CLI. Us
    Inspect the actual surfaces with `asset --obj` or previews when a
    part's silhouette, openings, or contact surfaces matter.
 4. Give each part a placement ID and all parts a shared `assembly`.
-   For repeated structures, use a `compose` recipe with an `array`
-   operation. Set counts and game XYZ step vectors, and add a `position`,
-   `gap` or `bounds` check for the intended result. Preview with
-   `pugc --json compose BASE RECIPE`, then publish with `--out MAP.pugc`.
+   Use `array` for repeated placements and `assemblies` with
+   `place_assembly` for copies of a multi-part structure. Address the
+   parts of a copy as `COPY/PART`. Add checks for the intended result,
+   including `clear_volume` with game XYZ corners for an empty passage.
+   Preview with `pugc --json compose BASE RECIPE --meshes parts.zip`.
+   Use `--details` to trace a generated blocker to its source operation,
+   array indices or assembly part.
    For edits to the project itself, use the batch workflow below.
    Use batch `add` for explicit positions and `place_relative` for
    horizontal joins. Run `edit --dry-run` and apply the checked batch.
    If the revision changes, read the project again and recompute affected
    placements.
-5. Build the `.pugc`. Record the requested gaps and assembly bounds in
-   a [checks file](../../../docs/API.md#verify-a-saved-map) and run
-   `pugc --json verify map.pugc checks.json --meshes parts.zip`.
-   Use `validate` for a format check alone and `preview` to inspect
-   joints and usable surfaces. Match reports and frames by `pugc_sha256`.
+5. Verify a saved map with `pugc --json verify map.pugc checks.json
+   --meshes parts.zip`. Read `data.checks[].obstacles[].instance_id`
+   on a blocked passage and resolve any `missing_geometry`. Import
+   the map with its receipt, run `pugc --json inspect PROJECT --id ID`,
+   and use `data.project_sha256` in a compose recipe with one `update`
+   targeting that placement. Include the original checks. Preview, then
+   publish with `--out fixed.pugc --expect-pugc-sha256 HASH`, using the
+   hash from the successful preview. Verify `fixed.pugc` and match all
+   three `pugc_sha256` values. On `revision_conflict`, inspect the
+   affected ID again and preview a fresh recipe.
 
 Read the [CLI contract](../../../docs/API.md#assemble-from-parts) for the
 batch fields and the [map rules](../../../AGENTS.md) for placement
-constraints.
+constraints. Run the [gate example](../../../examples/clear_volume/demo.py)
+to reproduce this cycle on a small mesh.

@@ -1,7 +1,8 @@
 """Check a set of geometry requirements against one saved map."""
-from functools import cache
+from functools import cache, lru_cache
 import json
 from pathlib import Path
+from zlib import error as ZlibError
 
 from . import cli_protocol as cli
 from .game_space import HORIZONTAL_AXES, TRANSFORM, placements_by_id
@@ -10,8 +11,14 @@ from .ugc_project import load_json, raw_with_receipt, xyz
 from .ugc_validation import finite
 from .validate_pugc import add_saved_map_options, saved_map_report
 
-COMMON_FIELDS = {"id", "type", "expected_cm", "tolerance_cm"}
-CHECK_FIELDS = {"gap": {"anchor", "other", "axis", "support"}, "bounds": {"ids"}, "position": {"instance"}}
+COMMON_FIELDS = {"id", "type", "tolerance_cm"}
+CHECK_FIELDS = {
+    "gap": {"anchor", "other", "axis", "support", "expected_cm"},
+    "bounds": {"ids", "expected_cm"},
+    "position": {"instance", "expected_cm"},
+    "clear_volume": {"min_cm", "max_cm"},
+}
+VOLUME_ERRORS = (*cli.INPUT_ERRORS, EOFError, ZlibError)
 
 
 def add_arguments(parser):
@@ -33,10 +40,19 @@ def _ids(check):
     return [check.get("anchor"), check.get("other")] if check["type"] == "gap" else check.get("ids")
 
 
+def _valid_point(value):
+    return isinstance(value, list) and len(value) == 3 and all(map(finite, value))
+
+
 def _valid_bounds(value):
     return (isinstance(value, list) and len(value) == 2
-            and all(isinstance(corner, list) and len(corner) == 3 and all(map(finite, corner)) for corner in value)
+            and all(map(_valid_point, value))
             and all(lo <= hi for lo, hi in zip(*value, strict=True)))
+
+
+def _volume_bounds(check, tolerance):
+    return ([float(value) + tolerance for value in check["min_cm"]],
+            [float(value) - tolerance for value in check["max_cm"]])
 
 
 def _read_checks(path):
@@ -63,19 +79,27 @@ def parse_checks(checks, path):
             _invalid(path, f"{field}.id", "Expected a nonempty, unique check ID.")
         ids_seen.add(name)
         if not isinstance(kind, str) or kind not in CHECK_FIELDS:
-            _invalid(path, f"{field}.type", "Expected gap, bounds or position.")
+            _invalid(path, f"{field}.type", "Expected gap, bounds, position or clear_volume.")
         if check.keys() - COMMON_FIELDS - CHECK_FIELDS[kind]:
             _invalid(path, field, "Unknown field for this check type.")
+        tolerance = check.get("tolerance_cm", 0 if kind == "clear_volume" else 1)
+        if not finite(tolerance) or tolerance < 0:
+            _invalid(path, f"{field}.tolerance_cm", "Expected a finite, nonnegative tolerance.")
+        if kind == "clear_volume":
+            for corner in ("min_cm", "max_cm"):
+                if not _valid_point(check.get(corner)):
+                    _invalid(path, f"{field}.{corner}", "Expected three finite game XYZ coordinates.")
+            lower, upper = _volume_bounds(check, tolerance)
+            if not all(finite(lo) and finite(hi) and lo < hi for lo, hi in zip(lower, upper, strict=True)):
+                _invalid(path, field, "The volume must have positive size on every axis after applying tolerance.")
+            continue
         ids = _ids(check)
         if (not isinstance(ids, list) or not ids or not all(isinstance(item, str) and item for item in ids)
                 or len(set(ids)) != len(ids)):
             _invalid(path, field, "Expected distinct, nonempty placement IDs.")
-        tolerance = check.get("tolerance_cm", 1)
-        if not finite(tolerance) or tolerance < 0:
-            _invalid(path, f"{field}.tolerance_cm", "Expected a finite, nonnegative tolerance.")
         expected = check.get("expected_cm")
         if kind == "position":
-            if not isinstance(expected, list) or len(expected) != 3 or not all(map(finite, expected)):
+            if not _valid_point(expected):
                 _invalid(path, f"{field}.expected_cm", "Expected three finite game XYZ coordinates.")
         elif kind == "bounds":
             if not _valid_bounds(expected):
@@ -137,8 +161,56 @@ def _check(check, placements, get_geometry, meshes, path, index):
     return {**row, **result, "status": "fail"}, problem
 
 
+def _check_volume(check, placements, load_mesh, meshes, path, index, origins):
+    tolerance = check.get("tolerance_cm", 0)
+    lower, upper = _volume_bounds(check, tolerance)
+    count, obstacles, missing = 0, [], []
+    for item in placements:
+        key, oid = item["id"], item["objectId"]
+        identity = {"instance_id": key, "object_id": oid}
+        mesh, error = load_mesh(oid)
+        reason = None
+        if error is None:
+            try:
+                reason = mesh.obstruction(item[TRANSFORM], lower, upper)
+            except VOLUME_ERRORS as exc:
+                error = cli.from_error(exc, path=meshes, code="measurement_unavailable")["diagnostics"][0]["code"]
+        if error is not None:
+            missing.append({**identity, "code": error})
+        if reason is not None:
+            count += 1
+            if len(obstacles) < 10:
+                obstacle = {**identity, "reason": reason}
+                if key in origins:
+                    obstacle["origin"] = origins[key]
+                obstacles.append(obstacle)
+
+    row = {**check, "tolerance_cm": tolerance, "obstacle_count": count, "obstacles": obstacles,
+           "missing_geometry": missing, "coverage": "partial" if missing else "complete",
+           "status": "unavailable" if missing else "fail" if count else "pass"}
+    diagnostics = []
+    field = f"checks[{index}]"
+    if obstacles:
+        first = obstacles[0]
+        diagnostics.append(cli.diagnostic(
+            "clear_volume_blocked", "Static geometry occupies the requested volume.",
+            "Inspect the reported placement ID and move it or change the requested volume.",
+            path=path, field=field, check_id=check["id"],
+            instance_id=first["instance_id"], object_id=first["object_id"],
+        ))
+    if missing:
+        first = missing[0]
+        diagnostics.append(cli.diagnostic(
+            "clear_volume_unavailable", "Some static placements could not be checked.",
+            "Read missing_geometry and provide readable meshes with --meshes and the [geometry] extra.",
+            path=meshes, field=field, check_id=check["id"],
+            instance_id=first["instance_id"], object_id=first["object_id"],
+        ))
+    return row, diagnostics
+
+
 def verify_decoded(raw, receipt, checks, *, profile, allowed_ids, strict_scale=False, map_path,
-                   checks_path, meshes, base_level):
+                   checks_path, meshes, base_level, origins=None):
     report = saved_map_report(raw, receipt, profile, allowed_ids, strict_scale=strict_scale)
     data = {"pugc_sha256": receipt["pugc_sha256"], "valid": report["valid"], "checks": []}
     validation = cli.validation_response(report, map_path, "invalid_map", data=data)
@@ -151,7 +223,29 @@ def verify_decoded(raw, receipt, checks, *, profile, allowed_ids, strict_scale=F
         return load_placement_geometry(meshes, base_level)
 
     placements = placements_by_id(raw, receipt)
+
+    @cache
+    def static_placements():
+        return sorted((item for item, record in zip(placements.values(), raw["objects"], strict=True)
+                       if record["deviceIndex"] == -1), key=lambda item: item["id"])
+
+    @lru_cache(maxsize=64)
+    def load_volume_mesh(oid):
+        try:
+            geometry = get_geometry()
+            from .volume_geometry import VolumeMesh
+
+            return VolumeMesh(geometry.mesh({"id": None, "objectId": oid})), None
+        except (*VOLUME_ERRORS, RuntimeError) as exc:
+            return None, cli.from_error(exc, path=meshes, code="measurement_unavailable")["diagnostics"][0]["code"]
+
     for index, check in enumerate(checks):
+        if check["type"] == "clear_volume":
+            row, problems = _check_volume(check, static_placements(), load_volume_mesh, meshes,
+                                          checks_path, index, origins or {})
+            data["checks"].append(row)
+            diagnostics.extend(problems)
+            continue
         row, diagnostic = _check(check, placements, get_geometry, meshes, checks_path, index)
         data["checks"].append(row)
         if diagnostic is not None:
