@@ -39,7 +39,17 @@ def resolve_base_level(args, parser):
             resolved = candidate.expanduser().resolve()
             if resolved.is_file() and resolved.stat().st_size == ISLAND_SIZE and file_sha256(resolved) == ISLAND_SHA256:
                 return resolved
+        if path.is_file():
+            from .asset_packs import lfs_pointer
+
+            pointer = lfs_pointer(path)
+            if pointer is not None and isinstance(parser, cli.MachineParser):
+                raise cli.CliError(cli.RESOURCE, "lfs_pointer", "The island file is a Git LFS pointer.",
+                                   pointer.get("lfs_recovery") or "Run git lfs install --local and git lfs pull.",
+                                   path=path, field="--base-level")
         raise ValueError("File is missing or its SHA-256 differs from the pinned island GLB")
+    except cli.CliError:
+        raise
     except (OSError, ValueError) as exc:
         message = f"Cannot load the starting island ({path}): {exc}"
         action = "Pass a verified GLB with --base-level or place mod_main_level.glb in PUGCTHREEJS_ASSET_DIR."

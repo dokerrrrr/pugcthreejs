@@ -29,7 +29,7 @@ function frameCapture(width, height) {
   return capture;
 }
 
-window.pugcRender = async ({ url, camera, preset = 'iso', ids, island, width, height, png = false, pick = false }) => {
+window.pugcRender = async ({ url, camera, preset = 'iso', ids, island, width, height, png = false, pick = false, profile }) => {
   const started = performance.now();
   if (url !== active) {
     await viewer.setManifest(await readJson(url), { fit: false });
@@ -40,6 +40,7 @@ window.pugcRender = async ({ url, camera, preset = 'iso', ids, island, width, he
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
   }
+  viewer.applyProfile(profile ?? {});
   if (camera) viewer.useCamera(camera);
   else viewer.frame(preset, { ids, island });
   const renderer = viewer.renderer;

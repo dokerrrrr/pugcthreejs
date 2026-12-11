@@ -78,6 +78,7 @@ class Scene:
     blobs: dict = field(default_factory=dict)
     models: dict = field(default_factory=dict)
     material_diagnostics: list = field(default_factory=list)
+    material_report: dict = field(default_factory=dict)
 
     def add_model(self, resource):
         self.models[resource.key] = resource
@@ -254,20 +255,23 @@ def reference_scene(path, project, scene_name=None, island=None, origin=50000):
     return scene
 
 
-def texture_scene(scene, textures, candidates, bindings, *, meshes=None):
+def texture_scene(scene, textures, candidates, bindings, *, meshes=None, policy="best-effort"):
     """Attach only existing archive entries, retaining the evidence for each binding."""
     from contextlib import ExitStack
     import json
 
-    from .asset_bundle import MaterialBindings, fallback_textures, material_issue, open_asset_archives, read_texture
+    from .materials import (MaterialBindings, fallback_textures, material_counts, material_issue,
+                            open_asset_archives, png_alpha, read_texture, unmatched_binding_diagnostics)
 
     resources = {}
     images = {}
+    masks = {}
+    rows = []
     diagnostics = []
     fallback = fallback_textures(textures)
     with ExitStack() as stack:
         archives = open_asset_archives(stack, textures, meshes, fallback)
-        materials = MaterialBindings(archives, candidates, bindings, diagnostics)
+        materials = MaterialBindings(archives, candidates, bindings, diagnostics, policy=policy)
         for item in scene.manifest["instances"]:
             key = item["model"]
             if key is None:
@@ -291,10 +295,28 @@ def texture_scene(scene, textures, candidates, bindings, *, meshes=None):
                     url, has_alpha, detail = images.get(name, (None, False, None))
                     if url:
                         row["url"] = url
+                    separate = row.get("alpha_mask")
+                    if url and not has_alpha and row["alpha_test"] and separate:
+                        if separate not in masks:
+                            raw, alpha, _ = read_texture(separate, archives, mask=True)
+                            mask_url = None
+                            if raw is not None:
+                                try:
+                                    mask = png_alpha(raw, alpha)
+                                except (OSError, ValueError, RuntimeError):
+                                    mask = None
+                                if mask:
+                                    mask_url = f"/blobs/{sha256(mask).hexdigest()}.png"
+                                    scene.blobs[mask_url] = mask
+                            masks[separate] = mask_url
+                        if masks[separate]:
+                            row["mask_url"] = masks[separate]
+                            has_alpha = True
                     diagnostic = material_issue(row, oid, available=bool(url), has_alpha=has_alpha,
                                                 detail=detail, archive=textures or fallback or meshes)
                     if diagnostic:
                         diagnostics.append(diagnostic)
+                rows.append({"objectId": oid, "materials": evidence})
                 new_key = sha256((key + json.dumps(evidence, sort_keys=True)).encode()).hexdigest()
                 scene.models[new_key] = resource
                 scene.manifest["models"][new_key] = {**resource.asset, "materials": evidence}
@@ -304,4 +326,9 @@ def texture_scene(scene, textures, candidates, bindings, *, meshes=None):
     scene.manifest["models"] = {key: value for key, value in scene.manifest["models"].items() if key in used}
     scene.models = {key: value for key, value in scene.models.items() if key in used}
     scene.manifest["mode"] = "textured"
+    report = materials.binding_report({item["objectId"] for item in scene.manifest["instances"]})
+    scene.material_report = {"material_counts": material_counts(rows), "bindings": report,
+                             "source_revision": materials.revision,
+                             "material_sha256": sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()}
+    diagnostics.extend(unmatched_binding_diagnostics(report))
     scene.material_diagnostics = diagnostics

@@ -150,6 +150,11 @@ def _paint(values, data):
     stops = np.linspace(0, 1, len(palette))
     rgb = np.stack([np.interp(shade, stops, channel) for channel in zip(*palette)], axis=-1).astype(np.uint8)
     rgb[~covered] = neutral
+    wet = covered & (values < data["water_z_cm"])
+    shore = np.zeros_like(wet)
+    shore[:, 1:] |= covered[:, :-1] & covered[:, 1:] & (wet[:, :-1] != wet[:, 1:])
+    shore[1:, :] |= covered[:-1, :] & covered[1:, :] & (wet[:-1, :] != wet[1:, :])
+    rgb[shore] = ink
     canvas = Image.new("RGB", (max(448, width + 48), height + 108), paper)
     left, top = (canvas.width - width) // 2, 35
     canvas.paste(Image.fromarray(rgb), (left, top))
@@ -163,6 +168,8 @@ def _paint(values, data):
         draw.line((20 + i, y, 20 + i, y + 11), fill=color)
     draw.text((190, y - 1), f"Z {low:.2f} to {high:.2f} cm", fill=ink)
     draw.text((20, y + 29), "X increases right, Y increases down", fill=ink)
+    if shore.any():
+        draw.text((20, y + 45), f"Dark line: Z = {data['water_z_cm']:g} cm", fill=ink)
     if data["coverage"] != "complete":
         draw.rectangle((280, y + 29, 292, y + 40), fill=neutral)
         draw.text((300, y + 29), "No data", fill=ink)
@@ -247,6 +254,11 @@ def sampled_area(bounds, *, island, source, meshes, receipt, ids, samples, z_ran
             "method": "highest_hit_per_sample", "coverage": coverage, "coverage_fraction": found / values.size,
             "water_z_cm": WATER_Z_M * 100, "samples": found, "grid_size": [width, height],
             "min_z_cm": None, "max_z_cm": None, "min_at_cm": None, "max_at_cm": None, "height_range_cm": None}
+    below_water = int(np.count_nonzero(values < data["water_z_cm"]))
+    data["sampled_surface_water"] = {"below_water": below_water, "at_or_above_water": found - below_water,
+                                     "uncovered": values.size - found,
+                                     "wet_fraction": below_water / found if found else None,
+                                     "dry_fraction": (found - below_water) / found if found else None}
     if grid:
         data.update(grid_x_cm=x.tolist(), grid_y_cm=y.tolist(),
                     grid_z_cm=[[float(z) if isfinite(z) else None for z in row] for row in values])

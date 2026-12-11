@@ -225,7 +225,9 @@ def _apply_operation(entries, op, label, path, original_ids, transform_field, or
         _invalid(path, f"{label}.id", "Expected a nonempty stable instance ID.")
     fields_required = kind != "delete"
     if op.keys() != ({"op", "id", "fields"} if fields_required else {"op", "id"}):
-        _invalid(path, label, "Check operation keys in the edit command reference.", instance_id=key)
+        message = ("Put placement values such as objectId, at_cm and yaw_deg inside fields."
+                   if fields_required else "A delete operation accepts only op and id.")
+        _invalid(path, label, message, instance_id=key)
     if (key in entries) == (kind == "add"):
         message = "Instance already exists." if kind == "add" else "Instance does not exist."
         part = origins.get(key, {}).get("part")

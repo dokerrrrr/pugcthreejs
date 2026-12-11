@@ -57,6 +57,19 @@ class CatalogCliTest(unittest.TestCase):
         self.assertEqual(unknown["data"]["results"], [])
         self.assertIn("Wall", unknown["diagnostics"][0]["action"])
 
+    def test_whole_token_search_compact_pagination_and_semantic_synonyms(self):
+        data = self.cli("search", "tree", "--compact", "--limit", "30")["data"]
+        self.assertNotIn(16152, {row["objectId"] for row in data["results"]})
+        self.assertNotIn("materials", data["results"][0])
+        substring = self.cli("search", "tree", "--substring", "--limit", "30")["data"]
+        self.assertEqual(next(row["match_type"] for row in substring["results"] if row["objectId"] == 16152),
+                         "substring")
+        page = self.cli("search", "pier", "--compact", "--limit", "1")["data"]
+        self.assertEqual(page["next_offset"], 1)
+        self.assertEqual(page["results"][0]["match_type"], "semantic")
+        second = self.cli("search", "pier", "--compact", "--offset", "1", "--limit", "1")["data"]
+        self.assertNotEqual(page["results"][0]["objectId"], second["results"][0]["objectId"])
+
     def test_exact_id_category_and_dimensions(self):
         card = self.cli("search", "010247")["data"]["results"]
         self.assertEqual([item["objectId"] for item in card], [10247])

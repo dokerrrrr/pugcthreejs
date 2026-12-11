@@ -11,6 +11,7 @@ MAX_DEVICES = 1100
 MAX_ACTIONS_PER_DEVICE = 100
 TRANSFORM_AXES = (("translation", "xyz"), ("rotation", "xyzw"), ("scale3D", "xyz"))
 HOUSE_SCALE_WARNING = "Keep enterable buildings at native scale (1, 1, 1)."
+UNKNOWN_HOUSE_SCALE_WARNING = "Building access is unverified. Check entrances and floors before scaling."
 BUILDING_NAMES = {"apartment", "barrack", "barracks", "building", "cathedral", "church", "commercial",
                   "diner", "factory", "farmhouse", "garage", "hall", "hospital", "hotel", "house", "hut",
                   "mansion", "motel", "office", "police", "residential", "school", "shed", "storehouse",
@@ -19,20 +20,35 @@ SCENERY_NAMES = {"addon", "cover", "deck", "door", "dummy", "facade", "fence", "
                  "ruins", "shell", "wall"}
 
 
-def enterable_building(meta):
+def building_access(meta):
     if type(meta.get("enterable")) is bool:
-        return meta["enterable"]
+        return "enterable" if meta["enterable"] else "decorative"
     if meta.get("category") not in {"SmallHouse", "MediumHouse", "LargeHouse"}:
-        return False
+        return "not_building"
     name = re.sub(r"(?<=[a-z])(?=[A-Z])", "_", meta.get("name") or "")
     name = re.sub(r"_mod_?house$", "", name.casefold())
     words = set(re.findall(r"[a-z]+", name))
-    return bool(words & BUILDING_NAMES) and not words & SCENERY_NAMES
+    if words & SCENERY_NAMES:
+        return "decorative_candidate"
+    return "likely_enterable" if words & BUILDING_NAMES else "unknown"
+
+
+def enterable_building(meta):
+    return building_access(meta) in {"enterable", "likely_enterable"}
 
 
 def scaled_building(meta, scale):
     return len(scale) == 3 and enterable_building(meta) and any(
         not isclose(value, 1, abs_tol=1e-7, rel_tol=0) for value in scale)
+
+
+def house_scale_warning(meta, scale):
+    if scaled_building(meta, scale):
+        return HOUSE_SCALE_WARNING
+    if (len(scale) == 3 and building_access(meta) == "unknown"
+            and any(not isclose(value, 1, abs_tol=1e-7, rel_tol=0) for value in scale)):
+        return UNKNOWN_HOUSE_SCALE_WARNING
+    return None
 
 
 def finite(value):
@@ -250,8 +266,8 @@ def validate(data, profile, zones=None, allowed_ids=None, *, originals=None, lab
         problems, values = transform_diagnostics(t, f"{label}.spawnTransform")
         errors.extend(problems)
         scales.extend(values)
-        if meta and scaled_building(meta, values):
-            warnings.append(f"{label}.spawnTransform.scale3D: {HOUSE_SCALE_WARNING}")
+        if meta and (warning := house_scale_warning(meta, values)):
+            warnings.append(f"{label}.spawnTransform.scale3D: {warning}")
         places = profile["scale_decimal_places"]
         if any(n < profile["scale_min"] or not isclose(n, round(n, places), abs_tol=1e-7, rel_tol=0)
                for n in values):

@@ -542,15 +542,19 @@ def _parser(prog, machine):
                         help="Allow --shape to fit each local scale component within this range")
     search.add_argument("--max-weight", type=float, help="Maximum profile weight per candidate")
     search.add_argument("--limit", type=int, default=15)
+    search.add_argument("--offset", type=int, default=0)
+    search.add_argument("--compact", action="store_true", help="Omit per-material rows from search results")
+    search.add_argument("--substring", action="store_true", help="Allow substring matches after exact tokens and synonyms")
     card = action("asset")
     card.add_argument("objectId", type=int)
     card.add_argument("--obj", help="Export a complete mesh for 3D inspection")
     card.add_argument("--thumbnail", help="Save the catalog's candidate thumbnail")
-    card.add_argument("--textures", default=TEXTURES)
     for sub in (search, card):
         sub.add_argument("--meshes", help="Optional geometry ZIP for exact dimensions")
+        sub.add_argument("--textures", type=Path, help="Optional ZIP for texture availability")
         sub.add_argument("--profile", default=PROFILE)
-        sub.add_argument("--bindings", type=Path, help="JSON with confirmed material paths and their ZIP entries")
+        sub.add_argument("--bindings", type=Path, help="JSON with material paths and their ZIP entries")
+        sub.add_argument("--binding-policy", choices=asset_bundle.BINDING_POLICIES, default="best-effort")
 
     check = commands.add_parser("validate", help="Validate a project or a written PUGC map")
     validate_pugc.add_arguments(check)
@@ -671,6 +675,8 @@ def _run(args, parser, commands):
     if command in {"search", "asset"}:
         from contextlib import ExitStack, nullcontext
         from zipfile import ZipFile
+        from .materials import (MaterialBindings, fallback_textures, open_asset_archives, read_bindings,
+                                unmatched_binding_diagnostics)
 
         shape_search = command == "search" and args.shape is not None
         if command == "search":
@@ -682,6 +688,8 @@ def _run(args, parser, commands):
                 sub.error("--max-weight requires a finite nonnegative value")
             if not 1 <= args.limit <= 100:
                 sub.error("--limit must be between 1 and 100")
+            if args.offset < 0:
+                sub.error("--offset must be nonnegative")
             sizes = args.shape if shape_search else args.dimensions
             if sizes is not None and not all(isfinite(size) and size > 0 for size in sizes):
                 sub.error("Expected three positive finite sizes in metres.")
@@ -699,12 +707,11 @@ def _run(args, parser, commands):
         materials_path = CATALOG / "texture_material_candidates.json"
         index = load_json(index_path)
         materials = load_json(materials_path)
-        bindings = load_json(args.bindings) if args.bindings is not None else {}
-        if not isinstance(bindings, dict) or not all(isinstance(value, str) and value for value in bindings.values()):
-            sub.error("--bindings requires a JSON object mapping material paths to nonempty ZIP entry paths")
-        card_options = {"profile": profile, "materials": materials, "bindings": bindings}
+        bindings = read_bindings(args.bindings)
         archive = args.meshes or (MESHES if command == "asset" and args.obj else None)
-        if command == "asset" and args.thumbnail:
+        if command == "asset" and args.thumbnail and args.textures is None:
+            args.textures = TEXTURES
+        if args.textures:
             cli.archive_argument(args, parser, "--textures")
         library_context = nullcontext()
         if archive:
@@ -722,16 +729,20 @@ def _run(args, parser, commands):
                 parser.error(message)
             library_context = MeshLibrary(archive, authoring=not shape_search)
         with library_context as library, ExitStack() as export_locks:
+            diagnostics = []
+            sources = open_asset_archives(export_locks, args.textures, archive, fallback_textures(args.textures))
+            resolver = MaterialBindings(sources, materials, bindings, diagnostics, policy=args.binding_policy)
+            card_options = {"profile": profile, "resolver": resolver}
             if command == "search":
-                search_options = {"tolerance": args.tolerance, "max_weight": args.max_weight, **card_options}
+                search_options = {"tolerance": args.tolerance, "max_weight": args.max_weight,
+                                  "offset": args.offset, "compact": args.compact, **card_options}
                 if shape_search:
                     search = search_shapes(args.shape, args.limit, profiles, index, library, scale_limits=scale_limits,
                                            cache_meshes=True, **search_options)
                 else:
                     search = search_catalog(args.purpose, args.dimensions, args.limit, profiles, index, library,
-                                            **search_options)
+                                            substring=args.substring, **search_options)
                 result = search["results"]
-                diagnostics = []
                 if search["query_status"] == "unsupported_term":
                     categories = ", ".join(sorted({entry["category"] for entry in profiles.values()
                                                    if entry.get("category")}))
@@ -742,6 +753,9 @@ def _run(args, parser, commands):
                     ))
                 if args.json:
                     search["catalog_coverage"] = coverage(profiles, index, materials, library)
+                    if bindings:
+                        search["bindings"] = resolver.binding_report([row["objectId"] for row in result])
+                        diagnostics.extend(unmatched_binding_diagnostics(search["bindings"]))
                     return cli.response(search, diagnostics=diagnostics)
                 for item in diagnostics:
                     print(item["message"], item["action"], file=sys.stderr)
@@ -751,6 +765,9 @@ def _run(args, parser, commands):
                                        "Use pugc search to select a catalog ID.",
                                        field="objectId", object_id=args.objectId)
                 result = asset_card(args.objectId, profiles, index, library, **card_options)
+                if bindings:
+                    result["bindings"] = resolver.binding_report([args.objectId])
+                    diagnostics.extend(unmatched_binding_diagnostics(result["bindings"]))
                 artifacts = {}
                 requested = {key: path for key, path in (("obj", args.obj), ("thumbnail", args.thumbnail)) if path}
                 if requested:
@@ -791,7 +808,7 @@ def _run(args, parser, commands):
                         return cli.from_error(exc, path=args.textures, artifacts=artifacts)
                     artifacts["thumbnail"] = args.thumbnail
         if args.json:
-            return cli.response(result, artifacts=artifacts)
+            return cli.response(result, artifacts=artifacts, diagnostics=diagnostics)
         print(json.dumps(result, indent=2))
         return
     if command == "init":

@@ -232,7 +232,7 @@ class AssetPacksTest(unittest.TestCase):
 
         fallback = self.work / "default.zip"
         archive(fallback, {texture_name: b"invalid fallback bytes"})
-        with patch("pugc_toolkit.asset_bundle.TEXTURES", fallback):
+        with patch("pugc_toolkit.materials.TEXTURES", fallback):
             scene = map_scene(project, output)
             texture_scene(scene, None, {}, {}, meshes=output)
             bound, = next(iter(scene.manifest["models"].values()))["materials"]
@@ -265,3 +265,35 @@ class AssetPacksTest(unittest.TestCase):
                            "--out", output, code=4)
         self.assertEqual(partial["diagnostics"][0]["object_id"], 99999)
         self.assertEqual(output.read_bytes(), previous)
+        self.assertEqual(partial["data"]["publication"]["state"], "not_published")
+        self.assertEqual(partial["data"]["publication"]["existing_sha256"], sha256(previous).hexdigest())
+        self.assertNotIn("archive", partial["artifacts"])
+
+        partial_resources = self.work / "partial-resources.zip"
+        opaque = BytesIO()
+        image.convert("RGB").save(opaque, format="PNG")
+        mask = BytesIO()
+        alpha.save(mask, format="PNG")
+        archive(partial_resources, {"bp-mesh/12005.bin.gz": mesh, "bp-mesh/16052.bin.gz": mesh,
+                                    "alternate.png": opaque.getvalue(), "mask.png": mask.getvalue()})
+        partial_zip = self.work / "partial.zip"
+        args = ("fetch-assets", "--ids", "12005", "16052", "--meshes", partial_resources, "--out", partial_zip)
+        first = self.cli(*args, code=4)["data"]
+        self.assertEqual(first["publication"]["state"], "created")
+        binding_path = self.work / "bindings.json"
+        binding_path.write_text(json.dumps({"schema": 1, "models": {"12005": {material.decode(): {
+            "texture": "alternate.png", "alpha_mask": "mask.png", "reviewed": True}}},
+            "materials": {"UnusedOverride": "unused.webp"}}))
+        second = self.cli(*args, "--bindings", binding_path, "--allow-partial-materials")["data"]
+        self.assertEqual(second["publication"]["state"], "replaced")
+        self.assertEqual(second["publication"]["previous_sha256"], first["publication"]["bundle_sha256"])
+        self.assertEqual(second["publication"]["bundle_sha256"], sha256(partial_zip.read_bytes()).hexdigest())
+        self.assertEqual(second["bindings"]["unused"], 1)
+        self.assertEqual(second["alpha_mask_count"], 1)
+        self.assertEqual(second["models"][0]["materials"][0]["evidence_type"], "user_reviewed")
+        self.assertEqual(second["models"][1]["materials"][0]["image_issue"], "texture_missing")
+        scene = map_scene(project, partial_zip)
+        texture_scene(scene, None, {}, {}, meshes=partial_zip)
+        cutout = next(row for item in scene.manifest["models"].values() for row in item["materials"] if row.get("mask_url"))
+        with Image.open(BytesIO(scene.blobs[cutout["mask_url"]])) as rendered_mask:
+            self.assertEqual(rendered_mask.tobytes(), alpha.tobytes())

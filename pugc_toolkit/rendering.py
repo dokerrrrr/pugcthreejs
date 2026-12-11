@@ -2,14 +2,16 @@
 from base64 import b64decode
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
+from shutil import which
 
 from . import cli_protocol as cli
+from .ugc_storage import atomic_write
 from .web_assets import load_web_bundle
 from .web_service import SceneStore, background_server
 
 
 @contextmanager
-def browser_page(*, chromium=None, timeout=30_000):
+def browser_page(*, chromium=None, timeout=30_000, selected=None, require_webgl=False):
     try:
         from playwright.sync_api import Error, sync_playwright
     except ModuleNotFoundError as exc:
@@ -19,42 +21,50 @@ def browser_page(*, chromium=None, timeout=30_000):
                            "Install the toolkit with the [render] extra.") from exc
     executable = str(Path(chromium).expanduser().absolute()) if chromium else None
     with ExitStack() as stack:
-        try:
-            playwright = stack.enter_context(sync_playwright())
-            browser = stack.enter_context(playwright.chromium.launch(
-                executable_path=executable, timeout=timeout, args=["--enable-unsafe-swiftshader"]))
-            page = browser.new_page()
-        except Error as exc:
-            raise cli.CliError(cli.RESOURCE, "chromium_unavailable", str(exc),
-                               "Run python -m playwright install chromium or pass a working --chromium executable.",
-                               path=executable, field="--chromium") from exc
-        yield page
+        playwright = stack.enter_context(sync_playwright())
+        candidates = [executable] if executable else [None, *(path for name in (
+            "chromium", "chromium-browser", "google-chrome", "google-chrome-stable") if (path := which(name)))]
+        failures = []
+        webgl_missing = False
+        for candidate in dict.fromkeys(candidates):
+            with ExitStack() as attempt:
+                try:
+                    browser = attempt.enter_context(playwright.chromium.launch(
+                        executable_path=candidate, timeout=timeout, args=["--enable-unsafe-swiftshader"]))
+                    page = browser.new_page()
+                    if require_webgl and not page.evaluate("Boolean(document.createElement('canvas').getContext('webgl2'))"):
+                        webgl_missing = True
+                        failures.append(f"{candidate or 'Playwright Chromium'}: WebGL 2 is unavailable.")
+                        continue
+                except Error as exc:
+                    failures.append(f"{candidate or 'Playwright Chromium'}: {str(exc).splitlines()[0]}")
+                    continue
+                if selected is not None:
+                    selected["executable"] = candidate
+                    selected["source"] = "explicit" if executable else "path" if candidate else "playwright"
+                yield page
+                return
+        raise cli.CliError(cli.RESOURCE, "webgl_unavailable" if webgl_missing else "chromium_unavailable",
+                           " ".join(failures),
+                           "Run python -m playwright install chromium or pass a working --chromium executable.",
+                           path=executable, field="--chromium")
 
 
 def check_chromium(chromium=None):
     load_web_bundle()
-    with browser_page(chromium=chromium, timeout=15_000) as page:
-        from playwright.sync_api import Error
-
-        try:
-            available = page.evaluate("Boolean(document.createElement('canvas').getContext('webgl2'))")
-        except Error as exc:
-            raise cli.CliError(cli.RESOURCE, "chromium_unavailable", str(exc),
-                               "Check the Chromium installation and operating system dependencies.",
-                               path=chromium, field="--chromium") from exc
-        if not available:
-            raise cli.CliError(cli.RESOURCE, "webgl_unavailable", "Chromium started, but WebGL 2 is unavailable.",
-                               "Check browser dependencies or try a different --chromium executable.",
-                               path=chromium, field="--chromium")
-        return {"version": page.context.browser.version, "webgl2": True,
-                "executable": str(Path(chromium).expanduser().absolute()) if chromium else None}
+    selected = {}
+    with browser_page(chromium=chromium, timeout=15_000, selected=selected, require_webgl=True) as page:
+        return {"version": page.context.browser.version, "webgl2": True, **selected}
 
 
 class Renderer:
-    def __init__(self, page, endpoint):
+    profile = None
+
+    def __init__(self, page, endpoint, profile=None):
         from playwright.sync_api import Error
 
         self.page = page
+        self.profile = profile
         errors = []
 
         def on_error(error):
@@ -74,7 +84,7 @@ class Renderer:
     def frame(self, url, output, *, resolution=(1280, 720), camera=None, preset="iso", ids=None, island=False):
         png, stats, _ = self.capture(url, output, resolution=resolution, camera=camera, preset=preset,
                                      ids=ids, island=island)
-        Path(output).write_bytes(png)
+        atomic_write(output, png)
         return stats
 
     def capture(self, url, output, *, resolution, camera, preset, ids, island, pick=False):
@@ -85,6 +95,7 @@ class Renderer:
             frame = self.page.evaluate("request => window.pugcRender(request)", {
                 "url": url, "camera": camera, "preset": preset, "width": width, "height": height,
                 "ids": ids, "island": island, "png": True, "pick": pick,
+                "profile": self.profile,
             })
             png = b64decode(frame["png"], validate=True)
             if not png.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -102,8 +113,8 @@ class Renderer:
 
 
 @contextmanager
-def renderer(*scenes, chromium=None):
+def renderer(*scenes, chromium=None, profile=None):
     store = SceneStore()
     urls = [store.publish(scene, str(i)) for i, scene in enumerate(scenes)]
-    with background_server(store) as endpoint, browser_page(chromium=chromium) as page:
-        yield Renderer(page, endpoint), urls
+    with background_server(store) as endpoint, browser_page(chromium=chromium, require_webgl=True) as page:
+        yield Renderer(page, endpoint, profile), urls
