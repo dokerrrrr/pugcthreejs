@@ -184,6 +184,23 @@ class AssetPacksTest(unittest.TestCase):
             self.assertEqual(refresh["exit_code"], 4)
             self.assertEqual((cache / names["full-textures"]).read_bytes(), payloads["full-textures"])
 
+    def test_import_rejects_a_jpeg_with_incomplete_pixel_data(self):
+        from PIL import Image
+
+        from pugc_toolkit.materials import read_texture
+
+        jpeg = BytesIO()
+        Image.new("RGB", (32, 32), (20, 100, 130)).save(jpeg, format="JPEG")
+        payload = jpeg.getvalue()
+        textures = self.work / "textures.zip"
+        archive(textures, {"complete.jpg": payload, "truncated.jpg": payload[:-2]})
+        with ZipFile(textures) as source:
+            self.assertEqual(read_texture("complete.jpg", [source]), (payload, False, None))
+            data, has_alpha, issue = read_texture("truncated.jpg", [source])
+        self.assertIsNone(data)
+        self.assertFalse(has_alpha)
+        self.assertTrue(issue)
+
     def test_collect_project_packs_shared_texture_and_native_alpha_mask(self):
         import numpy as np
         from PIL import Image

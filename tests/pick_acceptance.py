@@ -54,6 +54,8 @@ def write_mask_fixture(work):
         for name in source.namelist():
             if name != "mask.png":
                 archive.writestr(name, source.read(name))
+    with ZipFile(work / "textures.zip", "w") as archive:
+        archive.writestr("mask.png", image.getvalue())
     rgb, mask = io.BytesIO(), io.BytesIO()
     texture.convert("RGB").save(rgb, format="PNG")
     texture.getchannel("A").save(mask, format="PNG")
@@ -71,10 +73,11 @@ def write_mask_fixture(work):
 def run(work, command, picker, chromium):
     fixture(work)
 
-    def capture(stamp, pose, map_name="bare.pugc", mesh="parts.zip", *, mode="geometry", code=0):
+    def capture(stamp, pose, map_name="bare.pugc", mesh="parts.zip", *, mode="geometry", textures=None, code=0):
         write_request(work / "pose.json", pose)
         return call(command, work, "preview", map_name, "--meshes", mesh, "--no-island",
-                    "--camera-file", "pose.json", "--size", *SIZE, "--mode", mode,
+                    "--camera-file", "pose.json", "--size", *SIZE,
+                    *(("--mode", mode) if mode else ()), *(("--textures", textures) if textures else ()),
                     "--out", f"{stamp}.png", "--pick-index", f"{stamp}.pick",
                     *(("--chromium", chromium) if chromium else ()), code=code)
 
@@ -96,13 +99,17 @@ def run(work, command, picker, chromium):
         assert query("rotated", pixel, code=1)["diagnostics"][0]["code"] == "pick_pixel_out_of_bounds"
 
     write_mask_fixture(work)
-    opaque = capture("opaque", POSE, "masked.pugc", "masked.zip")
+    opaque = capture("opaque", POSE, "masked.pugc", "missing-texture.zip", textures="textures.zip")
     assert opaque["data"]["material_coverage"] == "not_requested"
     alpha = capture("alpha", POSE, "masked.pugc", "masked.zip", mode="textured")
     assert alpha["data"]["material_coverage"] == "complete"
     assert query("opaque")["data"]["source_ref"]["record_index"] == 1
     assert query("alpha")["data"]["source_ref"]["record_index"] == 0
     assert query("alpha", (108, 54))["data"]["source_ref"]["record_index"] == 1
+    imported = capture("imported", POSE, "masked.pugc", "missing-texture.zip", mode=None, textures="textures.zip")
+    assert imported["data"]["material_coverage"] == "complete"
+    assert query("imported")["data"] == query("alpha")["data"]
+    assert query("imported", (108, 54))["data"] == query("alpha", (108, 54))["data"]
     separate = capture("separate-mask", POSE, "masked.pugc", "separate-mask.zip", mode="textured")
     assert separate["data"]["material_coverage"] == "complete"
     assert query("separate-mask")["data"] == query("alpha")["data"]
