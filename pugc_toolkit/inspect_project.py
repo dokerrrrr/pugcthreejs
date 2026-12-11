@@ -12,6 +12,10 @@ from .ugc_validation import ZONES, budget_rows, finite, project_errors
 
 
 def read_project(path):
+    if Path(path).suffix.lower() == ".pugc":
+        raise cli.CliError(cli.INVALID, "invalid_project", "Inspect expects a project JSON.",
+                           "Run pugc import MAP.pugc PROJECT.json, then inspect PROJECT.json.",
+                           path=path, field="project")
     data = Path(path).read_bytes()
     project = json.loads(data)
     errors = project_errors(project)

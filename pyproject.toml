@@ -31,6 +31,8 @@ include-package-data = false
 pugc_toolkit = ["web/render.html", "web/render.js.LEGAL.txt", "web/bundle.json", "web/render.js.gz.*"]
 "pugc_toolkit.schemas" = ["game-space-v2.schema.json"]
 "pugc_toolkit.catalog" = [
+    "_material_render_flags.json.gz",
+    "_material_texture_aliases.json.gz",
     "legacy_layout_centres.json",
     "pack_contents.json",
     "placement_profile.json",

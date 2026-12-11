@@ -132,6 +132,10 @@ class MeshLibrary:
     def geometry(self, object_id):
         return self._geometry(int(object_id))
 
+    @property
+    def authoring(self):
+        return self._authoring
+
     def metadata(self, object_id):
         return json.loads(self._z.read(f"bp-mesh/{int(object_id)}.json"))
 

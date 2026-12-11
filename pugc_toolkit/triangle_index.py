@@ -39,6 +39,7 @@ class TriangleIndex:
         if not len(faces):
             return
         low, high = self.vertices.min(axis=1), self.vertices.max(axis=1)
+        self.low, self.high = low, high
         centers = (low + high) / 2
 
         def build(indices):
@@ -51,6 +52,25 @@ class TriangleIndex:
             return Node(lower, upper, (build(split[:half]), build(split[half:])))
 
         self.root = build(np.arange(len(faces)))
+
+    def box_faces(self, lower, upper):
+        """Return triangle indices whose bounds meet a closed XYZ box."""
+        if self.root is None:
+            return np.empty(0, dtype=np.intp)
+        lower, upper = np.asarray(lower), np.asarray(upper)
+        hits = []
+        stack = [self.root]
+        while stack:
+            node = stack.pop()
+            if np.any((node.low > upper) | (node.high < lower)):
+                continue
+            if node.children:
+                stack.extend(node.children)
+            else:
+                faces = node.indices
+                keep = np.all((self.low[faces] <= upper) & (self.high[faces] >= lower), axis=1)
+                hits.extend(faces[keep])
+        return np.asarray(sorted(hits), dtype=np.intp)
 
     def result(self, point, index, distance):
         if index is None:

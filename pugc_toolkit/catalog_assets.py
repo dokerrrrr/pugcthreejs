@@ -3,7 +3,7 @@ from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from math import hypot, inf, isfinite, log, nextafter, sqrt
 import re
 
-from .ugc_validation import enterable_building, finite
+from .ugc_validation import building_access, enterable_building, finite
 
 ALIASES = {
     "стена": "wall", "стены": "wall", "walls": "wall",
@@ -11,6 +11,18 @@ ALIASES = {
     "скамья": "bench", "скамейка": "bench", "benches": "bench",
     "лестница": "stair", "stairs": "stair",
     "пол": "floor", "забор": "fence", "дверь": "door", "башня": "tower",
+    "дерево": "tree", "деревья": "tree", "дорога": "road", "причал": "pier",
+    "порт": "harbor", "контейнер": "container", "камни": "rock",
+}
+
+SEMANTIC_TERMS = {
+    "pier": {"pier", "dock", "jetty", "quay", "fishdeck", "wooddeck", "catwalk", "fishing"},
+    "dock": {"dock", "pier", "jetty", "quay", "wooddeck", "fishing", "shipyard"},
+    "harbor": {"harbor", "harbour", "dock", "pier", "gantry", "shipyard", "lighthouse"},
+    "path": {"path", "walkway", "footpath", "sidewalk", "road", "catwalk", "deck"},
+    "road": {"road", "asphalt", "street", "pavement", "highway"},
+    "rock": {"rock", "rocks", "stone", "boulder", "cliff"},
+    "container": {"container", "streetcontainer", "shippingcontainer"},
 }
 
 # Each row gives the signed source axes in game XYZ order and the matching
@@ -57,7 +69,7 @@ def _materials(names, candidates, bindings):
 
 
 def asset_card(object_id, profiles, index, library=None, *, profile=None, materials=None, bindings=None,
-               geometry=None):
+               geometry=None, bounds=None, resolver=None, compact=False):
     oid = str(object_id)
     if oid not in profiles and oid not in index:
         raise KeyError(f"Unknown asset {oid}")
@@ -65,15 +77,20 @@ def asset_card(object_id, profiles, index, library=None, *, profile=None, materi
     profile = profile or {}
     candidates = {row["source_material"]: row for row in (materials or {}).get(oid, [])}
     if geometry is None:
-        geometry, _ = _geometry(object_id, mesh, library)
+        geometry, bounds = _geometry(object_id, mesh, library)
     dimensions, dimensions_source, names = geometry
     official_thumbnail = card.get("thumbnail")
-    return {
+    rows = resolver.rows(object_id, names) if resolver else _materials(names, candidates, bindings or {})
+    if resolver:
+        for row in rows:
+            row["texture_available"] = resolver.exists(row["texture"]) if resolver.archives else None
+    result = {
         **card, "objectId": object_id, "category": card.get("category"), "weight": card.get("weight"),
         "profile_id": profile.get("id"), "profile_revision": profile.get("revision"),
         "profile_repository": profile.get("sources", {}).get("repository"),
         "placement_status": "listed" if oid in profiles else "not_in_profile",
         "prefer_native_scale": enterable_building(card),
+        "building_access": building_access(card),
         "geometry_indexed": oid in index, "mesh_available": None if library is None else object_id in library.ids,
         "dimensions_m": dimensions, "dimensions_source": dimensions_source,
         "thumbnail": official_thumbnail or mesh.get("thumbnail"),
@@ -81,22 +98,35 @@ def asset_card(object_id, profiles, index, library=None, *, profile=None, materi
                              "name_similarity" if mesh.get("thumbnail") else None),
         "thumbnail_match_score": None if official_thumbnail else mesh.get("thumbnail_match_score"),
         "first_mesh_name": mesh.get("name"),
-        "materials": _materials(names, candidates, bindings or {}),
+        "material_summary": {"slots": len(rows), "paths_known": sum(bool(row["texture"]) for row in rows),
+                             "textures_in_archive": sum(row.get("texture_available") is True for row in rows)
+                             if resolver and resolver.archives else None},
     }
+    if bounds is not None:
+        axes = (-1, 2, 3) if library.authoring else (1, 2, 3)
+        result["bounds_cm"] = _oriented_bounds_cm(bounds, axes)
+        result["bounds_space"] = "native-game-xyz-about-pivot"
+    if not compact:
+        result["materials"] = rows
+    return result
 
 
-def _match(oid, tokens, profiles, index):
+def _match(oid, tokens, profiles, index, substring):
     if not tokens:
         return 0
-    card = profiles.get(oid)
-    if card is None:
-        name = " ".join(_tokens(index[oid].get("name", "")))
-        return 2 if all(token in name for token in tokens) else None
-    category = _tokens(card.get("category") or "")
-    if all(token in category for token in tokens):
+    card = profiles.get(oid, {})
+    category = set(_tokens(card.get("category") or ""))
+    if category.issuperset(tokens):
         return 0
-    target = " ".join(category + _tokens(card.get("name") or "") + _tokens(card.get("type") or ""))
-    return 1 if all(token in target for token in tokens) else None
+    name = card.get("name") or index.get(oid, {}).get("name") or ""
+    target = category | set(_tokens(name) + _tokens(card.get("type") or ""))
+    if target.issuperset(tokens):
+        return 1
+    if all(token in target or target.intersection(SEMANTIC_TERMS.get(token, ())) for token in tokens):
+        return 2
+    if substring and all(any(token in word for word in target) for token in tokens):
+        return 3
+    return None
 
 
 def _dimension_error(size, target, tolerance):
@@ -107,11 +137,13 @@ def _dimension_error(size, target, tolerance):
     return hypot(*(delta / max(wanted, .1) for delta, wanted in zip(distances, target, strict=True))), maximum
 
 
-def search_catalog(purpose, dims, limit, profiles, index, library=None, *, tolerance=None, max_weight=None, **card_options):
+def search_catalog(purpose, dims, limit, profiles, index, library=None, *, tolerance=None, max_weight=None,
+                   offset=0, substring=False, **card_options):
     raw = _tokens(purpose)
     unsupported = sorted({token for token in raw if not token.isascii() and token not in ALIASES})
     if unsupported or (not raw and purpose.strip()):
-        return {"query_status": "unsupported_term", "unsupported_terms": unsupported, "results": []}
+        return {"query_status": "unsupported_term", "unsupported_terms": unsupported, "results": [],
+                "total": 0, "next_offset": None}
     tokens = [ALIASES.get(token, token) for token in raw]
     ids = profiles.keys() | index.keys()
     exact_id = len(tokens) == 1 and tokens[0].isdecimal()
@@ -126,12 +158,12 @@ def search_catalog(purpose, dims, limit, profiles, index, library=None, *, toler
                 continue
             rank = 0
         else:
-            rank = _match(oid, tokens, profiles, index)
+            rank = _match(oid, tokens, profiles, index, substring)
             if rank is None:
                 continue
-        error, geometry = 0, None
+        error, geometry, bounds = 0, None, None
         if dims is not None:
-            geometry, _ = _geometry(object_id, index.get(oid, {}), library)
+            geometry, bounds = _geometry(object_id, index.get(oid, {}), library)
             size = geometry[0]
             if size is None:
                 continue
@@ -139,13 +171,15 @@ def search_catalog(purpose, dims, limit, profiles, index, library=None, *, toler
             if errors is None:
                 continue
             error, _ = errors
-        rows.append((error, rank, object_id, geometry))
+        rows.append((error, rank, object_id, geometry, bounds))
     results = [
-        asset_card(oid, profiles, index, library, geometry=geometry, **card_options)
-        for _, _, oid, geometry in sorted(rows, key=lambda row: row[:3])[:limit]
+        {**asset_card(oid, profiles, index, library, geometry=geometry, bounds=bounds, **card_options),
+         "match_type": "object_id" if exact_id else ("category", "name", "semantic", "substring")[rank]}
+        for _, rank, oid, geometry, bounds in sorted(rows, key=lambda row: row[:3])[offset:offset + limit]
     ]
-    return {"query_status": "empty" if not tokens else "matched" if results else "no_matches",
-            "unsupported_terms": [], "results": results}
+    return {"query_status": "empty" if not tokens else "matched" if rows else "no_matches",
+            "unsupported_terms": [], "results": results, "total": len(rows),
+            "next_offset": offset + limit if offset + limit < len(rows) else None}
 
 
 def _round_bound(value, places, direction):
@@ -257,7 +291,7 @@ def _oriented_bounds_cm(bounds, axes, scale=(1, 1, 1)):
     return [low, high]
 
 
-def search_shapes(dims, limit, profiles, index, library=None, *, tolerance=None, max_weight=None,
+def search_shapes(dims, limit, profiles, index, library=None, *, tolerance=None, max_weight=None, offset=0,
                   scale_limits=None, cache_meshes=False, **card_options):
     """Fit static prop bounds using right-angle rotations and optional local scale."""
     candidates = []
@@ -292,12 +326,13 @@ def search_shapes(dims, limit, profiles, index, library=None, *, tolerance=None,
                 if not all(isfinite(value) for corner in transformed for value in corner):
                     continue
                 fit["bounds_cm"] = transformed
-            rows.append((score, object_id, geometry, fit))
+            rows.append((score, object_id, geometry, bounds, fit))
     results = []
-    for _, object_id, geometry, fit in sorted(rows, key=lambda row: row[:2])[:limit]:
-        card = asset_card(object_id, profiles, index, library, geometry=geometry, **card_options)
+    for _, object_id, geometry, bounds, fit in sorted(rows, key=lambda row: row[:2])[offset:offset + limit]:
+        card = asset_card(object_id, profiles, index, library, geometry=geometry, bounds=bounds, **card_options)
         results.append({**card, "fit": fit})
-    return {"query_status": "matched" if results else "no_matches", "unsupported_terms": [], "results": results}
+    return {"query_status": "matched" if rows else "no_matches", "unsupported_terms": [], "results": results,
+            "total": len(rows), "next_offset": offset + limit if offset + limit < len(rows) else None}
 
 
 def search_assets(purpose, dims, limit, profiles, index, library=None):

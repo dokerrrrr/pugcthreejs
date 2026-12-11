@@ -91,6 +91,8 @@ export class Viewer {
     const sun = new THREE.DirectionalLight('#fff0d7', 2.2);
     sun.position.set(-7, 12, 5);
     this.scene.add(sun);
+    this.scene.add(sun.target);
+    this.sun = sun;
     this.neutral = new THREE.MeshStandardMaterial({ color: '#a8b5c5', roughness: 0.83, side: THREE.DoubleSide });
     this.navigationCamera = new THREE.OrthographicCamera();
     this.camera = this.navigationCamera;
@@ -119,25 +121,31 @@ export class Viewer {
       const model = manifest.models[key];
       const [data, images] = await Promise.all([
         loadOnce(meshRequests, model.url, meshBuffer),
-        Promise.all((model.materials ?? []).map(({ url }) =>
-          url ? loadOnce(imageRequests, url, path => imageLoader.loadAsync(path)) : null)),
+        Promise.all((model.materials ?? []).map(({ url, mask_url }) => Promise.all(
+          [url, mask_url].map(path => path ? loadOnce(imageRequests, path, key => imageLoader.loadAsync(key)) : null)))),
       ]);
       return { key, model, data, images };
     }));
     for (const { key, model, data, images } of resources) {
       const meshGeometry = geometry(model, data);
       this.geometries.set(key, meshGeometry);
-      if (images.some(Boolean)) {
+      if (images.some(([image]) => image)) {
         const bindings = new Map();
         const materials = model.materials.map((material, index) => {
-          if (!images[index]) return this.neutral;
-          const tex = new THREE.Texture(images[index]);
+          const [image, mask] = images[index];
+          if (!image) return this.neutral;
+          const tex = new THREE.Texture(image);
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
           tex.needsUpdate = true;
+          const alphaMap = mask ? new THREE.Texture(mask) : null;
+          if (alphaMap) {
+            alphaMap.wrapS = alphaMap.wrapT = THREE.RepeatWrapping;
+            alphaMap.needsUpdate = true;
+          }
           bindings.set(material.material, index + 1);
           return new THREE.MeshStandardMaterial({
-            map: tex, alphaTest: material.alpha_test ?? 0, roughness: 0.85, side: THREE.DoubleSide,
+            map: tex, alphaMap, alphaTest: material.alpha_test ?? 0, roughness: 0.85, side: THREE.DoubleSide,
           });
         });
         const materialAt = new Uint32Array(model.triangles);
@@ -201,6 +209,7 @@ export class Viewer {
     for (const material of this.sectionMaterials.get(key) ?? []) {
       if (material !== this.neutral) {
         material.map.dispose();
+        material.alphaMap?.dispose();
         material.dispose();
       }
     }
@@ -286,6 +295,47 @@ export class Viewer {
   useCamera(record) {
     this.camera = cameraFromRecord(record);
     this.invalidate();
+  }
+
+  applyProfile(profile) {
+    const presentation = profile.style === 'presentation';
+    const shadows = profile.shadows ?? presentation;
+    this.neutral.color.set(profile.style === 'material-check' ? '#aa6759' : '#a8b5c5');
+    this.renderer.toneMapping = presentation || profile.exposure != null ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+    this.renderer.toneMappingExposure = profile.exposure ?? 1;
+    this.renderer.shadowMap.enabled = shadows;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.scene.fog = profile.fog_cm ? new THREE.Fog(this.scene.background, ...profile.fog_cm.map(cm => cm / 100)) : null;
+    for (const { mesh } of this.meshes.values()) {
+      mesh.castShadow = shadows;
+      mesh.receiveShadow = shadows;
+    }
+    this.environment?.traverse(node => {
+      if (node.isMesh) node.receiveShadow = shadows;
+    });
+    if (this.water) this.water.material.color.set(profile.water_color ?? '#335978');
+
+    const { sun } = this;
+    sun.castShadow = shadows;
+    sun.intensity = profile.sun_intensity ?? 2.2;
+    const bounds = box(this.manifest?.bounds ?? defaultBounds);
+    const center = bounds.getCenter(new THREE.Vector3());
+    const radius = Math.max(2, bounds.getBoundingSphere(new THREE.Sphere()).radius);
+    const angle = THREE.MathUtils.degToRad(profile.sun_azimuth_deg ?? 225);
+    const elevation = THREE.MathUtils.degToRad(profile.sun_elevation_deg ?? 42);
+    const direction = presentation || profile.sun_azimuth_deg != null || profile.sun_elevation_deg != null
+      ? new THREE.Vector3(Math.cos(angle) * Math.cos(elevation), Math.sin(elevation), Math.sin(angle) * Math.cos(elevation))
+      : new THREE.Vector3(-7, 12, 5).normalize();
+    sun.position.copy(center).addScaledVector(direction, 2 * radius);
+    sun.target.position.copy(center);
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.normalBias = .02;
+    const camera = sun.shadow.camera;
+    camera.left = camera.bottom = -radius;
+    camera.right = camera.top = radius;
+    camera.near = .01;
+    camera.far = 4 * radius;
+    camera.updateProjectionMatrix();
   }
 
   invalidate() {

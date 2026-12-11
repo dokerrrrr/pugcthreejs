@@ -17,7 +17,10 @@ CHECK_FIELDS = {
     "gap": {"anchor", "other", "axis", "support", "expected_cm"},
     "bounds": {"ids", "expected_cm"},
     "position": {"instance", "expected_cm"},
-    "clear_volume": {"min_cm", "max_cm"},
+    "clear_volume": {"min_cm", "max_cm", "exclude_ids"},
+    "walkable_route": {"points_cm", "width_cm", "height_cm", "max_step_cm", "step_cm", "support_band_cm",
+                       "max_slope_deg", "terrain"},
+    "footprint_support": {"instance", "samples"},
 }
 VOLUME_ERRORS = (*cli.INPUT_ERRORS, EOFError, ZlibError)
 
@@ -36,7 +39,7 @@ def _invalid(path, field, message):
 
 
 def _ids(check):
-    if check["type"] == "position":
+    if check["type"] in {"position", "footprint_support"}:
         return [check.get("instance")]
     return [check.get("anchor"), check.get("other")] if check["type"] == "gap" else check.get("ids")
 
@@ -80,7 +83,7 @@ def parse_checks(checks, path):
             _invalid(path, f"{field}.id", "Expected a nonempty, unique check ID.")
         ids_seen.add(name)
         if not isinstance(kind, str) or kind not in CHECK_FIELDS:
-            _invalid(path, f"{field}.type", "Expected gap, bounds, position or clear_volume.")
+            _invalid(path, f"{field}.type", "Expected one of " + ", ".join(CHECK_FIELDS) + ".")
         if check.keys() - COMMON_FIELDS - CHECK_FIELDS[kind]:
             _invalid(path, field, "Unknown field for this check type.")
         tolerance = check.get("tolerance_cm", 0 if kind == "clear_volume" else 1)
@@ -93,13 +96,37 @@ def parse_checks(checks, path):
             lower, upper = _volume_bounds(check, tolerance)
             if not all(finite(lo) and finite(hi) and lo < hi for lo, hi in zip(lower, upper, strict=True)):
                 _invalid(path, field, "The volume must have positive size on every axis after applying tolerance.")
+            exclude = check.get("exclude_ids", [])
+            if (not isinstance(exclude, list) or not all(isinstance(key, str) and key for key in exclude)
+                    or len(set(exclude)) != len(exclude)):
+                _invalid(path, f"{field}.exclude_ids", "Expected distinct placement IDs.")
+            continue
+        if kind == "walkable_route":
+            points = check.get("points_cm")
+            if (not isinstance(points, list) or not 2 <= len(points) <= 512 or not all(map(_valid_point, points))
+                    or any(first[:2] == second[:2] for first, second in zip(points, points[1:]))):
+                _invalid(path, f"{field}.points_cm", "Expected 2–512 XYZ points with distinct XY on each leg.")
+            for key in ("width_cm", "height_cm", "max_step_cm", "step_cm", "support_band_cm", "max_slope_deg"):
+                if key not in check and key in {"step_cm", "support_band_cm", "max_slope_deg"}:
+                    continue
+                value = check.get(key)
+                if not finite(value) or (value < 0 if key in {"max_step_cm", "max_slope_deg"} else value <= 0):
+                    _invalid(path, f"{field}.{key}", "Expected a finite size in range.")
+            if check.get("max_slope_deg", 45) >= 90 or check["max_step_cm"] + tolerance >= check["height_cm"]:
+                _invalid(path, field, "The slope must be below 90° and step plus tolerance must be below height.")
+            if type(check.get("terrain", False)) is not bool:
+                _invalid(path, f"{field}.terrain", "Expected a boolean.")
             continue
         ids = _ids(check)
         if (not isinstance(ids, list) or not ids or not all(isinstance(item, str) and item for item in ids)
                 or len(set(ids)) != len(ids)):
             _invalid(path, field, "Expected distinct, nonempty placement IDs.")
         expected = check.get("expected_cm")
-        if kind == "position":
+        if kind == "footprint_support":
+            samples = check.get("samples", 7)
+            if type(samples) is not int or not 2 <= samples <= 32:
+                _invalid(path, f"{field}.samples", "Expected 2–32 samples per axis.")
+        elif kind == "position":
             if not _valid_point(expected):
                 _invalid(path, f"{field}.expected_cm", "Expected three finite game XYZ coordinates.")
         elif kind == "bounds":
@@ -166,8 +193,11 @@ def _check_volume(check, placements, load_mesh, meshes, path, index, origins):
     tolerance = check.get("tolerance_cm", 0)
     lower, upper = _volume_bounds(check, tolerance)
     count, obstacles, missing = 0, [], []
+    excluded = set(check.get("exclude_ids", []))
     for item in placements:
         key, oid = item["id"], item["objectId"]
+        if key in excluded:
+            continue
         identity = {"instance_id": key, "object_id": oid}
         mesh, error = load_mesh(oid)
         reason = None
@@ -210,6 +240,35 @@ def _check_volume(check, placements, load_mesh, meshes, path, index, origins):
     return row, diagnostics
 
 
+def _check_support(check, placements, static, get_geometry, path, index):
+    field = f"checks[{index}]"
+    identity = {"id": check["id"], "type": check["type"]}
+    try:
+        geometry = get_geometry()
+        from .route_measurement import footprint_support, walkable_route
+
+        if check["type"] == "walkable_route":
+            result = walkable_route(check, static, geometry)
+        else:
+            result = footprint_support(check, placements[check["instance"]], geometry)
+        json.dumps(result, allow_nan=False)
+    except (*VOLUME_ERRORS, RuntimeError) as exc:
+        diag = cli.diagnostic("support_unavailable", str(exc),
+                              "Check placement IDs, meshes and the terrain source.", path=path,
+                              field=field, check_id=check["id"])
+        return {**identity, "status": "unavailable", "coverage": "partial"}, diag
+    diagnostic = None
+    if result["status"] != "pass":
+        issue = (result["issues"] or [{}])[0]
+        obstacle = issue.get("obstacle", {})
+        diagnostic = cli.diagnostic(
+            f"{check['type']}_{result['status']}", "The sampled render geometry did not satisfy the check.",
+            "Read the sampled positions and issues to locate the missing support or obstruction.",
+            path=path, field=field, check_id=check["id"], instance_id=obstacle.get("instance_id", check.get("instance")),
+            object_id=obstacle.get("object_id"))
+    return {**identity, **result}, diagnostic
+
+
 def verify_decoded(raw, receipt, checks, *, profile, allowed_ids, strict_scale=False, map_path,
                    checks_path, meshes, base_level, origins=None):
     report = saved_map_report(raw, receipt, profile, allowed_ids, strict_scale=strict_scale)
@@ -243,12 +302,17 @@ def verify_decoded(raw, receipt, checks, *, profile, allowed_ids, strict_scale=F
 
     for index, check in enumerate(checks):
         if check["type"] == "clear_volume":
+            if unknown := set(check.get("exclude_ids", [])) - placements.keys():
+                _invalid(checks_path, f"checks[{index}].exclude_ids", f"Unknown placements: {sorted(unknown)}.")
             row, problems = _check_volume(check, static_placements(), load_volume_mesh, meshes,
                                           checks_path, index, origins or {})
             data["checks"].append(row)
             diagnostics.extend(problems)
             continue
-        row, diagnostic = _check(check, placements, get_geometry, meshes, checks_path, index)
+        if check["type"] in {"walkable_route", "footprint_support"}:
+            row, diagnostic = _check_support(check, placements, static_placements(), get_geometry, checks_path, index)
+        else:
+            row, diagnostic = _check(check, placements, get_geometry, meshes, checks_path, index)
         data["checks"].append(row)
         if diagnostic is not None:
             diagnostics.append(diagnostic)

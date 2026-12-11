@@ -134,7 +134,7 @@ def archive_argument(args, parser, option):
 
 
 def validation_response(report, path, code, *, data=None, artifacts=None):
-    from .ugc_validation import HOUSE_SCALE_WARNING
+    from .ugc_validation import HOUSE_SCALE_WARNING, UNKNOWN_HOUSE_SCALE_WARNING
 
     diagnostics = []
     for key, severity in (("errors", "error"), ("warnings", "warning")):
@@ -152,11 +152,13 @@ def validation_response(report, path, code, *, data=None, artifacts=None):
                         instance_id = None
                 if match["approval"]:
                     field += f"[{match['approval']}]"
-            house_scale = severity == "warning" and message.endswith(HOUSE_SCALE_WARNING)
+            scale_code = next((kind for kind, suffix in (("house_scale", HOUSE_SCALE_WARNING),
+                               ("house_scale_unknown", UNKNOWN_HOUSE_SCALE_WARNING))
+                               if severity == "warning" and message.endswith(suffix)), None)
             diagnostics.append(diagnostic(
-                code if severity == "error" else "house_scale" if house_scale else "validation_warning", message,
+                code if severity == "error" else scale_code or "validation_warning", message,
                 "Correct the field and run pugc validate again." if severity == "error" else
-                "Use scale [1, 1, 1] to retain doorway, floor and stair dimensions." if house_scale else
+                "Use scale [1, 1, 1] or verify entrances and floor clearance." if scale_code else
                 "Review the reported field and placement budget.", path=path, field=field,
                 instance_id=instance_id, severity=severity,
             ))

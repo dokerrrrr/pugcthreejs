@@ -17,7 +17,7 @@ The meshes, textures, and starting island are stored in this repository with
 Git LFS. After cloning, download them and point the installed toolkit to them:
 
 ```sh
-git lfs install
+git lfs install --local
 git lfs pull
 export PUGCTHREEJS_ASSET_DIR="$PWD/assets"
 ```
@@ -27,6 +27,9 @@ Run these commands from the repository root. The asset archives are about
 these large files, so keep the checkout and set `PUGCTHREEJS_ASSET_DIR` when
 using it. To reuse files from an earlier installation, set that variable to
 their directory. The toolkit still accepts `PUGC_ASSET_DIR` as a fallback.
+`pugc --json doctor --all` checks the local packs, island, dependencies, and
+WebGL. If LFS already downloaded a file but left a pointer in `assets/`,
+follow the local checkout command shown in the diagnostic.
 
 ```sh
 npm --prefix web ci
@@ -186,9 +189,11 @@ in `PUGCTHREEJS_ASSET_DIR`. The result contains meshes, textures, masks derived
 from alpha channels, and a material manifest. To render it, pass it
 through `--meshes` with `--mode textured`. The same ZIP can be passed
 to `fetch-assets --meshes` to extract a subset of textured assets.
-Some source materials have no verified texture binding in the pack; in that
-case `fetch-assets` reports partial coverage and can use a user-supplied
-`--bindings` file. See [Asset bundle](docs/API.md#asset-bundle).
+With the full ZIPs installed, `preview --mode textured` resolves the same
+native texture aliases and alpha flags directly. Material diagnostics list
+missing bindings, images, and alpha channels. Supply verified mappings with
+`--bindings`. Use `fetch-assets --summary` for counts and check
+`artifacts.archive` for the current output. [Asset bundle](docs/API.md#asset-bundle)
 
 ## Site and camera
 
@@ -198,6 +203,9 @@ pugc --json area 50555 50832 51113 51328 --map project.json \
 pugc --json preview map.pugc --meshes work/map-assets.zip --mode textured \
   --eye-cm 49700 50500 1400 --target-cm 51000 51000 1150 --fov-deg 50 \
   --roll-deg 2 --clip-cm 10 200000 --out work/approach.png
+pugc --json preview map.pugc --mode textured --focus Harbor --view approach \
+  --style presentation --out work/harbor.png --contact-sheet work/views.png \
+  --report work/harbor-report.json
 pugc --json flythrough map.pugc --meshes work/map-assets.zip --mode textured \
   --path flight.json --size 1920 1080 --out work/flight.mp4
 ```

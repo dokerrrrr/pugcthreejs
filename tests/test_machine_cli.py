@@ -108,6 +108,14 @@ class MachineCliTest(unittest.TestCase):
         self.assertEqual(self.machine("validate", binary)["diagnostics"][0]["code"], "house_scale")
 
     @unittest.skipUnless(shutil.which("openssl"), "OpenSSL required for PUGC")
+    def test_labeled_buildings_with_unverified_access_warn_on_scaling(self):
+        project = self.work / "uncertain.json"
+        self.machine("init", project, "--name", "Unknown interiors")
+        result = self.machine("place", project, "dome", "10018", "--at-cm", "0", "0", "0",
+                              "--scale", "0.5", "0.5", "0.5", "--assembly", "Test")
+        self.assertEqual([row["code"] for row in result["diagnostics"]], ["house_scale_unknown"])
+
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL required for PUGC")
     def test_build_and_import_artifacts(self):
         project = self.work / "project.json"
         self.assertEqual(self.machine("init", project, "--name", "Маршрут")["artifacts"]["project"], str(project))

@@ -167,3 +167,46 @@ class ClearVolumeTest(unittest.TestCase):
         self.assertNotIn("origin", minimal["data"]["checks"][0]["obstacles"][0])
         self.assertEqual(obstacle["instance_id"], "blocker-1-1")
         self.assertEqual(obstacle["origin"], {"operation": "operations[1]", "array_indices": [1, 1]})
+
+    def test_route_detects_missing_support_steps_and_clearance(self):
+        floor = box_triangles((-2, -1, -.1), (2, 1, 0))
+        half = box_triangles((-2, -1, -.1), (0, 1, 0))
+        blocker = box_triangles((.03, -.5, .6), (.05, .5, 1.6))
+        enclosure = box_triangles((-4, -3, -4), (4, 3, 4))
+        write_meshes(self.meshes, {12005: floor, 13003: half, 16052: blocker, 16087: enclosure})
+        operations = [add("flat", [0, 0, 0]), add("west-lip", [-20, 500, 0], 13003),
+                      add("east-lip", [20, 500, 0], 13003, yaw_deg=180),
+                      add("lower", [0, 1000, 0], 13003),
+                      add("upper", [0, 1000, 24], 13003, yaw_deg=180),
+                      add("floor-with-beam", [0, 1500, 0]), add("beam", [0, 1500, 0], 16052),
+                      add("floor-in-solid", [0, 2500, 0]), add("solid", [0, 2500, 0], 16087)]
+        self.compose(operations, args=("--out", self.map))
+        checks = [{"id": name, "type": "walkable_route", "points_cm": [[-150, y, 0], [150, y, 0]],
+                   "width_cm": 70, "height_cm": 180, "max_step_cm": 12, "step_cm": 20}
+                  for name, y in (("flat", 0), ("gap", 500), ("step", 1000), ("beam", 1500), ("solid", 2500))]
+        flat, gap, step, beam, solid = self.verify(checks, code=2)["data"]["checks"]
+        self.assertEqual(flat["status"], "pass")
+        self.assertEqual(flat["client_collision"], "unknown")
+        self.assertIn("no_support", {issue["reason"] for issue in gap["issues"]})
+        self.assertIn("step_too_high", {issue["reason"] for issue in step["issues"]})
+        obstacle = next(issue["obstacle"] for issue in beam["issues"] if issue["reason"] == "blocked")
+        self.assertEqual(obstacle["instance_id"], "beam")
+        self.assertEqual(obstacle["source_ref"]["record_index"], 6)
+        self.assertIn("solid", {issue.get("obstacle", {}).get("instance_id") for issue in solid["issues"]})
+
+    def test_footprint_reports_floating_and_embedded_corners(self):
+        from types import SimpleNamespace
+
+        import numpy as np
+        from pugc_toolkit.game_space import TRANSFORM, transform_cm
+        from pugc_toolkit.route_measurement import footprint_support
+
+        vertices = np.asarray(box_triangles((-1, -1, 0), (1, 1, .2))).reshape(-1, 3)
+        mesh = SimpleNamespace(vertices=vertices, triangles=np.arange(len(vertices)).reshape(-1, 3))
+        geometry = SimpleNamespace(mesh=lambda _: mesh, base_level=None)
+        item = {"id": "platform", "objectId": 12005, TRANSFORM: transform_cm((100, 100, 20))}
+        with patch("pugc_toolkit.route_measurement.terrain_path", return_value=Path("fixture.glb")), patch(
+                "pugc_toolkit.route_measurement.terrain_height", side_effect=lambda _island, x, _y: .4 * x):
+            report = footprint_support({"tolerance_cm": 5}, item, geometry)
+        self.assertEqual(report["status"], "fail")
+        self.assertEqual({issue["reason"] for issue in report["issues"]}, {"floating", "embedded"})

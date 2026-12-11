@@ -1,11 +1,13 @@
 """Inspect and install pinned asset packs in a user-owned directory."""
 from hashlib import file_digest, sha256
+from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
 import shlex
 import shutil
 import subprocess
+import re
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZipFile, ZipInfo
 
@@ -37,6 +39,32 @@ def _manifest():
     return json.loads(MANIFEST.read_text(encoding="utf-8"))
 
 
+def lfs_pointer(path):
+    path = Path(path)
+    with path.open("rb") as stream:
+        raw = stream.read(1024)
+    if not raw.startswith(LFS_MARKER):
+        return None
+    match = re.search(rb"(?m)^oid sha256:([0-9a-f]{64})\r?\nsize ([0-9]{1,16})\r?$", raw)
+    status = {}
+    if not match:
+        return status
+    oid, size = match[1].decode("ascii"), int(match[2])
+    status.update(lfs_sha256=oid, expected_size_bytes=size)
+    try:
+        git = subprocess.run(["git", "-C", str(path.parent), "rev-parse", "--git-common-dir"], text=True,
+                             capture_output=True, check=True, timeout=4)
+    except (OSError, subprocess.SubprocessError):
+        return status
+    common = path.parent / git.stdout.strip()
+    obj = common / "lfs" / "objects" / oid[:2] / oid[2:4] / oid
+    status["lfs_object_available"] = obj.is_file() and obj.stat().st_size == size
+    args = ["git", "-C", str(path.parent), "lfs"]
+    recover = [*args, "checkout", "--", path.name] if status["lfs_object_available"] else [*args, "pull"]
+    status["lfs_recovery"] = shlex.join([*args, "install", "--local"]) + " && " + shlex.join(recover)
+    return status
+
+
 def _inspect_names(names, kind, manifest):
     files = len(names)
     if kind == "small":
@@ -66,7 +94,7 @@ def inspect_pack(path, kind):
     try:
         with path.open("rb") as stream:
             if stream.read(len(LFS_MARKER)).startswith(LFS_MARKER):
-                return {**result, "state": "lfs_pointer"}
+                return {**result, "state": "lfs_pointer", **lfs_pointer(path)}
             with ZipFile(stream) as archive:
                 result.update(_inspect_names(archive.namelist(), kind, manifest))
                 if result["state"] == "incomplete_pairs":
@@ -115,7 +143,7 @@ def _diagnostic(pack):
         "pack_incomplete": "The ZIP does not contain the expected entries.",
         "hash_mismatch": "SHA-256 differs from the pinned content.",
     }[state]
-    return cli.diagnostic(state, detail, _suggestion(pack["kind"], pack["path"]),
+    return cli.diagnostic(state, detail, pack.get("lfs_recovery") or _suggestion(pack["kind"], pack["path"]),
                           path=pack["path"], field="--textures" if pack["kind"] == "full-textures" else "--meshes")
 
 
@@ -322,6 +350,7 @@ def fetch_full(cache_dir, *, checkout=None, offline=False, refresh=False):
 
 def add_doctor_arguments(parser):
     parser.add_argument("--mode", choices=("base", "small", "full"), default="base")
+    parser.add_argument("--all", action="store_true", help="Check the local archives, island, dependencies and WebGL")
     parser.add_argument("--cache-dir", type=Path, help="Directory with user-owned asset packs")
     parser.add_argument("--island", action="store_true", help="Verify a local island GLB")
     parser.add_argument("--base-level", type=Path)
@@ -347,10 +376,15 @@ def add_fetch_arguments(parser):
 def run(args, parser):
     try:
         if args.command == "doctor":
+            if args.all:
+                args.mode, args.island, args.render, args.offline = "full", True, True, True
             if (args.mode == "base" and (args.meshes or args.textures) or
                     args.mode == "small" and args.textures):
                 parser.error("Select --mode small for the small mesh ZIP or --mode full for both full ZIPs")
             result = doctor(args.mode, args.cache_dir, args.meshes, args.textures)
+            result["data"]["dependencies"] = {
+                **{name: find_spec(name) is not None for name in ("numpy", "PIL", "trimesh", "playwright")},
+                **{name: shutil.which(name) is not None for name in ("git-lfs", "openssl", "ffmpeg")}}
             if args.island or args.base_level:
                 from .base_level import ISLAND_SHA256, resolve_base_level
 
