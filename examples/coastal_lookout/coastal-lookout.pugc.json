@@ -1,0 +1,80 @@
+{
+  "schema": 2,
+  "pugc_sha256": "8f4721da21cdeb27d2751595d928caab51ddaeeef1895a74285d33523f1f3ebf",
+  "instances": [
+    {
+      "id": "lookout-hut",
+      "zone": "near",
+      "objectId": 10410,
+      "assembly": "Lookout"
+    },
+    {
+      "id": "north-bench",
+      "zone": "near",
+      "objectId": 16052,
+      "assembly": "Seating"
+    },
+    {
+      "id": "south-bench",
+      "zone": "near",
+      "objectId": 16052,
+      "assembly": "Seating"
+    },
+    {
+      "id": "picnic-table",
+      "zone": "near",
+      "objectId": 16130,
+      "assembly": "Seating"
+    },
+    {
+      "id": "north-pine",
+      "zone": "near",
+      "objectId": 15038,
+      "assembly": "Landscape"
+    },
+    {
+      "id": "south-pine",
+      "zone": "near",
+      "objectId": 15038,
+      "assembly": "Landscape"
+    },
+    {
+      "id": "north-boulder",
+      "zone": "near",
+      "objectId": 15016,
+      "assembly": "Landscape"
+    },
+    {
+      "id": "north-stone",
+      "zone": "near",
+      "objectId": 15015,
+      "assembly": "Landscape"
+    },
+    {
+      "id": "south-stone",
+      "zone": "near",
+      "objectId": 15015,
+      "assembly": "Landscape"
+    },
+    {
+      "id": "shore-stone",
+      "zone": "near",
+      "objectId": 15015,
+      "assembly": "Landscape"
+    },
+    {
+      "id": "north-planter",
+      "zone": "near",
+      "objectId": 16145,
+      "assembly": "Lookout"
+    },
+    {
+      "id": "south-planter",
+      "zone": "near",
+      "objectId": 16145,
+      "assembly": "Lookout"
+    }
+  ],
+  "coordinate_space": "game-xyz-cm",
+  "approved_road": {}
+}

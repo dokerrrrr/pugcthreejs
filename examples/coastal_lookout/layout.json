@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "base_sha256": "1ba5b9baa08db7a5237fc41e6ea4c0e0f4dcde098eb370764e5bee33b6c78f6d",
+  "operations": [
+    {
+      "op": "add",
+      "id": "lookout-hut",
+      "fields": {
+        "objectId": 10410,
+        "at_cm": [
+          55700,
+          44100,
+          927
+        ],
+        "assembly": "Lookout",
+        "yaw_deg": 90
+      }
+    },
+    {
+      "op": "add",
+      "id": "north-bench",
+      "fields": {
+        "objectId": 16052,
+        "at_cm": [
+          54300,
+          43680,
+          1030.94
+        ],
+        "assembly": "Seating",
+        "yaw_deg": -90
+      }
+    },
+    {
+      "op": "seat",
+      "id": "north-bench",
+      "support": "terrain"
+    },
+    {
+      "op": "add",
+      "id": "south-bench",
+      "fields": {
+        "objectId": 16052,
+        "at_cm": [
+          54300,
+          44520,
+          1023.2
+        ],
+        "assembly": "Seating",
+        "yaw_deg": -90
+      }
+    },
+    {
+      "op": "seat",
+      "id": "south-bench",
+      "support": "terrain"
+    },
+    {
+      "op": "add",
+      "id": "picnic-table",
+      "fields": {
+        "objectId": 16130,
+        "at_cm": [
+          53820,
+          44640,
+          1041.17
+        ],
+        "assembly": "Seating",
+        "yaw_deg": -20
+      }
+    },
+    {
+      "op": "seat",
+      "id": "picnic-table",
+      "support": "terrain"
+    },
+    {
+      "op": "add",
+      "id": "north-pine",
+      "fields": {
+        "objectId": 15038,
+        "at_cm": [
+          53750,
+          43190,
+          1038
+        ],
+        "assembly": "Landscape",
+        "yaw_deg": 22,
+        "scale": [
+          0.36,
+          0.36,
+          0.36
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "south-pine",
+      "fields": {
+        "objectId": 15038,
+        "at_cm": [
+          53920,
+          45240,
+          1032
+        ],
+        "assembly": "Landscape",
+        "yaw_deg": -43,
+        "scale": [
+          0.31,
+          0.31,
+          0.31
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "north-boulder",
+      "fields": {
+        "objectId": 15016,
+        "at_cm": [
+          54020,
+          43180,
+          1028.0
+        ],
+        "assembly": "Landscape",
+        "yaw_deg": 35,
+        "scale": [
+          0.55,
+          0.55,
+          0.55
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "north-stone",
+      "fields": {
+        "objectId": 15015,
+        "at_cm": [
+          54125,
+          43090,
+          1028.78
+        ],
+        "assembly": "Landscape",
+        "yaw_deg": -22,
+        "scale": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "south-stone",
+      "fields": {
+        "objectId": 15015,
+        "at_cm": [
+          54305,
+          45030,
+          1011.24
+        ],
+        "assembly": "Landscape",
+        "yaw_deg": 19,
+        "scale": [
+          0.64,
+          0.64,
+          0.64
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "shore-stone",
+      "fields": {
+        "objectId": 15015,
+        "at_cm": [
+          55380,
+          45010,
+          903.04
+        ],
+        "assembly": "Landscape",
+        "yaw_deg": -20,
+        "scale": [
+          0.78,
+          0.78,
+          0.78
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "north-planter",
+      "fields": {
+        "objectId": 16145,
+        "at_cm": [
+          54880,
+          43815,
+          991.8
+        ],
+        "assembly": "Lookout",
+        "yaw_deg": 22
+      }
+    },
+    {
+      "op": "seat",
+      "id": "north-planter",
+      "support": "terrain"
+    },
+    {
+      "op": "add",
+      "id": "south-planter",
+      "fields": {
+        "objectId": 16145,
+        "at_cm": [
+          54870,
+          44385,
+          984.47
+        ],
+        "assembly": "Lookout",
+        "yaw_deg": -12
+      }
+    },
+    {
+      "op": "seat",
+      "id": "south-planter",
+      "support": "terrain"
+    }
+  ],
+  "checks": [
+    {
+      "id": "clear-approach",
+      "type": "clear_volume",
+      "min_cm": [
+        53300,
+        44025,
+        1066
+      ],
+      "max_cm": [
+        55000,
+        44175,
+        1280
+      ]
+    },
+    {
+      "id": "shoreward-approach",
+      "type": "walkable_route",
+      "points_cm": [
+        [
+          53300,
+          44100,
+          1053
+        ],
+        [
+          54500,
+          44100,
+          1017
+        ],
+        [
+          55145,
+          44100,
+          958
+        ],
+        [
+          55320,
+          44100,
+          966
+        ]
+      ],
+      "width_cm": 100,
+      "height_cm": 190,
+      "max_step_cm": 22,
+      "step_cm": 25,
+      "terrain": true
+    }
+  ]
+}

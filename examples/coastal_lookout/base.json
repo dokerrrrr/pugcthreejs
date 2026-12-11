@@ -1,0 +1,35 @@
+{
+  "schema": 2,
+  "coordinate_space": "game-xyz-cm",
+  "game": {
+    "name": "Coastal Lookout",
+    "dataVersion": 3,
+    "buildVersion": "2611.1.2",
+    "editFileData": {
+      "createAccountId": "",
+      "createTime": 1797019000,
+      "lastModifierAccountId": "",
+      "lastModifiedTime": 1797019000,
+      "editPlayers": [],
+      "lastHostPlayerData": null
+    },
+    "creatorData": {
+      "name": "Coastal Lookout",
+      "description": "",
+      "mainTagId": "MainTag_None",
+      "subTagIds": [],
+      "versionMajor": 1,
+      "versionMinor": 0,
+      "ownerAccountId": "",
+      "ownerNickName": ""
+    },
+    "deviceEventList": [],
+    "userSelectableData": {
+      "modUserSelectPlayType": "NONE"
+    },
+    "roundRuleData": {},
+    "characterRuleData": {},
+    "gameRuleData": {}
+  },
+  "instances": []
+}
