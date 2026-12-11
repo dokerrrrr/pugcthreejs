@@ -120,6 +120,14 @@ class VolumeMesh:
     def closed_faces(self):
         return _closed_faces(self.mesh.vertices, self.faces)
 
+    def contains(self, transform, point_cm):
+        matrix = game_rotation_matrix(transform)
+        delta = (np.asarray(point_cm) - xyz(transform["translation"])) / 100
+        local = np.linalg.solve(matrix, delta)
+        if not np.all((local > self.corners.min(axis=0)) & (local < self.corners.max(axis=0))):
+            return False
+        return _encloses_point(self.mesh.vertices[self.closed_faces], local)
+
     def obstruction(self, transform, lower, upper):
         linear = game_rotation_matrix(transform).T
         translation = xyz(transform["translation"])

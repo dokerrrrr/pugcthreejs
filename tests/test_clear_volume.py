@@ -172,17 +172,19 @@ class ClearVolumeTest(unittest.TestCase):
         floor = box_triangles((-2, -1, -.1), (2, 1, 0))
         half = box_triangles((-2, -1, -.1), (0, 1, 0))
         blocker = box_triangles((.03, -.5, .6), (.05, .5, 1.6))
-        write_meshes(self.meshes, {12005: floor, 13003: half, 16052: blocker})
+        enclosure = box_triangles((-4, -3, -4), (4, 3, 4))
+        write_meshes(self.meshes, {12005: floor, 13003: half, 16052: blocker, 16087: enclosure})
         operations = [add("flat", [0, 0, 0]), add("west-lip", [-20, 500, 0], 13003),
                       add("east-lip", [20, 500, 0], 13003, yaw_deg=180),
                       add("lower", [0, 1000, 0], 13003),
                       add("upper", [0, 1000, 24], 13003, yaw_deg=180),
-                      add("floor-with-beam", [0, 1500, 0]), add("beam", [0, 1500, 0], 16052)]
+                      add("floor-with-beam", [0, 1500, 0]), add("beam", [0, 1500, 0], 16052),
+                      add("floor-in-solid", [0, 2500, 0]), add("solid", [0, 2500, 0], 16087)]
         self.compose(operations, args=("--out", self.map))
         checks = [{"id": name, "type": "walkable_route", "points_cm": [[-150, y, 0], [150, y, 0]],
                    "width_cm": 70, "height_cm": 180, "max_step_cm": 12, "step_cm": 20}
-                  for name, y in (("flat", 0), ("gap", 500), ("step", 1000), ("beam", 1500))]
-        flat, gap, step, beam = self.verify(checks, code=2)["data"]["checks"]
+                  for name, y in (("flat", 0), ("gap", 500), ("step", 1000), ("beam", 1500), ("solid", 2500))]
+        flat, gap, step, beam, solid = self.verify(checks, code=2)["data"]["checks"]
         self.assertEqual(flat["status"], "pass")
         self.assertEqual(flat["client_collision"], "unknown")
         self.assertIn("no_support", {issue["reason"] for issue in gap["issues"]})
@@ -190,6 +192,7 @@ class ClearVolumeTest(unittest.TestCase):
         obstacle = next(issue["obstacle"] for issue in beam["issues"] if issue["reason"] == "blocked")
         self.assertEqual(obstacle["instance_id"], "beam")
         self.assertEqual(obstacle["source_ref"]["record_index"], 6)
+        self.assertIn("solid", {issue.get("obstacle", {}).get("instance_id") for issue in solid["issues"]})
 
     def test_footprint_reports_floating_and_embedded_corners(self):
         from types import SimpleNamespace

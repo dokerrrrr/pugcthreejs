@@ -114,15 +114,23 @@ elevation comes from the triangles under the mesh's lowest points.
 ```
 
 `add` and `update` accept `at_cm`, `rotation_xyzw` or `yaw_deg`,
-`scale`, and metadata. A nonempty string sets `role` or `source`, and
+`scale`, and metadata inside `fields`.
+
+```json
+{"op":"add","id":"gate-a","fields":{"objectId":12005,"at_cm":[50000,51000,1064],"yaw_deg":0,"assembly":"Gate"}}
+```
+
+A nonempty string sets `role` or `source`, and
 `null` removes the field. `delete` takes an ID. `edit --dry-run` returns
 `changes` and `result_sha256`. Applying the batch checks the revision
 under a lock. Use `scale: [1, 1, 1]` for buildings that players can enter.
 `search` and `asset` flag these models with `prefer_native_scale`.
 At other scales, `place`, `edit`, `validate`, and `build` return a
 `house_scale` warning. A successful operation still has status `ok`.
-The Toolkit identifies buildings by model category and name. Override
-that classification with `enterable: true` or `enterable: false` in the profile.
+The Toolkit identifies buildings by model category and name. A house
+without a recognized access classification gives a `house_scale_unknown`
+warning on scaling. Override the classification with `enterable: true`
+or `enterable: false` in the profile.
 
 Use `array` in a game-space edit or compose request for a line, grid or
 three-dimensional arrangement. It takes the same `fields` as `add`.
@@ -281,11 +289,59 @@ either index with `_material_texture_aliases.json` or
 `_material_render_flags.json` at its root.
 
 `data.models` lists mesh availability and bindings by `objectId`.
-For alpha-tested materials, `alpha_mask` points to a PNG from the
-original texture's alpha channel and `alpha_test` sets the cutoff in
-Three.js. Missing assets produce `coverage: partial` and exit code 4.
-When some models can be assembled, the tool saves a new ZIP containing
-the report. On a retry, it replaces the existing ZIP once assembly finishes.
+`material_counts` reports slot counts, usable images, alpha requirements,
+and binding sources. `geometry_coverage` and `material_coverage` can
+have different results. `--summary` keeps the detailed rows in the
+published ZIP while returning counts and a sample of diagnostics.
+
+Missing assets return code 4. `artifacts.archive` names the ZIP written
+by the current run, including usable partial results. An existing partial
+ZIP is replaced when the new result has all requested meshes.
+`publication` reports the state and SHA-256 of the published or preserved
+file. A complete ZIP can be replaced by a material-only partial result
+with `--replace-with-partial`. `--allow-partial-materials` returns
+success for a published ZIP with all meshes and retains the diagnostics.
+
+A legacy bindings JSON maps exact slot names to texture paths. A schema 1
+file can scope an override to a model that shares a slot with other models.
+Paths are ZIP entries. Optional `source_revision` pins the override to
+the selected asset export. The resolver reports unmatched and shadowed
+keys, and distinguishes editor aliases, user-supplied values, reviewed
+values, and suggestions. `strict` uses exact paths and aliases,
+`suggest` also reports candidates, and `best-effort` can apply catalog
+guesses with their original confidence.
+
+```json
+{
+  "schema": 1,
+  "models": {
+    "16058": {
+      "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Baltic_Container_Box_A_Masked_LOD2_Proxy": {
+        "texture": "textures/container.webp",
+        "alpha_mask": "textures/container-cutout.png",
+        "alpha_test": 0.5,
+        "reviewed": true
+      }
+    }
+  }
+}
+```
+
+Cutouts use a texture's original alpha when present or a supplied
+`alpha_mask` for an RGB texture. The bundle stores the mask as a PNG
+and uses the same cutoff for the frame and its pixel index. A missing
+source mask is reported as `alpha_mask_missing`.
+
+## Asset search and placement bounds
+
+`search` matches whole tokens and documented synonyms. Add
+`--substring` to include partial tokens. `--compact` keeps counts
+and drops per-material rows. Use `--offset` with `--limit` for
+another page. `asset ID --meshes ZIP` reports signed `bounds_cm`
+in native game XYZ about the pivot. The card uses the same material
+resolver as the renderer and shows whether each texture path exists
+in the selected archive. Unverified building access produces
+`house_scale_unknown` when the scale differs from the native scale.
 
 ## Site and camera
 
@@ -307,7 +363,24 @@ and defaults to 128. The JSON response includes `min_z_cm`, `max_z_cm`,
 describe the grid points. `--grid` adds the X and Y axes and a Z matrix
 with `null` for empty cells. Code 4 means incomplete coverage or missing
 meshes. `--out site.png` adds a height map in `artifacts.top_view` with
-X pointing right and Y down.
+X pointing right and Y down. `sampled_surface_water` counts samples
+below the water level, at or above it, and outside coverage. The map
+marks the sampled boundary at Z = 0 cm.
+
+`compose` and `verify` accept `walkable_route` and
+`footprint_support` checks. Use `walkable_route` with a polyline at
+the expected foot height, corridor width, standing clearance, and
+maximum step. Optional `step_cm`, `support_band_cm`, and
+`max_slope_deg` control sampling. `terrain: true` adds the island.
+The report identifies unsupported samples, steps, and obstructions
+with placement references. `footprint_support` samples signed
+terrain clearance under a selected instance. `clear_volume`
+accepts `exclude_ids` for intentional contacts. These checks
+report the render-mesh source and unknown client collision status.
+
+```json
+{"id":"entry","type":"walkable_route","points_cm":[[50000,51000,1064],[50300,51000,1064]],"width_cm":90,"height_cm":175,"max_step_cm":12,"terrain":true}
+```
 
 `preview` accepts an `--eye-cm X Y Z` and `--target-cm X Y Z` pair.
 `--fov-deg` sets the vertical field of view and defaults to 50°.
@@ -326,6 +399,21 @@ on loaded meshes. Geometry mode reports `material_coverage: not_requested`.
 Incomplete coverage returns code 4 with the rendered PNG and diagnostics.
 With complete geometry, a requested pixel index remains usable for the
 rendered frame even when materials are incomplete.
+
+`--focus ID_OR_ASSEMBLY` fits the selected bounds with a margin.
+`--view approach` can choose a different sight line when the target
+is obstructed. `--frame island` and `--frame all` include the
+starting island in framing, and an empty map falls back to the island
+when available. `--contact-sheet FILE.png` renders overview, top,
+and approach views. `--report FILE.json` records camera bounds,
+material evidence, input hashes, and the render fingerprint.
+
+`--style presentation` adds lighting and shadows, while
+`--style material-check` marks missing images with a distinct
+material. A `--render-profile` JSON can specify `style`, `exposure`,
+`sun_azimuth_deg`, `sun_elevation_deg`, `sun_intensity`, `shadows`,
+`fog_cm`, and `water_color`. The render profile and camera pose
+are recorded independently of the map.
 
 ## Pick a pixel
 

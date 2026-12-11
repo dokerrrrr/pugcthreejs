@@ -54,6 +54,18 @@ def write_mask_fixture(work):
         for name in source.namelist():
             if name != "mask.png":
                 archive.writestr(name, source.read(name))
+    rgb, mask = io.BytesIO(), io.BytesIO()
+    texture.convert("RGB").save(rgb, format="PNG")
+    texture.getchannel("A").save(mask, format="PNG")
+    with ZipFile(work / "masked.zip") as source, ZipFile(work / "separate-mask.zip", "w") as archive:
+        for name in source.namelist():
+            if name not in {"mask.png", MANIFEST_ENTRY}:
+                archive.writestr(name, source.read(name))
+        manifest = json.loads(source.read(MANIFEST_ENTRY))
+        manifest["models"][0]["materials"][0]["alpha_mask"] = "alpha-masks/explicit.png"
+        archive.writestr(MANIFEST_ENTRY, json.dumps(manifest))
+        archive.writestr("mask.png", rgb.getvalue())
+        archive.writestr("alpha-masks/explicit.png", mask.getvalue())
 
 
 def run(work, command, picker, chromium):
@@ -91,6 +103,10 @@ def run(work, command, picker, chromium):
     assert query("opaque")["data"]["source_ref"]["record_index"] == 1
     assert query("alpha")["data"]["source_ref"]["record_index"] == 0
     assert query("alpha", (108, 54))["data"]["source_ref"]["record_index"] == 1
+    separate = capture("separate-mask", POSE, "masked.pugc", "separate-mask.zip", mode="textured")
+    assert separate["data"]["material_coverage"] == "complete"
+    assert query("separate-mask")["data"] == query("alpha")["data"]
+    assert query("separate-mask", (108, 54))["data"] == query("alpha", (108, 54))["data"]
     with Image.open(work / "alpha.png") as png:
         rear, mask = png.getpixel(CENTER), png.getpixel((108, 54))
         assert rear != png.getpixel((4, 4)) and mask[0] > mask[2] and rear != mask

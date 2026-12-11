@@ -8,7 +8,7 @@ from .game_space import TRANSFORM
 from .placement_geometry import _terrain_mesh, projected_heights, terrain_height, terrain_path, world_vertices
 from .resources import file_sha256
 from .triangle_index import TriangleIndex
-from .volume_geometry import _triangle_enters_box
+from .volume_geometry import VolumeMesh, _triangle_enters_box
 
 
 def _stations(points, step, width):
@@ -35,7 +35,8 @@ def _stations(points, step, width):
 
 
 def _surfaces(placements, geometry, *, include_terrain, lower, upper):
-    chunks, face_sources, missing = [], [], []
+    chunks, face_sources, volumes, missing = [], [], [], []
+    native_volumes = {}
 
     def add(triangles, item):
         if len(triangles):
@@ -54,9 +55,12 @@ def _surfaces(placements, geometry, *, include_terrain, lower, upper):
             missing.append({"instance_id": item["id"], "object_id": item["objectId"],
                             "source_ref": item["source_ref"], "detail": str(exc)})
             continue
-        if np.all((vertices.min(0) <= upper) & (vertices.max(0) >= lower)):
-            add(vertices[mesh.triangles], {"instance_id": item["id"], "object_id": item["objectId"],
-                                         "source_ref": item["source_ref"]})
+        lo, hi = vertices.min(0), vertices.max(0)
+        if np.all((lo <= upper) & (hi >= lower)):
+            identity = {"instance_id": item["id"], "object_id": item["objectId"], "source_ref": item["source_ref"]}
+            add(vertices[mesh.triangles], identity)
+            volume = native_volumes.setdefault(item["objectId"], VolumeMesh(mesh))
+            volumes.append((lo, hi, volume, item[TRANSFORM], identity))
     if include_terrain:
         island = terrain_path(geometry.base_level)
         for triangles, lo, hi in _terrain_mesh(island, file_sha256(island)):
@@ -64,7 +68,7 @@ def _surfaces(placements, geometry, *, include_terrain, lower, upper):
             add(triangles[hits], {"surface": "terrain"})
 
     points = np.concatenate(chunks).reshape(-1, 3) if chunks else np.empty((0, 3))
-    return TriangleIndex(points, np.arange(len(points)).reshape(-1, 3)), face_sources, missing
+    return TriangleIndex(points, np.arange(len(points)).reshape(-1, 3)), face_sources, volumes, missing
 
 
 def _support(tree, xy, expected, band, min_cos):
@@ -104,9 +108,9 @@ def walkable_route(check, placements, geometry):
     tolerance = check.get("tolerance_cm", 1)
     stations = list(_stations(points, step, width))
     radius = width / 2
-    tree, sources, missing = _surfaces(placements, geometry, include_terrain=check.get("terrain", False),
-                                       lower=points.min(0) - [radius, radius, band],
-                                       upper=points.max(0) + [radius, radius, band + height + tolerance])
+    tree, sources, volumes, missing = _surfaces(placements, geometry, include_terrain=check.get("terrain", False),
+                                                lower=points.min(0) - [radius, radius, band],
+                                                upper=points.max(0) + [radius, radius, band + height + tolerance])
     samples, issues = [], []
     min_cos = cos(radians(max_slope))
     previous = None
@@ -131,7 +135,13 @@ def walkable_route(check, placements, geometry):
             blocker = _blocker(tree, point, along, across, start, end, radius,
                                base_z + max_step + tolerance, height - max_step - tolerance)
             if blocker is not None:
-                issues.append({**row, "reason": "blocked", "obstacle": sources[blocker]})
+                obstacle = sources[blocker]
+            else:
+                middle = np.array([*point[:2], base_z + (height + max_step + tolerance) / 2])
+                obstacle = next((identity for low, high, volume, transform, identity in volumes
+                                 if np.all((middle > low) & (middle < high)) and volume.contains(transform, middle)), None)
+            if obstacle:
+                issues.append({**row, "reason": "blocked", "obstacle": obstacle})
         previous = (distance, center) if center is not None else None
     return {"samples": samples, "issues": issues, "missing_geometry": missing,
             "coverage": "partial" if missing else "complete",
