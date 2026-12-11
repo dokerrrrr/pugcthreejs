@@ -77,6 +77,7 @@ class Scene:
     manifest: dict
     blobs: dict = field(default_factory=dict)
     models: dict = field(default_factory=dict)
+    material_diagnostics: list = field(default_factory=list)
 
     def add_model(self, resource):
         self.models[resource.key] = resource
@@ -255,17 +256,18 @@ def reference_scene(path, project, scene_name=None, island=None, origin=50000):
 
 def texture_scene(scene, textures, candidates, bindings, *, meshes=None):
     """Attach only existing archive entries, retaining the evidence for each binding."""
-    from contextlib import nullcontext
+    from contextlib import ExitStack
     import json
-    from zipfile import ZipFile
 
-    from .asset_bundle import IMAGE_SUFFIXES, pack_materials
-    from .catalog_assets import _materials
+    from .asset_bundle import MaterialBindings, fallback_textures, material_issue, open_asset_archives, read_texture
 
     resources = {}
     images = {}
-    with (ZipFile(textures or meshes) if textures or meshes else nullcontext()) as archive:
-        packed = pack_materials(archive)
+    diagnostics = []
+    fallback = fallback_textures(textures)
+    with ExitStack() as stack:
+        archives = open_asset_archives(stack, textures, meshes, fallback)
+        materials = MaterialBindings(archives, candidates, bindings, diagnostics)
         for item in scene.manifest["instances"]:
             key = item["model"]
             if key is None:
@@ -274,29 +276,25 @@ def texture_scene(scene, textures, candidates, bindings, *, meshes=None):
             pair = (key, oid)
             if pair not in resources:
                 resource = scene.models[key]
-                names = list(dict.fromkeys(section["material"] for section in resource.asset["sections"]))
-                choices = {row["source_material"]: row for row in candidates.get(str(oid), ())}
-                evidence = _materials(names, choices, bindings)
+                names = (section["material"] for section in resource.asset["sections"])
+                evidence = materials.rows(oid, names)
                 for row in evidence:
-                    saved = packed.get(oid, {}).get(row["material"])
-                    if saved and row["binding"] != "confirmed":
-                        row.update(saved)
-                    if saved:
-                        row["alpha_test"] = saved["alpha_test"]
                     name = row["texture"]
-                    if not name:
-                        continue
-                    extension = Path(name).suffix.lower()
-                    if (textures or packed) and name in archive.NameToInfo and extension in IMAGE_SUFFIXES:
-                        if name not in images:
-                            data = archive.read(name)
+                    if name and name not in images:
+                        data, has_alpha, detail = read_texture(name, archives)
+                        url = None
+                        if data is not None:
+                            extension = Path(name).suffix.lower()
                             url = f"/blobs/{sha256(data).hexdigest()}{extension}"
                             scene.blobs[url] = data
-                            images[name] = url
-                        row["url"] = images[name]
-                        row.pop("image_issue", None)
-                    else:
-                        row["image_issue"] = "missing_image"
+                        images[name] = (url, has_alpha, detail)
+                    url, has_alpha, detail = images.get(name, (None, False, None))
+                    if url:
+                        row["url"] = url
+                    diagnostic = material_issue(row, oid, available=bool(url), has_alpha=has_alpha,
+                                                detail=detail, archive=textures or fallback or meshes)
+                    if diagnostic:
+                        diagnostics.append(diagnostic)
                 new_key = sha256((key + json.dumps(evidence, sort_keys=True)).encode()).hexdigest()
                 scene.models[new_key] = resource
                 scene.manifest["models"][new_key] = {**resource.asset, "materials": evidence}
@@ -306,3 +304,4 @@ def texture_scene(scene, textures, candidates, bindings, *, meshes=None):
     scene.manifest["models"] = {key: value for key, value in scene.manifest["models"].items() if key in used}
     scene.models = {key: value for key, value in scene.models.items() if key in used}
     scene.manifest["mode"] = "textured"
+    scene.material_diagnostics = diagnostics

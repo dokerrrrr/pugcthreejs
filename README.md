@@ -186,9 +186,10 @@ in `PUGCTHREEJS_ASSET_DIR`. The result contains meshes, textures, masks derived
 from alpha channels, and a material manifest. To render it, pass it
 through `--meshes` with `--mode textured`. The same ZIP can be passed
 to `fetch-assets --meshes` to extract a subset of textured assets.
-Some source materials have no verified texture binding in the pack; in that
-case `fetch-assets` reports partial coverage and can use a user-supplied
-`--bindings` file. See [Asset bundle](docs/API.md#asset-bundle).
+With the full ZIPs installed, `preview --mode textured` resolves the same
+native texture aliases and alpha flags directly. Material diagnostics list
+missing bindings, images, and alpha channels. Supply verified mappings with
+`--bindings`. [Asset bundle](docs/API.md#asset-bundle)
 
 ## Site and camera
 

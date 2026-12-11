@@ -190,7 +190,8 @@ class AssetPacksTest(unittest.TestCase):
 
         from pugc_toolkit.scene import map_scene, texture_scene
 
-        material = b"TslGame/Content/Test/Materials/TestCutout"
+        foliage = "TslGame/Content/Assets/World/Baltic/Foliage/Baltictree/Baltic_bro_Lombardy_Poplar_IM/"
+        material = (foliage + "MI_bro_Lombardy_Poplar_wind_Leaf").encode()
         mesh = gzip.compress(struct.pack("<III", 0xFFFFFFFE, 1, 3)
                              + struct.pack("<24f", 0, 0, 0, 1, 0, 0, 0, 1, 0, *([0] * 15))
                              + struct.pack("<IIII", 1, 0, 1, len(material)) + material
@@ -201,12 +202,10 @@ class AssetPacksTest(unittest.TestCase):
         image.putalpha(alpha)
         texture = BytesIO()
         image.save(texture, format="WEBP", lossless=True)
-        texture_name = "TslGame/Content/Test/Textures/TestCutout.webp"
+        texture_name = foliage + "bro_Lombardy_Poplar_IM_Color_Tex.webp"
         source = self.work / "source.zip"
         archive(source, {"bp-mesh/12005.bin.gz": mesh, "bp-mesh/16052.bin.gz": mesh,
-                         texture_name: texture.getvalue(),
-                         "_material_texture_aliases.json": json.dumps({"TestCutout": texture_name[:-5]}),
-                         "_material_render_flags.json": '{"TestCutout": {"AlphaTest": true}}'})
+                         texture_name: texture.getvalue()})
         project = self.work / "project.json"
         self.cli("init", project, "--name", "Resource pack")
         for index, oid in enumerate((12005, 16052, 12005)):
@@ -217,16 +216,43 @@ class AssetPacksTest(unittest.TestCase):
         self.assertEqual(pack["data"]["texture_count"], 1)
         self.assertEqual(pack["data"]["alpha_mask_count"], 1)
         evidence = pack["data"]["models"][0]["materials"][0]
+        self.assertEqual(evidence["binding"], "source_alias")
         self.assertEqual(evidence["alpha_test"], 0.5)
         with ZipFile(output) as bundle:
             self.assertEqual(bundle.read(texture_name), texture.getvalue())
             with Image.open(BytesIO(bundle.read(evidence["alpha_mask"]))) as mask:
                 self.assertEqual(mask.tobytes(), alpha.tobytes())
-        scene = map_scene(project, output)
-        texture_scene(scene, None, {}, {}, meshes=output)
+        for mesh_archive in (source, output):
+            scene = map_scene(project, mesh_archive)
+            texture_scene(scene, None, {}, {}, meshes=mesh_archive)
+            bound, = next(iter(scene.manifest["models"].values()))["materials"]
+            self.assertEqual(bound["alpha_test"], 0.5)
+            self.assertEqual(scene.blobs[bound["url"]], texture.getvalue())
+            self.assertEqual(scene.material_diagnostics, [])
+
+        fallback = self.work / "default.zip"
+        archive(fallback, {texture_name: b"invalid fallback bytes"})
+        with patch("pugc_toolkit.asset_bundle.TEXTURES", fallback):
+            scene = map_scene(project, output)
+            texture_scene(scene, None, {}, {}, meshes=output)
+            bound, = next(iter(scene.manifest["models"].values()))["materials"]
+            self.assertEqual(scene.blobs[bound["url"]], texture.getvalue())
+            self.assertEqual(scene.material_diagnostics, [])
+
+        custom = self.work / "custom.zip"
+        archive(custom, {"leaf.webp": texture.getvalue(),
+                         "_material_texture_aliases.json": '{"MI_bro_Lombardy_Poplar_wind_Leaf": "leaf"}',
+                         "_material_render_flags.json": '{"MI_bro_Lombardy_Poplar_wind_Leaf": {"AlphaTest": false}}'})
+        scene = map_scene(project, source)
+        texture_scene(scene, custom, {}, {}, meshes=source)
         bound, = next(iter(scene.manifest["models"].values()))["materials"]
-        self.assertEqual(bound["alpha_test"], 0.5)
-        self.assertEqual(scene.blobs[bound["url"]], texture.getvalue())
+        self.assertEqual((bound["texture"], bound["alpha_test"]), ("leaf.webp", 0))
+        self.assertEqual(scene.material_diagnostics, [])
+        scene = map_scene(project, source)
+        texture_scene(scene, custom, {}, {material.decode(): texture_name}, meshes=source)
+        bound, = next(iter(scene.manifest["models"].values()))["materials"]
+        self.assertEqual((bound["texture"], bound["binding"]), (texture_name, "confirmed"))
+        self.assertEqual(scene.material_diagnostics, [])
 
         selection = self.work / "ids.txt"
         selection.write_text("12005, 12005\n", encoding="utf-8")

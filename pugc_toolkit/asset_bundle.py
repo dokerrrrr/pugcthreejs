@@ -9,7 +9,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile, ZipInfo
+from zipfile import ZipFile, ZipInfo, is_zipfile
 
 from . import cli_protocol as cli
 from .resources import CATALOG, MESHES, TEXTURES
@@ -38,13 +38,44 @@ def _resource(name, archives):
     return None
 
 
+def open_asset_archives(stack, *paths):
+    return [stack.enter_context(ZipFile(path)) for path in dict.fromkeys(
+        Path(path).resolve() for path in paths if path is not None)]
+
+
+def fallback_textures(textures):
+    return TEXTURES if textures is None and is_zipfile(TEXTURES) else None
+
+
+def read_bindings(path):
+    bindings = json.loads(Path(path).read_bytes()) if path is not None else {}
+    if not isinstance(bindings, dict) or not all(isinstance(entry, str) and entry for entry in bindings.values()):
+        raise ValueError("--bindings requires a JSON object mapping material names to ZIP entries")
+    return bindings
+
+
+def _material_index(name, archives, diagnostics, value_type):
+    try:
+        raw = _resource(name, archives)
+        if raw is None:
+            raw = gzip.decompress((CATALOG / f"{name}.gz").read_bytes())
+        index = json.loads(raw)
+        if not isinstance(index, dict) or not all(isinstance(value, value_type) for value in index.values()):
+            raise ValueError(f"Invalid material index: {name}")
+        return {key.casefold(): value for key, value in index.items()}
+    except (*cli.INPUT_ERRORS, EOFError, RuntimeError) as exc:
+        diagnostics.append(cli.diagnostic("material_index_unavailable", str(exc),
+                                          "Supply a valid asset ZIP or reinstall the toolkit.", field=name))
+        return {}
+
+
 def _normal_path(name):
     path = re.sub(r"^/?game/", "TslGame/Content/", name.strip().replace("\\", "/"), flags=re.I)
     parent, _, leaf = path.rpartition("/")
     return (parent + "/" if parent else "") + leaf.split(".", 1)[0]
 
 
-def _material_row(name, aliases, flags, bindings, candidate, saved):
+def _material_row(name, aliases, flags, bindings, candidate, saved, archives):
     path = _normal_path(name)
     key, base = path.casefold(), path.rsplit("/", 1)[-1].casefold()
     alias = aliases.get(key) or aliases.get(base)
@@ -56,41 +87,82 @@ def _material_row(name, aliases, flags, bindings, candidate, saved):
     flagged = flags.get(key) or flags.get(base) or {}
     cutoff = 0.5 if flagged.get("AlphaTest") or flagged.get("alphaTest") else saved.get("alpha_test", 0)
     override = bindings.get(name)
-    if override:
-        texture, binding = override, "confirmed"
-    elif saved.get("texture") and (not alias or not saved.get("image_issue")):
-        texture, binding = saved["texture"], saved["binding"]
-    elif alias:
-        texture, binding = alias + ".webp", "source_alias"
-    elif candidate:
-        texture, binding = candidate, "name_similarity"
-    elif path.casefold().startswith("tslgame/content/"):
-        texture, binding = path + ".webp", "material_path"
+    saved_texture = saved.get("texture")
+    if override or (saved_texture and saved.get("binding") == "confirmed"):
+        texture, binding = override or saved_texture, "confirmed"
     else:
-        texture, binding = None, "missing_binding"
-    return {"material": name, "texture": texture, "binding": binding, "alpha_test": cutoff}
+        options = (
+            (saved_texture if not saved.get("image_issue") else None, saved.get("binding")),
+            (alias + ".webp" if alias else None, "source_alias"),
+            (candidate.get("diffuse_guess"), "name_similarity"),
+            (path + ".webp" if key.startswith("tslgame/content/") else None, "material_path"),
+            (saved_texture, saved.get("binding")),
+        )
+        available = next(((entry, source) for entry, source in options
+                          if entry and any(entry in archive.NameToInfo for archive in archives)), None)
+        texture, binding = available or next(((entry, source) for entry, source in options if entry),
+                                             (None, "missing_binding"))
+    row = {"material": name, "texture": texture, "binding": binding, "alpha_test": cutoff}
+    if binding == "name_similarity":
+        row["confidence"] = candidate.get("confidence")
+    return row
 
 
-def _image(name, archives, masked):
+class MaterialBindings:
+    def __init__(self, archives, candidates, bindings, diagnostics):
+        self.archives = archives
+        self.candidates = candidates
+        self.bindings = bindings
+        self.aliases = _material_index(ALIASES_ENTRY, archives, diagnostics, str)
+        self.flags = _material_index(FLAGS_ENTRY, archives, diagnostics, dict)
+        self.saved = {}
+        for archive in reversed(archives):
+            self.saved.update(pack_materials(archive))
+
+    def rows(self, object_id, names):
+        candidates = {row["source_material"]: row for row in self.candidates.get(str(object_id), ())}
+        saved = self.saved.get(object_id, {})
+        return [_material_row(name, self.aliases, self.flags, self.bindings,
+                              candidates.get(name, {}), saved.get(name, {}), self.archives)
+                for name in dict.fromkeys(names) if name.strip().casefold() not in {"", "none"}]
+
+
+def read_texture(name, archives):
     from PIL import Image
 
-    parts = name.split("/")
-    if (any(part in {"", ".", ".."} for part in parts) or "\\" in name or ":" in name
-            or PurePosixPath(name).suffix.lower() not in IMAGE_SUFFIXES
-            or parts[0] in {"bp-mesh", "alpha-masks"}):
-        raise ValueError(f"Invalid texture entry: {name}")
-    data = _resource(name, archives)
-    if data is None:
-        return None, None
-    with Image.open(BytesIO(data)) as image:
-        image.verify()
-    if masked:
+    try:
+        parts = name.split("/")
+        if (any(part in {"", ".", ".."} for part in parts) or "\\" in name or ":" in name
+                or PurePosixPath(name).suffix.lower() not in IMAGE_SUFFIXES
+                or parts[0] in {"bp-mesh", "alpha-masks"}):
+            raise ValueError(f"Invalid texture entry: {name}")
+        data = _resource(name, archives)
+        if data is None:
+            return None, False, None
         with Image.open(BytesIO(data)) as image:
-            if "A" in image.getbands() or "transparency" in image.info:
-                mask = BytesIO()
-                image.convert("RGBA").getchannel("A").save(mask, format="PNG")
-                return data, mask.getvalue()
-    return data, None
+            has_alpha = "A" in image.getbands() or "transparency" in image.info
+            image.verify()
+        return data, has_alpha, None
+    except (*cli.INPUT_ERRORS, RuntimeError) as exc:
+        return None, False, str(exc)
+
+
+def material_issue(row, object_id, *, available, has_alpha, detail, archive):
+    material, texture = row["material"], row["texture"]
+    if not available:
+        row["image_issue"] = "texture_missing" if texture else "missing_binding"
+        message = f"No usable texture for {material}."
+        if texture:
+            message += f" Expected {texture}."
+        if detail:
+            message += f" {detail}"
+        return cli.diagnostic(row["image_issue"], message, "Supply a texture ZIP or an exact --bindings entry.",
+                              path=archive, field=texture or material, object_id=object_id)
+    if row["alpha_test"] and not has_alpha:
+        row["mask_issue"] = "alpha_mask_missing"
+        return cli.diagnostic(row["mask_issue"], f"The cutout texture {texture} for {material} has no alpha channel.",
+                              "Supply a texture with the alpha channel for this material.",
+                              path=archive, field=material, object_id=object_id)
 
 
 def _parallel(pool, operation, entries):
@@ -111,40 +183,23 @@ def collect(ids, output, *, meshes=None, textures=None, bindings=None, offline=F
         raise ValueError("Choose a ZIP output for the asset pack")
     if meshes is None and MESHES.is_file():
         meshes = MESHES
-    if textures is None and TEXTURES.is_file():
-        textures = TEXTURES
+    fallback = fallback_textures(textures)
     for path, option in ((meshes, "--meshes"), (textures, "--textures")):
         if path is not None:
             cli.archive_input(path, option, machine=True)
-    overrides = load_json(bindings) if bindings is not None else {}
-    if not isinstance(overrides, dict) or not all(isinstance(path, str) and path for path in overrides.values()):
-        raise ValueError("--bindings requires a JSON object mapping material names to ZIP entries")
+    overrides = read_bindings(bindings)
     candidates = load_json(CATALOG / "texture_material_candidates.json")
     output.parent.mkdir(parents=True, exist_ok=True)
-    (output,) = output_paths((output,), inputs=(*inputs, meshes, textures, bindings))
+    (output,) = output_paths((output,), inputs=(*inputs, meshes, textures, fallback, bindings))
     diagnostics = []
     data = {"schema": 1, "object_ids": ids, "source_revision": None,
             "models": [], "texture_count": 0, "alpha_mask_count": 0}
     with lock_outputs((output,)), ExitStack() as stack:
-        archives = [stack.enter_context(ZipFile(path)) for path in dict.fromkeys(
-            path.resolve() for path in (textures, meshes) if path is not None)]
-        mesh_archives = list(reversed(archives))
+        archives = open_asset_archives(stack, textures, meshes, fallback)
+        mesh_archives = list(reversed(archives)) if textures is not None else archives
         pool = stack.enter_context(ThreadPoolExecutor(max_workers=8))
         directory = stack.enter_context(TemporaryDirectory(prefix=".pugc-assets-", dir=output.parent))
         staged = Path(directory) / output.name
-        saved = {}
-        for archive in reversed(archives):
-            saved.update(pack_materials(archive))
-
-        def context(name):
-            try:
-                raw = _resource(name, archives)
-                return {key.casefold(): value for key, value in json.loads(raw).items()} if raw else {}
-            except (OSError, ValueError, RuntimeError, AttributeError) as exc:
-                diagnostics.append(cli.diagnostic("material_index_unavailable", str(exc),
-                                                  "Supply a valid local asset pack.", field=name))
-                return {}
-
         def mesh(oid):
             entry = f"bp-mesh/{oid}.bin.gz"
             try:
@@ -163,13 +218,20 @@ def collect(ids, output, *, meshes=None, textures=None, bindings=None, offline=F
                     path=meshes, field=entry, object_id=oid)
 
         def image(name):
+            texture, has_alpha, issue = read_texture(name, archives)
+            if not has_alpha or not needed[name]:
+                return texture, None, issue
+            from PIL import Image
+
             try:
-                texture, mask = _image(name, archives, needed[name])
-                return texture, mask, None
+                mask = BytesIO()
+                with Image.open(BytesIO(texture)) as source:
+                    source.convert("RGBA").getchannel("A").save(mask, format="PNG")
+                return texture, mask.getvalue(), None
             except (OSError, ValueError, RuntimeError) as exc:
                 return None, None, str(exc)
 
-        aliases, flags = (context(ALIASES_ENTRY), context(FLAGS_ENTRY)) if ids else ({}, {})
+        materials = MaterialBindings(archives, candidates, overrides, diagnostics) if ids else None
         needed = {}
         with ZipFile(staged, "w") as bundle:
             for oid, (entry, raw, names, issue) in _parallel(pool, mesh, ids):
@@ -179,13 +241,8 @@ def collect(ids, output, *, meshes=None, textures=None, bindings=None, offline=F
                     diagnostics.append(issue)
                     continue
                 bundle.writestr(ZipInfo(entry), raw)
-                guesses = {row["source_material"]: row["diffuse_guess"] for row in candidates.get(str(oid), ())}
-                for name in names:
-                    if not name.strip() or name.strip().casefold() == "none":
-                        continue
-                    row = _material_row(name, aliases, flags, overrides, guesses.get(name),
-                                        saved.get(oid, {}).get(name, {}))
-                    model["materials"].append(row)
+                model["materials"] = materials.rows(oid, names)
+                for row in model["materials"]:
                     if texture := row["texture"]:
                         needed[texture] = needed.get(texture, False) or bool(row["alpha_test"])
             images = {}
@@ -202,21 +259,12 @@ def collect(ids, output, *, meshes=None, textures=None, bindings=None, offline=F
             for model in data["models"]:
                 for row in model["materials"]:
                     available, mask, issue = images.get(row["texture"], (False, None, None))
-                    if not available:
-                        row["image_issue"] = "texture_missing" if row["texture"] else "missing_binding"
-                        diagnostics.append(cli.diagnostic(
-                            row["image_issue"], issue or f"No texture for {row['material']}.",
-                            "Pass a local texture ZIP and a mapping with --bindings.",
-                            path=textures, field=row["texture"] or row["material"], object_id=model["objectId"]))
-                    elif row["alpha_test"]:
-                        if mask is not None:
-                            row["alpha_mask"] = mask
-                        else:
-                            row["mask_issue"] = "alpha_mask_missing"
-                            diagnostics.append(cli.diagnostic(
-                                row["mask_issue"], f"The cutout texture {row['texture']} has no alpha channel.",
-                                "Supply a texture with the alpha channel for this material.", path=textures,
-                                field=row["material"], object_id=model["objectId"]))
+                    if mask is not None and row["alpha_test"]:
+                        row["alpha_mask"] = mask
+                    diagnostic = material_issue(row, model["objectId"], available=available, has_alpha=mask is not None,
+                                                detail=issue, archive=textures or fallback or meshes)
+                    if diagnostic:
+                        diagnostics.append(diagnostic)
             data["coverage"] = "partial" if diagnostics else "complete"
             bundle.writestr(ZipInfo(MANIFEST_ENTRY), json_bytes(data))
         artifacts = {}

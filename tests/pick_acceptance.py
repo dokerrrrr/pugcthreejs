@@ -50,6 +50,10 @@ def write_mask_fixture(work):
         archive.writestr(MANIFEST_ENTRY, json.dumps({"schema": 1, "models": [
             {"objectId": 13003, "materials": [{"material": "mask", "texture": "mask.png",
                                                "binding": "confirmed", "alpha_test": .5}]}]}))
+    with ZipFile(work / "masked.zip") as source, ZipFile(work / "missing-texture.zip", "w") as archive:
+        for name in source.namelist():
+            if name != "mask.png":
+                archive.writestr(name, source.read(name))
 
 
 def run(work, command, picker, chromium):
@@ -80,14 +84,22 @@ def run(work, command, picker, chromium):
         assert query("rotated", pixel, code=1)["diagnostics"][0]["code"] == "pick_pixel_out_of_bounds"
 
     write_mask_fixture(work)
-    capture("opaque", POSE, "masked.pugc", "masked.zip")
-    capture("alpha", POSE, "masked.pugc", "masked.zip", mode="textured")
+    opaque = capture("opaque", POSE, "masked.pugc", "masked.zip")
+    assert opaque["data"]["material_coverage"] == "not_requested"
+    alpha = capture("alpha", POSE, "masked.pugc", "masked.zip", mode="textured")
+    assert alpha["data"]["material_coverage"] == "complete"
     assert query("opaque")["data"]["source_ref"]["record_index"] == 1
     assert query("alpha")["data"]["source_ref"]["record_index"] == 0
     assert query("alpha", (108, 54))["data"]["source_ref"]["record_index"] == 1
     with Image.open(work / "alpha.png") as png:
         rear, mask = png.getpixel(CENTER), png.getpixel((108, 54))
         assert rear != png.getpixel((4, 4)) and mask[0] > mask[2] and rear != mask
+
+    no_texture = capture("missing-texture", POSE, "masked.pugc", "missing-texture.zip", mode="textured", code=4)
+    data = no_texture["data"]
+    assert (data["coverage"], data["geometry_coverage"], data["material_coverage"]) == ("partial", "complete", "partial")
+    assert [row["code"] for row in no_texture["diagnostics"]] == ["texture_missing"]
+    assert query("missing-texture")["data"]["source_ref"]["record_index"] == 1
 
     partial = capture("missing", POSE, "masked.pugc", "missing.zip", code=4)
     assert partial["data"]["coverage"] == "partial" and partial["artifacts"]["pick_index"]

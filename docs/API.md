@@ -274,6 +274,12 @@ and commas. `--meshes` and `--textures` specify local ZIPs and override
 files from `PUGCTHREEJS_ASSET_DIR`. Use `--bindings` to specify exact texture
 paths for individual materials.
 
+The packaged texture aliases and alpha-test flags come from the
+[pugc-editor dump at `3bd69a1`](https://github.com/PlzDntKilMeh/pugc-editor/tree/3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b/dump),
+the same revision as the full texture ZIP. A supplied ZIP can override
+either index with `_material_texture_aliases.json` or
+`_material_render_flags.json` at its root.
+
 `data.models` lists mesh availability and bindings by `objectId`.
 For alpha-tested materials, `alpha_mask` points to a PNG from the
 original texture's alpha channel and `alpha_test` sets the cutoff in
@@ -309,6 +315,17 @@ X pointing right and Y down.
 far planes. `--ortho-height-cm` sets the orthographic frame height in
 place of FOV. `--size WIDTH HEIGHT` sets resolution and aspect ratio.
 `camera_pose` returns reusable settings for `preview --camera-file pose.json`.
+
+Textured preview accepts an asset bundle through `--meshes` or the
+full texture pack through `--textures`. It also finds the full texture
+pack in `PUGCTHREEJS_ASSET_DIR`.
+
+The response reports `geometry_coverage` for meshes and
+`material_coverage` for texture bindings, images, and alpha channels
+on loaded meshes. Geometry mode reports `material_coverage: not_requested`.
+Incomplete coverage returns code 4 with the rendered PNG and diagnostics.
+With complete geometry, a requested pixel index remains usable for the
+rendered frame even when materials are incomplete.
 
 ## Pick a pixel
 

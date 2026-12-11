@@ -4,7 +4,7 @@ from pathlib import Path
 
 from . import cli_protocol as cli
 from .base_level import add_arguments as base_arguments, resolve_base_level
-from .resources import CATALOG, MESHES, PROFILE
+from .resources import CATALOG, MESHES, PROFILE, TEXTURES
 
 
 def add_scene_arguments(parser):
@@ -67,12 +67,13 @@ def add_commands(commands):
 
 
 def prepare(args, island):
+    from .asset_bundle import read_bindings
     from .scene import map_scene, texture_scene
     from .ugc_project import load_json
 
     result = map_scene(args.pugc, args.meshes, receipt_path=args.receipt, profile=args.profile, island=island)
     if args.mode == "textured":
-        bindings = load_json(args.bindings) if args.bindings else {}
+        bindings = read_bindings(args.bindings)
         texture_scene(result, args.textures, load_json(CATALOG / "texture_material_candidates.json"), bindings,
                       meshes=args.meshes)
     return result
@@ -118,7 +119,11 @@ def preview(args, scene, project, origin, island):
     if invalid_ids:
         raise ValueError(f"Unknown placement IDs: {sorted(invalid_ids)}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    diagnostics = missing_meshes(scene, args.meshes)
+    geometry_diagnostics = missing_meshes(scene, args.meshes)
+    diagnostics = [*geometry_diagnostics, *scene.material_diagnostics]
+    material_coverage = "not_requested"
+    if args.mode == "textured":
+        material_coverage = "partial" if scene.material_diagnostics else "complete"
     render_options = dict(camera=camera, resolution=(width, height), preset=preset,
                           ids=args.ids, island=args.frame == "all")
     output_files = (args.out,)
@@ -129,7 +134,7 @@ def preview(args, scene, project, origin, island):
     artifacts = {"frame": output}
     with renderer(scene, chromium=args.chromium) as (render, (url,)):
         if index:
-            png, metrics, pixels = render.capture(url, output, pick=not diagnostics, **render_options)
+            png, metrics, pixels = render.capture(url, output, pick=not geometry_diagnostics, **render_options)
             publish_frame(output, index[0], png=png, pixels=pixels, resolution=(width, height), manifest=scene.manifest)
             artifacts["pick_index"] = index[0]
         else:
@@ -137,15 +142,18 @@ def preview(args, scene, project, origin, island):
     return cli.response({"pugc_sha256": scene.manifest["pugc_sha256"], "project_sha256": scene.manifest["project_sha256"],
                          "camera": args.camera or ("manual" if pose else preset), "resolution": [width, height],
                          **pose,
-                         "coverage": "partial" if diagnostics else "complete", "render": metrics},
+                          "coverage": "partial" if diagnostics else "complete",
+                          "geometry_coverage": "partial" if geometry_diagnostics else "complete",
+                          "material_coverage": material_coverage, "render": metrics},
                         artifacts=artifacts, diagnostics=diagnostics,
                         exit_code=cli.RESOURCE if diagnostics else 0)
 
 
 def inputs(args):
+    fallback = TEXTURES if args.mode == "textured" and args.textures is None else None
     return tuple(getattr(args, field, None) for field in
                  ("pugc", "receipt", "project", "profile", "meshes", "base_level", "bindings", "textures",
-                  "reference", "source", "camera_file")) + (args.pugc.with_suffix(args.pugc.suffix + ".json"),)
+                  "reference", "source", "camera_file")) + (fallback, args.pugc.with_suffix(args.pugc.suffix + ".json"))
 
 
 def comparison(args, result, project, origin, island):
@@ -217,7 +225,7 @@ def run(args, parser):
                 result = (preview(args, scene, project, origin, island) if args.command == "preview" else
                           comparison(args, scene, project, origin, island))
     except ModuleNotFoundError as exc:
-        if exc.name not in {"numpy", "playwright", "trimesh"}:
+        if exc.name not in {"numpy", "PIL", "playwright", "trimesh"}:
             raise
         result = cli.response({"coverage": "partial"}, diagnostics=[cli.diagnostic(
             f"{exc.name}_missing", str(exc), "Install the toolkit with the [render] extra."
