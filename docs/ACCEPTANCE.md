@@ -1,5 +1,55 @@
 # Acceptance
 
+## Pixel picking and targeted repair for issue #12
+
+Run the example with a rendering installation and a base-only installation
+of the same wheel. It generates a small mesh ZIP and builds both inputs
+from the same PUGC bytes.
+
+```sh
+checkout="$PWD"
+run_dir="$(mktemp -d)"
+python -m pip wheel --no-deps . -w "$run_dir/wheel"
+python -m venv "$run_dir/render"
+python -m venv "$run_dir/base"
+wheel="$(find "$run_dir/wheel" -name '*.whl' -print -quit)"
+"$run_dir/render/bin/pip" install "$wheel[render]"
+"$run_dir/render/bin/python" -m playwright install chromium
+"$run_dir/base/bin/pip" install "$wheel"
+cd "$run_dir"
+"$run_dir/render/bin/python" "$checkout/examples/pixel_pick/demo.py" --work frames \
+  --pugc "$run_dir/render/bin/pugc" --base-pugc "$run_dir/base/bin/pugc"
+```
+
+The 192 × 108 PNG starts with record 1 visible at pixel `[96, 54]` and
+background at `[4, 4]`. The pick and the volume check identify the same
+source record. Inspect returns `front` with the receipt and `import-0001`
+without it. Compose moves that placement to `[50300, 51100, 1200]` cm.
+The decoded binary retains record order, device data, events, and
+settings. Independent `verify` matches the compose preview and published
+hash and confirms the new position. Rendering the same camera again
+shows record 0 at `[96, 54]`. CPU rays through the centres of the two
+queried pixels corroborate the visible records and the background.
+
+Measured with headless Chromium 158 and the installed wheel. Hit sizes
+include the full CLI JSON envelope. Each workflow uses one colour render
+for the initial frame and serves ten queries from that pair using the
+base-only wheel. Those queries launch Chromium zero times.
+
+| Source | Colour renders (before + after) | Placement edits | Index bytes (before / after) | Hit JSON bytes (before / after) |
+| --- | ---: | ---: | ---: | ---: |
+| With receipt | 2 | 1 | 501 / 499 | 318 / 317 |
+| Binary only | 2 | 1 | 522 / 520 | 323 / 323 |
+
+The Chromium CI job also tests a rotated camera, an orthographic camera
+with near-plane clipping, an alpha-tested texture hole, terrain and
+water, a missing mesh, and PNGs swapped between cameras. The base tests
+simulate interruption between writes with identical PNG pixels but
+different indexed surfaces and assert the frame hash mismatch.
+
+[Before PNG](acceptance/pixel-pick/before.png) · [Before hit](acceptance/pixel-pick/before.hit.json) ·
+[After PNG](acceptance/pixel-pick/after.png) · [After hit](acceptance/pixel-pick/after.hit.json)
+
 ## Gate clearance and reusable frames for issue #10
 
 Build a wheel from the checkout and run the example in an empty working

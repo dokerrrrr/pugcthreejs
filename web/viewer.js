@@ -214,6 +214,7 @@ export class Viewer {
       this.environment.removeFromParent();
       disposeTree(this.environment);
       this.environment = null;
+      this.water = null;
     }
     this.environmentUrl = environment?.url;
     if (!environment) return;
@@ -236,6 +237,7 @@ export class Viewer {
     group.add(water);
     this.scene.add(group);
     this.environment = group;
+    this.water = water;
   }
 
   resize(width, height) {

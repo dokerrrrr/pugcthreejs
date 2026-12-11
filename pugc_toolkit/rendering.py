@@ -72,13 +72,19 @@ class Renderer:
             self.page.remove_listener("pageerror", on_error)
 
     def frame(self, url, output, *, resolution=(1280, 720), camera=None, preset="iso", ids=None, island=False):
+        png, stats, _ = self.capture(url, output, resolution=resolution, camera=camera, preset=preset,
+                                     ids=ids, island=island)
+        Path(output).write_bytes(png)
+        return stats
+
+    def capture(self, url, output, *, resolution, camera, preset, ids, island, pick=False):
         from playwright.sync_api import Error
 
         width, height = resolution
         try:
             frame = self.page.evaluate("request => window.pugcRender(request)", {
                 "url": url, "camera": camera, "preset": preset, "width": width, "height": height,
-                "ids": ids, "island": island, "png": True,
+                "ids": ids, "island": island, "png": True, "pick": pick,
             })
             png = b64decode(frame["png"], validate=True)
             if not png.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -86,11 +92,13 @@ class Renderer:
             stats = frame["stats"]
             if not isinstance(stats, dict):
                 raise ValueError("Browser did not return frame metrics")
+            pixels = b64decode(frame["pick"], validate=True) if pick else None
+            if pick and not pixels:
+                raise ValueError("Browser did not return a pixel index")
         except (Error, KeyError, TypeError, ValueError) as exc:
             raise cli.CliError(cli.RESOURCE, "render_failed", str(exc),
                                "Check Chromium WebGL and the scene resources.", path=output) from exc
-        Path(output).write_bytes(png)
-        return stats
+        return png, stats, pixels
 
 
 @contextmanager

@@ -104,11 +104,15 @@ class ClearVolumeTest(unittest.TestCase):
                          ["pass", "fail", "pass", "pass", "pass", "pass", "pass", "fail", "pass", "pass", "fail"])
         inside = report["checks"][-1]
         self.assertEqual(inside["obstacles"], [{"instance_id": "solid", "object_id": 12005,
-                                               "reason": "encloses_volume"}])
+                                               "reason": "encloses_volume",
+                                               "source_ref": {"pugc_sha256": report["pugc_sha256"],
+                                                              "record_index": 0}}])
         turned = box_check("rotated-outside-pivot", [3980, 390, 10], [4020, 450, 40])
         row = self.verify([turned], code=2)["data"]["checks"][0]
         self.assertEqual(row["obstacles"][0], {"instance_id": "turned", "object_id": 16180,
-                                              "reason": "triangle_intersection"})
+                                              "reason": "triangle_intersection",
+                                              "source_ref": {"pugc_sha256": report["pugc_sha256"],
+                                                             "record_index": 4}})
 
     def test_partial_preserves_obstacles_and_position_with_sorted_truncated_list(self):
         write_meshes(self.meshes, {12005: BOX})

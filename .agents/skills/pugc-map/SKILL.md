@@ -33,17 +33,25 @@ description: Create, edit, and verify static PUBG UGC maps with the pugc CLI. Us
    If the revision changes, read the project again and recompute affected
    placements.
 5. Verify a saved map with `pugc --json verify map.pugc checks.json
-   --meshes parts.zip`. Read `data.checks[].obstacles[].instance_id`
-   on a blocked passage and resolve any `missing_geometry`. Import
-   the map with its receipt, run `pugc --json inspect PROJECT --id ID`,
-   and use `data.project_sha256` in a compose recipe with one `update`
-   targeting that placement. Include the original checks. Preview, then
+   --meshes parts.zip`. Extract the relevant obstacle's `source_ref` to
+   a JSON file and resolve any `missing_geometry`. For a PNG pixel, use
+   the PNG and its matching index from `preview --out view.png
+   --pick-index view.pick`. Save `pugc --json pick view.pick --frame
+   view.png --pixel X Y` to a JSON file. Use a placement hit with complete
+   coverage, at coordinates from the upper-left of the PNG. Import the referenced map
+   and run `pugc --json inspect PROJECT --source-ref FILE`. Use the
+   returned placement ID and `data.project_sha256` in a compose recipe
+   with one `update`. Include a position check or the original checks.
+   Preview, then
    publish with `--out fixed.pugc --expect-pugc-sha256 HASH`, using the
    hash from the successful preview. Verify `fixed.pugc` and match all
    three `pugc_sha256` values. On `revision_conflict`, inspect the
-   affected ID again and preview a fresh recipe.
+   affected placement again and preview a fresh recipe. Render a new
+   indexed PNG from the same camera and repeat the pick to confirm
+   what is visible at that pixel after the edit.
 
 Read the [CLI contract](../../../docs/API.md#assemble-from-parts) for the
 batch fields and the [map rules](../../../AGENTS.md) for placement
 constraints. Run the [gate example](../../../examples/clear_volume/demo.py)
-to reproduce this cycle on a small mesh.
+or the [pixel example](../../../examples/pixel_pick/demo.py) to
+reproduce these workflows on small meshes.

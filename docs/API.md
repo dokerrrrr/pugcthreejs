@@ -49,7 +49,7 @@ using its current fields, and refresh the recipe's `base_sha256` with
 `data.project_sha256`. Preview again before publishing.
 
 `pugc schema TOPIC` prints a standalone JSON Schema for `compose`, `edit`,
-`verify`, `project`, `receipt` or `response`. The request schemas
+`verify`, `project`, `receipt`, `response` or `source-ref`. The request schemas
 describe native game-space projects. With `--json`, the schema is in
 `data`. The wheel includes the contracts. [Runnable layout example](../README.md#make-a-layout-from-one-request)
 
@@ -247,12 +247,13 @@ devices and in-client collision and movement are outside this check.
 
 The row includes the check `id`, `obstacle_count` and up to ten
 `obstacles` in ascending `instance_id` order. Each obstacle has
-`instance_id`, `object_id` and a `reason` of `triangle_intersection`
-or `encloses_volume`. With `compose --details`, an obstacle added by the
+`instance_id`, `object_id`, `source_ref` and a `reason` of `triangle_intersection`
+or `encloses_volume`. For a saved map, use the [source reference](#pick-a-pixel)
+to find the editable placement even if the receipt was absent.
+With `compose --details`, an obstacle added by the
 recipe includes `origin.operation`, such as `operations[2]`. Array
 placements add `origin.array_indices`, and copies add the definition
 path in `origin.part`. Imported placements retain their receipt IDs.
-Use `inspect --id` on an imported project to prepare a targeted `update`.
 
 When coverage is partial, the row returns `unavailable` and lists
 unresolved placements in `missing_geometry` with their instance IDs,
@@ -308,6 +309,57 @@ X pointing right and Y down.
 far planes. `--ortho-height-cm` sets the orthographic frame height in
 place of FOV. `--size WIDTH HEIGHT` sets resolution and aspect ratio.
 `camera_pose` returns reusable settings for `preview --camera-file pose.json`.
+
+## Pick a pixel
+
+```sh
+pugc --json preview bare.pugc --meshes parts.zip --no-island --camera-file camera.json \
+  --size 192 108 --out view.png --pick-index view.pick
+pugc --json pick view.pick --frame view.png --pixel 96 54 > hit.json
+pugc --json import bare.pugc editable.json
+pugc --json inspect editable.json --source-ref hit.json
+```
+
+The optional `--pick-index` adds `artifacts.pick_index` alongside
+`artifacts.frame`. The format version is available as
+`capabilities.data.pick_index_schema`. Schema 1 stores PNG dimensions and
+SHA-256, the map or project SHA-256, a placement table, and a zlib-compressed
+plane of 24-bit surface IDs in PNG row order. The indexed PNG records the
+index identity in a text chunk so that visually identical frames can
+still refer to different maps or placement IDs.
+
+`pick` queries the pair offline in the base installation. Supply
+integer coordinates measured from the upper-left corner of the original
+PNG. Each coordinate selects the centre of that pixel. The index uses the
+same camera, clipping planes, depth and material alpha tests as the
+colour frame. The result's `kind` is `placement`, `terrain`, `water` or
+`background` for complete coverage.
+
+A placement on a saved map includes its `instance_id`, catalog
+`object_id`, and a `source_ref` containing `pugc_sha256` and the zero-based
+`record_index` in the binary's `objects` array. A draft hit uses the
+project's placement ID. Save the full placement response or the
+`source_ref` object from a `verify` obstacle and pass that file to
+`inspect --source-ref`. The result returns one placement with its current
+`id` in `data.placements` and gives the revision in
+`data.project_sha256`. Use both values for a targeted `compose` operation.
+The reference survives reordering in an imported project. For projects
+imported before record indices were saved, resolution uses the original
+binary at its recorded import path and a unique matching original record.
+
+| Diagnostic | Exit | Action |
+| --- | ---: | --- |
+| `pick_pixel_out_of_bounds` | 1 | Select a pixel inside the PNG. |
+| `pick_frame_mismatch` | 2 | Supply the PNG from the same render as the index. |
+| `invalid_pick_index` | 1 | Regenerate the PNG and index. |
+| `pick_coverage_partial` | 4 | The frame returns `kind: unknown` and `coverage: partial` when a mesh is missing. Render again with a complete archive. |
+| `source_ref_map_mismatch` | 2 | Use a project imported from the referenced binary. |
+| `source_ref_not_found` | 2 | Inspect the current placements or reimport the source map. |
+| `source_ref_unconfirmed` | 4 | Restore the source map at its import path or reimport it. |
+
+[Runnable pixel repair](../examples/pixel_pick/demo.py) · [Acceptance results](ACCEPTANCE.md#pixel-picking-and-targeted-repair-for-issue-12)
+
+## Camera paths
 
 `flythrough --path flight.json --out flight.mp4` accepts keyframes with
 the same camera fields plus `time_s`. Time starts at zero and increases.

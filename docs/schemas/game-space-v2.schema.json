@@ -7,10 +7,18 @@
     {"$ref": "#/$defs/receipt"},
     {"$ref": "#/$defs/compose"},
     {"$ref": "#/$defs/verification"},
-    {"$ref": "#/$defs/response"}
+    {"$ref": "#/$defs/response"},
+    {"$ref": "#/$defs/sourceRef"}
   ],
   "$defs": {
     "hash": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "sourceRef": {
+      "type": "object", "required": ["pugc_sha256", "record_index"], "additionalProperties": false,
+      "properties": {
+        "pugc_sha256": {"$ref": "#/$defs/hash"},
+        "record_index": {"type": "integer", "minimum": 0, "description": "Index in the original binary's objects array."}
+      }
+    },
     "name": {"type": "string", "minLength": 1},
     "clearableName": {
       "type": ["string", "null"], "minLength": 1,
@@ -46,7 +54,8 @@
       "allOf": [
         {"$ref": "#/$defs/metadata"},
         {"type": "object", "required": ["spawnTransform"],
-          "properties": {"spawnTransform": {"$ref": "#/$defs/transform"}, "game_original": {"type": "object"}}}
+          "properties": {"spawnTransform": {"$ref": "#/$defs/transform"}, "game_original": {"type": "object"},
+                         "source_record_index": {"type": "integer", "minimum": 0}}}
       ]
     },
     "approval": {
@@ -59,7 +68,8 @@
       "properties": {
         "schema": {"const": 2}, "coordinate_space": {"const": "game-xyz-cm"},
         "game": {"type": "object"}, "instances": {"type": "array", "items": {"$ref": "#/$defs/instance"}},
-        "approved_road": {"type": "object", "additionalProperties": {"$ref": "#/$defs/approval"}}
+        "approved_road": {"type": "object", "additionalProperties": {"$ref": "#/$defs/approval"}},
+        "import_source": {"type": "object", "properties": {"pugc_sha256": {"$ref": "#/$defs/hash"}}}
       }
     },
     "receipt": {

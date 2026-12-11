@@ -40,6 +40,9 @@ class MachineCliTest(unittest.TestCase):
     def test_discovery_and_usage(self):
         capabilities = self.machine("capabilities")["data"]
         self.assertIn("validate", capabilities["commands"])
+        self.assertIn("pick", capabilities["commands"])
+        self.assertEqual(capabilities["pick_index_schema"], 1)
+        self.assertIn("source-ref", capabilities["schema_topics"])
         self.assertIn("compare", capabilities["blender_operations"])
         self.assertEqual(self.machine("--version")["data"]["version"], capabilities["version"])
         self.assertIn("--json", self.machine("--help")["data"]["help"])

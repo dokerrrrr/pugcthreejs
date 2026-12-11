@@ -6,6 +6,7 @@ from pathlib import Path
 from . import cli_protocol as cli
 from .game_space import SPACE, TRANSFORM
 from .resources import PROFILE, load_placement_geometry
+from .source_ref import read_source_ref, resolve_source_ref
 from .ugc_project import _game_records, load_json, xyz
 from .ugc_validation import ZONES, budget_rows, finite, project_errors
 
@@ -28,13 +29,20 @@ def project_budget(project, profile, *, records=None):
 
 
 def inspect(path, *, instance_id=None, assembly=None, zone=None, bounds=None, list_all=False,
-            limit=20, offset=0, profile=PROFILE, geometry=None, terrain=False):
+            limit=20, offset=0, profile=PROFILE, geometry=None, terrain=False, source_ref_path=None):
     if not 1 <= limit <= 100 or offset < 0:
         raise ValueError("Expected a limit from 1 to 100 and a nonnegative offset")
     if bounds is not None and (len(bounds) != 6 or not all(finite(v) for v in bounds)
                                or any(lo > hi for lo, hi in zip(bounds[:3], bounds[3:]))):
         raise ValueError("Expected finite bounds ordered as xmin ymin zmin xmax ymax zmax")
     project, revision = read_project(path)
+    ref = None
+    if source_ref_path is not None:
+        if list_all or offset or any(value is not None for value in (instance_id, assembly, zone, bounds)):
+            raise cli.CliError(cli.USAGE, "invalid_arguments", "--source-ref selects one imported record.",
+                               "Pass --source-ref without another placement selector or offset.")
+        ref = read_source_ref(source_ref_path)
+        instance_id = resolve_source_ref(project, ref, path)
     entries = project["instances"]
     game = _game_records(project)
     placements, omissions = [], []
@@ -48,6 +56,8 @@ def inspect(path, *, instance_id=None, assembly=None, zone=None, bounds=None, li
         position = xyz(transform["translation"])
         row = {**{k: entry[k] for k in ("id", "objectId", "assembly", "zone", "role", "source") if k in entry},
                TRANSFORM: transform}
+        if ref is not None:
+            row["source_ref"] = ref
         on_page = offset <= matches < offset + limit
         if geometry and (bounds is not None or on_page):
             from .placement_geometry import world_vertices
@@ -99,6 +109,7 @@ def add_arguments(parser):
     parser.add_argument("project", type=Path)
     parser.add_argument("--list", action="store_true", help="List placements in saved order using --offset and --limit")
     parser.add_argument("--id")
+    parser.add_argument("--source-ref", type=Path, help="Resolve a saved-map pick response or a source_ref JSON object")
     parser.add_argument("--assembly")
     parser.add_argument("--zone", choices=ZONES)
     parser.add_argument("--bounds", type=float, nargs=6, metavar=("XMIN", "YMIN", "ZMIN", "XMAX", "YMAX", "ZMAX"))
@@ -117,7 +128,7 @@ def run(args):
             geometry = load_placement_geometry(args.meshes, args.base_level)
         data = inspect(args.project, instance_id=args.id, assembly=args.assembly, zone=args.zone,
                        bounds=args.bounds, limit=args.limit, offset=args.offset, profile=args.profile,
-                       geometry=geometry, terrain=args.terrain, list_all=args.list)
+                       geometry=geometry, terrain=args.terrain, list_all=args.list, source_ref_path=args.source_ref)
         diagnostics = [cli.diagnostic(row["reason"], "Geometry coverage is incomplete.",
                                       "Supply the mesh or terrain resource.", instance_id=row["id"],
                                       object_id=row["objectId"]) for row in data.get("missing_geometry", ())]
