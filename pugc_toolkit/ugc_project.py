@@ -21,6 +21,7 @@ from .legacy_layout import legacy_transform, rebase_legacy_transform
 from .pugc_codec import (CONTAINER_VERSION, LAYOUT_VERSION, PugcError, convert_layout,
                          decode_raw, encode_raw, read_game, read_pugc_bytes)
 from .resources import CATALOG, MESHES, PROFILE, ROOT, TEMPLATE, TEXTURES
+from .source_ref import SOURCE_INDEX
 from .ugc_storage import (PublicationError, atomic_write, atomic_writer, json_bytes, lock_outputs, output_paths,
                          publish_outputs, recover_outputs, require_no_transaction)
 from .ugc_validation import (HOUSE_SCALE_WARNING, ZONES, finite as _finite_number, game_header_diagnostics,
@@ -256,7 +257,7 @@ def build(project, output, raw_json=None, *, profile=None, allowed_ids=None, ver
 
 def _write_build(project, payload, paths, *, check=None):
     encoded = encode_raw(payload)
-    excluded = {"transform", TRANSFORM, "game_original"}
+    excluded = {"transform", TRANSFORM, "game_original", SOURCE_INDEX}
     receipt = {
         "schema": project["schema"], "pugc_sha256": hashlib.sha256(encoded).hexdigest(),
         "instances": [{k: v for k, v in entry.items() if k not in excluded}
@@ -458,7 +459,7 @@ def export_obj(geometry, output):
 
 def _parser(prog, machine):
     from . import asset_bundle, asset_packs, batch_edit, blender_cli, inspect_project, measurement_cli, three_cli, validate_pugc
-    from . import compose, schema_cli, verify_map
+    from . import compose, pick_index, schema_cli, verify_map
 
     parser_type = cli.MachineParser if machine else argparse.ArgumentParser
     parser = parser_type(prog=prog, description=__doc__, allow_abbrev=False)
@@ -558,6 +559,7 @@ def _parser(prog, machine):
     blender_cli.add_arguments(blender)
     measurement_cli.add_commands(commands)
     three_cli.add_commands(commands)
+    pick_index.add_arguments(commands.add_parser("pick", help="Identify the surface visible at a preview pixel"))
     return parser, commands.choices
 
 
@@ -617,7 +619,7 @@ def main(argv=None, *, prog=None):
 
 def _run(args, parser, commands):
     from . import asset_bundle, asset_packs, batch_edit, blender_cli, inspect_project, measurement_cli, three_cli, validate_pugc
-    from . import compose, schema_cli, verify_map
+    from . import compose, pick_index, schema_cli, verify_map
 
     command = args.command
     sub = commands[command]
@@ -625,6 +627,8 @@ def _run(args, parser, commands):
         return measurement_cli.run(args)
     if command in {"preview", "compare", "audit", "flythrough"}:
         return three_cli.run(args, sub)
+    if command == "pick":
+        return pick_index.run(args)
     if command == "capabilities":
         from .web_assets import web_bundle_available
 
@@ -638,7 +642,8 @@ def _run(args, parser, commands):
                           "playwright": find_spec("playwright") is not None,
                           "chromium_on_path": any(shutil.which(name) for name in ("chromium", "google-chrome")),
                           "web_bundle": web_bundle_available()},
-            "scene_schema": 1, "receipt_schema": PROJECT_SCHEMA, "schema_topics": list(schema_cli.TOPICS),
+            "scene_schema": 1, "receipt_schema": PROJECT_SCHEMA, "pick_index_schema": pick_index.INDEX_SCHEMA,
+            "schema_topics": list(schema_cli.TOPICS),
             "check_types": list(verify_map.CHECK_FIELDS),
         }
         if args.json:
@@ -820,7 +825,10 @@ def _run(args, parser, commands):
                 else:
                     project = native_project_from_map(raw, receipt if "schema" in receipt else None)
                 project["import_source"] = {"pugc": str(Path(args.pugc).resolve()),
-                                            "receipt": str((args.receipt or adjacent).resolve())}
+                                            "receipt": str((args.receipt or adjacent).resolve()),
+                                            "pugc_sha256": receipt["pugc_sha256"]}
+                for index, entry in enumerate(project["instances"]):
+                    entry[SOURCE_INDEX] = index
                 revision = save_json(paths[0], project)
         except (OSError, ValueError, LookupError, TypeError, OverflowError) as exc:
             if args.json:

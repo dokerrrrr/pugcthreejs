@@ -7,6 +7,7 @@ from zlib import error as ZlibError
 from . import cli_protocol as cli
 from .game_space import HORIZONTAL_AXES, TRANSFORM, placements_by_id
 from .resources import MESHES, load_placement_geometry
+from .source_ref import source_ref
 from .ugc_project import load_json, raw_with_receipt, xyz
 from .ugc_validation import finite
 from .validate_pugc import add_saved_map_options, saved_map_report
@@ -180,7 +181,7 @@ def _check_volume(check, placements, load_mesh, meshes, path, index, origins):
         if reason is not None:
             count += 1
             if len(obstacles) < 10:
-                obstacle = {**identity, "reason": reason}
+                obstacle = {**identity, "reason": reason, "source_ref": item["source_ref"]}
                 if key in origins:
                     obstacle["origin"] = origins[key]
                 obstacles.append(obstacle)
@@ -194,7 +195,7 @@ def _check_volume(check, placements, load_mesh, meshes, path, index, origins):
         first = obstacles[0]
         diagnostics.append(cli.diagnostic(
             "clear_volume_blocked", "Static geometry occupies the requested volume.",
-            "Inspect the reported placement ID and move it or change the requested volume.",
+            "Resolve the obstacle with inspect --source-ref in the imported project or change the requested volume.",
             path=path, field=field, check_id=check["id"],
             instance_id=first["instance_id"], object_id=first["object_id"],
         ))
@@ -226,7 +227,8 @@ def verify_decoded(raw, receipt, checks, *, profile, allowed_ids, strict_scale=F
 
     @cache
     def static_placements():
-        return sorted((item for item, record in zip(placements.values(), raw["objects"], strict=True)
+        return sorted(({**item, "source_ref": source_ref(data["pugc_sha256"], index)}
+                       for index, (item, record) in enumerate(zip(placements.values(), raw["objects"], strict=True))
                        if record["deviceIndex"] == -1), key=lambda item: item["id"])
 
     @lru_cache(maxsize=64)

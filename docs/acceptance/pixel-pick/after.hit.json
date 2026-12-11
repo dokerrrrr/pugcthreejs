@@ -1,0 +1,1 @@
+{"schema": 1, "status": "ok", "exit_code": 0, "data": {"kind": "placement", "pixel": [96, 54], "coverage": "complete", "instance_id": "objects[0]", "object_id": 12005, "source_ref": {"pugc_sha256": "46fad75962c2bdcf3dedcb812db4dfca8e89af69b79c3ed365974369dab1eea9", "record_index": 0}}, "artifacts": {}, "diagnostics": []}

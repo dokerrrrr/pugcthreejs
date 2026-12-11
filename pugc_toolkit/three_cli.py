@@ -36,6 +36,7 @@ def add_commands(commands):
     preview.add_argument("--ortho-height-cm", type=float, help="Orthographic field height in centimetres")
     preview.add_argument("--reference", type=Path)
     preview.add_argument("--view", choices=("top", "side", "iso"), help="Preset view (default iso)")
+    preview.add_argument("--pick-index", type=Path, help="Write a pixel index paired with the PNG for pugc pick")
     for shot in (preview, flight):
         shot.add_argument("--size", nargs=2, type=int, default=(1280, 720), metavar=("WIDTH", "HEIGHT"))
     frame = preview.add_mutually_exclusive_group()
@@ -82,8 +83,9 @@ def missing_meshes(scene, path):
             for row in scene.manifest["missing_meshes"]]
 
 
-def preview(args, scene, project, origin):
+def preview(args, scene, project, origin, island):
     from .camera_motion import FIELDS, camera_record
+    from .pick_index import publish_frame
     from .rendering import renderer
     from .scene import reference_scene
     from .ugc_project import load_json
@@ -116,16 +118,27 @@ def preview(args, scene, project, origin):
     if invalid_ids:
         raise ValueError(f"Unknown placement IDs: {sorted(invalid_ids)}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    (output,) = output_paths((args.out,), inputs=inputs(args))
-    with renderer(scene, chromium=args.chromium) as (render, (url,)):
-        metrics = render.frame(url, output, camera=camera, resolution=(width, height), preset=preset,
-                               ids=args.ids, island=args.frame == "all")
     diagnostics = missing_meshes(scene, args.meshes)
+    render_options = dict(camera=camera, resolution=(width, height), preset=preset,
+                          ids=args.ids, island=args.frame == "all")
+    output_files = (args.out,)
+    if args.pick_index is not None:
+        args.pick_index.parent.mkdir(parents=True, exist_ok=True)
+        output_files += (args.pick_index,)
+    output, *index = output_paths(output_files, inputs=(*inputs(args), island))
+    artifacts = {"frame": output}
+    with renderer(scene, chromium=args.chromium) as (render, (url,)):
+        if index:
+            png, metrics, pixels = render.capture(url, output, pick=not diagnostics, **render_options)
+            publish_frame(output, index[0], png=png, pixels=pixels, resolution=(width, height), manifest=scene.manifest)
+            artifacts["pick_index"] = index[0]
+        else:
+            metrics = render.frame(url, output, **render_options)
     return cli.response({"pugc_sha256": scene.manifest["pugc_sha256"], "project_sha256": scene.manifest["project_sha256"],
                          "camera": args.camera or ("manual" if pose else preset), "resolution": [width, height],
                          **pose,
                          "coverage": "partial" if diagnostics else "complete", "render": metrics},
-                        artifacts={"frame": output}, diagnostics=diagnostics,
+                        artifacts=artifacts, diagnostics=diagnostics,
                         exit_code=cli.RESOURCE if diagnostics else 0)
 
 
@@ -201,7 +214,7 @@ def run(args, parser):
             else:
                 project = load_json(args.project) if args.project else {}
                 origin = annotation_origin(project, scene.manifest["annotation_origin_x_cm"])
-                result = (preview(args, scene, project, origin) if args.command == "preview" else
+                result = (preview(args, scene, project, origin, island) if args.command == "preview" else
                           comparison(args, scene, project, origin, island))
     except ModuleNotFoundError as exc:
         if exc.name not in {"numpy", "playwright", "trimesh"}:

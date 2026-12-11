@@ -1,4 +1,5 @@
 import { SRGBColorSpace, WebGLRenderTarget } from 'three';
+import { captureIds } from './pick.js';
 import { Viewer, readJson } from './viewer.js';
 
 const canvas = document.querySelector('canvas');
@@ -28,7 +29,7 @@ function frameCapture(width, height) {
   return capture;
 }
 
-window.pugcRender = async ({ url, camera, preset = 'iso', ids, island, width, height, png = false }) => {
+window.pugcRender = async ({ url, camera, preset = 'iso', ids, island, width, height, png = false, pick = false }) => {
   const started = performance.now();
   if (url !== active) {
     await viewer.setManifest(await readJson(url), { fit: false });
@@ -74,7 +75,9 @@ window.pugcRender = async ({ url, camera, preset = 'iso', ids, island, width, he
   context.putImageData(image, 0, 0);
   const data = staging.toDataURL('image/png');
   if (!data.startsWith('data:image/png;base64,')) throw new Error('PNG encoding failed');
-  return { stats: { ...stats, first_frame_ms }, png: data.split(',', 2)[1] };
+  const result = { stats: { ...stats, first_frame_ms }, png: data.split(',', 2)[1] };
+  if (pick) result.pick = await captureIds(viewer, width, height, pixels);
+  return result;
 };
 window.pugcClose = () => {
   capture?.target.dispose();

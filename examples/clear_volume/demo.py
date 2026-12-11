@@ -20,14 +20,21 @@ def box_triangles(lower, upper):
     return [tuple(points[index] for index in face) for face in faces]
 
 
-def write_meshes(path, models):
+def write_meshes(path, models, *, flat_normals=False):
     """Write a small native-format ZIP from game XYZ metre triangle coordinates."""
     with ZipFile(path, "w") as archive:
         for oid, triangles in models.items():
             vertices = [axis for triangle in triangles for x, y, z in triangle for axis in (x, z, y)]
             count = len(vertices) // 3
+            normals = [0] * (count * 3)
+            if flat_normals:
+                import numpy as np
+
+                view = np.asarray(vertices).reshape(-1, 3, 3)
+                faces = np.cross(view[:, 1] - view[:, 0], view[:, 2] - view[:, 0])
+                normals = np.repeat(faces, 3, axis=0).ravel()
             raw = (struct.pack("<III", 0xFFFFFFFE, 1, count)
-                   + struct.pack(f"<{count * 8}f", *vertices, *([0] * (count * 5)))
+                   + struct.pack(f"<{count * 8}f", *vertices, *normals, *([0] * (count * 2)))
                    + struct.pack("<III", 0, 1, 0)
                    + struct.pack("<16f", 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1))
             archive.writestr(ZipInfo(f"bp-mesh/{oid}.bin.gz"), gzip.compress(raw, mtime=0))

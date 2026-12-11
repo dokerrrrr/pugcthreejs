@@ -71,6 +71,22 @@ jobs:
         run: |
           cd "$RUNNER_TEMP"
           python "$GITHUB_WORKSPACE/examples/clear_volume/demo.py" --work "$RUNNER_TEMP/clear-gate"
+      - name: Pick and edit a visible placement with installed wheels
+        run: |
+          python -m venv "$RUNNER_TEMP/pick-base"
+          "$RUNNER_TEMP/pick-base/bin/pip" install --no-deps "$GITHUB_WORKSPACE"/dist/*.whl
+          cd "$RUNNER_TEMP"
+          python "$GITHUB_WORKSPACE/examples/pixel_pick/demo.py" --work "$RUNNER_TEMP/pick-acceptance" \
+            --base-pugc "$RUNNER_TEMP/pick-base/bin/pugc"
+          python "$GITHUB_WORKSPACE/tests/pick_acceptance.py" --base-pugc "$RUNNER_TEMP/pick-base/bin/pugc"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixel-pick-acceptance
+          path: |
+            ${{ runner.temp }}/pick-acceptance/*/*.png
+            ${{ runner.temp }}/pick-acceptance/*/*.pick
+            ${{ runner.temp }}/pick-acceptance/*/*.hit.json
+            ${{ runner.temp }}/pick-acceptance/metrics.json
       - uses: actions/upload-artifact@v4
         with:
           name: toolkit-distributions
