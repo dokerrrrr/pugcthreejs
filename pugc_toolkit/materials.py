@@ -288,8 +288,10 @@ def read_texture(name, archives, *, mask=False):
         if data is None:
             return None, False, None
         with Image.open(BytesIO(data)) as image:
-            has_alpha = "A" in image.getbands() or "transparency" in image.info
             image.verify()
+        with Image.open(BytesIO(data)) as image:
+            image.load()
+            has_alpha = "A" in image.getbands() or "transparency" in image.info
         return data, has_alpha, None
     except (*cli.INPUT_ERRORS, RuntimeError, Image.DecompressionBombError) as exc:
         return None, False, str(exc)

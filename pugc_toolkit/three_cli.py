@@ -57,7 +57,8 @@ def add_commands(commands):
         sub.add_argument("pugc", type=Path)
         sub.add_argument("--receipt", type=Path)
         sub.add_argument("--no-island", action="store_true")
-        sub.add_argument("--mode", choices=("geometry", "textured"), default="geometry")
+        sub.add_argument("--mode", choices=("geometry", "textured"),
+                         help="Defaults to textured with --textures or --bindings, otherwise geometry")
         sub.add_argument("--chromium", type=Path)
         sub.add_argument("--out", type=Path, required=True)
         add_scene_arguments(sub)
@@ -300,6 +301,8 @@ def run(args, parser):
             machine = parser if args.json else cli.MachineParser()
             result = audit(args, machine, machine=True)
         else:
+            if args.mode is None:
+                args.mode = "textured" if args.textures or args.bindings else "geometry"
             cli.archive_input(args.meshes, "--meshes", machine=True)
             if args.textures:
                 cli.archive_input(args.textures, "--textures", machine=True)

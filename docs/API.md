@@ -391,7 +391,10 @@ place of FOV. `--size WIDTH HEIGHT` sets resolution and aspect ratio.
 
 Textured preview accepts an asset bundle through `--meshes` or the
 full texture pack through `--textures`. It also finds the full texture
-pack in `PUGCTHREEJS_ASSET_DIR`.
+pack in `PUGCTHREEJS_ASSET_DIR`. For `preview`, `flythrough`, and `compare`,
+`--textures` or `--bindings` enables textured mode by default. An explicit
+`--mode` selects the mode. Use `--mode textured` to render from a bundle
+passed through `--meshes` or from the default texture pack.
 
 The response reports `geometry_coverage` for meshes and
 `material_coverage` for texture bindings, images, and alpha channels
