@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Статические сцены · независимый просмотр</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f1;color:#142d36;font:17px/1.42 system-ui,sans-serif}
+main{margin:0 auto;padding:24px clamp(16px,4vw,72px) 48px;max-width:2230px}
+h1,h2,h3,p{margin:0 0 1rem}
+h1{font-size:clamp(1.9rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.04em}
+h2{font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.22;max-width:52em}
+header{border-top:3px solid #142d36;display:flex;justify-content:space-between;gap:.5em;
+ padding:10px 0 24px;letter-spacing:.07em;font-size:.81rem;font-weight:700;text-transform:uppercase}
+#start,#end{max-width:48rem;margin:4vh auto}
+label{display:block;margin:.5em 0;font-weight:550}
+input,select,textarea,button{font:inherit;color:inherit;padding:.6em;border:1px solid #889899;border-radius:6px;background:white}
+textarea,select,#reviewer{display:block;width:100%;margin:.4em 0 1rem}
+button{background:#096253;color:white;padding:.6rem 1.5rem;border-color:#096253;font-weight:650;cursor:pointer}
+button:hover{background:#064b45}
+:focus-visible{outline:3px solid #a64916;outline-offset:3px}
+#images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin:14px 0}
+figure{margin:0;min-width:0;text-align:center}
+img{display:block;width:100%;max-width:672px;height:auto;margin:auto;cursor:zoom-in;background:#ced8d6}
+img.full{cursor:zoom-out;width:672px;max-width:none}
+figure.large{grid-column:1/-1;overflow:auto}
+figcaption{font-size:.84em;font-variant-numeric:tabular-nums;margin:4px}
+#rubric{color:#334f58}
+fieldset{min-width:0;border:0;border-top:1px solid #c5cec7;display:flex;gap:8px;padding:.55rem 0;margin:0;flex-wrap:wrap}
+legend{font-weight:600;font-size:.96em;padding-right:1rem}
+fieldset label{display:flex;gap:.32em;align-items:center;margin:0;padding:4px .7rem 4px .4rem;
+ border:1px solid #ccd5cf;border-radius:6px;background:white;cursor:pointer;min-height:38px}
+fieldset label:has(input:checked){background:#d7efe4;border-color:#0b5e57}
+input[type=radio]{accent-color:#0b5e57;width:1.1rem;height:1.1rem}
+#answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,405px),1fr));gap:12px 28px;margin-bottom:1rem}
+progress{width:100%;accent-color:#0b5e57;display:block;margin-bottom:.8rem}
+#message{color:#a1340a}
+@media(max-width:500px){fieldset{gap:4px}fieldset label{padding:.2rem;font-size:.95em}header{font-size:.7rem}}
+</style>
+<main>
+<header><span>Исследование композиции</span><span id="step">Независимый просмотр</span></header>
+<form id="start">
+<h1>Взгляд на три ракурса</h1>
+<p>Оцените пять статических сцен. Для каждой будет два показа с разным порядком ракурсов. В конце сравните ещё шесть троек изображений. Среди них могут быть повторы.</p>
+<p>Открывайте изображения по порядку. Чтобы посмотреть в исходном размере, нажмите на кадр или выберите его клавишей Tab и нажмите Enter. Смотрите только на видимые признаки. Вспоминать прошлые оценки не требуется.</p>
+<p>Форма работает без сети. Ответы останутся в памяти вкладки до скачивания CSV. После перехода к следующему экрану изменить ответ нельзя. При перезагрузке страницы ответы пропадут.</p>
+<label>Анонимный код без имени, например A07
+<input id="reviewer" pattern="[A-Za-z][A-Za-z0-9_\-]{1,23}" required autocomplete="off" maxlength="24"></label>
+<label>Вы уже видели другие оценки, ключ или пояснения авторов?
+<select id="blind" required><option value="">Выберите ответ</option><option value="1">Нет</option><option value="0">Да</option></select></label>
+<button id="begin">Начать просмотр</button>
+</form>
+<form id="review" hidden>
+<progress max="16" value="1" id="bar"></progress>
+<h2 tabindex="-1" id="goal"></h2>
+<div id="images"></div>
+<p id="rubric"></p>
+<div id="answers"></div>
+<label>Видимый признак и номер кадра. Если оценить нельзя, объясните причину
+<textarea id="notes" rows="2" maxlength="1024" required></textarea></label>
+<p id="message" role="alert"></p>
+<button id="next">Сохранить ответ и продолжить</button>
+</form>
+<section id="end" hidden><h1>Все ответы записаны</h1>
+<p>Скачайте CSV до закрытия страницы. Файл остаётся у вас, форму никто не получает автоматически.</p>
+<button id="download">Скачать CSV</button></section>
+</main>
+<script>
+'use strict';
+const data="__PAYLOAD__";
+const element=id=>document.getElementById(id);
+const axes=['Читается ли силуэт?','Убедительны ли ритм и пропорции?','Как оригинально переиспользованы детали?',
+ 'Насколько результат отвечает цели?','Убедительны ли связи, опоры и проёмы?'];
+const cells=[data.fields];
+let i=0, who='', blind='';
+function show(){
+ if(i>=data.rows.length){
+   element('review').hidden=true; element('end').hidden=false; element('step').textContent='16 из 16'; return;
+ }
+ const [phase,code,goal,images]=data.rows[i], diff=phase==='3';
+ element('review').reset(); element('message').textContent='';
+ element('step').textContent='Показ '+phase+' · '+(i+1)+' из 16';element('bar').value=i+1;
+ element('goal').textContent=goal; element('images').replaceChildren();element('answers').replaceChildren();
+ images.forEach((id,j)=>{
+   const figure=document.createElement('figure'),img=new Image(), cap=document.createElement('figcaption');
+   img.src='data:image/png;base64,'+data.images[id];img.alt='Кадр '+(j+1);img.tabIndex=0;
+   img.setAttribute('role','button');img.setAttribute('aria-label',img.alt+' · изменить размер');cap.textContent=img.alt;
+   img.onclick=()=>{figure.classList.toggle('large');img.classList.toggle('full')};
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}};
+   figure.append(img,cap);element('images').append(figure);
+ });
+ element('rubric').textContent=diff?'0 — одинаковы, 1 — почти совпадают, 2 — есть частичные различия, 3 — все различаются, 4 — резко разные.':
+ '0 — провал, 1 — слабые признаки, 2 — частично, 3 — уверенно, 4 — явно выражено.';
+ (diff?['Различимость композиций']:axes).forEach((text,j)=>{
+  const box=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=text;box.append(legend);
+  for(const value of ['0','1','2','3','4','?']){
+   const label=document.createElement('label'),input=document.createElement('input');
+   input.type='radio';input.name='axis'+j;input.required=true;input.value=value;
+   label.append(input,document.createTextNode(value==='?'?'Неясно':value)); box.append(label);
+  }
+  element('answers').append(box);
+ });
+ if(i===15)element('next').textContent='Завершить просмотр';
+ element('goal').focus({preventScroll:true});window.scrollTo(0,0);
+}
+element('start').onsubmit=e=>{
+ e.preventDefault(); who=element('reviewer').value;blind=element('blind').value;
+ element('start').hidden=true;element('review').hidden=false;show();
+};
+element('review').onsubmit=e=>{
+ e.preventDefault();const [phase,code]=data.rows[i],diff=phase==='3';
+ let memo=element('notes').value.trim();
+ if(!memo){element('message').textContent='Добавьте короткое наблюдение.';return}
+ if(/^[=+@-]/.test(memo))memo="'"+memo;
+ const scores=['','','','','',''];
+ Array.from(document.querySelectorAll('input:checked')).forEach((x,j)=>scores[diff?5:j]=x.value==='?'?'':x.value);
+ cells.push([who,blind,phase,code,...scores,memo]);i++;show();
+};
+element('download').onclick=()=>{
+ const csv=cells.map(row=>row.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');
+ link.download='ratings-'+who+'.csv';link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+</script>
+</html>
