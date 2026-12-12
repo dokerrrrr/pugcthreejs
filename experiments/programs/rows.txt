@@ -1,0 +1,127 @@
+## 01
+*i 4
+ p{i} 12088 X+600*(i%2)-300 Y+400*(i//2)-200 Z
+^sky X Y Z+H 700 500
+!
+## 02
+*i 12
+ r=90*(i//3)
+ t=radians(r)
+ x=X+600*((i%3-1.5)*cos(t)+1.5*sin(t))
+ y=Y+600*((i%3-1.5)*sin(t)-1.5*cos(t))
+ b{i} 16052 x y Z r
+ *j 2
+  z=Z+j*(H+20)
+  h=1+j*(i%3)*.35
+  *n 4
+   p{i}.{j}.{n} 12088 x+480*(n%2)-240 y+480*(n//2)-240 z 0 1 1 h
+  ^s{i}.{j} x y z+H*h 600 600 r
+!
+## 03
+*i 28
+ t=radians(-112+8*i+2*sin(i))
+ h=1.4+round(.5*cos(3*t),2)
+ *j 2
+  d=1200+400*j
+  p{i}.{j} 12088 X+d*cos(t) Y+d*sin(t) Z 0 1 1 h
+ ^s{i} X+1400*cos(t) Y+1400*sin(t) Z+H*h 500 100 degrees(t)
+!
+## 04
+*i 6
+ x=56900+200*i
+ *j 2
+  y=Y-200+400*j
+  z=foot(12088,x,y)
+  p{i}.{j} 12088 x y z 0 1 1 round((430-z)/H,2)
+ ^s{i} x Y 430 200 500
+!
+## 05
+%post 12088 33000 48000 Z 64 32 120 150
+!
+## 06
+@rows
+ ?freq(y)==1
+  ={k} x nearest(y,2) z
+!
+## 07
+w=900
+@porch
+!
+## 08
+*i 16
+ t=i*pi/8
+ *j -1,1
+  p{i}.{j} 12088 X+(1000+180*j)*cos(t) Y+(1000+180*j)*sin(t) Z 0 1 1 1.6
+ ^s{i} X+1000*cos(t) Y+1000*sin(t) Z+H*1.6 440 180 degrees(t)
+!A
+~
+*i 16
+ x=X+300*(i%8)-1050
+ y=Y+400*(2*(i//8)-1)
+ h=1+.25*(i%8)
+ *j -1,1
+  p{i}.{j} 12088 x y+180*j Z 0 1 1 h
+ ^s{i} x y Z+H*h 440 180 90
+!B
+~
+*i 16
+ t=i*pi/8
+ x=X+200*i-1500
+ y=Y+530*sin(2*t)
+ h=1.8+round(.75*cos(2*t),2)
+ *j -1,1
+  p{i}.{j} 12088 x y+180*j Z 0 1 1 h
+ ^s{i} x y Z+H*h 440 180 90
+!C
+## 09
+@rows
+ ?m==12088 and y==maxY(m)
+  ={k} x+125 y z
+!
+## 10
+@rows
+ ?k=='niche-7'
+  ={k} x y+75 z
+!
+## 11
+*i 36
+ t=pi*(.13+1.74*i/35)
+ h=1.8+round(.6*sin(3*t)+.42*cos(7*t),2)
+ r=950+140*sin(5*t)
+ p{i} 12088 X+r*cos(t) Y+r*sin(t) Z degrees(t) .6 .6 h
+ ^e{i} X+(r-120)*cos(t) Y+(r-120)*sin(t) Z+H*h 340 110 degrees(t)
+ ?i%4==2
+  b{i} 16052 X+600*cos(t) Y+600*sin(t) Z degrees(t)+90
+!
+## 12
+lobes=5
+*i 64
+ t=i*pi/32
+ d=1250+270*cos(lobes*t)
+ h=2+round(.8*sin(lobes*t)+.6*cos(2*t),2)
+ x=X+d*cos(t)
+ y=Y+d*sin(t)
+ p{i} 12088 x y Z degrees(t) .5 .5 h
+ ^f{i} x y Z+H*h 460 100 degrees(t)+60*sin(lobes*t)
+!
+## 13
+@sheet
+ {k} m x y z r
+!first
+@sheet
+ ?i==3
+  ={k} x+40 y z
+!
+## 14
++beam X Y 1400 3 .56 .56
+!
+## 15
+@rows
+ ?hit(m,x,y,z)
+  *i 25
+   *s 1,-1
+    d=(i+1)*10*s
+    ?not hit(m,x+d,y,z)
+     ={k} x+d y z
+     stop
+!

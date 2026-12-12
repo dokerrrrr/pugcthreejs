@@ -1,0 +1,103 @@
+## 01 a lid
+for i in range(4):
+    a(str(i),12088,X+600*(i%2)-300,Y+400*(i//2)-200,Z)
+lid('sky',X,Y,Z+H,700,500)
+save()
+## 02 a lid
+for i in range(12):
+    r=90*(i//3)
+    x=X+((i%3-1.5)*cos(radians(r))+1.5*sin(radians(r)))*600
+    y=Y+((i%3-1.5)*sin(radians(r))-1.5*cos(radians(r)))*600
+    a(f'b{i}',16052,x,y,Z,r)
+    for j in range(2):
+        k=f'{i}.{j}'
+        z=Z+j*(H+20)
+        h=1+j*(i%3)*.35
+        for n in range(4):
+            a(k+str(n),12088,x+480*(n%2)-240,y+480*(n//2)-240,z,0,1,1,h)
+        lid(k,x,y,z+H*h,600,600,r)
+save()
+## 03 a lid
+for i in range(28):
+    t=radians(-112+8*i+2*sin(i))
+    h=1.4+round(.5*cos(3*t),2)
+    for j,d in enumerate((1200,1600)):
+        a(f'p{i}.{j}',12088,X+d*cos(t),Y+d*sin(t),Z,0,1,1,h)
+    lid(str(i),X+1400*cos(t),Y+1400*sin(t),Z+H*h,500,100,degrees(t))
+save()
+## 04 a lid foot
+for i in range(6):
+    x=56900+200*i
+    for j,y in enumerate((Y-200,Y+200)):
+        z=foot(12088,x,y)
+        a(f'p{i}.{j}',12088,x,y,z,0,1,1,round((430-z)/H,2))
+    lid(str(i),x,Y,430,200,500)
+save()
+## 05 grid
+grid('post',12088,33000,48000,Z,64,32,120,150)
+save()
+## 06 rows u
+from collections import Counter
+c=Counter(r[3] for r in rows)
+k,m,x,y,z=next(r for r in rows if c[r[3]]==1)
+u(k,x,min((v for v in c if c[v]>1),key=lambda v:abs(v-y)),z)
+save()
+## 07 a lid
+w=900
+exec(Path('porch.py').read_text())
+save()
+## 08 a lid
+for v in 'ABC':
+    ops.clear()
+    for i in range(16):
+        t=i*pi/8
+        x,y,r,h={'A':(1000*cos(t),1000*sin(t),degrees(t),1.6),
+                 'B':(300*(i%8)-1050,400*(2*(i//8)-1),90,1+.25*(i%8)),
+                 'C':(200*i-1500,530*sin(t*2),90,1.8+round(.75*cos(t*2),2))}[v]
+        for j in (-1,1):
+            a(f'p{i}.{j}',12088,X+x+180*j*cos(radians(r)),Y+y+180*j*sin(radians(r)),Z,0,1,1,h)
+        lid(str(i),X+x,Y+y,Z+H*h,440,180,r)
+    save(v)
+## 09 import rows u
+top=max(y for k,m,x,y,z in rows if m==12088)
+for k,m,x,y,z in rows:
+    if m==12088 and y==top:u(k,x+125,y,z)
+save()
+## 10 rows u
+k,m,x,y,z=next(r for r in rows if r[0]=='niche-7')
+u(k,x,y+75,z)
+save()
+## 11 a lid
+for i in range(36):
+    t=pi*(.13+1.74*i/35)
+    h=1.8+round(.6*sin(3*t)+.42*cos(7*t),2)
+    r=950+140*sin(5*t)
+    a(str(i),12088,X+r*cos(t),Y+r*sin(t),Z,degrees(t),.6,.6,h)
+    lid('e'+str(i),X+(r-120)*cos(t),Y+(r-120)*sin(t),Z+H*h,340,110,degrees(t))
+    if i%4==2:
+        a('b'+str(i),16052,X+600*cos(t),Y+600*sin(t),Z,degrees(t)+90)
+save()
+## 12 a lid
+lobes=5
+for i in range(64):
+    t=i*pi/32
+    d=1250+270*cos(lobes*t)
+    h=2+round(.8*sin(lobes*t)+.6*cos(2*t),2)
+    x,y=X+d*cos(t),Y+d*sin(t)
+    a(str(i),12088,x,y,Z,degrees(t),.5,.5,h)
+    lid('f'+str(i),x,y,Z+H*h,460,100,degrees(t)+60*sin(lobes*t))
+save()
+## 13 a sheet u
+for r in sheet:a(*r)
+save('first')
+k,m,x,y,z,*_=sheet[3]
+u(k,x+40,y,z)
+save()
+## 14 fit
+fit('beam',X,Y,1400,3,.56,.56)
+save()
+## 15 rows hit u
+k,m,x,y,z=next(r for r in rows if hit(*r[1:]))
+dx=next(d*s for d in range(10,251,10) for s in (1,-1) if not hit(m,x+d*s,y,z))
+u(k,x+dx,y,z)
+save()

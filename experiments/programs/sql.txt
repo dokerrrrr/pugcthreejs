@@ -1,0 +1,80 @@
+## 01
+insert into p(id,oid,x,y,z) select 'p'||i,12088,o+600*(i%2)-300,b+400*(i/2)-200,g from seq,site where i<4;
+insert into cap select 'sky',o,b,g+h,700,500,0 from site;
+!
+## 02
+create view bays as select i,o+600*((i%3-1.5)*cos(t)+1.5*sin(t)) x,b+600*((i%3-1.5)*sin(t)-1.5*cos(t)) y,g,h,t from (select i,(i/3)*pi()/2 t from seq where i<12),site;
+insert into p(id,oid,x,y,z,yaw) select 'b'||i,16052,x,y,g,degrees(t) from bays;
+create view levels as select i||'.'||j k,x,y,g+j*(h+20) z,1+j*(i%3)*.35 s,h,t from bays,(select i j from seq where i<2);
+insert into p select k||'.'||n,12088,x+480*(n%2)-240,y+480*(n/2)-240,z,0,1,1,s from levels,(select i n from seq where i<4);
+insert into cap select k,x,y,z+h*s,600,600,degrees(t) from levels;
+!
+## 03
+create view arc as select i,t,1.4+round(.5*cos(3*t),2) s from (select i,radians(-112+8*i+2*sin(i)) t from seq where i<28);
+insert into p select 'p'||i||'.'||d,12088,o+d*cos(t),b+d*sin(t),g,0,1,1,s from arc,site,(select 1200 d union all select 1600);
+insert into cap select 's'||i,o+1400*cos(t),b+1400*sin(t),g+h*s,500,100,degrees(t) from arc,site;
+!
+## 04
+create view spans as select 56900+200*i x,b,h from seq,site where i<6;
+insert into p select x||'.'||y,12088,x,y,z,0,1,1,round((430-z)/h,2) from (select x,b+d y,h,foot(12088,x,b+d) z from spans,(select -200 d union all select 200));
+insert into cap select 's'||x,x,b,430,200,500,0 from spans;
+!
+## 05
+insert into p(id,oid,x,y,z) select 'p'||i,12088,33000+i%64*120,48000+i/64*150,g from seq,site where i<2048;
+!
+## 06
+with levels as materialized (select y,count(*) n from p group by y)
+update p set y=(select y from levels where n>1 order by abs(y-(select y from levels where n=1)) limit 1) where y in (select y from levels where n=1);
+!
+## 07
+update p set y=y+sign(y-51000)*150 where oid=12088;
+update p set y=y+150,sy=1 where oid=13001;
+!
+## 08
+create view plan as
+select 'A' v,i,1000*cos(t) x,1000*sin(t) y,t r,1.6 s from steps
+union all select 'B',i,300*(i%8)-1050,400*(2*(i/8)-1),pi()/2,1+.25*(i%8) from steps
+union all select 'C',i,200*i-1500,530*sin(2*t),pi()/2,1.8+round(.75*cos(2*t),2) from steps;
+create view steps as select i,i*pi()/8 t from seq where i<16;
+create table choice(v);
+create view cur as select * from plan join choice using(v),site;
+create trigger build after insert on choice begin
+insert into p select 'p'||i||'.'||j,12088,o+x+180*j*cos(r),b+y+180*j*sin(r),g,0,1,1,s from cur,(select 1 j union all select -1);
+insert into cap select 's'||i,o+x,b+y,g+h*s,440,180,degrees(r) from cur;
+end;
+insert into choice values('A');
+!A
+delete from p; delete from choice; insert into choice values('B');
+!B
+delete from p; delete from choice; insert into choice values('C');
+!C
+## 09
+update p set x=x+125 where oid=12088 and y=(select max(y) from p where oid=12088);
+!
+## 10
+update p set y=y+75 where id='niche-7';
+!
+## 11
+create view wave as select *,1.8+round(.6*sin(3*t)+.42*cos(7*t),2) s,950+140*sin(5*t) r from (select i,pi()*(.13+1.74*i/35) t from seq where i<36),site;
+insert into p select 'p'||i,12088,o+r*cos(t),b+r*sin(t),g,degrees(t),.6,.6,s from wave;
+insert into cap select 'e'||i,o+(r-120)*cos(t),b+(r-120)*sin(t),g+h*s,340,110,degrees(t) from wave;
+insert into p(id,oid,x,y,z,yaw) select 'b'||i,16052,o+600*cos(t),b+600*sin(t),g,degrees(t)+90 from wave where i%4=2;
+!
+## 12
+create view petals as select *,2+round(.8*sin(l*t)+.6*cos(2*t),2) s,o+d*cos(t) x,b+d*sin(t) y from (select *,1250+270*cos(l*t) d from (select i,5 l,i*pi()/32 t from seq where i<64)),site;
+insert into p select 'p'||i,12088,x,y,g,degrees(t),.5,.5,s from petals;
+insert into cap select 'f'||i,x,y,g+h*s,460,100,degrees(t)+60*sin(l*t) from petals;
+!
+## 13
+insert into p(id,oid,x,y,z,yaw) select * from sheet;
+!first
+update p set x=x+40 where rowid=4;
+!
+## 14
+insert into fit select 'beam',o,b,1400,3,.56,.56 from site;
+!
+## 15
+with offsets as (select (i+1)*10*s d from seq,(select 1 s union all select -1) where i<25)
+update p set x=x+(select d from offsets where not hit(oid,x+d,y,z) order by abs(d),d desc limit 1)
+where hit(oid,x,y,z);
+!
