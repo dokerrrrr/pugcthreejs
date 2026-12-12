@@ -15,7 +15,7 @@ import sqlite3
 
 SRC=Path(__file__).resolve().parent
 PROG=SRC/'programs'
-NAMES={'B':'python','P':'python','D':'rows','Q':'sql'}
+NAMES={'B':'python','P':'python','D':'rows','Q':'sql','H':'hybrid'}
 
 
 def split(source,sep):
@@ -200,6 +200,9 @@ def run(fmt,body):
     api=environment(Path.cwd(),body)
     if fmt=='P':
         exec(compile(body,'scene.py','exec'),api)
+    elif fmt=='H':
+        from hybrid import execute
+        execute(body,api)
     elif fmt=='D':
         rows_program(body,api)
     elif fmt=='Q':

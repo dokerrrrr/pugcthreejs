@@ -1,0 +1,75 @@
+## 01
+for x in X-300,X+300:
+    for y in Y-200,Y+200:post(x,y)
+panel(X,Y,Z+H,700,500)
+## 02
+for i in range(12):
+    r=90*(i//3)
+    x,y=turn(600*(i%3-1.5),-900,r)
+    bench(x,y,r)
+    for j in range(2):
+        z=Z+j*(H+20)
+        h=1+j*(i%3)*.35
+        for dx in -240,240:
+            for dy in -240,240:post(x+dx,y+dy,h,z)
+        panel(x,y,z+H*h,600,600,r)
+## 03
+for i in range(28):
+    r=-112+8*i+2*sin(i)
+    h=1.4+round(.5*cos(radians(3*r)),2)
+    for d in 1200,1600:post(*turn(d,0,r),h)
+    panel(*turn(1400,0,r),Z+H*h,500,100,r)
+## 04
+for x in range(56900,58000,200):
+    for y in Y-200,Y+200:
+        z=foot(12088,x,y)
+        post(x,y,round((430-z)/H,2),z)
+    panel(x,Y,430,200,500)
+## 05
+grid('p',12088,33000,48000,Z,64,32,120,150)
+## 06
+q=select()
+p=q.rare('y').one()
+p.set(y=q.nearest('y',p.y,2))
+## 07
+run('porch',w=900)
+## 08
+for v in 'ABC':
+    for i in range(16):
+        t=i*pi/8
+        x,y,r,h={'A':(*turn(1000,0,degrees(t)),degrees(t),1.6),
+                 'B':(X+300*(i%8)-1050,Y+400*(2*(i//8)-1),90,1+.25*(i%8)),
+                 'C':(X+200*i-1500,Y+530*sin(2*t),90,1.8+round(.75*cos(2*t),2))}[v]
+        for d in -180,180:post(*turn(d,0,r,x,y),h)
+        panel(x,y,Z+H*h,440,180,r)
+    variant(v)
+## 09
+select(oid=12088).edge('y').move(dx=125)
+## 10
+select(id='niche-7').one().move(dy=75)
+## 11
+for i in range(36):
+    t=pi*(.13+1.74*i/35)
+    h=1.8+round(.6*sin(3*t)+.42*cos(7*t),2)
+    d=950+140*sin(5*t)
+    r=degrees(t)
+    post(*turn(d,0,r),h,w=.6,r=r)
+    panel(*turn(d-120,0,r),Z+H*h,340,110,r)
+    if i%4==2:bench(*turn(600,0,r),r+90)
+## 12
+lobes=5
+for i in range(64):
+    t=i*pi/32
+    x,y=turn(1250+270*cos(lobes*t),0,degrees(t))
+    h=2+round(.8*sin(lobes*t)+.6*cos(2*t),2)
+    post(x,y,h,r=degrees(t),w=.5)
+    panel(x,y,Z+H*h,460,100,degrees(t)+60*sin(lobes*t))
+## 13
+for r in sheet:a(*r)
+save('first')
+k,m,x,y,z,*_=sheet[3]
+u(k,x+40,y,z)
+## 14
+fit('beam',X,Y,1400,3,.56,.56)
+## 15
+clear(select().blocked().one(),'x',10,250)

@@ -17,7 +17,7 @@ def prepare(t,fmt,parent):
     shutil.copytree(DATA/t,folder)
     os.symlink(KIT,folder/'kit.zip')
     keys,body=solution(t,fmt)
-    actions={'B':'python build.py','P':'lab python scene.py','D':'lab rows scene.rows','Q':'lab sql scene.sql'}
+    actions={'B':'python build.py','P':'lab python scene.py','D':'lab rows scene.rows','Q':'lab sql scene.sql','H':'lab scene.py'}
     action=actions[fmt]
     # Agent chooses the snapshot. This explicit command is charged in each interface.
     choice={'10':'B.json'}.get(t)

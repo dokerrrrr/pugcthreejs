@@ -78,7 +78,7 @@ def imported(base,h2=None):
     if h2:
         # Different distribution from the main import. No labels, no sorted x order.
         rows=[post(str(i),38200+(i*613)%3370,50100+(i*227)%1800,Z,16052 if i%5==0 else 12088,
-                   i*23%360) for i in range(h2['n'])]
+                   i*23%360) for i in range(h2['P_N'])]
     raw=native_records(dict(base,instances=rows))
     for i,r in enumerate(raw['objects']):
         r['researchUnknown']={'origin':i,'opaque':[True,'ёж',None]}
