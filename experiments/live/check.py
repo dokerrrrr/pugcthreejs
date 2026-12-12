@@ -144,7 +144,7 @@ def parse(fmt,s,start):
     return ops
 
 
-def prepare(path:Path):
+def prepare(path:Path,cases=fixtures):
     path.mkdir(parents=True,exist_ok=True)
     if not (path/'empty.json').exists():
         subprocess.run(['pugc','--json','init','empty.json','--name','Experiment'],cwd=path,
@@ -155,15 +155,15 @@ def prepare(path:Path):
             obj['game']['editFileData'][k]=1700000000
         obj['instances']=[dict(id=k,objectId=m,zone='near',assembly='test',
                                spawnTransform=transform_cm([x,y,z],a,[sx,sy,sz]))
-                          for k,m,x,y,z,a,sx,sy,sz in fixtures(t)[0]]
+                          for k,m,x,y,z,a,sx,sy,sz in cases(t)[0]]
         (path/f'{t}.json').write_text(json.dumps(obj,ensure_ascii=False))
 
 
-def verify(fmt,s,t,path):
+def verify(fmt,s,t,path,cases=fixtures,parser=parse):
     calls=0
     try:
-        start,expected=fixtures(t)
-        ops=parse(fmt,s,start)
+        start,expected=cases(t)
+        ops=parser(fmt,s,start)
         digest=hashlib.sha256((path/f'{t}.json').read_bytes()).hexdigest()
         request=dict(schema=1,base_sha256=digest,operations=ops)
         calls+=1
