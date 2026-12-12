@@ -1,0 +1,350 @@
+{
+  "meta": {
+    "node": "v24.22.3",
+    "sdk": "1.32.2",
+    "protocol": "2025-11-25",
+    "incomplete": "unknown",
+    "unknown_uri": "rejected"
+  },
+  "tool": {
+    "name": "report",
+    "description": "Чтение сохранённой проверки статической геометрии. Отказ проверки остаётся в данных.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "capture": {
+          "type": "string",
+          "enum": [
+            "before",
+            "after"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "full",
+            "brief"
+          ]
+        }
+      },
+      "required": [
+        "capture",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  "wire_messages": 19,
+  "transcript_sha256": "a898d7d6a965f9d3d36f12d9b10f460b49f675cf76af99e974aab5e709f12574",
+  "evidence": {
+    "before": {
+      "link": {
+        "name": "initial-failure.json",
+        "uri": "pugc-evidence://report/d68196cc7d315d6dbfbed232982d0611286293430f608527c2d07f27e94344f9",
+        "mimeType": "application/json",
+        "type": "resource_link"
+      },
+      "brief": {
+        "pugc_sha256": "1320b9f09e742ede1126562f28c06ed0480b88770a4aeee4a58e46f1f28b3d69",
+        "outcome": "fail",
+        "client_collision": "unknown",
+        "checks": [
+          {
+            "id": "aisle",
+            "status": "fail",
+            "coverage": "complete",
+            "problems": 10,
+            "missing": 0,
+            "sample": {
+              "id": "bench0.-1",
+              "oid": 16052,
+              "index": 301
+            }
+          },
+          {
+            "id": "promenade",
+            "status": "fail",
+            "coverage": "complete",
+            "problems": 30,
+            "missing": 0,
+            "samples": 82,
+            "sample": {
+              "id": "bench0.1",
+              "oid": 16052,
+              "index": 302
+            }
+          }
+        ]
+      }
+    },
+    "after": {
+      "link": {
+        "name": "verification.json",
+        "uri": "pugc-evidence://report/3ad51f20a05652cc7bb3998aba0c2b9d08a9da481e127daa83ca0ff1b4999fb4",
+        "mimeType": "application/json",
+        "type": "resource_link"
+      },
+      "brief": {
+        "pugc_sha256": "496a1050d58739431a1b752b7504b5abdfc23270d89d572fb7c3c252a51d0321",
+        "outcome": "pass",
+        "client_collision": "unknown",
+        "checks": [
+          {
+            "id": "aisle",
+            "status": "pass",
+            "coverage": "complete",
+            "problems": 0,
+            "missing": 0
+          },
+          {
+            "id": "promenade",
+            "status": "pass",
+            "coverage": "complete",
+            "problems": 0,
+            "missing": 0,
+            "samples": 82
+          }
+        ]
+      }
+    }
+  },
+  "encodings": {
+    "o200k_base": {
+      "tool": 96,
+      "observations": {
+        "before_full": {
+          "request": 35,
+          "response": 31842,
+          "text": 15719,
+          "structured": 15719,
+          "result": 31829,
+          "arguments": 15,
+          "original": 16175,
+          "request_bytes": 120,
+          "response_bytes": 83876,
+          "single": 15719,
+          "duplicated": 31438
+        },
+        "before_brief": {
+          "request": 35,
+          "response": 386,
+          "text": 145,
+          "structured": 145,
+          "result": 373,
+          "arguments": 15,
+          "link": 62,
+          "request_bytes": 121,
+          "response_bytes": 1193,
+          "single": 207,
+          "duplicated": 352,
+          "read": {
+            "request": 63,
+            "response": 16618,
+            "arguments": 44,
+            "text": 16175
+          },
+          "read_bytes": 44344
+        },
+        "after_full": {
+          "request": 35,
+          "response": 18489,
+          "text": 9098,
+          "structured": 9098,
+          "result": 18476,
+          "arguments": 15,
+          "original": 9434,
+          "request_bytes": 119,
+          "response_bytes": 48868,
+          "single": 9098,
+          "duplicated": 18196
+        },
+        "after_brief": {
+          "request": 35,
+          "response": 311,
+          "text": 106,
+          "structured": 106,
+          "result": 298,
+          "arguments": 15,
+          "link": 65,
+          "request_bytes": 120,
+          "response_bytes": 960,
+          "single": 171,
+          "duplicated": 277,
+          "read": {
+            "request": 68,
+            "response": 9771,
+            "arguments": 49,
+            "text": 9434
+          },
+          "read_bytes": 25925
+        }
+      },
+      "scenarios": {
+        "full": {
+          "input": 24913,
+          "output": 30,
+          "total": 24943,
+          "calls": 2
+        },
+        "both_fields": {
+          "input": 49730,
+          "output": 30,
+          "total": 49760,
+          "calls": 2
+        },
+        "whole_result": {
+          "input": 50401,
+          "output": 30,
+          "total": 50431,
+          "calls": 2
+        },
+        "brief": {
+          "input": 474,
+          "output": 30,
+          "total": 504,
+          "calls": 2
+        },
+        "brief_both": {
+          "input": 725,
+          "output": 30,
+          "total": 755,
+          "calls": 2
+        },
+        "open_first": {
+          "input": 16649,
+          "output": 74,
+          "total": 16723,
+          "calls": 3
+        },
+        "open_both": {
+          "input": 26083,
+          "output": 123,
+          "total": 26206,
+          "calls": 4
+        }
+      }
+    },
+    "cl100k_base": {
+      "tool": 108,
+      "observations": {
+        "before_full": {
+          "request": 35,
+          "response": 32119,
+          "text": 15853,
+          "structured": 15853,
+          "result": 32106,
+          "arguments": 15,
+          "original": 16309,
+          "request_bytes": 120,
+          "response_bytes": 83876,
+          "single": 15853,
+          "duplicated": 31706
+        },
+        "before_brief": {
+          "request": 35,
+          "response": 381,
+          "text": 142,
+          "structured": 142,
+          "result": 368,
+          "arguments": 15,
+          "link": 63,
+          "request_bytes": 121,
+          "response_bytes": 1193,
+          "single": 205,
+          "duplicated": 347,
+          "read": {
+            "request": 63,
+            "response": 16762,
+            "arguments": 45,
+            "text": 16309
+          },
+          "read_bytes": 44344
+        },
+        "after_full": {
+          "request": 35,
+          "response": 18655,
+          "text": 9178,
+          "structured": 9178,
+          "result": 18642,
+          "arguments": 15,
+          "original": 9514,
+          "request_bytes": 119,
+          "response_bytes": 48868,
+          "single": 9178,
+          "duplicated": 18356
+        },
+        "after_brief": {
+          "request": 35,
+          "response": 307,
+          "text": 103,
+          "structured": 103,
+          "result": 294,
+          "arguments": 15,
+          "link": 67,
+          "request_bytes": 120,
+          "response_bytes": 960,
+          "single": 170,
+          "duplicated": 273,
+          "read": {
+            "request": 69,
+            "response": 9859,
+            "arguments": 51,
+            "text": 9514
+          },
+          "read_bytes": 25925
+        }
+      },
+      "scenarios": {
+        "full": {
+          "input": 25139,
+          "output": 30,
+          "total": 25169,
+          "calls": 2
+        },
+        "both_fields": {
+          "input": 50170,
+          "output": 30,
+          "total": 50200,
+          "calls": 2
+        },
+        "whole_result": {
+          "input": 50856,
+          "output": 30,
+          "total": 50886,
+          "calls": 2
+        },
+        "brief": {
+          "input": 483,
+          "output": 30,
+          "total": 513,
+          "calls": 2
+        },
+        "brief_both": {
+          "input": 728,
+          "output": 30,
+          "total": 758,
+          "calls": 2
+        },
+        "open_first": {
+          "input": 16792,
+          "output": 75,
+          "total": 16867,
+          "calls": 3
+        },
+        "open_both": {
+          "input": 26306,
+          "output": 126,
+          "total": 26432,
+          "calls": 4
+        }
+      }
+    }
+  }
+}

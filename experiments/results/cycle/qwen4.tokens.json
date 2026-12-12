@@ -1,0 +1,9 @@
+{
+  "model": "qwen4",
+  "engine": "0.3.38",
+  "gguf_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "verified_prompts": 46,
+  "first_input": 10252,
+  "repeated_prefix": 8228,
+  "retry_rest": 4106
+}
