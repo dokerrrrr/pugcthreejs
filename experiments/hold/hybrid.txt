@@ -1,0 +1,6 @@
+## H1
+for i in range(P_N):
+    post(*turn(P_D*sqrt(i+1),0,i*P_A),1+i%7/10,r=i*P_A+90)
+## H2
+for p in select(oid=12088):
+    if hypot(p.x-X,p.y-Y)<P_R:p.move(dy=-P_D)

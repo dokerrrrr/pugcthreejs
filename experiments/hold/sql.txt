@@ -1,0 +1,6 @@
+## H1
+insert into p select i,12088,o+P_D*sqrt(i+1)*cos(radians(i*P_A)),b+P_D*sqrt(i+1)*sin(radians(i*P_A)),g,i*P_A+90,1,1,1+i%7/10.0 from seq,site where i<P_N order by i;
+!
+## H2
+update p set y=y-P_D from site where oid=12088 and (x-o)*(x-o)+(y-b)*(y-b)<P_R*P_R;
+!

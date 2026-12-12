@@ -1,0 +1,10 @@
+## H1 a
+for i in range(P_N):
+    d=P_D*sqrt(i+1)
+    t=radians(i*P_A)
+    a(str(i),12088,X+d*cos(t),Y+d*sin(t),Z,i*P_A+90,1,1,1+i%7/10)
+save()
+## H2 import rows u
+for k,m,x,y,z in rows:
+    if m==12088 and hypot(x-X,y-Y)<P_R:u(k,x,y-P_D,z)
+save()
