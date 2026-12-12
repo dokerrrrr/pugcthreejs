@@ -1,0 +1,1408 @@
+{
+  "model": "coder15",
+  "actual": {
+    "attempts": 46,
+    "input": 29909,
+    "output": 18675,
+    "tokens": 48584,
+    "retry_input": 20053,
+    "retry_tokens": 28652,
+    "exact_text_repeats": 12,
+    "truncated": 22,
+    "seconds": 1275.02912,
+    "validation_sec": 0.00568,
+    "cli_calls": 0,
+    "cli_output_bytes": 0,
+    "cli_sec": 0,
+    "final_read_estimate": 0
+  },
+  "shared_selection": {
+    "attempts": 6,
+    "input": 3162,
+    "output": 91,
+    "tokens": 3253,
+    "retry_input": 1138,
+    "retry_tokens": 1185,
+    "exact_text_repeats": 1,
+    "truncated": 0,
+    "seconds": 54.12287,
+    "validation_sec": 0.00104,
+    "cli_calls": 0,
+    "cli_output_bytes": 0,
+    "cli_sec": 0,
+    "final_read_estimate": 0
+  },
+  "forms": {
+    "B": {
+      "attempts": 14,
+      "input": 7330,
+      "output": 1087,
+      "tokens": 8417,
+      "retry_input": 3586,
+      "retry_tokens": 4129,
+      "exact_text_repeats": 1,
+      "truncated": 0,
+      "seconds": 156.29045,
+      "validation_sec": 0.00182,
+      "cli_calls": 0,
+      "cli_output_bytes": 0,
+      "cli_sec": 0,
+      "final_read_estimate": 0,
+      "n": 4,
+      "first_all": 0,
+      "passed": 0,
+      "passed_given_supplied_roles": 0,
+      "edit_reached": 0,
+      "failed_tokens": 8417,
+      "per_success": null,
+      "seconds_min_median_max": [
+        29.5924,
+        40.36204,
+        45.97396
+      ],
+      "distinct_plans": 0,
+      "distinct_ordered_pairs": 0,
+      "distinct_edited": 0,
+      "stages": {
+        "select": {
+          "reached": 4,
+          "first": 2,
+          "passed": 2,
+          "rescued": 0,
+          "last_errors": {
+            "Первый ID не проходит допуск для стойки": 1,
+            "Нужны два ID через пробел": 1
+          },
+          "attempts": 6,
+          "input": 3162,
+          "output": 91,
+          "tokens": 3253,
+          "retry_input": 1138,
+          "retry_tokens": 1185,
+          "exact_text_repeats": 1,
+          "truncated": 0,
+          "seconds": 54.12287,
+          "validation_sec": 0.00104,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        "design": {
+          "reached": 4,
+          "first": 0,
+          "passed": 0,
+          "rescued": 0,
+          "last_errors": {
+            "Между двумя планами нужна одна строка ---": 4
+          },
+          "attempts": 8,
+          "input": 4168,
+          "output": 996,
+          "tokens": 5164,
+          "retry_input": 2448,
+          "retry_tokens": 2944,
+          "exact_text_repeats": 0,
+          "truncated": 0,
+          "seconds": 102.16758,
+          "validation_sec": 0.00078,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        "edit": {
+          "reached": 0,
+          "first": 0,
+          "passed": 0,
+          "rescued": 0,
+          "last_errors": {},
+          "attempts": 0,
+          "input": 0,
+          "output": 0,
+          "tokens": 0,
+          "retry_input": 0,
+          "retry_tokens": 0,
+          "exact_text_repeats": 0,
+          "truncated": 0,
+          "seconds": 0,
+          "validation_sec": 0,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        }
+      },
+      "cases": [
+        {
+          "task": 1,
+          "seed": 1301,
+          "select": false,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 4,
+          "input": 2095,
+          "output": 276,
+          "tokens": 2371,
+          "retry_input": 1160,
+          "retry_tokens": 1322,
+          "exact_text_repeats": 1,
+          "truncated": 0,
+          "seconds": 45.97396,
+          "validation_sec": 0.00121,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 0,
+          "seed": 2029,
+          "select": true,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 3,
+          "input": 1612,
+          "output": 396,
+          "tokens": 2008,
+          "retry_input": 675,
+          "retry_tokens": 867,
+          "exact_text_repeats": 0,
+          "truncated": 0,
+          "seconds": 39.59128,
+          "validation_sec": 0.00014,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 1,
+          "seed": 2029,
+          "select": false,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 4,
+          "input": 2093,
+          "output": 248,
+          "tokens": 2341,
+          "retry_input": 1158,
+          "retry_tokens": 1294,
+          "exact_text_repeats": 0,
+          "truncated": 0,
+          "seconds": 41.13281,
+          "validation_sec": 0.00023,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 0,
+          "seed": 1301,
+          "select": true,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 3,
+          "input": 1530,
+          "output": 167,
+          "tokens": 1697,
+          "retry_input": 593,
+          "retry_tokens": 646,
+          "exact_text_repeats": 0,
+          "truncated": 0,
+          "seconds": 29.5924,
+          "validation_sec": 0.00024,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        }
+      ]
+    },
+    "P": {
+      "attempts": 14,
+      "input": 8410,
+      "output": 3547,
+      "tokens": 11957,
+      "retry_input": 4726,
+      "retry_tokens": 6501,
+      "exact_text_repeats": 5,
+      "truncated": 4,
+      "seconds": 285.08712,
+      "validation_sec": 0.00197,
+      "cli_calls": 0,
+      "cli_output_bytes": 0,
+      "cli_sec": 0,
+      "final_read_estimate": 0,
+      "n": 4,
+      "first_all": 0,
+      "passed": 0,
+      "passed_given_supplied_roles": 0,
+      "edit_reached": 0,
+      "failed_tokens": 11957,
+      "per_success": null,
+      "seconds_min_median_max": [
+        29.96481,
+        70.35519,
+        114.41193
+      ],
+      "distinct_plans": 0,
+      "distinct_ordered_pairs": 0,
+      "distinct_edited": 0,
+      "stages": {
+        "select": {
+          "reached": 4,
+          "first": 2,
+          "passed": 2,
+          "rescued": 0,
+          "last_errors": {
+            "Первый ID не проходит допуск для стойки": 1,
+            "Нужны два ID через пробел": 1
+          },
+          "attempts": 6,
+          "input": 3162,
+          "output": 91,
+          "tokens": 3253,
+          "retry_input": 1138,
+          "retry_tokens": 1185,
+          "exact_text_repeats": 1,
+          "truncated": 0,
+          "seconds": 54.12287,
+          "validation_sec": 0.00104,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        "design": {
+          "reached": 4,
+          "first": 0,
+          "passed": 0,
+          "rescued": 0,
+          "last_errors": {
+            "Между двумя планами нужна одна строка ---": 3,
+            "invalid syntax (<unknown>, line 1)": 1
+          },
+          "attempts": 8,
+          "input": 5248,
+          "output": 3456,
+          "tokens": 8704,
+          "retry_input": 3588,
+          "retry_tokens": 5316,
+          "exact_text_repeats": 4,
+          "truncated": 4,
+          "seconds": 230.96425,
+          "validation_sec": 0.00093,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        "edit": {
+          "reached": 0,
+          "first": 0,
+          "passed": 0,
+          "rescued": 0,
+          "last_errors": {},
+          "attempts": 0,
+          "input": 0,
+          "output": 0,
+          "tokens": 0,
+          "retry_input": 0,
+          "retry_tokens": 0,
+          "exact_text_repeats": 0,
+          "truncated": 0,
+          "seconds": 0,
+          "validation_sec": 0,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        }
+      },
+      "cases": [
+        {
+          "task": 1,
+          "seed": 1301,
+          "select": false,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 4,
+          "input": 2722,
+          "output": 1558,
+          "tokens": 4280,
+          "retry_input": 1802,
+          "retry_tokens": 2581,
+          "exact_text_repeats": 2,
+          "truncated": 2,
+          "seconds": 114.41193,
+          "validation_sec": 0.00132,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 0,
+          "seed": 2029,
+          "select": true,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 3,
+          "input": 1484,
+          "output": 201,
+          "tokens": 1685,
+          "retry_input": 562,
+          "retry_tokens": 657,
+          "exact_text_repeats": 1,
+          "truncated": 0,
+          "seconds": 30.71371,
+          "validation_sec": 0.0001,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 1,
+          "seed": 2029,
+          "select": false,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 4,
+          "input": 2722,
+          "output": 1583,
+          "tokens": 4305,
+          "retry_input": 1802,
+          "retry_tokens": 2606,
+          "exact_text_repeats": 1,
+          "truncated": 2,
+          "seconds": 109.99667,
+          "validation_sec": 0.0002,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 0,
+          "seed": 1301,
+          "select": true,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 3,
+          "input": 1482,
+          "output": 205,
+          "tokens": 1687,
+          "retry_input": 560,
+          "retry_tokens": 657,
+          "exact_text_repeats": 1,
+          "truncated": 0,
+          "seconds": 29.96481,
+          "validation_sec": 0.00035,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        }
+      ]
+    },
+    "D": {
+      "attempts": 14,
+      "input": 8152,
+      "output": 1935,
+      "tokens": 10087,
+      "retry_input": 4572,
+      "retry_tokens": 4803,
+      "exact_text_repeats": 3,
+      "truncated": 2,
+      "seconds": 206.28947,
+      "validation_sec": 0.00227,
+      "cli_calls": 0,
+      "cli_output_bytes": 0,
+      "cli_sec": 0,
+      "final_read_estimate": 0,
+      "n": 4,
+      "first_all": 0,
+      "passed": 0,
+      "passed_given_supplied_roles": 0,
+      "edit_reached": 0,
+      "failed_tokens": 10087,
+      "per_success": null,
+      "seconds_min_median_max": [
+        27.28956,
+        51.35378,
+        76.29235
+      ],
+      "distinct_plans": 0,
+      "distinct_ordered_pairs": 0,
+      "distinct_edited": 0,
+      "stages": {
+        "select": {
+          "reached": 4,
+          "first": 2,
+          "passed": 2,
+          "rescued": 0,
+          "last_errors": {
+            "Первый ID не проходит допуск для стойки": 1,
+            "Нужны два ID через пробел": 1
+          },
+          "attempts": 6,
+          "input": 3162,
+          "output": 91,
+          "tokens": 3253,
+          "retry_input": 1138,
+          "retry_tokens": 1185,
+          "exact_text_repeats": 1,
+          "truncated": 0,
+          "seconds": 54.12287,
+          "validation_sec": 0.00104,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        "design": {
+          "reached": 4,
+          "first": 0,
+          "passed": 0,
+          "rescued": 0,
+          "last_errors": {
+            "План A. Ожидается три размещения в плане или один перенос": 2,
+            "Между двумя планами нужна одна строка ---": 2
+          },
+          "attempts": 8,
+          "input": 4990,
+          "output": 1844,
+          "tokens": 6834,
+          "retry_input": 3434,
+          "retry_tokens": 3618,
+          "exact_text_repeats": 2,
+          "truncated": 2,
+          "seconds": 152.1666,
+          "validation_sec": 0.00123,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        "edit": {
+          "reached": 0,
+          "first": 0,
+          "passed": 0,
+          "rescued": 0,
+          "last_errors": {},
+          "attempts": 0,
+          "input": 0,
+          "output": 0,
+          "tokens": 0,
+          "retry_input": 0,
+          "retry_tokens": 0,
+          "exact_text_repeats": 0,
+          "truncated": 0,
+          "seconds": 0,
+          "validation_sec": 0,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        }
+      },
+      "cases": [
+        {
+          "task": 1,
+          "seed": 1301,
+          "select": false,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 4,
+          "input": 1972,
+          "output": 146,
+          "tokens": 2118,
+          "retry_input": 1078,
+          "retry_tokens": 1151,
+          "exact_text_repeats": 2,
+          "truncated": 0,
+          "seconds": 37.63724,
+          "validation_sec": 0.0015,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 0,
+          "seed": 2029,
+          "select": true,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 3,
+          "input": 2104,
+          "output": 795,
+          "tokens": 2899,
+          "retry_input": 1208,
+          "retry_tokens": 1224,
+          "exact_text_repeats": 0,
+          "truncated": 1,
+          "seconds": 65.07032,
+          "validation_sec": 0.00023,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 1,
+          "seed": 2029,
+          "select": false,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 4,
+          "input": 2669,
+          "output": 859,
+          "tokens": 3528,
+          "retry_input": 1775,
+          "retry_tokens": 1855,
+          "exact_text_repeats": 0,
+          "truncated": 1,
+          "seconds": 76.29235,
+          "validation_sec": 0.00023,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 0,
+          "seed": 1301,
+          "select": true,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 3,
+          "input": 1407,
+          "output": 135,
+          "tokens": 1542,
+          "retry_input": 511,
+          "retry_tokens": 573,
+          "exact_text_repeats": 1,
+          "truncated": 0,
+          "seconds": 27.28956,
+          "validation_sec": 0.00031,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        }
+      ]
+    },
+    "H": {
+      "attempts": 14,
+      "input": 9467,
+      "output": 6235,
+      "tokens": 15702,
+      "retry_input": 5927,
+      "retry_tokens": 9046,
+      "exact_text_repeats": 2,
+      "truncated": 8,
+      "seconds": 415.92573,
+      "validation_sec": 0.00233,
+      "cli_calls": 0,
+      "cli_output_bytes": 0,
+      "cli_sec": 0,
+      "final_read_estimate": 0,
+      "n": 4,
+      "first_all": 0,
+      "passed": 0,
+      "passed_given_supplied_roles": 0,
+      "edit_reached": 0,
+      "failed_tokens": 15702,
+      "per_success": null,
+      "seconds_min_median_max": [
+        96.54573,
+        103.93259,
+        111.51483
+      ],
+      "distinct_plans": 0,
+      "distinct_ordered_pairs": 0,
+      "distinct_edited": 0,
+      "stages": {
+        "select": {
+          "reached": 4,
+          "first": 2,
+          "passed": 2,
+          "rescued": 0,
+          "last_errors": {
+            "Первый ID не проходит допуск для стойки": 1,
+            "Нужны два ID через пробел": 1
+          },
+          "attempts": 6,
+          "input": 3162,
+          "output": 91,
+          "tokens": 3253,
+          "retry_input": 1138,
+          "retry_tokens": 1185,
+          "exact_text_repeats": 1,
+          "truncated": 0,
+          "seconds": 54.12287,
+          "validation_sec": 0.00104,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        "design": {
+          "reached": 4,
+          "first": 0,
+          "passed": 0,
+          "rescued": 0,
+          "last_errors": {
+            "Между двумя планами нужна одна строка ---": 2,
+            "План A. Ожидается три размещения в плане или один перенос": 2
+          },
+          "attempts": 8,
+          "input": 6305,
+          "output": 6144,
+          "tokens": 12449,
+          "retry_input": 4789,
+          "retry_tokens": 7861,
+          "exact_text_repeats": 1,
+          "truncated": 8,
+          "seconds": 361.80286,
+          "validation_sec": 0.00129,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        "edit": {
+          "reached": 0,
+          "first": 0,
+          "passed": 0,
+          "rescued": 0,
+          "last_errors": {},
+          "attempts": 0,
+          "input": 0,
+          "output": 0,
+          "tokens": 0,
+          "retry_input": 0,
+          "retry_tokens": 0,
+          "exact_text_repeats": 0,
+          "truncated": 0,
+          "seconds": 0,
+          "validation_sec": 0,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        }
+      },
+      "cases": [
+        {
+          "task": 1,
+          "seed": 1301,
+          "select": false,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 4,
+          "input": 2647,
+          "output": 1558,
+          "tokens": 4205,
+          "retry_input": 1763,
+          "retry_tokens": 2542,
+          "exact_text_repeats": 1,
+          "truncated": 2,
+          "seconds": 110.3662,
+          "validation_sec": 0.00151,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 0,
+          "seed": 2029,
+          "select": true,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 3,
+          "input": 2085,
+          "output": 1547,
+          "tokens": 3632,
+          "retry_input": 1199,
+          "retry_tokens": 1967,
+          "exact_text_repeats": 0,
+          "truncated": 2,
+          "seconds": 96.54573,
+          "validation_sec": 0.00024,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 1,
+          "seed": 2029,
+          "select": false,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 4,
+          "input": 2650,
+          "output": 1583,
+          "tokens": 4233,
+          "retry_input": 1766,
+          "retry_tokens": 2570,
+          "exact_text_repeats": 0,
+          "truncated": 2,
+          "seconds": 111.51483,
+          "validation_sec": 0.00041,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 0,
+          "seed": 1301,
+          "select": true,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 3,
+          "input": 2085,
+          "output": 1547,
+          "tokens": 3632,
+          "retry_input": 1199,
+          "retry_tokens": 1967,
+          "exact_text_repeats": 1,
+          "truncated": 2,
+          "seconds": 97.49897,
+          "validation_sec": 0.00017,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        }
+      ]
+    },
+    "S": {
+      "attempts": 14,
+      "input": 9198,
+      "output": 6235,
+      "tokens": 15433,
+      "retry_input": 5794,
+      "retry_tokens": 8913,
+      "exact_text_repeats": 5,
+      "truncated": 8,
+      "seconds": 427.92783,
+      "validation_sec": 0.00145,
+      "cli_calls": 0,
+      "cli_output_bytes": 0,
+      "cli_sec": 0,
+      "final_read_estimate": 0,
+      "n": 4,
+      "first_all": 0,
+      "passed": 0,
+      "passed_given_supplied_roles": 0,
+      "edit_reached": 0,
+      "failed_tokens": 15433,
+      "per_success": null,
+      "seconds_min_median_max": [
+        96.62882,
+        106.65081,
+        117.99739
+      ],
+      "distinct_plans": 0,
+      "distinct_ordered_pairs": 0,
+      "distinct_edited": 0,
+      "stages": {
+        "select": {
+          "reached": 4,
+          "first": 2,
+          "passed": 2,
+          "rescued": 0,
+          "last_errors": {
+            "Первый ID не проходит допуск для стойки": 1,
+            "Нужны два ID через пробел": 1
+          },
+          "attempts": 6,
+          "input": 3162,
+          "output": 91,
+          "tokens": 3253,
+          "retry_input": 1138,
+          "retry_tokens": 1185,
+          "exact_text_repeats": 1,
+          "truncated": 0,
+          "seconds": 54.12287,
+          "validation_sec": 0.00104,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        "design": {
+          "reached": 4,
+          "first": 0,
+          "passed": 0,
+          "rescued": 0,
+          "last_errors": {
+            "Между двумя планами нужна одна строка ---": 4
+          },
+          "attempts": 8,
+          "input": 6036,
+          "output": 6144,
+          "tokens": 12180,
+          "retry_input": 4656,
+          "retry_tokens": 7728,
+          "exact_text_repeats": 4,
+          "truncated": 8,
+          "seconds": 373.80496,
+          "validation_sec": 0.00041,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        "edit": {
+          "reached": 0,
+          "first": 0,
+          "passed": 0,
+          "rescued": 0,
+          "last_errors": {},
+          "attempts": 0,
+          "input": 0,
+          "output": 0,
+          "tokens": 0,
+          "retry_input": 0,
+          "retry_tokens": 0,
+          "exact_text_repeats": 0,
+          "truncated": 0,
+          "seconds": 0,
+          "validation_sec": 0,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        }
+      },
+      "cases": [
+        {
+          "task": 1,
+          "seed": 1301,
+          "select": false,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 4,
+          "input": 2582,
+          "output": 1558,
+          "tokens": 4140,
+          "retry_input": 1732,
+          "retry_tokens": 2511,
+          "exact_text_repeats": 2,
+          "truncated": 2,
+          "seconds": 115.37109,
+          "validation_sec": 0.00101,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 0,
+          "seed": 2029,
+          "select": true,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 3,
+          "input": 2017,
+          "output": 1547,
+          "tokens": 3564,
+          "retry_input": 1165,
+          "retry_tokens": 1933,
+          "exact_text_repeats": 1,
+          "truncated": 2,
+          "seconds": 97.93053,
+          "validation_sec": 0.00013,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 1,
+          "seed": 2029,
+          "select": false,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 4,
+          "input": 2582,
+          "output": 1583,
+          "tokens": 4165,
+          "retry_input": 1732,
+          "retry_tokens": 2536,
+          "exact_text_repeats": 1,
+          "truncated": 2,
+          "seconds": 117.99739,
+          "validation_sec": 0.00018,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        },
+        {
+          "task": 0,
+          "seed": 1301,
+          "select": true,
+          "design": false,
+          "edit": false,
+          "full": false,
+          "attempts": 3,
+          "input": 2017,
+          "output": 1547,
+          "tokens": 3564,
+          "retry_input": 1165,
+          "retry_tokens": 1933,
+          "exact_text_repeats": 1,
+          "truncated": 2,
+          "seconds": 96.62882,
+          "validation_sec": 0.00013,
+          "cli_calls": 0,
+          "cli_output_bytes": 0,
+          "cli_sec": 0,
+          "final_read_estimate": 0
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "B-P": {
+      "both": [],
+      "left_only": [],
+      "right_only": [],
+      "neither": 4,
+      "common_tokens": null,
+      "common_median_delta": null,
+      "common_saving_right_pct": null,
+      "omit_task": {
+        "0": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 4712,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8585,
+            "per_success": null
+          },
+          "delta_passed": 0
+        },
+        "1": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 3705,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 3372,
+            "per_success": null
+          },
+          "delta_passed": 0
+        }
+      }
+    },
+    "B-D": {
+      "both": [],
+      "left_only": [],
+      "right_only": [],
+      "neither": 4,
+      "common_tokens": null,
+      "common_median_delta": null,
+      "common_saving_right_pct": null,
+      "omit_task": {
+        "0": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 4712,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 5646,
+            "per_success": null
+          },
+          "delta_passed": 0
+        },
+        "1": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 3705,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 4441,
+            "per_success": null
+          },
+          "delta_passed": 0
+        }
+      }
+    },
+    "B-H": {
+      "both": [],
+      "left_only": [],
+      "right_only": [],
+      "neither": 4,
+      "common_tokens": null,
+      "common_median_delta": null,
+      "common_saving_right_pct": null,
+      "omit_task": {
+        "0": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 4712,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8438,
+            "per_success": null
+          },
+          "delta_passed": 0
+        },
+        "1": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 3705,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 7264,
+            "per_success": null
+          },
+          "delta_passed": 0
+        }
+      }
+    },
+    "B-S": {
+      "both": [],
+      "left_only": [],
+      "right_only": [],
+      "neither": 4,
+      "common_tokens": null,
+      "common_median_delta": null,
+      "common_saving_right_pct": null,
+      "omit_task": {
+        "0": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 4712,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8305,
+            "per_success": null
+          },
+          "delta_passed": 0
+        },
+        "1": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 3705,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 7128,
+            "per_success": null
+          },
+          "delta_passed": 0
+        }
+      }
+    },
+    "P-D": {
+      "both": [],
+      "left_only": [],
+      "right_only": [],
+      "neither": 4,
+      "common_tokens": null,
+      "common_median_delta": null,
+      "common_saving_right_pct": null,
+      "omit_task": {
+        "0": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8585,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 5646,
+            "per_success": null
+          },
+          "delta_passed": 0
+        },
+        "1": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 3372,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 4441,
+            "per_success": null
+          },
+          "delta_passed": 0
+        }
+      }
+    },
+    "P-H": {
+      "both": [],
+      "left_only": [],
+      "right_only": [],
+      "neither": 4,
+      "common_tokens": null,
+      "common_median_delta": null,
+      "common_saving_right_pct": null,
+      "omit_task": {
+        "0": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8585,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8438,
+            "per_success": null
+          },
+          "delta_passed": 0
+        },
+        "1": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 3372,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 7264,
+            "per_success": null
+          },
+          "delta_passed": 0
+        }
+      }
+    },
+    "P-S": {
+      "both": [],
+      "left_only": [],
+      "right_only": [],
+      "neither": 4,
+      "common_tokens": null,
+      "common_median_delta": null,
+      "common_saving_right_pct": null,
+      "omit_task": {
+        "0": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8585,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8305,
+            "per_success": null
+          },
+          "delta_passed": 0
+        },
+        "1": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 3372,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 7128,
+            "per_success": null
+          },
+          "delta_passed": 0
+        }
+      }
+    },
+    "D-H": {
+      "both": [],
+      "left_only": [],
+      "right_only": [],
+      "neither": 4,
+      "common_tokens": null,
+      "common_median_delta": null,
+      "common_saving_right_pct": null,
+      "omit_task": {
+        "0": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 5646,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8438,
+            "per_success": null
+          },
+          "delta_passed": 0
+        },
+        "1": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 4441,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 7264,
+            "per_success": null
+          },
+          "delta_passed": 0
+        }
+      }
+    },
+    "D-S": {
+      "both": [],
+      "left_only": [],
+      "right_only": [],
+      "neither": 4,
+      "common_tokens": null,
+      "common_median_delta": null,
+      "common_saving_right_pct": null,
+      "omit_task": {
+        "0": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 5646,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8305,
+            "per_success": null
+          },
+          "delta_passed": 0
+        },
+        "1": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 4441,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 7128,
+            "per_success": null
+          },
+          "delta_passed": 0
+        }
+      }
+    },
+    "H-S": {
+      "both": [],
+      "left_only": [],
+      "right_only": [],
+      "neither": 4,
+      "common_tokens": null,
+      "common_median_delta": null,
+      "common_saving_right_pct": null,
+      "omit_task": {
+        "0": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8438,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 8305,
+            "per_success": null
+          },
+          "delta_passed": 0
+        },
+        "1": {
+          "left": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 7264,
+            "per_success": null
+          },
+          "right": {
+            "n": 2,
+            "passed": 0,
+            "tokens": 7128,
+            "per_success": null
+          },
+          "delta_passed": 0
+        }
+      }
+    }
+  },
+  "all_common": []
+}
