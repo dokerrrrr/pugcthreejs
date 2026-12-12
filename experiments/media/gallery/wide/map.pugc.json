@@ -1,0 +1,248 @@
+{
+  "schema": 2,
+  "pugc_sha256": "388c3277da0e9c492ea3ec10120fe9bdd92ae275449d2da39e38ab3ceb12698f",
+  "instances": [
+    {
+      "id": "l-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "r-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "k-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "s-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "l0",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "r0",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "k0",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "s0",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "l1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "r1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "k1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "s1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "l2",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "r2",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "k2",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "s2",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "l3",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "r3",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "k3",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "s3",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "l4",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "r4",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "k4",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "s4",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "l5",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "r5",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "k5",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "s5",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "l6",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "r6",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "k6",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "s6",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "l7",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "r7",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "k7",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "s7",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "l8",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "r8",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12088
+    },
+    {
+      "id": "k8",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "s8",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    }
+  ],
+  "coordinate_space": "game-xyz-cm",
+  "approved_road": {}
+}

@@ -1,0 +1,42 @@
+## P
+for i in range(P_I,9):
+    x=38400+400*i
+    t=sin(i*pi/4)
+    y=Y+P_V*round(60*t)
+    h=1.6+round(.4*t,2) if P_V else 1+i%3/10
+    for k,s in [('l',-1),('r',1)]:
+        a(k+str(i),12088,x,y+s*P_W/2,Z,0,1,1,h)
+    lid(f'k{i}',x,y,Z+h*H,360,P_W+100)
+    a(f's{i}',16052,x,y+P_W/2-140-P_D*(i==4),Z)
+save()
+## H
+for i in range(P_I,9):
+    x=38400+400*i
+    t=sin(i*pi/4)
+    y=Y+P_V*round(60*t)
+    h=1.6+round(.4*t,2) if P_V else 1+i%3/10
+    for k,s in [('l',-1),('r',1)]:
+        post(x,y+s*P_W/2,h,k=k+str(i))
+    panel(x,y,Z+h*H,360,P_W+100,k=f'k{i}')
+    bench(x,y+P_W/2-140-P_D*(i==4),k=f's{i}')
+## D
+*j 9-P_I
+ i=j+P_I
+ x=38400+400*i
+ t=sin(i*pi/4)
+ y=Y+P_V*round(60*t)
+ h=1+P_V*(.6+round(.4*t,2))+(1-P_V)*(i%3/10)
+ l{i} 12088 x y-P_W/2 Z 0 1 1 h
+ r{i} 12088 x y+P_W/2 Z 0 1 1 h
+ ^k{i} x y Z+h*H 360 P_W+100
+ s{i} 16052 x y+P_W/2-140-P_D*(i==4) Z
+!map
+## Q
+create view v as select i,38400+400*i x,b+P_V*round(60*sin(i*pi()/4)) y,g z,
+h,case P_V when 1 then 1.6+round(.4*sin(i*pi()/4),2) else 1+i%3*.1 end r,
+P_W w,P_D d from (select i+P_I i,b,g,h,P_V,P_W,P_D from seq,site where i+P_I<9) order by i;
+insert into p select 'l'||i,12088,x,y-w/2,z,0,1,1,r from v;
+insert into p select 'r'||i,12088,x,y+w/2,z,0,1,1,r from v;
+insert into cap select 'k'||i,x,y,z+r*h,360,w+100,0 from v;
+insert into p select 's'||i,16052,x,y+w/2-140-d*(i=4),z,0,1,1,1 from v;
+!map
