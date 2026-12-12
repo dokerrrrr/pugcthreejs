@@ -1,0 +1,69 @@
+## P
+for p,name in [(.7,'A'),(1.4,'B')]:
+    ops.clear()
+    for i in range(48):
+        r=7.5*(i+.5)
+        t=radians(r)
+        f=lambda v:copysign(abs(v)**p,v)
+        x,y=X+1570*f(cos(t)),Y+1120*f(sin(t))
+        if i%2:a(str(i),16087,x,y,Z+45.95146,r)
+        else:
+            h=1+i%5/10
+            a(str(i),12072,x,y,Z+100*h,r,1,1,h)
+    save(name)
+## H
+for p,name in [(.7,'A'),(1.4,'B')]:
+    for i in range(48):
+        r=7.5*(i+.5)
+        t=radians(r)
+        f=lambda v:copysign(abs(v)**p,v)
+        x,y=X+1570*f(cos(t)),Y+1120*f(sin(t))
+        if i%2:a(str(i),16087,x,y,Z+45.95146,r)
+        else:
+            h=1+i%5/10
+            a(str(i),12072,x,y,Z+100*h,r,1,1,h)
+    variant(name)
+## Hcast
+for p,name in [(.7,'A'),(1.4,'B')]:
+    for i in range(48):
+        r=7.5*(i+.5)
+        t=radians(r)
+        f=lambda v:copysign(abs(v)**p,v)
+        x,y=X+1570*f(cos(t)),Y+1120*f(sin(t))
+        if i%2:cast(16087)(x,y,Z+45.95146,r)
+        else:
+            h=1+i%5/10
+            cast(12072)(x,y,Z+100*h,r,sz=h)
+    variant(name)
+## D
+p=0.7
+@oval
+!A
+~
+p=1.4
+@oval
+!B
+## oval
+*i 48
+ r=7.5*(i+.5)
+ t=radians(r)
+ c=cos(t)
+ s=sin(t)
+ x=X+1570*copysign(abs(c)**p,c)
+ y=Y+1120*copysign(abs(s)**p,s)
+ ?i%2
+  w{i} 16087 x y Z+45.95146 r
+ ?i%2==0
+  h=1+i%5/10
+  p{i} 12072 x y Z+100*h r 1 1 h
+## Q
+create table param(p);
+insert into param values(.7);
+create view curve as select i,7.5*(i+.5) r,cos(radians(7.5*(i+.5))) c,sin(radians(7.5*(i+.5))) s,1+i%5/10. h from seq where i<48;
+create view oval as select i,iif(i%2,16087,12072),o+1570*sign(c)*pow(abs(c),p),b+1120*sign(s)*pow(abs(s),p),g+iif(i%2,45.95146,100*t.h),r,1,1,iif(i%2,1,t.h) from curve t,param,site order by i;
+insert into p select * from oval;
+!A
+delete from p;
+update param set p=1.4;
+insert into p select * from oval;
+!B

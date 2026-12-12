@@ -1,0 +1,3574 @@
+{
+  "o200k_base": {
+    "methods": {
+      "B": {
+        "measured": {
+          "cold_in": 8175,
+          "cold_out": 8139,
+          "series_in": 3967,
+          "series_out": 2256,
+          "warm_in": 3704,
+          "warm_out": 1363,
+          "cold": 16314,
+          "series": 6223,
+          "warm": 5067,
+          "source": 1306,
+          "command": 57,
+          "paid_helpers": 893
+        },
+        "sessions": {
+          "one": {
+            "sessions": 1,
+            "shown_in": 3967,
+            "resent_in": 61634,
+            "all_in": 65601,
+            "out": 2256,
+            "once": 6223,
+            "with_replay": 67857,
+            "reads": 18
+          },
+          "reset_at_10": {
+            "sessions": 2,
+            "shown_in": 4230,
+            "resent_in": 34314,
+            "all_in": 38544,
+            "out": 2256,
+            "once": 6486,
+            "with_replay": 40800,
+            "reads": 19
+          },
+          "every": {
+            "sessions": 17,
+            "shown_in": 8175,
+            "resent_in": 9815,
+            "all_in": 17990,
+            "out": 2256,
+            "once": 10431,
+            "with_replay": 20246,
+            "reads": 34
+          }
+        },
+        "transfer_only": 26,
+        "task10_full": 193,
+        "task10_with_guide": 456,
+        "extra_guide": 98,
+        "read_inherited": 92,
+        "series_reread": 6413,
+        "cold_extended": 18072,
+        "tasks": [
+          {
+            "task": "01",
+            "guide": 263,
+            "prompt": 214,
+            "reply": 31,
+            "source": 50,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "a": 67,
+              "lid": 67
+            }
+          },
+          {
+            "task": "02",
+            "guide": 263,
+            "prompt": 213,
+            "reply": 32,
+            "source": 188,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "a": 67,
+              "lid": 67
+            }
+          },
+          {
+            "task": "03",
+            "guide": 263,
+            "prompt": 160,
+            "reply": 29,
+            "source": 113,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "a": 67,
+              "lid": 67
+            }
+          },
+          {
+            "task": "04",
+            "guide": 263,
+            "prompt": 169,
+            "reply": 32,
+            "source": 85,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "a": 67,
+              "lid": 67,
+              "foot": 93
+            }
+          },
+          {
+            "task": "05",
+            "guide": 263,
+            "prompt": 165,
+            "reply": 34,
+            "source": 24,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "grid": 77
+            }
+          },
+          {
+            "task": "06",
+            "guide": 263,
+            "prompt": 160,
+            "reply": 30,
+            "source": 66,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "u": 27,
+              "rows": 37
+            }
+          },
+          {
+            "task": "07",
+            "guide": 263,
+            "prompt": 192,
+            "reply": 33,
+            "source": 16,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "a": 67,
+              "lid": 67
+            }
+          },
+          {
+            "task": "08",
+            "guide": 263,
+            "prompt": 162,
+            "reply": 89,
+            "source": 192,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "a": 67,
+              "lid": 67
+            }
+          },
+          {
+            "task": "09",
+            "guide": 263,
+            "prompt": 166,
+            "reply": 31,
+            "source": 46,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "import": 16,
+              "save": 182,
+              "u": 27,
+              "rows": 37
+            }
+          },
+          {
+            "task": "10",
+            "guide": 263,
+            "prompt": 193,
+            "reply": 31,
+            "source": 32,
+            "command": 9,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "u": 27,
+              "rows": 37
+            }
+          },
+          {
+            "task": "11",
+            "guide": 263,
+            "prompt": 159,
+            "reply": 29,
+            "source": 162,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "a": 67,
+              "lid": 67
+            }
+          },
+          {
+            "task": "12",
+            "guide": 263,
+            "prompt": 157,
+            "reply": 32,
+            "source": 119,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "a": 67,
+              "lid": 67
+            }
+          },
+          {
+            "task": "13",
+            "guide": 263,
+            "prompt": 196,
+            "reply": 60,
+            "source": 33,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "a": 67,
+              "u": 27,
+              "sheet": 7
+            }
+          },
+          {
+            "task": "14",
+            "guide": 263,
+            "prompt": 170,
+            "reply": 30,
+            "source": 18,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "fit": 107
+            }
+          },
+          {
+            "task": "15",
+            "guide": 263,
+            "prompt": 223,
+            "reply": 31,
+            "source": 64,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "u": 27,
+              "rows": 37,
+              "hit": 113
+            }
+          },
+          {
+            "task": "H1",
+            "guide": 263,
+            "prompt": 207,
+            "reply": 30,
+            "source": 64,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 182,
+              "a": 67
+            }
+          },
+          {
+            "task": "H2",
+            "guide": 263,
+            "prompt": 182,
+            "reply": 32,
+            "source": 34,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "import": 16,
+              "save": 182,
+              "u": 27,
+              "rows": 37
+            }
+          }
+        ]
+      },
+      "P": {
+        "measured": {
+          "cold_in": 7937,
+          "cold_out": 1380,
+          "series_in": 3953,
+          "series_out": 1380,
+          "warm_in": 3704,
+          "warm_out": 1380,
+          "cold": 9317,
+          "series": 5333,
+          "warm": 5084,
+          "source": 1306,
+          "command": 74,
+          "paid_helpers": 0
+        },
+        "sessions": {
+          "one": {
+            "sessions": 1,
+            "shown_in": 3953,
+            "resent_in": 50460,
+            "all_in": 54413,
+            "out": 1380,
+            "once": 5333,
+            "with_replay": 55793,
+            "reads": 18
+          },
+          "reset_at_10": {
+            "sessions": 2,
+            "shown_in": 4202,
+            "resent_in": 28396,
+            "all_in": 32598,
+            "out": 1380,
+            "once": 5582,
+            "with_replay": 33978,
+            "reads": 19
+          },
+          "every": {
+            "sessions": 17,
+            "shown_in": 7937,
+            "resent_in": 8701,
+            "all_in": 16638,
+            "out": 1380,
+            "once": 9317,
+            "with_replay": 18018,
+            "reads": 34
+          }
+        },
+        "transfer_only": 26,
+        "task10_full": 193,
+        "task10_with_guide": 442,
+        "extra_guide": 51,
+        "read_inherited": 92,
+        "series_reread": 5476,
+        "cold_extended": 10276,
+        "tasks": [
+          {
+            "task": "01",
+            "guide": 249,
+            "prompt": 214,
+            "reply": 31,
+            "source": 50,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "02",
+            "guide": 249,
+            "prompt": 213,
+            "reply": 32,
+            "source": 188,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "03",
+            "guide": 249,
+            "prompt": 160,
+            "reply": 29,
+            "source": 113,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "04",
+            "guide": 249,
+            "prompt": 169,
+            "reply": 32,
+            "source": 85,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "05",
+            "guide": 249,
+            "prompt": 165,
+            "reply": 34,
+            "source": 24,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "06",
+            "guide": 249,
+            "prompt": 160,
+            "reply": 30,
+            "source": 66,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "07",
+            "guide": 249,
+            "prompt": 192,
+            "reply": 33,
+            "source": 16,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "08",
+            "guide": 249,
+            "prompt": 162,
+            "reply": 89,
+            "source": 192,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "09",
+            "guide": 249,
+            "prompt": 166,
+            "reply": 31,
+            "source": 46,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "10",
+            "guide": 249,
+            "prompt": 193,
+            "reply": 31,
+            "source": 32,
+            "command": 10,
+            "parts": {}
+          },
+          {
+            "task": "11",
+            "guide": 249,
+            "prompt": 159,
+            "reply": 29,
+            "source": 162,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "12",
+            "guide": 249,
+            "prompt": 157,
+            "reply": 32,
+            "source": 119,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "13",
+            "guide": 249,
+            "prompt": 196,
+            "reply": 60,
+            "source": 33,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "14",
+            "guide": 249,
+            "prompt": 170,
+            "reply": 30,
+            "source": 18,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "15",
+            "guide": 249,
+            "prompt": 223,
+            "reply": 31,
+            "source": 64,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H1",
+            "guide": 249,
+            "prompt": 207,
+            "reply": 30,
+            "source": 64,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H2",
+            "guide": 249,
+            "prompt": 182,
+            "reply": 32,
+            "source": 34,
+            "command": 4,
+            "parts": {}
+          }
+        ]
+      },
+      "D": {
+        "measured": {
+          "cold_in": 8850,
+          "cold_out": 1288,
+          "series_in": 4002,
+          "series_out": 1288,
+          "warm_in": 3699,
+          "warm_out": 1288,
+          "cold": 10138,
+          "series": 5290,
+          "warm": 4987,
+          "source": 1214,
+          "command": 74,
+          "paid_helpers": 0
+        },
+        "sessions": {
+          "one": {
+            "sessions": 1,
+            "shown_in": 4002,
+            "resent_in": 50373,
+            "all_in": 54375,
+            "out": 1288,
+            "once": 5290,
+            "with_replay": 55663,
+            "reads": 18
+          },
+          "reset_at_10": {
+            "sessions": 2,
+            "shown_in": 4305,
+            "resent_in": 28573,
+            "all_in": 32878,
+            "out": 1288,
+            "once": 5593,
+            "with_replay": 34166,
+            "reads": 19
+          },
+          "every": {
+            "sessions": 17,
+            "shown_in": 8850,
+            "resent_in": 9527,
+            "all_in": 18377,
+            "out": 1288,
+            "once": 10138,
+            "with_replay": 19665,
+            "reads": 34
+          }
+        },
+        "transfer_only": 26,
+        "task10_full": 193,
+        "task10_with_guide": 496,
+        "extra_guide": 61,
+        "read_inherited": 77,
+        "series_reread": 5428,
+        "cold_extended": 11252,
+        "tasks": [
+          {
+            "task": "01",
+            "guide": 303,
+            "prompt": 214,
+            "reply": 31,
+            "source": 43,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "02",
+            "guide": 303,
+            "prompt": 213,
+            "reply": 32,
+            "source": 165,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "03",
+            "guide": 303,
+            "prompt": 160,
+            "reply": 29,
+            "source": 105,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "04",
+            "guide": 303,
+            "prompt": 169,
+            "reply": 32,
+            "source": 78,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "05",
+            "guide": 303,
+            "prompt": 165,
+            "reply": 34,
+            "source": 22,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "06",
+            "guide": 303,
+            "prompt": 160,
+            "reply": 30,
+            "source": 22,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "07",
+            "guide": 303,
+            "prompt": 192,
+            "reply": 33,
+            "source": 9,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "08",
+            "guide": 303,
+            "prompt": 162,
+            "reply": 84,
+            "source": 282,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "09",
+            "guide": 303,
+            "prompt": 166,
+            "reply": 31,
+            "source": 26,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "10",
+            "guide": 303,
+            "prompt": 193,
+            "reply": 31,
+            "source": 22,
+            "command": 10,
+            "parts": {}
+          },
+          {
+            "task": "11",
+            "guide": 303,
+            "prompt": 159,
+            "reply": 29,
+            "source": 143,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "12",
+            "guide": 303,
+            "prompt": 157,
+            "reply": 32,
+            "source": 105,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "13",
+            "guide": 303,
+            "prompt": 196,
+            "reply": 60,
+            "source": 34,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "14",
+            "guide": 303,
+            "prompt": 170,
+            "reply": 30,
+            "source": 15,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "15",
+            "guide": 303,
+            "prompt": 223,
+            "reply": 31,
+            "source": 57,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H1",
+            "guide": 303,
+            "prompt": 207,
+            "reply": 30,
+            "source": 57,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H2",
+            "guide": 303,
+            "prompt": 182,
+            "reply": 32,
+            "source": 29,
+            "command": 4,
+            "parts": {}
+          }
+        ]
+      },
+      "Q": {
+        "measured": {
+          "cold_in": 8197,
+          "cold_out": 1649,
+          "series_in": 3973,
+          "series_out": 1649,
+          "warm_in": 3709,
+          "warm_out": 1649,
+          "cold": 9846,
+          "series": 5622,
+          "warm": 5358,
+          "source": 1569,
+          "command": 80,
+          "paid_helpers": 0
+        },
+        "sessions": {
+          "one": {
+            "sessions": 1,
+            "shown_in": 3973,
+            "resent_in": 53839,
+            "all_in": 57812,
+            "out": 1649,
+            "once": 5622,
+            "with_replay": 59461,
+            "reads": 18
+          },
+          "reset_at_10": {
+            "sessions": 2,
+            "shown_in": 4237,
+            "resent_in": 29959,
+            "all_in": 34196,
+            "out": 1649,
+            "once": 5886,
+            "with_replay": 35845,
+            "reads": 19
+          },
+          "every": {
+            "sessions": 17,
+            "shown_in": 8197,
+            "resent_in": 9225,
+            "all_in": 17422,
+            "out": 1649,
+            "once": 9846,
+            "with_replay": 19071,
+            "reads": 34
+          }
+        },
+        "transfer_only": 26,
+        "task10_full": 193,
+        "task10_with_guide": 457,
+        "extra_guide": 52,
+        "read_inherited": 0,
+        "series_reread": 5674,
+        "cold_extended": 10730,
+        "tasks": [
+          {
+            "task": "01",
+            "guide": 264,
+            "prompt": 214,
+            "reply": 31,
+            "source": 67,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "02",
+            "guide": 264,
+            "prompt": 213,
+            "reply": 32,
+            "source": 225,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "03",
+            "guide": 264,
+            "prompt": 160,
+            "reply": 32,
+            "source": 136,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "04",
+            "guide": 264,
+            "prompt": 169,
+            "reply": 32,
+            "source": 107,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "05",
+            "guide": 264,
+            "prompt": 165,
+            "reply": 33,
+            "source": 46,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "06",
+            "guide": 264,
+            "prompt": 160,
+            "reply": 30,
+            "source": 62,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "07",
+            "guide": 264,
+            "prompt": 192,
+            "reply": 31,
+            "source": 37,
+            "command": 10,
+            "parts": {}
+          },
+          {
+            "task": "08",
+            "guide": 264,
+            "prompt": 162,
+            "reply": 91,
+            "source": 291,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "09",
+            "guide": 264,
+            "prompt": 166,
+            "reply": 31,
+            "source": 28,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "10",
+            "guide": 264,
+            "prompt": 193,
+            "reply": 31,
+            "source": 16,
+            "command": 10,
+            "parts": {}
+          },
+          {
+            "task": "11",
+            "guide": 264,
+            "prompt": 159,
+            "reply": 32,
+            "source": 188,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "12",
+            "guide": 264,
+            "prompt": 157,
+            "reply": 31,
+            "source": 127,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "13",
+            "guide": 264,
+            "prompt": 196,
+            "reply": 64,
+            "source": 34,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "14",
+            "guide": 264,
+            "prompt": 170,
+            "reply": 30,
+            "source": 22,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "15",
+            "guide": 264,
+            "prompt": 223,
+            "reply": 30,
+            "source": 71,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H1",
+            "guide": 264,
+            "prompt": 207,
+            "reply": 31,
+            "source": 77,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H2",
+            "guide": 264,
+            "prompt": 182,
+            "reply": 29,
+            "source": 35,
+            "command": 4,
+            "parts": {}
+          }
+        ]
+      },
+      "H": {
+        "measured": {
+          "cold_in": 8954,
+          "cold_out": 951,
+          "series_in": 4010,
+          "series_out": 951,
+          "warm_in": 3701,
+          "warm_out": 951,
+          "cold": 9905,
+          "series": 4961,
+          "warm": 4652,
+          "source": 894,
+          "command": 57,
+          "paid_helpers": 0
+        },
+        "sessions": {
+          "one": {
+            "sessions": 1,
+            "shown_in": 4010,
+            "resent_in": 47166,
+            "all_in": 51176,
+            "out": 951,
+            "once": 4961,
+            "with_replay": 52127,
+            "reads": 18
+          },
+          "reset_at_10": {
+            "sessions": 2,
+            "shown_in": 4319,
+            "resent_in": 27198,
+            "all_in": 31517,
+            "out": 951,
+            "once": 5270,
+            "with_replay": 32468,
+            "reads": 19
+          },
+          "every": {
+            "sessions": 17,
+            "shown_in": 8954,
+            "resent_in": 9292,
+            "all_in": 18246,
+            "out": 951,
+            "once": 9905,
+            "with_replay": 19197,
+            "reads": 34
+          }
+        },
+        "transfer_only": 26,
+        "task10_full": 193,
+        "task10_with_guide": 502,
+        "extra_guide": 93,
+        "read_inherited": 92,
+        "series_reread": 5146,
+        "cold_extended": 11578,
+        "tasks": [
+          {
+            "task": "01",
+            "guide": 309,
+            "prompt": 214,
+            "reply": 30,
+            "source": 36,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "02",
+            "guide": 309,
+            "prompt": 213,
+            "reply": 29,
+            "source": 115,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "03",
+            "guide": 309,
+            "prompt": 160,
+            "reply": 32,
+            "source": 80,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "04",
+            "guide": 309,
+            "prompt": 169,
+            "reply": 32,
+            "source": 61,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "05",
+            "guide": 309,
+            "prompt": 165,
+            "reply": 34,
+            "source": 22,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "06",
+            "guide": 309,
+            "prompt": 160,
+            "reply": 30,
+            "source": 27,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "07",
+            "guide": 309,
+            "prompt": 192,
+            "reply": 33,
+            "source": 9,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "08",
+            "guide": 309,
+            "prompt": 162,
+            "reply": 89,
+            "source": 162,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "09",
+            "guide": 309,
+            "prompt": 166,
+            "reply": 31,
+            "source": 16,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "10",
+            "guide": 309,
+            "prompt": 193,
+            "reply": 31,
+            "source": 16,
+            "command": 9,
+            "parts": {}
+          },
+          {
+            "task": "11",
+            "guide": 309,
+            "prompt": 159,
+            "reply": 29,
+            "source": 121,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "12",
+            "guide": 309,
+            "prompt": 157,
+            "reply": 30,
+            "source": 100,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "13",
+            "guide": 309,
+            "prompt": 196,
+            "reply": 60,
+            "source": 31,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "14",
+            "guide": 309,
+            "prompt": 170,
+            "reply": 30,
+            "source": 16,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "15",
+            "guide": 309,
+            "prompt": 223,
+            "reply": 31,
+            "source": 13,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "H1",
+            "guide": 309,
+            "prompt": 207,
+            "reply": 30,
+            "source": 39,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "H2",
+            "guide": 309,
+            "prompt": 182,
+            "reply": 32,
+            "source": 30,
+            "command": 3,
+            "parts": {}
+          }
+        ]
+      }
+    },
+    "groups": {
+      "B": {
+        "simple": {
+          "cold_in": 970,
+          "cold_out": 855,
+          "series_in": 707,
+          "series_out": 573,
+          "warm_in": 444,
+          "warm_out": 80,
+          "cold": 1825,
+          "series": 1280,
+          "warm": 524,
+          "source": 74,
+          "command": 6,
+          "paid_helpers": 493
+        },
+        "procedural": {
+          "cold_in": 2841,
+          "cold_out": 3466,
+          "series_in": 1526,
+          "series_out": 1386,
+          "warm_in": 1263,
+          "warm_out": 877,
+          "cold": 6307,
+          "series": 2912,
+          "warm": 2140,
+          "source": 859,
+          "command": 18,
+          "paid_helpers": 509
+        },
+        "edits": {
+          "cold_in": 2924,
+          "cold_out": 2593,
+          "series_in": 1609,
+          "series_out": 897,
+          "warm_in": 1346,
+          "warm_out": 281,
+          "cold": 5517,
+          "series": 2506,
+          "warm": 1627,
+          "source": 257,
+          "command": 24,
+          "paid_helpers": 616
+        },
+        "discovery": {
+          "cold_in": 463,
+          "cold_out": 410,
+          "series_in": 463,
+          "series_out": 410,
+          "warm_in": 200,
+          "warm_out": 21,
+          "cold": 873,
+          "series": 873,
+          "warm": 221,
+          "source": 18,
+          "command": 3,
+          "paid_helpers": 389
+        },
+        "transfer": {
+          "cold_in": 977,
+          "cold_out": 815,
+          "series_in": 714,
+          "series_out": 533,
+          "warm_in": 451,
+          "warm_out": 104,
+          "cold": 1792,
+          "series": 1247,
+          "warm": 555,
+          "source": 98,
+          "command": 6,
+          "paid_helpers": 429
+        }
+      },
+      "P": {
+        "simple": {
+          "cold_in": 942,
+          "cold_out": 82,
+          "series_in": 693,
+          "series_out": 82,
+          "warm_in": 444,
+          "warm_out": 82,
+          "cold": 1024,
+          "series": 775,
+          "warm": 526,
+          "source": 74,
+          "command": 8,
+          "paid_helpers": 0
+        },
+        "procedural": {
+          "cold_in": 2757,
+          "cold_out": 883,
+          "series_in": 1512,
+          "series_out": 883,
+          "warm_in": 1263,
+          "warm_out": 883,
+          "cold": 3640,
+          "series": 2395,
+          "warm": 2146,
+          "source": 859,
+          "command": 24,
+          "paid_helpers": 0
+        },
+        "edits": {
+          "cold_in": 2840,
+          "cold_out": 287,
+          "series_in": 1595,
+          "series_out": 287,
+          "warm_in": 1346,
+          "warm_out": 287,
+          "cold": 3127,
+          "series": 1882,
+          "warm": 1633,
+          "source": 257,
+          "command": 30,
+          "paid_helpers": 0
+        },
+        "discovery": {
+          "cold_in": 449,
+          "cold_out": 22,
+          "series_in": 449,
+          "series_out": 22,
+          "warm_in": 200,
+          "warm_out": 22,
+          "cold": 471,
+          "series": 471,
+          "warm": 222,
+          "source": 18,
+          "command": 4,
+          "paid_helpers": 0
+        },
+        "transfer": {
+          "cold_in": 949,
+          "cold_out": 106,
+          "series_in": 700,
+          "series_out": 106,
+          "warm_in": 451,
+          "warm_out": 106,
+          "cold": 1055,
+          "series": 806,
+          "warm": 557,
+          "source": 98,
+          "command": 8,
+          "paid_helpers": 0
+        }
+      },
+      "D": {
+        "simple": {
+          "cold_in": 1050,
+          "cold_out": 73,
+          "series_in": 747,
+          "series_out": 73,
+          "warm_in": 444,
+          "warm_out": 73,
+          "cold": 1123,
+          "series": 820,
+          "warm": 517,
+          "source": 65,
+          "command": 8,
+          "paid_helpers": 0
+        },
+        "procedural": {
+          "cold_in": 3076,
+          "cold_out": 902,
+          "series_in": 1561,
+          "series_out": 902,
+          "warm_in": 1258,
+          "warm_out": 902,
+          "cold": 3978,
+          "series": 2463,
+          "warm": 2160,
+          "source": 878,
+          "command": 24,
+          "paid_helpers": 0
+        },
+        "edits": {
+          "cold_in": 3164,
+          "cold_out": 200,
+          "series_in": 1649,
+          "series_out": 200,
+          "warm_in": 1346,
+          "warm_out": 200,
+          "cold": 3364,
+          "series": 1849,
+          "warm": 1546,
+          "source": 170,
+          "command": 30,
+          "paid_helpers": 0
+        },
+        "discovery": {
+          "cold_in": 503,
+          "cold_out": 19,
+          "series_in": 503,
+          "series_out": 19,
+          "warm_in": 200,
+          "warm_out": 19,
+          "cold": 522,
+          "series": 522,
+          "warm": 219,
+          "source": 15,
+          "command": 4,
+          "paid_helpers": 0
+        },
+        "transfer": {
+          "cold_in": 1057,
+          "cold_out": 94,
+          "series_in": 754,
+          "series_out": 94,
+          "warm_in": 451,
+          "warm_out": 94,
+          "cold": 1151,
+          "series": 848,
+          "warm": 545,
+          "source": 86,
+          "command": 8,
+          "paid_helpers": 0
+        }
+      },
+      "Q": {
+        "simple": {
+          "cold_in": 971,
+          "cold_out": 121,
+          "series_in": 707,
+          "series_out": 121,
+          "warm_in": 443,
+          "warm_out": 121,
+          "cold": 1092,
+          "series": 828,
+          "warm": 564,
+          "source": 113,
+          "command": 8,
+          "paid_helpers": 0
+        },
+        "procedural": {
+          "cold_in": 2854,
+          "cold_out": 1098,
+          "series_in": 1534,
+          "series_out": 1098,
+          "warm_in": 1270,
+          "warm_out": 1098,
+          "cold": 3952,
+          "series": 2632,
+          "warm": 2368,
+          "source": 1074,
+          "command": 24,
+          "paid_helpers": 0
+        },
+        "edits": {
+          "cold_in": 2931,
+          "cold_out": 284,
+          "series_in": 1611,
+          "series_out": 284,
+          "warm_in": 1347,
+          "warm_out": 284,
+          "cold": 3215,
+          "series": 1895,
+          "warm": 1631,
+          "source": 248,
+          "command": 36,
+          "paid_helpers": 0
+        },
+        "discovery": {
+          "cold_in": 464,
+          "cold_out": 26,
+          "series_in": 464,
+          "series_out": 26,
+          "warm_in": 200,
+          "warm_out": 26,
+          "cold": 490,
+          "series": 490,
+          "warm": 226,
+          "source": 22,
+          "command": 4,
+          "paid_helpers": 0
+        },
+        "transfer": {
+          "cold_in": 977,
+          "cold_out": 120,
+          "series_in": 713,
+          "series_out": 120,
+          "warm_in": 449,
+          "warm_out": 120,
+          "cold": 1097,
+          "series": 833,
+          "warm": 569,
+          "source": 112,
+          "command": 8,
+          "paid_helpers": 0
+        }
+      },
+      "H": {
+        "simple": {
+          "cold_in": 1061,
+          "cold_out": 64,
+          "series_in": 752,
+          "series_out": 64,
+          "warm_in": 443,
+          "warm_out": 64,
+          "cold": 1125,
+          "series": 816,
+          "warm": 507,
+          "source": 58,
+          "command": 6,
+          "paid_helpers": 0
+        },
+        "procedural": {
+          "cold_in": 3115,
+          "cold_out": 657,
+          "series_in": 1570,
+          "series_out": 657,
+          "warm_in": 1261,
+          "warm_out": 657,
+          "cold": 3772,
+          "series": 2227,
+          "warm": 1918,
+          "source": 639,
+          "command": 18,
+          "paid_helpers": 0
+        },
+        "edits": {
+          "cold_in": 3200,
+          "cold_out": 136,
+          "series_in": 1655,
+          "series_out": 136,
+          "warm_in": 1346,
+          "warm_out": 136,
+          "cold": 3336,
+          "series": 1791,
+          "warm": 1482,
+          "source": 112,
+          "command": 24,
+          "paid_helpers": 0
+        },
+        "discovery": {
+          "cold_in": 509,
+          "cold_out": 19,
+          "series_in": 509,
+          "series_out": 19,
+          "warm_in": 200,
+          "warm_out": 19,
+          "cold": 528,
+          "series": 528,
+          "warm": 219,
+          "source": 16,
+          "command": 3,
+          "paid_helpers": 0
+        },
+        "transfer": {
+          "cold_in": 1069,
+          "cold_out": 75,
+          "series_in": 760,
+          "series_out": 75,
+          "warm_in": 451,
+          "warm_out": 75,
+          "cold": 1144,
+          "series": 835,
+          "warm": 526,
+          "source": 69,
+          "command": 6,
+          "paid_helpers": 0
+        }
+      }
+    },
+    "without": {
+      "01": {
+        "B": 5925,
+        "P": 5034,
+        "D": 4998,
+        "Q": 5306,
+        "H": 4678
+      },
+      "02": {
+        "B": 5787,
+        "P": 4896,
+        "D": 4876,
+        "Q": 5148,
+        "H": 4601
+      },
+      "03": {
+        "B": 5918,
+        "P": 5027,
+        "D": 4992,
+        "Q": 5290,
+        "H": 4686
+      },
+      "04": {
+        "B": 5841,
+        "P": 5043,
+        "D": 5007,
+        "Q": 5310,
+        "H": 4696
+      },
+      "05": {
+        "B": 5920,
+        "P": 5106,
+        "D": 5065,
+        "Q": 5374,
+        "H": 4737
+      },
+      "06": {
+        "B": 5964,
+        "P": 5073,
+        "D": 5074,
+        "Q": 5366,
+        "H": 4741
+      },
+      "07": {
+        "B": 5979,
+        "P": 5088,
+        "D": 5052,
+        "Q": 5352,
+        "H": 4724
+      },
+      "08": {
+        "B": 5777,
+        "P": 4886,
+        "D": 4758,
+        "Q": 5074,
+        "H": 4545
+      },
+      "09": {
+        "B": 5977,
+        "P": 5086,
+        "D": 5063,
+        "Q": 5393,
+        "H": 4745
+      },
+      "10": {
+        "B": 5958,
+        "P": 5067,
+        "D": 5034,
+        "Q": 5372,
+        "H": 4712
+      },
+      "11": {
+        "B": 5870,
+        "P": 4979,
+        "D": 4955,
+        "Q": 5239,
+        "H": 4649
+      },
+      "12": {
+        "B": 5912,
+        "P": 5021,
+        "D": 4992,
+        "Q": 5303,
+        "H": 4671
+      },
+      "13": {
+        "B": 5924,
+        "P": 5040,
+        "D": 4996,
+        "Q": 5324,
+        "H": 4671
+      },
+      "14": {
+        "B": 5895,
+        "P": 5111,
+        "D": 5071,
+        "Q": 5396,
+        "H": 4742
+      },
+      "15": {
+        "B": 5789,
+        "P": 5011,
+        "D": 4975,
+        "Q": 5294,
+        "H": 4691
+      },
+      "H1": {
+        "B": 5919,
+        "P": 5028,
+        "D": 4992,
+        "Q": 5303,
+        "H": 4682
+      },
+      "H2": {
+        "B": 5972,
+        "P": 5081,
+        "D": 5043,
+        "Q": 5372,
+        "H": 4714
+      }
+    },
+    "warm_pairs": {
+      "B": {
+        "cheaper": 0,
+        "tie": 17,
+        "more": 0,
+        "median_delta": 0,
+        "warm_deltas": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "P": {
+        "cheaper": 0,
+        "tie": 0,
+        "more": 17,
+        "median_delta": 1,
+        "warm_deltas": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "D": {
+        "cheaper": 15,
+        "tie": 0,
+        "more": 2,
+        "median_delta": -6,
+        "warm_deltas": [
+          -6,
+          -22,
+          -7,
+          -6,
+          -1,
+          -43,
+          -6,
+          86,
+          -19,
+          -9,
+          -18,
+          -13,
+          2,
+          -2,
+          -6,
+          -6,
+          -4
+        ]
+      },
+      "Q": {
+        "cheaper": 4,
+        "tie": 0,
+        "more": 13,
+        "median_delta": 15,
+        "warm_deltas": [
+          18,
+          38,
+          27,
+          23,
+          22,
+          -3,
+          26,
+          102,
+          -17,
+          -15,
+          30,
+          8,
+          6,
+          5,
+          7,
+          15,
+          -1
+        ]
+      },
+      "H": {
+        "cheaper": 17,
+        "tie": 0,
+        "more": 0,
+        "median_delta": -24,
+        "warm_deltas": [
+          -15,
+          -76,
+          -30,
+          -24,
+          -2,
+          -39,
+          -7,
+          -30,
+          -30,
+          -16,
+          -41,
+          -21,
+          -2,
+          -2,
+          -51,
+          -25,
+          -4
+        ]
+      }
+    },
+    "guide_reset_threshold_p_vs_h": 0.3875,
+    "delta_b_to_h": {
+      "source": 412,
+      "command": 0,
+      "paid_helpers": 893,
+      "reply": 3,
+      "prompt": 0,
+      "docs": -46
+    }
+  },
+  "cl100k_base": {
+    "methods": {
+      "B": {
+        "measured": {
+          "cold_in": 9822,
+          "cold_out": 8216,
+          "series_in": 4686,
+          "series_out": 2266,
+          "warm_in": 4365,
+          "warm_out": 1368,
+          "cold": 18038,
+          "series": 6952,
+          "warm": 5733,
+          "source": 1311,
+          "command": 57,
+          "paid_helpers": 898
+        },
+        "sessions": {
+          "one": {
+            "sessions": 1,
+            "shown_in": 4686,
+            "resent_in": 68609,
+            "all_in": 73295,
+            "out": 2266,
+            "once": 6952,
+            "with_replay": 75561,
+            "reads": 18
+          },
+          "reset_at_10": {
+            "sessions": 2,
+            "shown_in": 5007,
+            "resent_in": 38505,
+            "all_in": 43512,
+            "out": 2266,
+            "once": 7273,
+            "with_replay": 45778,
+            "reads": 19
+          },
+          "every": {
+            "sessions": 17,
+            "shown_in": 9822,
+            "resent_in": 11472,
+            "all_in": 21294,
+            "out": 2266,
+            "once": 12088,
+            "with_replay": 23560,
+            "reads": 34
+          }
+        },
+        "transfer_only": 33,
+        "task10_full": 239,
+        "task10_with_guide": 560,
+        "extra_guide": 110,
+        "read_inherited": 92,
+        "series_reread": 7154,
+        "cold_extended": 20000,
+        "tasks": [
+          {
+            "task": "01",
+            "guide": 321,
+            "prompt": 246,
+            "reply": 31,
+            "source": 50,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "a": 66,
+              "lid": 67
+            }
+          },
+          {
+            "task": "02",
+            "guide": 321,
+            "prompt": 255,
+            "reply": 32,
+            "source": 187,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "a": 66,
+              "lid": 67
+            }
+          },
+          {
+            "task": "03",
+            "guide": 321,
+            "prompt": 195,
+            "reply": 29,
+            "source": 114,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "a": 66,
+              "lid": 67
+            }
+          },
+          {
+            "task": "04",
+            "guide": 321,
+            "prompt": 210,
+            "reply": 32,
+            "source": 86,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "a": 66,
+              "lid": 67,
+              "foot": 93
+            }
+          },
+          {
+            "task": "05",
+            "guide": 321,
+            "prompt": 193,
+            "reply": 34,
+            "source": 24,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "grid": 76
+            }
+          },
+          {
+            "task": "06",
+            "guide": 321,
+            "prompt": 200,
+            "reply": 30,
+            "source": 66,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "u": 27,
+              "rows": 36
+            }
+          },
+          {
+            "task": "07",
+            "guide": 321,
+            "prompt": 235,
+            "reply": 33,
+            "source": 16,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "a": 66,
+              "lid": 67
+            }
+          },
+          {
+            "task": "08",
+            "guide": 321,
+            "prompt": 211,
+            "reply": 89,
+            "source": 193,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "a": 66,
+              "lid": 67
+            }
+          },
+          {
+            "task": "09",
+            "guide": 321,
+            "prompt": 199,
+            "reply": 31,
+            "source": 47,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "import": 16,
+              "save": 187,
+              "u": 27,
+              "rows": 36
+            }
+          },
+          {
+            "task": "10",
+            "guide": 321,
+            "prompt": 239,
+            "reply": 31,
+            "source": 32,
+            "command": 9,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "u": 27,
+              "rows": 36
+            }
+          },
+          {
+            "task": "11",
+            "guide": 321,
+            "prompt": 205,
+            "reply": 29,
+            "source": 162,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "a": 66,
+              "lid": 67
+            }
+          },
+          {
+            "task": "12",
+            "guide": 321,
+            "prompt": 194,
+            "reply": 32,
+            "source": 119,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "a": 66,
+              "lid": 67
+            }
+          },
+          {
+            "task": "13",
+            "guide": 321,
+            "prompt": 234,
+            "reply": 60,
+            "source": 33,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "a": 66,
+              "u": 27,
+              "sheet": 7
+            }
+          },
+          {
+            "task": "14",
+            "guide": 321,
+            "prompt": 207,
+            "reply": 30,
+            "source": 18,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "fit": 107
+            }
+          },
+          {
+            "task": "15",
+            "guide": 321,
+            "prompt": 263,
+            "reply": 31,
+            "source": 64,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "u": 27,
+              "rows": 36,
+              "hit": 116
+            }
+          },
+          {
+            "task": "H1",
+            "guide": 321,
+            "prompt": 247,
+            "reply": 30,
+            "source": 64,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "save": 187,
+              "a": 66
+            }
+          },
+          {
+            "task": "H2",
+            "guide": 321,
+            "prompt": 216,
+            "reply": 32,
+            "source": 36,
+            "command": 3,
+            "parts": {
+              "main": 100,
+              "import": 16,
+              "save": 187,
+              "u": 27,
+              "rows": 36
+            }
+          }
+        ]
+      },
+      "P": {
+        "measured": {
+          "cold_in": 9584,
+          "cold_out": 1385,
+          "series_in": 4672,
+          "series_out": 1385,
+          "warm_in": 4365,
+          "warm_out": 1385,
+          "cold": 10969,
+          "series": 6057,
+          "warm": 5750,
+          "source": 1311,
+          "command": 74,
+          "paid_helpers": 0
+        },
+        "sessions": {
+          "one": {
+            "sessions": 1,
+            "shown_in": 4672,
+            "resent_in": 57383,
+            "all_in": 62055,
+            "out": 1385,
+            "once": 6057,
+            "with_replay": 63440,
+            "reads": 18
+          },
+          "reset_at_10": {
+            "sessions": 2,
+            "shown_in": 4979,
+            "resent_in": 32551,
+            "all_in": 37530,
+            "out": 1385,
+            "once": 6364,
+            "with_replay": 38915,
+            "reads": 19
+          },
+          "every": {
+            "sessions": 17,
+            "shown_in": 9584,
+            "resent_in": 10353,
+            "all_in": 19937,
+            "out": 1385,
+            "once": 10969,
+            "with_replay": 21322,
+            "reads": 34
+          }
+        },
+        "transfer_only": 33,
+        "task10_full": 239,
+        "task10_with_guide": 546,
+        "extra_guide": 73,
+        "read_inherited": 92,
+        "series_reread": 6222,
+        "cold_extended": 12302,
+        "tasks": [
+          {
+            "task": "01",
+            "guide": 307,
+            "prompt": 246,
+            "reply": 31,
+            "source": 50,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "02",
+            "guide": 307,
+            "prompt": 255,
+            "reply": 32,
+            "source": 187,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "03",
+            "guide": 307,
+            "prompt": 195,
+            "reply": 29,
+            "source": 114,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "04",
+            "guide": 307,
+            "prompt": 210,
+            "reply": 32,
+            "source": 86,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "05",
+            "guide": 307,
+            "prompt": 193,
+            "reply": 34,
+            "source": 24,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "06",
+            "guide": 307,
+            "prompt": 200,
+            "reply": 30,
+            "source": 66,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "07",
+            "guide": 307,
+            "prompt": 235,
+            "reply": 33,
+            "source": 16,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "08",
+            "guide": 307,
+            "prompt": 211,
+            "reply": 89,
+            "source": 193,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "09",
+            "guide": 307,
+            "prompt": 199,
+            "reply": 31,
+            "source": 47,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "10",
+            "guide": 307,
+            "prompt": 239,
+            "reply": 31,
+            "source": 32,
+            "command": 10,
+            "parts": {}
+          },
+          {
+            "task": "11",
+            "guide": 307,
+            "prompt": 205,
+            "reply": 29,
+            "source": 162,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "12",
+            "guide": 307,
+            "prompt": 194,
+            "reply": 32,
+            "source": 119,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "13",
+            "guide": 307,
+            "prompt": 234,
+            "reply": 60,
+            "source": 33,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "14",
+            "guide": 307,
+            "prompt": 207,
+            "reply": 30,
+            "source": 18,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "15",
+            "guide": 307,
+            "prompt": 263,
+            "reply": 31,
+            "source": 64,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H1",
+            "guide": 307,
+            "prompt": 247,
+            "reply": 30,
+            "source": 64,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H2",
+            "guide": 307,
+            "prompt": 216,
+            "reply": 32,
+            "source": 36,
+            "command": 4,
+            "parts": {}
+          }
+        ]
+      },
+      "D": {
+        "measured": {
+          "cold_in": 10853,
+          "cold_out": 1284,
+          "series_in": 4741,
+          "series_out": 1284,
+          "warm_in": 4359,
+          "warm_out": 1284,
+          "cold": 12137,
+          "series": 6025,
+          "warm": 5643,
+          "source": 1210,
+          "command": 74,
+          "paid_helpers": 0
+        },
+        "sessions": {
+          "one": {
+            "sessions": 1,
+            "shown_in": 4741,
+            "resent_in": 57555,
+            "all_in": 62296,
+            "out": 1284,
+            "once": 6025,
+            "with_replay": 63580,
+            "reads": 18
+          },
+          "reset_at_10": {
+            "sessions": 2,
+            "shown_in": 5123,
+            "resent_in": 33051,
+            "all_in": 38174,
+            "out": 1284,
+            "once": 6407,
+            "with_replay": 39458,
+            "reads": 19
+          },
+          "every": {
+            "sessions": 17,
+            "shown_in": 10853,
+            "resent_in": 11527,
+            "all_in": 22380,
+            "out": 1284,
+            "once": 12137,
+            "with_replay": 23664,
+            "reads": 34
+          }
+        },
+        "transfer_only": 33,
+        "task10_full": 239,
+        "task10_with_guide": 621,
+        "extra_guide": 84,
+        "read_inherited": 77,
+        "series_reread": 6186,
+        "cold_extended": 13642,
+        "tasks": [
+          {
+            "task": "01",
+            "guide": 382,
+            "prompt": 246,
+            "reply": 31,
+            "source": 43,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "02",
+            "guide": 382,
+            "prompt": 255,
+            "reply": 32,
+            "source": 164,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "03",
+            "guide": 382,
+            "prompt": 195,
+            "reply": 29,
+            "source": 105,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "04",
+            "guide": 382,
+            "prompt": 210,
+            "reply": 32,
+            "source": 77,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "05",
+            "guide": 382,
+            "prompt": 193,
+            "reply": 34,
+            "source": 22,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "06",
+            "guide": 382,
+            "prompt": 200,
+            "reply": 30,
+            "source": 22,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "07",
+            "guide": 382,
+            "prompt": 235,
+            "reply": 33,
+            "source": 9,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "08",
+            "guide": 382,
+            "prompt": 211,
+            "reply": 83,
+            "source": 280,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "09",
+            "guide": 382,
+            "prompt": 199,
+            "reply": 31,
+            "source": 26,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "10",
+            "guide": 382,
+            "prompt": 239,
+            "reply": 31,
+            "source": 22,
+            "command": 10,
+            "parts": {}
+          },
+          {
+            "task": "11",
+            "guide": 382,
+            "prompt": 205,
+            "reply": 29,
+            "source": 143,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "12",
+            "guide": 382,
+            "prompt": 194,
+            "reply": 32,
+            "source": 104,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "13",
+            "guide": 382,
+            "prompt": 234,
+            "reply": 60,
+            "source": 34,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "14",
+            "guide": 382,
+            "prompt": 207,
+            "reply": 30,
+            "source": 15,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "15",
+            "guide": 382,
+            "prompt": 263,
+            "reply": 31,
+            "source": 57,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H1",
+            "guide": 382,
+            "prompt": 247,
+            "reply": 30,
+            "source": 57,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H2",
+            "guide": 382,
+            "prompt": 216,
+            "reply": 32,
+            "source": 30,
+            "command": 4,
+            "parts": {}
+          }
+        ]
+      },
+      "Q": {
+        "measured": {
+          "cold_in": 10217,
+          "cold_out": 1657,
+          "series_in": 4713,
+          "series_out": 1657,
+          "warm_in": 4369,
+          "warm_out": 1657,
+          "cold": 11874,
+          "series": 6370,
+          "warm": 6026,
+          "source": 1577,
+          "command": 80,
+          "paid_helpers": 0
+        },
+        "sessions": {
+          "one": {
+            "sessions": 1,
+            "shown_in": 4713,
+            "resent_in": 61211,
+            "all_in": 65924,
+            "out": 1657,
+            "once": 6370,
+            "with_replay": 67581,
+            "reads": 18
+          },
+          "reset_at_10": {
+            "sessions": 2,
+            "shown_in": 5057,
+            "resent_in": 34531,
+            "all_in": 39588,
+            "out": 1657,
+            "once": 6714,
+            "with_replay": 41245,
+            "reads": 19
+          },
+          "every": {
+            "sessions": 17,
+            "shown_in": 10217,
+            "resent_in": 11254,
+            "all_in": 21471,
+            "out": 1657,
+            "once": 11874,
+            "with_replay": 23128,
+            "reads": 34
+          }
+        },
+        "transfer_only": 33,
+        "task10_full": 239,
+        "task10_with_guide": 583,
+        "extra_guide": 73,
+        "read_inherited": 0,
+        "series_reread": 6443,
+        "cold_extended": 13115,
+        "tasks": [
+          {
+            "task": "01",
+            "guide": 344,
+            "prompt": 246,
+            "reply": 31,
+            "source": 67,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "02",
+            "guide": 344,
+            "prompt": 255,
+            "reply": 32,
+            "source": 230,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "03",
+            "guide": 344,
+            "prompt": 195,
+            "reply": 32,
+            "source": 137,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "04",
+            "guide": 344,
+            "prompt": 210,
+            "reply": 32,
+            "source": 108,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "05",
+            "guide": 344,
+            "prompt": 193,
+            "reply": 33,
+            "source": 46,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "06",
+            "guide": 344,
+            "prompt": 200,
+            "reply": 30,
+            "source": 62,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "07",
+            "guide": 344,
+            "prompt": 235,
+            "reply": 30,
+            "source": 37,
+            "command": 10,
+            "parts": {}
+          },
+          {
+            "task": "08",
+            "guide": 344,
+            "prompt": 211,
+            "reply": 91,
+            "source": 292,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "09",
+            "guide": 344,
+            "prompt": 199,
+            "reply": 31,
+            "source": 28,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "10",
+            "guide": 344,
+            "prompt": 239,
+            "reply": 31,
+            "source": 16,
+            "command": 10,
+            "parts": {}
+          },
+          {
+            "task": "11",
+            "guide": 344,
+            "prompt": 205,
+            "reply": 32,
+            "source": 188,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "12",
+            "guide": 344,
+            "prompt": 194,
+            "reply": 31,
+            "source": 127,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "13",
+            "guide": 344,
+            "prompt": 234,
+            "reply": 64,
+            "source": 34,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "14",
+            "guide": 344,
+            "prompt": 207,
+            "reply": 30,
+            "source": 22,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "15",
+            "guide": 344,
+            "prompt": 263,
+            "reply": 30,
+            "source": 71,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H1",
+            "guide": 344,
+            "prompt": 247,
+            "reply": 31,
+            "source": 77,
+            "command": 4,
+            "parts": {}
+          },
+          {
+            "task": "H2",
+            "guide": 344,
+            "prompt": 216,
+            "reply": 29,
+            "source": 35,
+            "command": 4,
+            "parts": {}
+          }
+        ]
+      },
+      "H": {
+        "measured": {
+          "cold_in": 10550,
+          "cold_out": 950,
+          "series_in": 4726,
+          "series_out": 950,
+          "warm_in": 4362,
+          "warm_out": 950,
+          "cold": 11500,
+          "series": 5676,
+          "warm": 5312,
+          "source": 893,
+          "command": 57,
+          "paid_helpers": 0
+        },
+        "sessions": {
+          "one": {
+            "sessions": 1,
+            "shown_in": 4726,
+            "resent_in": 53996,
+            "all_in": 58722,
+            "out": 950,
+            "once": 5676,
+            "with_replay": 59672,
+            "reads": 18
+          },
+          "reset_at_10": {
+            "sessions": 2,
+            "shown_in": 5090,
+            "resent_in": 31284,
+            "all_in": 36374,
+            "out": 950,
+            "once": 6040,
+            "with_replay": 37324,
+            "reads": 19
+          },
+          "every": {
+            "sessions": 17,
+            "shown_in": 10550,
+            "resent_in": 10887,
+            "all_in": 21437,
+            "out": 950,
+            "once": 11500,
+            "with_replay": 22387,
+            "reads": 34
+          }
+        },
+        "transfer_only": 33,
+        "task10_full": 239,
+        "task10_with_guide": 603,
+        "extra_guide": 125,
+        "read_inherited": 92,
+        "series_reread": 5893,
+        "cold_extended": 13717,
+        "tasks": [
+          {
+            "task": "01",
+            "guide": 364,
+            "prompt": 246,
+            "reply": 30,
+            "source": 36,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "02",
+            "guide": 364,
+            "prompt": 255,
+            "reply": 29,
+            "source": 115,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "03",
+            "guide": 364,
+            "prompt": 195,
+            "reply": 32,
+            "source": 80,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "04",
+            "guide": 364,
+            "prompt": 210,
+            "reply": 32,
+            "source": 61,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "05",
+            "guide": 364,
+            "prompt": 193,
+            "reply": 34,
+            "source": 22,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "06",
+            "guide": 364,
+            "prompt": 200,
+            "reply": 30,
+            "source": 27,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "07",
+            "guide": 364,
+            "prompt": 235,
+            "reply": 33,
+            "source": 9,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "08",
+            "guide": 364,
+            "prompt": 211,
+            "reply": 89,
+            "source": 162,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "09",
+            "guide": 364,
+            "prompt": 199,
+            "reply": 31,
+            "source": 16,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "10",
+            "guide": 364,
+            "prompt": 239,
+            "reply": 31,
+            "source": 15,
+            "command": 9,
+            "parts": {}
+          },
+          {
+            "task": "11",
+            "guide": 364,
+            "prompt": 205,
+            "reply": 29,
+            "source": 121,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "12",
+            "guide": 364,
+            "prompt": 194,
+            "reply": 30,
+            "source": 100,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "13",
+            "guide": 364,
+            "prompt": 234,
+            "reply": 60,
+            "source": 31,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "14",
+            "guide": 364,
+            "prompt": 207,
+            "reply": 30,
+            "source": 16,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "15",
+            "guide": 364,
+            "prompt": 263,
+            "reply": 31,
+            "source": 13,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "H1",
+            "guide": 364,
+            "prompt": 247,
+            "reply": 30,
+            "source": 39,
+            "command": 3,
+            "parts": {}
+          },
+          {
+            "task": "H2",
+            "guide": 364,
+            "prompt": 216,
+            "reply": 32,
+            "source": 30,
+            "command": 3,
+            "parts": {}
+          }
+        ]
+      }
+    },
+    "groups": {
+      "B": {
+        "simple": {
+          "cold_in": 1146,
+          "cold_out": 863,
+          "series_in": 825,
+          "series_out": 576,
+          "warm_in": 504,
+          "warm_out": 80,
+          "cold": 2009,
+          "series": 1401,
+          "warm": 584,
+          "source": 74,
+          "command": 6,
+          "paid_helpers": 496
+        },
+        "procedural": {
+          "cold_in": 3439,
+          "cold_out": 3492,
+          "series_in": 1834,
+          "series_out": 1392,
+          "warm_in": 1513,
+          "warm_out": 879,
+          "cold": 6931,
+          "series": 3226,
+          "warm": 2392,
+          "source": 861,
+          "command": 18,
+          "paid_helpers": 513
+        },
+        "edits": {
+          "cold_in": 3512,
+          "cold_out": 2621,
+          "series_in": 1907,
+          "series_out": 904,
+          "warm_in": 1586,
+          "warm_out": 282,
+          "cold": 6133,
+          "series": 2811,
+          "warm": 1868,
+          "source": 258,
+          "command": 24,
+          "paid_helpers": 622
+        },
+        "discovery": {
+          "cold_in": 558,
+          "cold_out": 415,
+          "series_in": 558,
+          "series_out": 415,
+          "warm_in": 237,
+          "warm_out": 21,
+          "cold": 973,
+          "series": 973,
+          "warm": 258,
+          "source": 18,
+          "command": 3,
+          "paid_helpers": 394
+        },
+        "transfer": {
+          "cold_in": 1167,
+          "cold_out": 825,
+          "series_in": 846,
+          "series_out": 538,
+          "warm_in": 525,
+          "warm_out": 106,
+          "cold": 1992,
+          "series": 1384,
+          "warm": 631,
+          "source": 100,
+          "command": 6,
+          "paid_helpers": 432
+        }
+      },
+      "P": {
+        "simple": {
+          "cold_in": 1118,
+          "cold_out": 82,
+          "series_in": 811,
+          "series_out": 82,
+          "warm_in": 504,
+          "warm_out": 82,
+          "cold": 1200,
+          "series": 893,
+          "warm": 586,
+          "source": 74,
+          "command": 8,
+          "paid_helpers": 0
+        },
+        "procedural": {
+          "cold_in": 3355,
+          "cold_out": 885,
+          "series_in": 1820,
+          "series_out": 885,
+          "warm_in": 1513,
+          "warm_out": 885,
+          "cold": 4240,
+          "series": 2705,
+          "warm": 2398,
+          "source": 861,
+          "command": 24,
+          "paid_helpers": 0
+        },
+        "edits": {
+          "cold_in": 3428,
+          "cold_out": 288,
+          "series_in": 1893,
+          "series_out": 288,
+          "warm_in": 1586,
+          "warm_out": 288,
+          "cold": 3716,
+          "series": 2181,
+          "warm": 1874,
+          "source": 258,
+          "command": 30,
+          "paid_helpers": 0
+        },
+        "discovery": {
+          "cold_in": 544,
+          "cold_out": 22,
+          "series_in": 544,
+          "series_out": 22,
+          "warm_in": 237,
+          "warm_out": 22,
+          "cold": 566,
+          "series": 566,
+          "warm": 259,
+          "source": 18,
+          "command": 4,
+          "paid_helpers": 0
+        },
+        "transfer": {
+          "cold_in": 1139,
+          "cold_out": 108,
+          "series_in": 832,
+          "series_out": 108,
+          "warm_in": 525,
+          "warm_out": 108,
+          "cold": 1247,
+          "series": 940,
+          "warm": 633,
+          "source": 100,
+          "command": 8,
+          "paid_helpers": 0
+        }
+      },
+      "D": {
+        "simple": {
+          "cold_in": 1268,
+          "cold_out": 73,
+          "series_in": 886,
+          "series_out": 73,
+          "warm_in": 504,
+          "warm_out": 73,
+          "cold": 1341,
+          "series": 959,
+          "warm": 577,
+          "source": 65,
+          "command": 8,
+          "paid_helpers": 0
+        },
+        "procedural": {
+          "cold_in": 3799,
+          "cold_out": 897,
+          "series_in": 1889,
+          "series_out": 897,
+          "warm_in": 1507,
+          "warm_out": 897,
+          "cold": 4696,
+          "series": 2786,
+          "warm": 2404,
+          "source": 873,
+          "command": 24,
+          "paid_helpers": 0
+        },
+        "edits": {
+          "cold_in": 3878,
+          "cold_out": 200,
+          "series_in": 1968,
+          "series_out": 200,
+          "warm_in": 1586,
+          "warm_out": 200,
+          "cold": 4078,
+          "series": 2168,
+          "warm": 1786,
+          "source": 170,
+          "command": 30,
+          "paid_helpers": 0
+        },
+        "discovery": {
+          "cold_in": 619,
+          "cold_out": 19,
+          "series_in": 619,
+          "series_out": 19,
+          "warm_in": 237,
+          "warm_out": 19,
+          "cold": 638,
+          "series": 638,
+          "warm": 256,
+          "source": 15,
+          "command": 4,
+          "paid_helpers": 0
+        },
+        "transfer": {
+          "cold_in": 1289,
+          "cold_out": 95,
+          "series_in": 907,
+          "series_out": 95,
+          "warm_in": 525,
+          "warm_out": 95,
+          "cold": 1384,
+          "series": 1002,
+          "warm": 620,
+          "source": 87,
+          "command": 8,
+          "paid_helpers": 0
+        }
+      },
+      "Q": {
+        "simple": {
+          "cold_in": 1191,
+          "cold_out": 121,
+          "series_in": 847,
+          "series_out": 121,
+          "warm_in": 503,
+          "warm_out": 121,
+          "cold": 1312,
+          "series": 968,
+          "warm": 624,
+          "source": 113,
+          "command": 8,
+          "paid_helpers": 0
+        },
+        "procedural": {
+          "cold_in": 3584,
+          "cold_out": 1106,
+          "series_in": 1864,
+          "series_out": 1106,
+          "warm_in": 1520,
+          "warm_out": 1106,
+          "cold": 4690,
+          "series": 2970,
+          "warm": 2626,
+          "source": 1082,
+          "command": 24,
+          "paid_helpers": 0
+        },
+        "edits": {
+          "cold_in": 3650,
+          "cold_out": 284,
+          "series_in": 1930,
+          "series_out": 284,
+          "warm_in": 1586,
+          "warm_out": 284,
+          "cold": 3934,
+          "series": 2214,
+          "warm": 1870,
+          "source": 248,
+          "command": 36,
+          "paid_helpers": 0
+        },
+        "discovery": {
+          "cold_in": 581,
+          "cold_out": 26,
+          "series_in": 581,
+          "series_out": 26,
+          "warm_in": 237,
+          "warm_out": 26,
+          "cold": 607,
+          "series": 607,
+          "warm": 263,
+          "source": 22,
+          "command": 4,
+          "paid_helpers": 0
+        },
+        "transfer": {
+          "cold_in": 1211,
+          "cold_out": 120,
+          "series_in": 867,
+          "series_out": 120,
+          "warm_in": 523,
+          "warm_out": 120,
+          "cold": 1331,
+          "series": 987,
+          "warm": 643,
+          "source": 112,
+          "command": 8,
+          "paid_helpers": 0
+        }
+      },
+      "H": {
+        "simple": {
+          "cold_in": 1231,
+          "cold_out": 64,
+          "series_in": 867,
+          "series_out": 64,
+          "warm_in": 503,
+          "warm_out": 64,
+          "cold": 1295,
+          "series": 931,
+          "warm": 567,
+          "source": 58,
+          "command": 6,
+          "paid_helpers": 0
+        },
+        "procedural": {
+          "cold_in": 3695,
+          "cold_out": 657,
+          "series_in": 1875,
+          "series_out": 657,
+          "warm_in": 1511,
+          "warm_out": 657,
+          "cold": 4352,
+          "series": 2532,
+          "warm": 2168,
+          "source": 639,
+          "command": 18,
+          "paid_helpers": 0
+        },
+        "edits": {
+          "cold_in": 3770,
+          "cold_out": 135,
+          "series_in": 1950,
+          "series_out": 135,
+          "warm_in": 1586,
+          "warm_out": 135,
+          "cold": 3905,
+          "series": 2085,
+          "warm": 1721,
+          "source": 111,
+          "command": 24,
+          "paid_helpers": 0
+        },
+        "discovery": {
+          "cold_in": 601,
+          "cold_out": 19,
+          "series_in": 601,
+          "series_out": 19,
+          "warm_in": 237,
+          "warm_out": 19,
+          "cold": 620,
+          "series": 620,
+          "warm": 256,
+          "source": 16,
+          "command": 3,
+          "paid_helpers": 0
+        },
+        "transfer": {
+          "cold_in": 1253,
+          "cold_out": 75,
+          "series_in": 889,
+          "series_out": 75,
+          "warm_in": 525,
+          "warm_out": 75,
+          "cold": 1328,
+          "series": 964,
+          "warm": 600,
+          "source": 69,
+          "command": 6,
+          "paid_helpers": 0
+        }
+      }
+    },
+    "without": {
+      "01": {
+        "B": 6622,
+        "P": 5726,
+        "D": 5701,
+        "Q": 6022,
+        "H": 5361
+      },
+      "02": {
+        "B": 6475,
+        "P": 5579,
+        "D": 5570,
+        "Q": 5849,
+        "H": 5274
+      },
+      "03": {
+        "B": 6611,
+        "P": 5715,
+        "D": 5692,
+        "Q": 6002,
+        "H": 5366
+      },
+      "04": {
+        "B": 6528,
+        "P": 5725,
+        "D": 5702,
+        "Q": 6016,
+        "H": 5370
+      },
+      "05": {
+        "B": 6622,
+        "P": 5802,
+        "D": 5772,
+        "Q": 6094,
+        "H": 5424
+      },
+      "06": {
+        "B": 6653,
+        "P": 5757,
+        "D": 5769,
+        "Q": 6074,
+        "H": 5416
+      },
+      "07": {
+        "B": 6665,
+        "P": 5769,
+        "D": 5744,
+        "Q": 6058,
+        "H": 5396
+      },
+      "08": {
+        "B": 6456,
+        "P": 5560,
+        "D": 5447,
+        "Q": 5772,
+        "H": 5211
+      },
+      "09": {
+        "B": 6672,
+        "P": 5776,
+        "D": 5765,
+        "Q": 6108,
+        "H": 5427
+      },
+      "10": {
+        "B": 6641,
+        "P": 5745,
+        "D": 5723,
+        "Q": 6074,
+        "H": 5382
+      },
+      "11": {
+        "B": 6553,
+        "P": 5657,
+        "D": 5644,
+        "Q": 5941,
+        "H": 5318
+      },
+      "12": {
+        "B": 6604,
+        "P": 5708,
+        "D": 5691,
+        "Q": 6014,
+        "H": 5349
+      },
+      "13": {
+        "B": 6615,
+        "P": 5726,
+        "D": 5693,
+        "Q": 6034,
+        "H": 5348
+      },
+      "14": {
+        "B": 6587,
+        "P": 5798,
+        "D": 5769,
+        "Q": 6107,
+        "H": 5420
+      },
+      "15": {
+        "B": 6475,
+        "P": 5695,
+        "D": 5670,
+        "Q": 6002,
+        "H": 5366
+      },
+      "H1": {
+        "B": 6608,
+        "P": 5712,
+        "D": 5687,
+        "Q": 6011,
+        "H": 5357
+      },
+      "H2": {
+        "B": 6665,
+        "P": 5769,
+        "D": 5743,
+        "Q": 6086,
+        "H": 5395
+      }
+    },
+    "warm_pairs": {
+      "B": {
+        "cheaper": 0,
+        "tie": 17,
+        "more": 0,
+        "median_delta": 0,
+        "warm_deltas": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "P": {
+        "cheaper": 0,
+        "tie": 0,
+        "more": 17,
+        "median_delta": 1,
+        "warm_deltas": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "D": {
+        "cheaper": 15,
+        "tie": 0,
+        "more": 2,
+        "median_delta": -6,
+        "warm_deltas": [
+          -6,
+          -22,
+          -8,
+          -8,
+          -1,
+          -43,
+          -6,
+          82,
+          -20,
+          -9,
+          -18,
+          -14,
+          2,
+          -2,
+          -6,
+          -6,
+          -5
+        ]
+      },
+      "Q": {
+        "cheaper": 4,
+        "tie": 0,
+        "more": 13,
+        "median_delta": 15,
+        "warm_deltas": [
+          18,
+          44,
+          27,
+          23,
+          22,
+          -3,
+          25,
+          102,
+          -18,
+          -15,
+          30,
+          8,
+          6,
+          5,
+          7,
+          15,
+          -3
+        ]
+      },
+      "H": {
+        "cheaper": 17,
+        "tie": 0,
+        "more": 0,
+        "median_delta": -25,
+        "warm_deltas": [
+          -15,
+          -75,
+          -31,
+          -25,
+          -2,
+          -39,
+          -7,
+          -31,
+          -31,
+          -17,
+          -41,
+          -21,
+          -2,
+          -2,
+          -51,
+          -25,
+          -6
+        ]
+      }
+    },
+    "guide_reset_threshold_p_vs_h": 0.41776315789473684,
+    "delta_b_to_h": {
+      "source": 418,
+      "command": 0,
+      "paid_helpers": 898,
+      "reply": 3,
+      "prompt": 0,
+      "docs": -43
+    }
+  },
+  "visual_estimate": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "detail": "high",
+    "review_per_frame": 545,
+    "tide_per_frame": 972,
+    "render_wall_seconds": 80.5839,
+    "cases": {
+      "0": {
+        "frames": 0,
+        "images": 0,
+        "series": {
+          "B": 6223,
+          "P": 5333,
+          "D": 5290,
+          "Q": 5622,
+          "H": 4961
+        },
+        "saving_h_vs_b_pct": 20.28
+      },
+      "5": {
+        "frames": 5,
+        "images": 2725,
+        "series": {
+          "B": 8948,
+          "P": 8058,
+          "D": 8015,
+          "Q": 8347,
+          "H": 7686
+        },
+        "saving_h_vs_b_pct": 14.104
+      },
+      "15": {
+        "frames": 15,
+        "images": 8175,
+        "series": {
+          "B": 14398,
+          "P": 13508,
+          "D": 13465,
+          "Q": 13797,
+          "H": 13136
+        },
+        "saving_h_vs_b_pct": 8.765
+      }
+    }
+  },
+  "additional_card": {
+    "B": "Для 04 импортируй PlacementGeometry, oriented_vertices из pugc_toolkit.placement_geometry. Z даёт geo.contact(v,[x,y],'terrain')['height_cm'] минус bottom_offset_cm. Для 15 используй MeshLibrary, VolumeMesh.obstruction и transform_cm. Для 14 читай data.results[0].fit.bounds_cm и rotation_xyzw. Для 07 готовая porch.py использует a, lid, X, Y, Z, H и w.",
+    "P": "Для 07 готовый porch.py читает переменную w, a, lid, X, Y, Z, H. rows, sheet доступны сразу. save(name) оставляет очередь. Очищай ops перед следующим независимым вариантом.",
+    "D": "Для 07 готовый porch.rows читает w, X, Y, Z, H. В @rows k — id, m — objectId. Поля могут ссылаться на текущую строку, без пробелов в выражении, stop завершает внешний блок. После ! очередь сохраняется.",
+    "Q": "В site дополнительно есть параметры P_* из задания. У p порядок rowid, у seq поле i. После ! таблица сохраняется. При создании следующей версии можно очистить p. Для 07 редактируй current.json через p.",
+    "H": "select() итерирует исходные строки с id, oid, x, y, z. После .one() допустимы .set(y=...) и .move(dy=...). nearest возвращает число, minCount — позиционный аргумент min_count. run читает готовый porch.py. sheet — строки [id,oid,x,y,z,yaw]. save оставляет операции в очереди. a принимает yaw по позиции, аргумент называется yaw."
+  }
+}
