@@ -1,0 +1,2048 @@
+{
+  "schema": 2,
+  "pugc_sha256": "496a1050d58739431a1b752b7504b5abdfc23270d89d572fb7c3c252a51d0321",
+  "instances": [
+    {
+      "id": "deck0",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "pile0.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge0.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail0.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "pile0.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge0.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail0.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "deck1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "pile1.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge1.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail1.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "pile1.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge1.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail1.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "deck2",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "pile2.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge2.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail2.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "pile2.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge2.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail2.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "deck3",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "pile3.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge3.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail3.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "pile3.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge3.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail3.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "deck4",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "pile4.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge4.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail4.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "pile4.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge4.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail4.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "deck5",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "pile5.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge5.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail5.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "pile5.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge5.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail5.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "deck6",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "pile6.-1",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge6.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail6.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "pile6.1",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge6.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail6.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "deck7",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 13001
+    },
+    {
+      "id": "pile7.-1",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge7.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail7.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "pile7.1",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "tide"
+    },
+    {
+      "id": "edge7.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "rail7.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 12042
+    },
+    {
+      "id": "leg0.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing0.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg0.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing0.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "light0",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16159
+    },
+    {
+      "id": "leg1.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing1.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg1.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing1.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg2.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing2.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg2.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing2.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.2",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.2",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.2",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.2",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.2",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.2",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.2",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.2",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.2",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg3.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing3.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg3.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing3.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.3",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.3",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.3",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.3",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.3",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.3",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.3",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.3",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.3",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "light3",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16159
+    },
+    {
+      "id": "leg4.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing4.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg4.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing4.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.4",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.4",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.4",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.4",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.4",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.4",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.4",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.4",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.4",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg5.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing5.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg5.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing5.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.5",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.5",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.5",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.5",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.5",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.5",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.5",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.5",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.5",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg6.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing6.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg6.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing6.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.6",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.6",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.6",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.6",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.6",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.6",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.6",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.6",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.6",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "light6",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16159
+    },
+    {
+      "id": "leg7.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing7.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg7.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing7.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.7",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.7",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.7",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.7",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.7",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.7",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.7",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.7",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.7",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg8.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing8.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg8.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing8.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.8",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.8",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.8",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.8",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.8",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.8",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.8",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.8",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.8",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg9.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing9.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg9.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing9.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.9",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.9",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.9",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.9",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.9",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.9",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.9",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.9",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.9",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "light9",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16159
+    },
+    {
+      "id": "leg10.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing10.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg10.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing10.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.10",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.10",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.10",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.10",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.10",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.10",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.10",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.10",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.10",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg11.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing11.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg11.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing11.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.11",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.11",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.11",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.11",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.11",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.11",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.11",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.11",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.11",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg12.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing12.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg12.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing12.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.12",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.12",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.12",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.12",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.12",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.12",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.12",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.12",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.12",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "light12",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16159
+    },
+    {
+      "id": "leg13.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing13.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg13.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing13.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.13",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.13",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.13",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.13",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.13",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.13",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.13",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.13",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.13",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg14.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing14.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg14.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing14.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.14",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.14",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.14",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.14",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.14",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.14",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.14",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.14",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.14",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg15.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing15.-1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg15.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing15.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.15",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.15",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.15",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.15",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.15",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.15",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.15",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.15",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.15",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "light15",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16159
+    },
+    {
+      "id": "leg16.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing16.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg16.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing16.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.16",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.16",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.16",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.16",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.16",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.16",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.16",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.16",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.16",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg17.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing17.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg17.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing17.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.17",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.17",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.17",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.17",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.17",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.17",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.17",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.17",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.17",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg18.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing18.-1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "leg18.1",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "wing18.1",
+      "zone": "near",
+      "objectId": 12068,
+      "assembly": "tide"
+    },
+    {
+      "id": "ridge.18",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip-1.18",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.1.18",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.2.18",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace-1.3.18",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lip1.18",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.1.18",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.2.18",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "lace1.3.18",
+      "zone": "near",
+      "objectId": 12067,
+      "assembly": "tide"
+    },
+    {
+      "id": "light18",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16159
+    },
+    {
+      "id": "bench0.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "bench0.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "bench1.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "bench1.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "bench2.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "bench2.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "bench3.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "bench3.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "bench4.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "bench4.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16052
+    },
+    {
+      "id": "end",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 16163
+    },
+    {
+      "id": "rock0.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock1.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock2.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock3.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock4.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock5.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock6.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock7.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "juniper0.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15002
+    },
+    {
+      "id": "juniper1.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15002
+    },
+    {
+      "id": "juniper2.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15002
+    },
+    {
+      "id": "juniper3.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15002
+    },
+    {
+      "id": "juniper4.-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15002
+    },
+    {
+      "id": "ash-1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15008
+    },
+    {
+      "id": "rock0.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock1.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock2.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock3.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock4.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock5.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock6.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "rock7.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15015
+    },
+    {
+      "id": "juniper0.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15002
+    },
+    {
+      "id": "juniper1.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15002
+    },
+    {
+      "id": "juniper2.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15002
+    },
+    {
+      "id": "juniper3.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15002
+    },
+    {
+      "id": "juniper4.1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15002
+    },
+    {
+      "id": "ash1",
+      "zone": "near",
+      "assembly": "site",
+      "objectId": 15008
+    }
+  ],
+  "coordinate_space": "game-xyz-cm",
+  "approved_road": {}
+}

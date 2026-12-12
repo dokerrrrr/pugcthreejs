@@ -112,7 +112,7 @@ def encode(out):
                     seconds=r['seconds'],audit_s=r.get('oracle_sec',0),placements=asm,
                     published_bytes=sum(v['pair_bytes'] for v in r.get('evidence',{}).values())))
     with (out/'tokens.csv').open('w') as f:
-        w=csv.DictWriter(f,fieldnames=all_rows[0])
+        w=csv.DictWriter(f,fieldnames=all_rows[0],lineterminator='\n')
         w.writeheader()
         w.writerows(all_rows)
     # Check geometry equality across interfaces, order independent, and repeat stability.
@@ -141,7 +141,7 @@ def docs(out):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('--fronts',default='BPDQ')
+    p.add_argument('--fronts',default='BPDQH')
     p.add_argument('--tasks',nargs='+')
     p.add_argument('--repeat',type=int,default=3)
     p.add_argument('--out',type=Path,default=WORK/'measure')

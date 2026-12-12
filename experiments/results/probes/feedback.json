@@ -1,0 +1,116 @@
+{
+  "messages": {
+    "fail_short": "BLOCK @1320b9f09e74\naisle fail complete blockers=10\ntriangle_intersection 16052 ×10 on 10 objects, e.g. bench0.-1 #301\npromenade fail complete samples=82 issues=30\nblocked 16052 ×30 on 7 objects, e.g. bench0.1 #302\nrender meshes only · details initial-failure.json",
+    "pass_short": "OK @496a1050d587\naisle pass complete blockers=0\npromenade pass complete samples=82 issues=0\nrender meshes only · details verification.json",
+    "local_edit": "Y+155*s,90*s,Z → Y+155*s,90*(s+1),Z"
+  },
+  "groups": {
+    "fail": {
+      "aisle": [
+        {
+          "why": "triangle_intersection",
+          "oid": 16052,
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "records": {
+            "bench0.-1": 301,
+            "bench0.1": 302,
+            "bench1.-1": 303,
+            "bench1.1": 304,
+            "bench2.-1": 305,
+            "bench2.1": 306,
+            "bench3.-1": 307,
+            "bench3.1": 308,
+            "bench4.-1": 309,
+            "bench4.1": 310
+          }
+        }
+      ],
+      "promenade": [
+        {
+          "why": "blocked",
+          "oid": 16052,
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "records": {
+            "bench0.1": 302,
+            "bench0.-1": 301,
+            "bench1.-1": 303,
+            "bench2.-1": 305,
+            "bench3.1": 308,
+            "bench3.-1": 307,
+            "bench4.-1": 309
+          }
+        }
+      ]
+    },
+    "pass": {
+      "aisle": [],
+      "promenade": []
+    }
+  },
+  "tokens": {
+    "o200k_base": {
+      "fail_full": 16175,
+      "fail_short": 83,
+      "pass_full": 9434,
+      "pass_short": 35,
+      "correct_source": 1002,
+      "initial_source": 998,
+      "local_edit": 21,
+      "visible_before": 26628,
+      "visible_after": 1137
+    },
+    "cl100k_base": {
+      "fail_full": 16309,
+      "fail_short": 82,
+      "pass_full": 9514,
+      "pass_short": 35,
+      "correct_source": 999,
+      "initial_source": 995,
+      "local_edit": 21,
+      "visible_before": 26839,
+      "visible_after": 1133
+    }
+  }
+}

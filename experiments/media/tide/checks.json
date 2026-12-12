@@ -1,0 +1,1 @@
+{"schema":1,"checks":[{"id":"aisle","type":"clear_volume","min_cm":[56460,50930,467],"max_cm":[58500,51070,667]},{"id":"promenade","type":"walkable_route","points_cm":[[56480,51000,466],[58500,51000,466]],"width_cm":120,"height_cm":190,"max_step_cm":12,"step_cm":25,"terrain":true}]}
