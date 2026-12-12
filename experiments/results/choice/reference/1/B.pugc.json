@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "pugc_sha256": "b1a835b523d898c4b3005d270f21cb048c9df8c4d721279956ed9c3ee6e0f6ad",
+  "instances": [
+    {
+      "id": "l",
+      "zone": "near",
+      "objectId": 12088,
+      "assembly": "test"
+    },
+    {
+      "id": "r",
+      "zone": "near",
+      "objectId": 12088,
+      "assembly": "test"
+    },
+    {
+      "id": "seat",
+      "zone": "near",
+      "objectId": 16052,
+      "assembly": "test"
+    }
+  ],
+  "coordinate_space": "game-xyz-cm",
+  "approved_road": {}
+}

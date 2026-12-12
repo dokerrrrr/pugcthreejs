@@ -1,4 +1,4 @@
-"""Compare, restore or snapshot the registered cycle and vision trials. No inference or Git."""
+"""Compare, restore or snapshot the registered cycle, choice and vision trials. No inference or Git."""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +12,7 @@ WORK = HERE.parent / 'work'
 FILES = {
     'qwen4': 'cycle/qwen4.jsonl', 'coder15': 'cycle/coder15.jsonl',
     'vision': 'vision/responses.jsonl', 'smol': 'smol/responses.jsonl',
+    'choice-qwen4': 'choice/qwen4.jsonl', 'choice-coder15': 'choice/coder15.jsonl',
 }
 
 
@@ -50,7 +51,8 @@ def extend(path, old, new):
 def validate(name, data):
     rows = list(map(json.loads, data.splitlines()))
     keys = [r['key'] for r in rows]
-    require(len(set(keys)) == len(rows) and all(r['model'] == name for r in rows),
+    model = name.removeprefix('choice-')
+    require(len(set(keys)) == len(rows) and all(r['model'] == model for r in rows),
             f'Duplicate key or wrong model: {name}')
     if name in ('vision', 'smol'):
         from vision_review import plan, verify_images
@@ -61,10 +63,12 @@ def validate(name, data):
             require(r['sha256'] == [images[file] for file in r['files']], r['key'])
             require(sum(kind == 'image' for kind, _ in r['chunks']) >= 3, r['key'])
     else:
+        signature = ('331a8acc91b9831a0dc58100f35850b3b8352581c50b0cf0c43248235afdb9b5'
+                     if name.startswith('choice-') else
+                     'a78a413478aa910920dd65f4bffd97e6c315375cc6d51418004b904e1d3f2f91')
         for r in rows:
             key = '-'.join(str(r[k]) for k in ('task', 'seed', 'interface', 'phase', 'attempt'))
-            require(key == r['key'] and r['signature'] ==
-                    'a78a413478aa910920dd65f4bffd97e6c315375cc6d51418004b904e1d3f2f91', key)
+            require(key == r['key'] and r['signature'] == signature, key)
             require(r['total_tokens'] == r['prompt_tokens'] + r['completion_tokens'], key)
         # The original runner additionally checks order, every prompt and replayed CLI evidence.
     return len(rows)

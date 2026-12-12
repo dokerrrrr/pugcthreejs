@@ -1,0 +1,130 @@
+{
+  "graph_engine": {
+    "file": "experiments/graph_probe.py",
+    "definitions": [
+      "Graph"
+    ],
+    "bytes": 1238,
+    "sha256": "4115b7ffab98cd90432485515bad35372c379cd06ac62f164d73da4c806cff0f",
+    "o200k_base": 284,
+    "cl100k_base": 278
+  },
+  "graph_definition": {
+    "file": "experiments/graph_probe.py",
+    "definitions": [
+      "bays",
+      "edges",
+      "columns",
+      "tops",
+      "seats",
+      "assemble",
+      "build"
+    ],
+    "bytes": 1511,
+    "sha256": "62e20e99a87800266fa68c2ba1df33203811a13989e436ac4a7ad750605fc128",
+    "o200k_base": 493,
+    "cl100k_base": 490
+  },
+  "continuous": {
+    "file": "experiments/constraints_probe.py",
+    "definitions": [
+      "frame"
+    ],
+    "bytes": 408,
+    "sha256": "7073aeab0395c3c7b0a5064404342cf5e8777216e82179d7d83e612e81d5ea1c",
+    "o200k_base": 121,
+    "cl100k_base": 121
+  },
+  "integer": {
+    "file": "experiments/constraints_probe.py",
+    "definitions": [
+      "discrete"
+    ],
+    "bytes": 741,
+    "sha256": "c7cba4efc96cbb91e7cebae94036bd7c8c89ab829910acee70f1219cd9adbcbb",
+    "o200k_base": 203,
+    "cl100k_base": 202
+  },
+  "pixel_test": {
+    "file": "experiments/sight.py",
+    "definitions": [
+      "run"
+    ],
+    "bytes": 3208,
+    "sha256": "168561b9bad30aeb4dbbb31de0c2420d68dd7a4004097e4b3a93310fbf34fe78",
+    "o200k_base": 900,
+    "cl100k_base": 897
+  },
+  "free_design": {
+    "file": "experiments/programs/tide.py",
+    "definitions": null,
+    "bytes": 2736,
+    "sha256": "0e9e3f3cbb8bc336cd61a306407478a1ad05d45f0dff7ea1bf06e87b5b79eab1",
+    "o200k_base": 1002,
+    "cl100k_base": 999
+  },
+  "tide_checks": {
+    "file": "experiments/media/tide/checks.json",
+    "definitions": null,
+    "bytes": 284,
+    "sha256": "5c09200596621da1af3b55a0eeedca5ae1cae4edbad8d2c313f3b2acd81d72b1",
+    "o200k_base": 99,
+    "cl100k_base": 98
+  },
+  "tide_initial-failure": {
+    "file": "experiments/media/tide/initial-failure.json",
+    "definitions": null,
+    "bytes": 40523,
+    "sha256": "d68196cc7d315d6dbfbed232982d0611286293430f608527c2d07f27e94344f9",
+    "o200k_base": 16175,
+    "cl100k_base": 16309
+  },
+  "tide_verification": {
+    "file": "experiments/media/tide/verification.json",
+    "definitions": null,
+    "bytes": 23694,
+    "sha256": "3ad51f20a05652cc7bb3998aba0c2b9d08a9da481e127daa83ca0ff1b4999fb4",
+    "o200k_base": 9434,
+    "cl100k_base": 9514
+  },
+  "tide_views": {
+    "file": "experiments/media/tide/views.json",
+    "definitions": null,
+    "bytes": 3523,
+    "sha256": "ab17a4931cd734776b7cf8e964db99b7d264bfd42ee20f69c13e70bc4bde7b64",
+    "o200k_base": 1502,
+    "cl100k_base": 1499
+  },
+  "tide_sight": {
+    "file": "experiments/media/tide/sight.json",
+    "definitions": null,
+    "bytes": 834,
+    "sha256": "b0d22fe6e8f0ef14fbcf0643fb540a33f5bab2544e64a2c2dc682976ec5fdb45",
+    "o200k_base": 307,
+    "cl100k_base": 307
+  },
+  "tide_site": {
+    "file": "experiments/media/tide/site.json",
+    "definitions": null,
+    "bytes": 417,
+    "sha256": "ea4ccdb665c695abf86c1205825b2b9a16980e0bc3e8f4b6c3140c456695c5b4",
+    "o200k_base": 163,
+    "cl100k_base": 162
+  },
+  "tide_light": {
+    "file": "experiments/media/tide/light.json",
+    "definitions": null,
+    "bytes": 145,
+    "sha256": "bfe18688d42cc0cb1ba8ce7e4cd80b4764294c1c0c5935d099f1c3e8f9615cba",
+    "o200k_base": 48,
+    "cl100k_base": 46
+  },
+  "tide_map.pugc": {
+    "file": "experiments/media/tide/map.pugc.json",
+    "definitions": null,
+    "bytes": 37326,
+    "sha256": "12c184b82850fdf263cb92e2b651b826b153cad513a4e4cf54db4ce8f153f296",
+    "o200k_base": 13175,
+    "cl100k_base": 12836
+  }
+}
