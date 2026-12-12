@@ -1,0 +1,2085 @@
+{
+  "coder15": {
+    "rows": 72,
+    "attempts": 139,
+    "all_common": [],
+    "forms": {
+      "B": {
+        "by_task": {
+          "0": {
+            "n": 3,
+            "passed": 2,
+            "tokens": 1644,
+            "per_success": 822.0,
+            "first": 2,
+            "attempts": 4,
+            "distinct_first_answers": 3
+          },
+          "1": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 4387,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "2": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 4051,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 2
+          },
+          "3": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 4456,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "4": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2758,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "5": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 4192,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          }
+        },
+        "distinct_tasks_solved": 1,
+        "retry_same_text": 13,
+        "retry_same_error": 13,
+        "retry_tokens": 12053,
+        "failed_episode_tokens": 20743,
+        "range_seconds": [
+          6.707,
+          144.415
+        ],
+        "last_errors": {
+          "Wrong position or change to an unaffected placement": 1,
+          "Check object IDs, positions, yaw and scales": 4,
+          "Unsupported field or object": 3,
+          "Expected 1..32 operations": 3,
+          "Expecting value: line 1 column 1 (char 0)": 3,
+          "Expecting ',' delimiter: line 1 column 169 (char 168)": 1,
+          "Instance already exists.": 1
+        }
+      },
+      "P": {
+        "by_task": {
+          "0": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2113,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "1": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3384,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "2": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3465,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "3": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 4365,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 2
+          },
+          "4": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2531,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "5": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3526,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          }
+        },
+        "distinct_tasks_solved": 0,
+        "retry_same_text": 12,
+        "retry_same_error": 13,
+        "retry_tokens": 11187,
+        "failed_episode_tokens": 19384,
+        "range_seconds": [
+          11.176,
+          51.638
+        ],
+        "last_errors": {
+          "update() takes 4 positional arguments but 6 were given": 1,
+          "Instance already exists.": 2,
+          "update() takes 4 positional arguments but 5 were given": 1,
+          "Check object IDs, positions, yaw and scales": 6,
+          "add() missing 1 required positional argument: 'z'": 1,
+          "Unsupported field or object": 6,
+          "update() takes 4 positional arguments but 9 were given": 1
+        }
+      },
+      "D": {
+        "by_task": {
+          "0": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 1995,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "1": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2962,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "2": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2881,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "3": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3319,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "4": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2296,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 2
+          },
+          "5": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2740,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          }
+        },
+        "distinct_tasks_solved": 0,
+        "retry_same_text": 8,
+        "retry_same_error": 8,
+        "retry_tokens": 9191,
+        "failed_episode_tokens": 16193,
+        "range_seconds": [
+          10.198,
+          45.212
+        ],
+        "last_errors": {
+          "Got 6 placements, need 3": 1,
+          "Instance does not exist.": 1,
+          "invalid syntax (<unknown>, line 1)": 7,
+          "add() takes from 5 to 9 positional arguments but 11 were given": 1,
+          "Check object IDs, positions, yaw and scales": 2,
+          "add() takes from 5 to 9 positional arguments but 12 were given": 1,
+          "add() takes from 5 to 9 positional arguments but 153 were given": 1,
+          "Unsupported field or object": 2,
+          "instances[0] ('a').spawnTransform.scale3D: expected ≥ 0.1 and 2 decimals": 1,
+          "Instance already exists.": 1
+        }
+      },
+      "Q": {
+        "by_task": {
+          "0": {
+            "n": 3,
+            "passed": 3,
+            "tokens": 1029,
+            "per_success": 343.0,
+            "first": 3,
+            "attempts": 3,
+            "distinct_first_answers": 2
+          },
+          "1": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 4671,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 2
+          },
+          "2": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3681,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "3": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3886,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "4": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2220,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          },
+          "5": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2845,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          }
+        },
+        "distinct_tasks_solved": 1,
+        "retry_same_text": 9,
+        "retry_same_error": 11,
+        "retry_tokens": 10032,
+        "failed_episode_tokens": 17303,
+        "range_seconds": [
+          5.693,
+          73.972
+        ],
+        "last_errors": {
+          "Check object IDs, positions, yaw and scales": 3,
+          "near \"There\": syntax error": 1,
+          "near \"I\": syntax error": 1,
+          "Wrong position or change to an unaffected placement": 3,
+          "10 values for 9 columns": 2,
+          "Got 1 placements, need 4": 1,
+          "near \"The\": syntax error": 1,
+          "9 values for 6 columns": 1,
+          "near \"FROM\": syntax error": 1,
+          "unrecognized token: \"```sql\nINSERT INTO p(id,oid,x,y,z,yaw,sx,sy,sz) VALUES('p0',12088,49000,50000,1065,0,1,0,1);\nINSERT INTO p(id,oid,x,y,z,yaw,": 1
+        }
+      }
+    },
+    "pairs": {
+      "B-P": {
+        "both": [],
+        "left_only": [
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            43
+          ]
+        ],
+        "right_only": [],
+        "neither": 16,
+        "common_tokens": null,
+        "common_median_delta": null,
+        "common_saving_right_pct": null,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 19844,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 17271,
+              "per_success": null
+            },
+            "delta_passed": 0
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17101,
+              "per_success": 8550.5
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 16000,
+              "per_success": null
+            },
+            "delta_passed": 2
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17437,
+              "per_success": 8718.5
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15919,
+              "per_success": null
+            },
+            "delta_passed": 2
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17032,
+              "per_success": 8516.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15019,
+              "per_success": null
+            },
+            "delta_passed": 2
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 18730,
+              "per_success": 9365.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 16853,
+              "per_success": null
+            },
+            "delta_passed": 2
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17296,
+              "per_success": 8648.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15858,
+              "per_success": null
+            },
+            "delta_passed": 2
+          }
+        }
+      },
+      "B-D": {
+        "both": [],
+        "left_only": [
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            43
+          ]
+        ],
+        "right_only": [],
+        "neither": 16,
+        "common_tokens": null,
+        "common_median_delta": null,
+        "common_saving_right_pct": null,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 19844,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 14198,
+              "per_success": null
+            },
+            "delta_passed": 0
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17101,
+              "per_success": 8550.5
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13231,
+              "per_success": null
+            },
+            "delta_passed": 2
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17437,
+              "per_success": 8718.5
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13312,
+              "per_success": null
+            },
+            "delta_passed": 2
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17032,
+              "per_success": 8516.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 12874,
+              "per_success": null
+            },
+            "delta_passed": 2
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 18730,
+              "per_success": 9365.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13897,
+              "per_success": null
+            },
+            "delta_passed": 2
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17296,
+              "per_success": 8648.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13453,
+              "per_success": null
+            },
+            "delta_passed": 2
+          }
+        }
+      },
+      "B-Q": {
+        "both": [
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            43
+          ]
+        ],
+        "left_only": [],
+        "right_only": [
+          [
+            0,
+            89
+          ]
+        ],
+        "neither": 15,
+        "common_tokens": [
+          745,
+          678
+        ],
+        "common_median_delta": 33.5,
+        "common_saving_right_pct": 8.993,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 19844,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 17303,
+              "per_success": null
+            },
+            "delta_passed": 0
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17101,
+              "per_success": 8550.5
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13661,
+              "per_success": 4553.667
+            },
+            "delta_passed": -1
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17437,
+              "per_success": 8718.5
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 14651,
+              "per_success": 4883.667
+            },
+            "delta_passed": -1
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17032,
+              "per_success": 8516.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 14446,
+              "per_success": 4815.333
+            },
+            "delta_passed": -1
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 18730,
+              "per_success": 9365.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16112,
+              "per_success": 5370.667
+            },
+            "delta_passed": -1
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 2,
+              "tokens": 17296,
+              "per_success": 8648.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 15487,
+              "per_success": 5162.333
+            },
+            "delta_passed": -1
+          }
+        }
+      },
+      "P-D": {
+        "both": [],
+        "left_only": [],
+        "right_only": [],
+        "neither": 18,
+        "common_tokens": null,
+        "common_median_delta": null,
+        "common_saving_right_pct": null,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 17271,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 14198,
+              "per_success": null
+            },
+            "delta_passed": 0
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 16000,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13231,
+              "per_success": null
+            },
+            "delta_passed": 0
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15919,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13312,
+              "per_success": null
+            },
+            "delta_passed": 0
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15019,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 12874,
+              "per_success": null
+            },
+            "delta_passed": 0
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 16853,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13897,
+              "per_success": null
+            },
+            "delta_passed": 0
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15858,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13453,
+              "per_success": null
+            },
+            "delta_passed": 0
+          }
+        }
+      },
+      "P-Q": {
+        "both": [],
+        "left_only": [],
+        "right_only": [
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            43
+          ],
+          [
+            0,
+            89
+          ]
+        ],
+        "neither": 15,
+        "common_tokens": null,
+        "common_median_delta": null,
+        "common_saving_right_pct": null,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 17271,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 17303,
+              "per_success": null
+            },
+            "delta_passed": 0
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 16000,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13661,
+              "per_success": 4553.667
+            },
+            "delta_passed": -3
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15919,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 14651,
+              "per_success": 4883.667
+            },
+            "delta_passed": -3
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15019,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 14446,
+              "per_success": 4815.333
+            },
+            "delta_passed": -3
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 16853,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16112,
+              "per_success": 5370.667
+            },
+            "delta_passed": -3
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15858,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 15487,
+              "per_success": 5162.333
+            },
+            "delta_passed": -3
+          }
+        }
+      },
+      "D-Q": {
+        "both": [],
+        "left_only": [],
+        "right_only": [
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            43
+          ],
+          [
+            0,
+            89
+          ]
+        ],
+        "neither": 15,
+        "common_tokens": null,
+        "common_median_delta": null,
+        "common_saving_right_pct": null,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 14198,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 17303,
+              "per_success": null
+            },
+            "delta_passed": 0
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13231,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13661,
+              "per_success": 4553.667
+            },
+            "delta_passed": -3
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13312,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 14651,
+              "per_success": 4883.667
+            },
+            "delta_passed": -3
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 12874,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 14446,
+              "per_success": 4815.333
+            },
+            "delta_passed": -3
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13897,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16112,
+              "per_success": 5370.667
+            },
+            "delta_passed": -3
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 13453,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 15487,
+              "per_success": 5162.333
+            },
+            "delta_passed": -3
+          }
+        }
+      }
+    }
+  },
+  "qwen4": {
+    "rows": 72,
+    "attempts": 129,
+    "all_common": [],
+    "forms": {
+      "B": {
+        "by_task": {
+          "0": {
+            "n": 3,
+            "passed": 3,
+            "tokens": 2304,
+            "per_success": 768.0,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "1": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 4380,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "2": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3942,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "3": {
+            "n": 3,
+            "passed": 3,
+            "tokens": 1851,
+            "per_success": 617.0,
+            "first": 3,
+            "attempts": 3,
+            "distinct_first_answers": 1
+          },
+          "4": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2817,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 2
+          },
+          "5": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3155,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          }
+        },
+        "distinct_tasks_solved": 2,
+        "retry_same_text": 11,
+        "retry_same_error": 12,
+        "retry_tokens": 9628,
+        "failed_episode_tokens": 14294,
+        "range_seconds": [
+          53.714,
+          234.828
+        ],
+        "last_errors": {
+          "Wrong position or change to an unaffected placement": 3,
+          "Expecting ',' delimiter: line 1 column 64 (char 63)": 3,
+          "Check object IDs, positions, yaw and scales": 3,
+          "Instance does not exist.": 3
+        }
+      },
+      "P": {
+        "by_task": {
+          "0": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2145,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "1": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3630,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "2": {
+            "n": 3,
+            "passed": 3,
+            "tokens": 1377,
+            "per_success": 459.0,
+            "first": 3,
+            "attempts": 3,
+            "distinct_first_answers": 1
+          },
+          "3": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3756,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "4": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2298,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "5": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 4302,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          }
+        },
+        "distinct_tasks_solved": 1,
+        "retry_same_text": 6,
+        "retry_same_error": 11,
+        "retry_tokens": 9157,
+        "failed_episode_tokens": 16131,
+        "range_seconds": [
+          25.784,
+          234.551
+        ],
+        "last_errors": {
+          "Wrong position or change to an unaffected placement": 3,
+          "update() takes 4 positional arguments but 5 were given": 5,
+          "Check object IDs, positions, yaw and scales": 6,
+          "Instance already exists.": 1
+        }
+      },
+      "D": {
+        "by_task": {
+          "0": {
+            "n": 3,
+            "passed": 3,
+            "tokens": 915,
+            "per_success": 305.0,
+            "first": 3,
+            "attempts": 3,
+            "distinct_first_answers": 1
+          },
+          "1": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3576,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "2": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3141,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "3": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3414,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "4": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2670,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "5": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2883,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          }
+        },
+        "distinct_tasks_solved": 1,
+        "retry_same_text": 12,
+        "retry_same_error": 15,
+        "retry_tokens": 9039,
+        "failed_episode_tokens": 15684,
+        "range_seconds": [
+          23.633,
+          223.778
+        ],
+        "last_errors": {
+          "Instance already exists.": 15
+        }
+      },
+      "Q": {
+        "by_task": {
+          "0": {
+            "n": 3,
+            "passed": 3,
+            "tokens": 1002,
+            "per_success": 334.0,
+            "first": 3,
+            "attempts": 3,
+            "distinct_first_answers": 1
+          },
+          "1": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 4585,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 2
+          },
+          "2": {
+            "n": 3,
+            "passed": 3,
+            "tokens": 1538,
+            "per_success": 512.667,
+            "first": 3,
+            "attempts": 3,
+            "distinct_first_answers": 2
+          },
+          "3": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 4803,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "4": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 2307,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 1
+          },
+          "5": {
+            "n": 3,
+            "passed": 0,
+            "tokens": 3964,
+            "per_success": null,
+            "first": 0,
+            "attempts": 6,
+            "distinct_first_answers": 3
+          }
+        },
+        "distinct_tasks_solved": 2,
+        "retry_same_text": 6,
+        "retry_same_error": 11,
+        "retry_tokens": 9133,
+        "failed_episode_tokens": 15659,
+        "range_seconds": [
+          26.668,
+          255.064
+        ],
+        "last_errors": {
+          "Check object IDs, positions, yaw and scales": 6,
+          "Expected 1..32 operations": 3,
+          "Got 6 placements, need 3": 2,
+          "Got 5 placements, need 3": 1
+        }
+      }
+    },
+    "pairs": {
+      "B-P": {
+        "both": [],
+        "left_only": [
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            43
+          ],
+          [
+            0,
+            89
+          ],
+          [
+            3,
+            17
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            3,
+            89
+          ]
+        ],
+        "right_only": [
+          [
+            2,
+            17
+          ],
+          [
+            2,
+            43
+          ],
+          [
+            2,
+            89
+          ]
+        ],
+        "neither": 9,
+        "common_tokens": null,
+        "common_median_delta": null,
+        "common_saving_right_pct": null,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16145,
+              "per_success": 5381.667
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 15363,
+              "per_success": 5121.0
+            },
+            "delta_passed": 0
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 14069,
+              "per_success": 2344.833
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13878,
+              "per_success": 4626.0
+            },
+            "delta_passed": 3
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 14507,
+              "per_success": 2417.833
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 16131,
+              "per_success": null
+            },
+            "delta_passed": 6
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16598,
+              "per_success": 5532.667
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13752,
+              "per_success": 4584.0
+            },
+            "delta_passed": 0
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 15632,
+              "per_success": 2605.333
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 15210,
+              "per_success": 5070.0
+            },
+            "delta_passed": 3
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 15294,
+              "per_success": 2549.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13206,
+              "per_success": 4402.0
+            },
+            "delta_passed": 3
+          }
+        }
+      },
+      "B-D": {
+        "both": [
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            43
+          ],
+          [
+            0,
+            89
+          ]
+        ],
+        "left_only": [
+          [
+            3,
+            17
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            3,
+            89
+          ]
+        ],
+        "right_only": [],
+        "neither": 12,
+        "common_tokens": [
+          2304,
+          915
+        ],
+        "common_median_delta": 463,
+        "common_saving_right_pct": 60.286,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16145,
+              "per_success": 5381.667
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15684,
+              "per_success": null
+            },
+            "delta_passed": 3
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 14069,
+              "per_success": 2344.833
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13023,
+              "per_success": 4341.0
+            },
+            "delta_passed": 3
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 14507,
+              "per_success": 2417.833
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13458,
+              "per_success": 4486.0
+            },
+            "delta_passed": 3
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16598,
+              "per_success": 5532.667
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13185,
+              "per_success": 4395.0
+            },
+            "delta_passed": 0
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 15632,
+              "per_success": 2605.333
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13929,
+              "per_success": 4643.0
+            },
+            "delta_passed": 3
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 15294,
+              "per_success": 2549.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13716,
+              "per_success": 4572.0
+            },
+            "delta_passed": 3
+          }
+        }
+      },
+      "B-Q": {
+        "both": [
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            43
+          ],
+          [
+            0,
+            89
+          ]
+        ],
+        "left_only": [
+          [
+            3,
+            17
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            3,
+            89
+          ]
+        ],
+        "right_only": [
+          [
+            2,
+            17
+          ],
+          [
+            2,
+            43
+          ],
+          [
+            2,
+            89
+          ]
+        ],
+        "neither": 9,
+        "common_tokens": [
+          2304,
+          1002
+        ],
+        "common_median_delta": 434,
+        "common_saving_right_pct": 56.51,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16145,
+              "per_success": 5381.667
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 17197,
+              "per_success": 5732.333
+            },
+            "delta_passed": 0
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 14069,
+              "per_success": 2344.833
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 13614,
+              "per_success": 2269.0
+            },
+            "delta_passed": 0
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 14507,
+              "per_success": 2417.833
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16661,
+              "per_success": 5553.667
+            },
+            "delta_passed": 3
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16598,
+              "per_success": 5532.667
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 13396,
+              "per_success": 2232.667
+            },
+            "delta_passed": -3
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 15632,
+              "per_success": 2605.333
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 15892,
+              "per_success": 2648.667
+            },
+            "delta_passed": 0
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 15294,
+              "per_success": 2549.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 14235,
+              "per_success": 2372.5
+            },
+            "delta_passed": 0
+          }
+        }
+      },
+      "P-D": {
+        "both": [],
+        "left_only": [
+          [
+            2,
+            17
+          ],
+          [
+            2,
+            43
+          ],
+          [
+            2,
+            89
+          ]
+        ],
+        "right_only": [
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            43
+          ],
+          [
+            0,
+            89
+          ]
+        ],
+        "neither": 12,
+        "common_tokens": null,
+        "common_median_delta": null,
+        "common_saving_right_pct": null,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 15363,
+              "per_success": 5121.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15684,
+              "per_success": null
+            },
+            "delta_passed": 3
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13878,
+              "per_success": 4626.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13023,
+              "per_success": 4341.0
+            },
+            "delta_passed": 0
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 16131,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13458,
+              "per_success": 4486.0
+            },
+            "delta_passed": -3
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13752,
+              "per_success": 4584.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13185,
+              "per_success": 4395.0
+            },
+            "delta_passed": 0
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 15210,
+              "per_success": 5070.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13929,
+              "per_success": 4643.0
+            },
+            "delta_passed": 0
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13206,
+              "per_success": 4402.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13716,
+              "per_success": 4572.0
+            },
+            "delta_passed": 0
+          }
+        }
+      },
+      "P-Q": {
+        "both": [
+          [
+            2,
+            17
+          ],
+          [
+            2,
+            43
+          ],
+          [
+            2,
+            89
+          ]
+        ],
+        "left_only": [],
+        "right_only": [
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            43
+          ],
+          [
+            0,
+            89
+          ]
+        ],
+        "neither": 12,
+        "common_tokens": [
+          1377,
+          1538
+        ],
+        "common_median_delta": -55,
+        "common_saving_right_pct": -11.692,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 15363,
+              "per_success": 5121.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 17197,
+              "per_success": 5732.333
+            },
+            "delta_passed": 0
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13878,
+              "per_success": 4626.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 13614,
+              "per_success": 2269.0
+            },
+            "delta_passed": -3
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 16131,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16661,
+              "per_success": 5553.667
+            },
+            "delta_passed": -3
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13752,
+              "per_success": 4584.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 13396,
+              "per_success": 2232.667
+            },
+            "delta_passed": -3
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 15210,
+              "per_success": 5070.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 15892,
+              "per_success": 2648.667
+            },
+            "delta_passed": -3
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13206,
+              "per_success": 4402.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 14235,
+              "per_success": 2372.5
+            },
+            "delta_passed": -3
+          }
+        }
+      },
+      "D-Q": {
+        "both": [
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            43
+          ],
+          [
+            0,
+            89
+          ]
+        ],
+        "left_only": [],
+        "right_only": [
+          [
+            2,
+            17
+          ],
+          [
+            2,
+            43
+          ],
+          [
+            2,
+            89
+          ]
+        ],
+        "neither": 12,
+        "common_tokens": [
+          915,
+          1002
+        ],
+        "common_median_delta": -29,
+        "common_saving_right_pct": -9.508,
+        "omit_task": {
+          "0": {
+            "left": {
+              "n": 15,
+              "passed": 0,
+              "tokens": 15684,
+              "per_success": null
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 17197,
+              "per_success": 5732.333
+            },
+            "delta_passed": -3
+          },
+          "1": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13023,
+              "per_success": 4341.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 13614,
+              "per_success": 2269.0
+            },
+            "delta_passed": -3
+          },
+          "2": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13458,
+              "per_success": 4486.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 16661,
+              "per_success": 5553.667
+            },
+            "delta_passed": 0
+          },
+          "3": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13185,
+              "per_success": 4395.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 13396,
+              "per_success": 2232.667
+            },
+            "delta_passed": -3
+          },
+          "4": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13929,
+              "per_success": 4643.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 15892,
+              "per_success": 2648.667
+            },
+            "delta_passed": -3
+          },
+          "5": {
+            "left": {
+              "n": 15,
+              "passed": 3,
+              "tokens": 13716,
+              "per_success": 4572.0
+            },
+            "right": {
+              "n": 15,
+              "passed": 6,
+              "tokens": 14235,
+              "per_success": 2372.5
+            },
+            "delta_passed": -3
+          }
+        }
+      }
+    }
+  }
+}

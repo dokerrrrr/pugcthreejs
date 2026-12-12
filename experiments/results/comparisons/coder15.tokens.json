@@ -1,0 +1,57 @@
+{
+  "model": "coder15",
+  "gguf_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "engine": "0.3.38",
+  "live": {
+    "forms": {
+      "B": {
+        "verified_prompts": 34,
+        "first_input": 5895,
+        "repeated_prefix": 5299,
+        "retry_rest": 3955
+      },
+      "P": {
+        "verified_prompts": 36,
+        "first_input": 5805,
+        "repeated_prefix": 5805,
+        "retry_rest": 3031
+      },
+      "D": {
+        "verified_prompts": 36,
+        "first_input": 5535,
+        "repeated_prefix": 5535,
+        "retry_rest": 2144
+      },
+      "Q": {
+        "verified_prompts": 33,
+        "first_input": 5787,
+        "repeated_prefix": 4911,
+        "retry_rest": 2956
+      }
+    },
+    "prompts_nul_delimited_sha256": "8cac6c2e7ac6c2362d72e890935c66f0551fcbfcfc9eef31cfcaed057f0b017a"
+  },
+  "paired": {
+    "forms": {
+      "B": {
+        "verified_prompts": 36,
+        "first_input": 6822,
+        "repeated_prefix": 6822,
+        "retry_rest": 3800
+      },
+      "P": {
+        "verified_prompts": 35,
+        "first_input": 6354,
+        "repeated_prefix": 5994,
+        "retry_rest": 1450
+      },
+      "H": {
+        "verified_prompts": 36,
+        "first_input": 6714,
+        "repeated_prefix": 6714,
+        "retry_rest": 1783
+      }
+    },
+    "prompts_nul_delimited_sha256": "55e13a407138fdc1953bc998009e55781f09f90a6c19e691396c3bf67f57d963"
+  }
+}

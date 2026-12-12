@@ -1,0 +1,57 @@
+{
+  "model": "qwen4",
+  "gguf_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "engine": "0.3.38",
+  "live": {
+    "forms": {
+      "B": {
+        "verified_prompts": 33,
+        "first_input": 5895,
+        "repeated_prefix": 4857,
+        "retry_rest": 2644
+      },
+      "P": {
+        "verified_prompts": 33,
+        "first_input": 5805,
+        "repeated_prefix": 4860,
+        "retry_rest": 2669
+      },
+      "D": {
+        "verified_prompts": 33,
+        "first_input": 5535,
+        "repeated_prefix": 4701,
+        "retry_rest": 2394
+      },
+      "Q": {
+        "verified_prompts": 30,
+        "first_input": 5787,
+        "repeated_prefix": 3969,
+        "retry_rest": 2973
+      }
+    },
+    "prompts_nul_delimited_sha256": "3eeedf1563770e2101fe82ad3e019d919bb2aca7ff9563e72a74863180e0f492"
+  },
+  "paired": {
+    "forms": {
+      "B": {
+        "verified_prompts": 33,
+        "first_input": 6822,
+        "repeated_prefix": 5766,
+        "retry_rest": 3445
+      },
+      "P": {
+        "verified_prompts": 30,
+        "first_input": 6354,
+        "repeated_prefix": 4329,
+        "retry_rest": 1743
+      },
+      "H": {
+        "verified_prompts": 27,
+        "first_input": 6714,
+        "repeated_prefix": 3441,
+        "retry_rest": 1163
+      }
+    },
+    "prompts_nul_delimited_sha256": "add8aed6e9d0438f734aadb898b3298e7741c5ba85da1c820c5aa1a21a138581"
+  }
+}

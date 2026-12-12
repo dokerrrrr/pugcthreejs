@@ -104,41 +104,70 @@ python experiments/blind_review.py smoke
 
 ## Языковые модели
 
-Только для новой генерации нужен пакет `llama-cpp-python`. Веса не хранятся в репозитории. Запуски на CPU могут занимать часы.
+[Подробный разбор](../docs/research/MODEL_TRIALS.md) · [Основные задания](live/spec.py) · [Парная серия](live/paired.py) · [Анализ по общим успехам](live/compare.py)
+
+Обе короткие серии завершены. Проверка **без** загрузки весов или повторной генерации выполняет контрольные решения, сверяет коды ответов, ошибки и SHA выпущенных карт, затем пересчитывает разногласия по общим заданиям и семенам.
 
 ```bash
-python -m pip install llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-python experiments/bootstrap.py coder15 qwen4
-python experiments/live/run.py coder15
-python experiments/live/run.py qwen4
-python experiments/live/report.py --src work/live/log --recheck
-python experiments/live/paired.py qwen4
-python experiments/live/paired.py coder15
-python experiments/live/paired.py report --src work/paired
+python experiments/live/report.py --recheck --out work/primary
+python experiments/live/paired.py report --out work/paired/metrics
+cmp work/primary/summary.json experiments/results/live/summary.json
+cmp work/paired/metrics/summary.json experiments/results/paired/summary.json
+python experiments/live/compare.py
+for name in live paired
+do
+  cmp "work/comparisons/$name.json" "experiments/results/comparisons/$name.json"
+done
 ```
 
-[Спецификация](live/spec.py) и [парная серия](live/paired.py) фиксируют условия двух разных опытов. [Начальные семь эпизодов](results/live/qwen4.partial.jsonl) входят в более длинный журнал Qwen3 и второй раз не учитываются. После прерывания проверьте целостность отдельных строк JSONL и уникальность `task, interface, seed`. Не запускайте два процесса с одним выходным файлом. Старты с сохранённой тройкой пропускаются. Скопируйте наиболее полную совместимую версию журнала в рабочую директорию только если её там ещё нет. Для продолжения этой ветки следуйте [контрольной точке](../docs/research/CHECKPOINT.md).
-
-[Дополнительный цикл](CYCLE.md) использует собственный протокол, другие семена и отдельный каталог.
+Для независимой проверки **токенизации** необходимы два GGUF. Версии, имена файлов и SHA заданы в [спецификации](live/spec.py). Команда загружает только словарь при открытии локального файла. Предупреждение движка о нулевой длине обучающего контекста в режиме `vocab_only` не относится к генерации.
 
 ```bash
-python experiments/live/cycle.py prepare
-python experiments/live/cycle.py controls
-python experiments/live/cycle.py run qwen4
-python experiments/live/cycle.py run coder15
+python -m pip install llama-cpp-python==0.3.38 --only-binary=llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+for name in qwen4 coder15
+do
+  python experiments/bootstrap.py "$name"
+  python experiments/live/compare.py --tokenizer "$name"
+  cmp "work/comparisons/$name.tokens.json" "experiments/results/comparisons/$name.tokens.json"
+done
+```
+
+Только для независимой **новой** репликации, в чистой отдельной копии, используйте `python experiments/live/run.py ИМЯ` и `python experiments/live/paired.py ИМЯ`. Для чтения этих новых результатов задайте соответственно `--src work/live/log` и `--src work/paired` у двух команд отчёта. Начальные [семь эпизодов](results/live/qwen4.partial.jsonl) байт в байт входят в Qwen3. В основном и парном опыте единица сохранения — целый старт с попытками, в [дополнительном цикле](CYCLE.md) — одна попытка. CPU-инференс занимает часы. Не смешивайте независимые реплики и исходные журналы.
+
+## Возобновление после остановки
+
+После установки окружения и подготовки `python experiments/fixtures.py --hold` один раз в новом клоне проверьте состояние ветки и процессы. [Сверка журналов](resume.py) откажется соединять расходящиеся префиксы. Ветка хранит [вход и контроли](results/cycle), полученные командами `python experiments/live/cycle.py prepare` и `python experiments/live/cycle.py controls`. Для продолжения используйте этот вход. Для новой независимой реплики подготовьте вход и пройдите все 100 контролей заново в другом клоне.
+
+```bash
+git status --short --branch
+git ls-remote origin refs/heads/research/ai-native-v2
+ps -C python,python3,python3.12 -o pid,etime,args
+python experiments/resume.py check
+flock -n work/model.lock python experiments/resume.py restore
+```
+
+`restore` копирует только более длинное совместимое продолжение в `work/`. В случае обрыва последней строки сохраните оригинал отдельно перед отделением незаконченного хвоста. До старта сверяйте также состояние прежнего окружения, локальная блокировка действует в пределах одной рабочей папки. Следующие команды нужны только для незавершённых серий с установленными весами.
+
+```bash
+flock -n work/model.lock python experiments/live/cycle.py run qwen4
+flock -n work/model.lock python experiments/live/cycle.py run coder15
 python experiments/live/cycle.py recheck --src work/cycle
 ```
 
-`prepare` выполняет поиск по полному архиву и измеряет участок. `controls` обязан закончить все 10 сочетаний. В этом опыте одна строка журнала — одна попытка, предшествующие успешные действия восстанавливаются заново в изолированной рабочей папке. Смена абсолютного пути источника при импорте учтена отдельно в [правиле сравнения](CYCLE.md). Для оценки нового запуска используйте его `input.json`.
+При возобновлении раннер проверяет подпись входа, поля каждой строки и восстанавливает выполненные операции в отдельном временном каталоге. Перенос абсолютного пути при импорте учтён в [правиле сравнения](CYCLE.md). `python experiments/resume.py snapshot` переносит только новые **полные** строки из рабочей области в `experiments/results`, не меняет журналы в `work/` и не выполняет команд Git. Результаты независимой реплики оставляйте в `work/`.
+
+[Отчёт о цикле](live/cycle_report.py) без весов читается командой `python experiments/live/cycle_report.py`, с рабочей копии добавьте `--src work/cycle`. Для отдельной полной модели можно задать `--model qwen4` или `--model coder15`. Отдельная команда с `--tokenizer` проверяет промпты и расчёт последнего чтения по GGUF. Счётчик `actual` учитывает каждый вызов ровно один раз. В каждой строке интерфейса общий выбор снова оплачивается целиком. Цена отдельной формы относится к четырём её цепочкам.
+
+[Галерея](GALLERY.md) — отдельный опыт с явно оплаченной передачей именованного генератора и сохранением разрешённого исключения при вставке. Его данные не входят в замороженную матрицу.
 
 ## Независимые машинные показы
 
 ```bash
 python experiments/vision_review.py fetch vision
-python experiments/vision_review.py run vision
+flock -n work/model.lock python experiments/vision_review.py run vision
 python experiments/vision_review.py report vision --src work/vision
 python experiments/vision_review.py fetch smol
-python experiments/vision_review.py run smol
+flock -n work/model.lock python experiments/vision_review.py run smol
 python experiments/vision_review.py report smol --src work/smol
 ```
 

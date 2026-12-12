@@ -1,0 +1,243 @@
+{
+  "coder15": {
+    "B": {
+      "n": 18,
+      "first": 2,
+      "passed": 2,
+      "repairs": 16,
+      "rescued": 0,
+      "attempts": 34,
+      "cli": 15,
+      "input": 15149,
+      "output": 6339,
+      "tokens": 21488,
+      "retry_input": 9254,
+      "seconds": 647.733,
+      "truncated": 6,
+      "median_s": 27.83,
+      "last_failure": {
+        "transform_or_object": 5,
+        "fields": 3,
+        "syntax_contract_or_other": 8
+      },
+      "per_success": 10744.0,
+      "per_task": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "P": {
+      "n": 18,
+      "first": 0,
+      "passed": 0,
+      "repairs": 18,
+      "rescued": 0,
+      "attempts": 36,
+      "cli": 14,
+      "input": 14641,
+      "output": 4743,
+      "tokens": 19384,
+      "retry_input": 8836,
+      "seconds": 434.371,
+      "truncated": 0,
+      "median_s": 23.139,
+      "last_failure": {
+        "syntax_contract_or_other": 6,
+        "transform_or_object": 6,
+        "fields": 6
+      },
+      "per_success": null,
+      "per_task": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "D": {
+      "n": 18,
+      "first": 0,
+      "passed": 0,
+      "repairs": 18,
+      "rescued": 0,
+      "attempts": 36,
+      "cli": 15,
+      "input": 13214,
+      "output": 2979,
+      "tokens": 16193,
+      "retry_input": 7679,
+      "seconds": 374.067,
+      "truncated": 3,
+      "median_s": 17.139,
+      "last_failure": {
+        "count": 1,
+        "syntax_contract_or_other": 13,
+        "transform_or_object": 2,
+        "fields": 2
+      },
+      "per_success": null,
+      "per_task": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Q": {
+      "n": 18,
+      "first": 3,
+      "passed": 3,
+      "repairs": 15,
+      "rescued": 0,
+      "attempts": 33,
+      "cli": 17,
+      "input": 13654,
+      "output": 4678,
+      "tokens": 18332,
+      "retry_input": 7867,
+      "seconds": 461.64,
+      "truncated": 2,
+      "median_s": 17.877,
+      "last_failure": {
+        "transform_or_object": 6,
+        "syntax_contract_or_other": 8,
+        "count": 1
+      },
+      "per_success": 6110.67,
+      "per_task": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "qwen4": {
+    "B": {
+      "n": 18,
+      "first": 3,
+      "passed": 6,
+      "repairs": 15,
+      "rescued": 3,
+      "attempts": 33,
+      "cli": 27,
+      "input": 13396,
+      "output": 5053,
+      "tokens": 18449,
+      "retry_input": 7501,
+      "seconds": 2300.849,
+      "truncated": 0,
+      "median_s": 107.238,
+      "last_failure": {
+        "transform_or_object": 6,
+        "syntax_contract_or_other": 6
+      },
+      "per_success": 3074.83,
+      "per_task": [
+        3,
+        0,
+        0,
+        3,
+        0,
+        0
+      ]
+    },
+    "P": {
+      "n": 18,
+      "first": 3,
+      "passed": 3,
+      "repairs": 15,
+      "rescued": 0,
+      "attempts": 33,
+      "cli": 22,
+      "input": 13334,
+      "output": 4174,
+      "tokens": 17508,
+      "retry_input": 7529,
+      "seconds": 2076.686,
+      "truncated": 0,
+      "median_s": 103.421,
+      "last_failure": {
+        "transform_or_object": 9,
+        "syntax_contract_or_other": 6
+      },
+      "per_success": 5836.0,
+      "per_task": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "D": {
+      "n": 18,
+      "first": 3,
+      "passed": 3,
+      "repairs": 15,
+      "rescued": 0,
+      "attempts": 33,
+      "cli": 33,
+      "input": 12630,
+      "output": 3969,
+      "tokens": 16599,
+      "retry_input": 7095,
+      "seconds": 2039.223,
+      "truncated": 0,
+      "median_s": 115.318,
+      "last_failure": {
+        "syntax_contract_or_other": 15
+      },
+      "per_success": 5533.0,
+      "per_task": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Q": {
+      "n": 18,
+      "first": 6,
+      "passed": 6,
+      "repairs": 12,
+      "rescued": 0,
+      "attempts": 30,
+      "cli": 24,
+      "input": 12729,
+      "output": 5470,
+      "tokens": 18199,
+      "retry_input": 6942,
+      "seconds": 2236.344,
+      "truncated": 1,
+      "median_s": 94.648,
+      "last_failure": {
+        "transform_or_object": 6,
+        "syntax_contract_or_other": 3,
+        "count": 3
+      },
+      "per_success": 3033.17,
+      "per_task": [
+        3,
+        0,
+        3,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
