@@ -256,7 +256,7 @@ def build(project, output, raw_json=None, *, profile=None, allowed_ids=None, ver
     return _checked_build(project, paths, profile, allowed_ids, build_version=build_version)[0]
 
 
-def _write_build(project, payload, paths, *, check=None):
+def _write_build(project, payload, paths, *, check=None, capture=None):
     encoded = encode_raw(payload)
     excluded = {"transform", TRANSFORM, "game_original", SOURCE_INDEX}
     receipt = {
@@ -291,6 +291,8 @@ def _write_build(project, payload, paths, *, check=None):
         verify(encoded, json.loads(contents[1]))
     else:
         publish_outputs(paths, contents, verify_staged)
+    if capture is not None:
+        capture(encoded, contents[1])
     return receipt
 
 
@@ -460,7 +462,7 @@ def export_obj(geometry, output):
 
 def _parser(prog, machine):
     from . import asset_bundle, asset_packs, batch_edit, blender_cli, inspect_project, measurement_cli, three_cli, validate_pugc
-    from . import agent_report, compose, pick_index, schema_cli, verify_map
+    from . import agent_report, candidate_revision, compose, pick_index, schema_cli, verify_map
 
     parser_type = cli.MachineParser if machine else argparse.ArgumentParser
     parser = parser_type(prog=prog, description=__doc__, allow_abbrev=False)
@@ -537,6 +539,7 @@ def _parser(prog, machine):
     action("approve-road", "project")
     batch_edit.add_arguments(commands.add_parser("edit", help="Validate and apply a batch of edits by instance ID"))
     compose.add_arguments(commands.add_parser("compose", help="Preview or publish a layout after checking its built map"))
+    candidate_revision.add_arguments(commands)
     inspect_project.add_arguments(commands.add_parser("inspect", help="Summarize a project and query placements"))
     search = action("search")
     query = search.add_mutually_exclusive_group(required=True)
@@ -669,7 +672,7 @@ def main(argv=None, *, prog=None):
 
 def _run(args, parser, commands):
     from . import asset_bundle, asset_packs, batch_edit, blender_cli, inspect_project, measurement_cli, three_cli, validate_pugc
-    from . import compose, pick_index, schema_cli, verify_map
+    from . import candidate_revision, compose, pick_index, schema_cli, verify_map
 
     command = args.command
     sub = commands[command]
@@ -720,6 +723,8 @@ def _run(args, parser, commands):
         return batch_edit.run(args)
     if command == "compose":
         return compose.run(args)
+    if command in {"resume", "revise"}:
+        return candidate_revision.run(args)
     if command == "inspect":
         return inspect_project.run(args)
     if command in {"doctor", "fetch-pack"}:

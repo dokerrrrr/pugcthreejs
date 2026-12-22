@@ -13,12 +13,13 @@ SUPPORTED = {
     "capabilities", "schema", "inspect", "search", "asset", "init", "import", "build",
     "game-json", "migrate", "place", "group", "rotate", "approve-road", "edit", "compose",
     "validate", "verify", "preview", "pick", "area", "terrain", "terrain-area", "measure-gap",
+    "resume", "revise",
 }
 PATH_ARGS = {
     "project", "pugc", "template", "version_from", "receipt", "raw_json", "output", "request",
     "recipe", "checks", "out", "profile", "meshes", "textures", "bindings", "obj", "thumbnail",
     "base_level", "map", "source_ref", "reference", "camera_file", "render_profile", "pick_index",
-    "report", "contact_sheet", "chromium", "frame", "index",
+    "report", "contact_sheet", "chromium", "frame", "index", "candidate", "patch", "save_candidate",
 }
 
 
@@ -36,6 +37,10 @@ def protected_paths(args):
     paths.update((ASSET_DIR / ISLAND_NAME, user_cache_dir() / ISLAND_NAME,
                   user_cache_dir() / LEGACY_ISLAND_CACHE_NAME, MESHES, TEXTURES, PROFILE, TEMPLATE, CATALOG / "texture_id_index.json",
                   CATALOG / "texture_material_candidates.json"))
+    if args.command in {"resume", "revise"}:
+        from .candidate import CANDIDATE_REQUIRED_FILES, CHECKS_FILE, MANIFEST
+
+        paths.update(args.candidate / name for name in (*CANDIDATE_REQUIRED_FILES, CHECKS_FILE, MANIFEST))
     for path in tuple(paths):
         if path.suffix.lower() == ".pugc":
             paths.add(path.with_suffix(path.suffix + ".json"))
@@ -60,6 +65,10 @@ def target(args):
     path = Path(args.full_report)
     try:
         resolved, = output_paths((path,), inputs=protected)
+        candidate_dirs = [Path(item).resolve() for item in (getattr(args, "candidate", None),
+                                                           getattr(args, "save_candidate", None)) if item]
+        if any(resolved.is_relative_to(directory) for directory in candidate_dirs):
+            raise PublicationError("Save the agent report outside the immutable candidate directory.")
         if resolved.exists():
             try:
                 _load(resolved)
@@ -151,6 +160,10 @@ def run(args):
             known = check.get("obstacle_count", known)
         artifacts = {}
         if args.source_ref_out:
+            report_directory = args.file.resolve().parent
+            if (args.file.name == "report.json" and (report_directory / "candidate.json").is_file()
+                    and args.source_ref_out.resolve().is_relative_to(report_directory)):
+                raise PublicationError("Save source references outside the immutable candidate directory.")
             ref = (_source_ref(rows[0]) or _source_ref(rows[0].get("value") if isinstance(rows[0], dict) else None)
                    if args.limit == 1 and len(rows) == 1 else None)
             if ref is None:
