@@ -40,7 +40,7 @@ def garden_card(case,f,d):
     compact=[[k,m,x,y,z,a] for k,m,x,y,z,a,*_ in rows if (k=='turn' if case=='L' else m==16052)]
     job=('Поверни только скамью turn на +17° по yaw относительно текущего угла. ' if case=='L' else 'Все скамьи сдвинь ровно на +70 см по X. Сохрани их текущие углы, включая последнюю локальную правку. ')
     return job+'Не менять прочие поля и варианты. Выдержка из импортированной карты [id,oid,x,y,z,yaw]: '+canon(compact)+'\n'+EC[f]
-def add(row): 
+def add(row):
     k,m,x,y,z,a,sx,sy,sz=row
     return dict(op='add',id=k,fields=dict(objectId=m,at_cm=[x,y,z],yaw_deg=a,scale=[sx,sy,sz]))
 def full(row):
