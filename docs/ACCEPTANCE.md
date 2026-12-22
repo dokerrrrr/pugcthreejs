@@ -372,3 +372,28 @@ generalized reliability or preference claim. If independent people or two
 independent clean-context model sessions are unavailable, mark the respective
 experiment **not run**; packet generation and CLI repeatability are not
 ratings or evaluator independence.
+
+#### Recorded model-only blind replay
+
+Two separate blind review sessions using the same **Terra 6.1 Low** backend
+scored only their respective anonymous packet, rubric and review order. The
+coordinator matched each case to the source manifest and hidden-repeat role
+after the reviews. The [released anonymous ratings](acceptance/signed-viewset-blind-results.json)
+preserve the scores, case order and decoded condition assignments. Recompute
+the descriptive checks without either reviewer:
+
+```sh
+python examples/signed_viewsets/summarize_blind.py docs/acceptance/signed-viewset-blind-results.json
+```
+
+Both called it a tie. All cases scored 4 for readability, 3 for composition,
+and 3 for visual finish; there were no missing scores or views. Absolute
+hidden-repeat drift was **[0, 0, 0]** for each reviewer (the first condition was
+repeated for A, the second for B). Absolute differences between reviewers
+were **[0, 0, 0]** for each condition; each reviewer's second-minus-first
+differences were also zero. Both noted that the benches read separately in
+axonometry, but rear benches overlap at eye level and the image contains
+considerable empty space. One noted weak plan contrast; the other noticed
+uneven thin edges. These were two sessions on one backend and one controlled
+fixture, not two kinds of model, human testing, PUBG-client testing, or proof
+of artistic superiority.

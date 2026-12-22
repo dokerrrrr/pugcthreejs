@@ -1,0 +1,47 @@
+{
+  "schema": "pugc-blind-ratings/1",
+  "fixture": "five similar native benches, one change (+160 cm Y on one bench)",
+  "conditions": {
+    "first": "ad430d06c2304d734a9744a0b8c504099f55835d6455788a43947b6f9097d3b2",
+    "second": "f44e2720361d7b076c98889512235b1135817e05f6a0da89ffcf43cd9d481942"
+  },
+  "criteria": ["readability", "composition", "visual_finish"],
+  "scoring_source": {
+    "reviewer_type": "model",
+    "model": "Terra 6.1 Low",
+    "independent_sessions": 2,
+    "shared_model_backend": true,
+    "input": "Own anonymous PNG packet, rubric and review order only; no answer key or hashes before scoring."
+  },
+  "human_reviews": 0,
+  "pubg_client_runs": 0,
+  "unavailable_scoring_views": 0,
+  "reviewers": {
+    "A": {
+      "preference": "tie",
+      "cases_in_review_order": [
+        {"case": "f637f221", "condition": "first", "hidden_repeat": true, "scores": [4, 3, 3]},
+        {"case": "70d5caf6", "condition": "first", "hidden_repeat": false, "scores": [4, 3, 3]},
+        {"case": "b505d6e1", "condition": "second", "hidden_repeat": false, "scores": [4, 3, 3]}
+      ],
+      "observations_paraphrased": [
+        "The benches read separately in axonometry.",
+        "The eye-level view has rear overlaps and considerable empty space.",
+        "The plan has weak contrast."
+      ]
+    },
+    "B": {
+      "preference": "tie",
+      "cases_in_review_order": [
+        {"case": "5336f85e", "condition": "first", "hidden_repeat": false, "scores": [4, 3, 3]},
+        {"case": "d2b1983d", "condition": "second", "hidden_repeat": false, "scores": [4, 3, 3]},
+        {"case": "29a0645f", "condition": "second", "hidden_repeat": true, "scores": [4, 3, 3]}
+      ],
+      "observations_paraphrased": [
+        "The benches read separately in axonometry.",
+        "The eye-level view has rear overlaps and considerable empty space.",
+        "Some thin edges look uneven."
+      ]
+    }
+  }
+}
