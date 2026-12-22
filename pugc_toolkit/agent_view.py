@@ -164,6 +164,9 @@ def project(result, command, *, full_report=None):
         summary, truncated = _preview(data), True
     elif command in {"schema", "report"} or "help" in data:
         summary = data
+    elif command == "palette" and {"columns", "roles"} <= data.keys():
+        # Palette already projects its results to bounded role/slot rows.
+        summary = data
     else:
         summary, truncated = _short_data(data)
     diagnostics = _diagnostics(result["diagnostics"])

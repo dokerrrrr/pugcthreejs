@@ -291,3 +291,25 @@ volume obstacles (legacy still returns ten), exact source-ref inspection,
 a failure after 100 passing checks, status parity, non-writing path collisions,
 and Cyrillic. These are deterministic CLI checks, not model-usage or success-rate
 measurements; the independent clean-context model trial from #18 remains open.
+
+### #28 compatibility with the published #24 and #22 contracts
+
+```sh
+python -m unittest discover -s tests -p 'test_extension_contracts.py' -v
+```
+
+The tests supply the schema documents from #24 commit `2c182bf` and #22
+commit `03aa68f` to the preflight in memory. If those objects are not in the
+local Git store, set `PUGC_JOINT_SCHEMA` and `PUGC_PALETTE_SCHEMA` to the
+corresponding original schema JSON files; baseline-only cases run regardless.
+
+Verified without loading geometry: exact attachments to previously placed
+IDs (including array/assembly IDs); the two ordered span targets; subsequent
+updates/deletes of the newly declared ID; precise target pointers and broken
+producer dependencies; no guessed identity effects for arbitrary schema-valid
+operations. Shape validation can read a palette slot reference without
+resolving it. The palette producer's already-compacted role/slot rows survive
+the agent formatter, and a full report cannot alias a palette input, even
+when the path is missing or a hard-link alias. This does **not** exercise
+joint alignment, palette ranking/resolution, or publication of a scene using
+both extensions together.

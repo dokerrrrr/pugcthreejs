@@ -18,6 +18,9 @@ MAX_REQUEST_BYTES = 4 * 1024 * 1024
 MAX_DEPTH = 64
 MAX_ROWS = 10_000
 MISSING = object()
+SINGLE_PLACEMENTS = frozenset({"add", "place_relative", "attach", "span"})
+EXISTING_PLACEMENTS = frozenset({"update", "delete", "seat"})
+EXPANDING_PLACEMENTS = frozenset({"array", "place_assembly"})
 
 
 def pointer(parts):
@@ -111,11 +114,39 @@ def _resolve(rule, definitions):
 
 def _variants(rule, definitions, discriminator):
     rule = _resolve(rule, definitions)
-    if "oneOf" in rule:
+    tag = rule.get("properties", {}).get(discriminator, {}).get("const")
+    if tag is not None:
+        yield tag, rule
+    else:
         for subrule in rule["oneOf"]:
             yield from _variants(subrule, definitions, discriminator)
-    else:
-        yield rule["properties"][discriminator]["const"], rule
+
+
+def _placement_targets(op, loc):
+    """Addresses known to be ID references, not any field resembling an ID."""
+    kind = op["op"]
+    if kind == "place_relative":
+        yield op["anchor_id"], (*loc, "anchor_id")
+    elif kind == "attach":
+        yield op["to"]["id"], (*loc, "to", "id")
+    elif kind == "span":
+        for slot, target in enumerate(op["to"]):
+            yield target["id"], (*loc, "to", slot, "id")
+
+
+def _presence(value, rule):
+    """Evaluate only presence-based constraints; defer other tests to execution."""
+    if not isinstance(rule, dict) or rule.keys() - {"required", "not", "allOf", "anyOf", "oneOf"}:
+        return None
+    results = [all(key in value for key in rule.get("required", ()))]
+    if "not" in rule:
+        match = _presence(value, rule["not"])
+        results.append(None if match is None else not match)
+    for key, combine in (("allOf", all), ("anyOf", any), ("oneOf", lambda matches: sum(matches) == 1)):
+        if key in rule:
+            matches = [_presence(value, part) for part in rule[key]]
+            results.append(None if None in matches else combine(matches))
+    return None if None in results else all(results)
 
 
 def _type(value, expected):
@@ -190,6 +221,17 @@ class _Preflight:
                 message = "Do not combine these fields." if len(forbidden) > 1 else "Not allowed here."
                 expected = " or ".join(forbidden) if len(forbidden) > 1 else None
                 self.add((*parts, forbidden[0]), "conflicting_fields", message, expected=expected)
+            elif not forbidden and "not" in rule and _presence(value, rule["not"]) is True:
+                self.add(parts, "conflicting_fields", "These fields are not allowed together.")
+            for choice in ("oneOf", "anyOf"):
+                if choice in rule and _presence(value, {choice: rule[choice]}) is False:
+                    self.add(parts, "invalid_value", "Choose a supported combination of fields.")
+            if "if" in rule:
+                match = _presence(value, rule["if"])
+                if match is not None:
+                    branch = rule.get("then" if match else "else")
+                    if branch is not None:
+                        self.shape(value, branch, parts, shallow=shallow)
             for key in rule.get("required", ()):
                 if key not in value:
                     # A position specified in the other coordinate system is flagged at that
@@ -249,7 +291,10 @@ class _Preflight:
         if isinstance(fields, dict):
             def fail(field, message):
                 self.add((*parts, field), "invalid_value", message)
-            _updated({transform: {}}, fields, fail, transform)
+            # Published palettes lower fit_ref to native fields later. The preflight
+            # validates its schema but must not open archives or invent its resolution.
+            _updated({transform: {}}, {name: value for name, value in fields.items() if name != "fit_ref"},
+                     fail, transform)
 
     def assemblies(self, request):
         result = {}
@@ -278,6 +323,11 @@ class _Preflight:
                 self.row = {"instance_id": key} if isinstance(key, str) and key else {}
                 loc = (*parts, index)
                 self.shape(item, self.definitions["assemblyPart"], loc)
+                if len(self.diagnostics) == before and "attach" in item:
+                    target = item["attach"]["to"]["id"]
+                    if target not in ids:
+                        self.add((*loc, "attach", "to", "id"), "missing_id",
+                                 "Reference a previous part of this assembly.")
                 if isinstance(key, str) and key:
                     if key in ids:
                         self.add((*loc, "id"), "duplicate_id", "Use a unique local part ID.")
@@ -397,8 +447,8 @@ class _Preflight:
                 if len(self.diagnostics) == before:
                     valid_ops.append((loc, op))
                     continue
-            if isinstance(key, str) and key:
-                if kind == "add" or kind == "place_relative":
+            if isinstance(kind, str) and isinstance(key, str) and key:
+                if kind in SINGLE_PLACEMENTS:
                     broken.setdefault(key, loc)
                 elif kind == "array":
                     broken_arrays.setdefault(key, loc)
@@ -434,24 +484,40 @@ class _Preflight:
             if key in current:
                 return True
             root = dependency(key)
+            if root is not None and loc[0] == "operations" and root[1] >= loc[1]:
+                root = None  # A later producer cannot satisfy an earlier reference.
             if root is not None:
                 if root not in reported_dependencies:
                     self.add(loc, "dependent", "Fix the referenced operation first.", depends_on=pointer(root))
                     reported_dependencies.add(root)
             elif report_missing and project is not None:
                 self.add(loc, "missing_id", "Placement does not exist at this step.")
+            else:
+                return project is None
             return False
 
-        if generated <= MAX_GENERATED_PLACEMENTS:
+        identities_complete = generated <= MAX_GENERATED_PLACEMENTS
+        if identities_complete:
             for loc, op in valid_ops:
-                kind, key = op["op"], op["id"]
+                kind = op["op"]
+                if kind not in SINGLE_PLACEMENTS | EXISTING_PLACEMENTS | EXPANDING_PLACEMENTS:
+                    # A schema describes fields, not the effects of an operation.
+                    # Defer identity checks past this operation to its execution.
+                    identities_complete = False
+                    break
+                key = op["id"]
                 self.row = {"instance_id": key}
-                if kind in {"update", "delete", "seat"}:
+                if kind in EXISTING_PLACEMENTS:
                     if reference(key, (*loc, "id"), report_missing=True) and kind == "delete":
-                        current.remove(key)
+                        current.discard(key)
                     continue
-                if kind == "place_relative" and not reference(op["anchor_id"], (*loc, "anchor_id"),
-                                                              report_missing=True):
+                resolved = True
+                for target, at in _placement_targets(op, loc):
+                    self.row = {"instance_id": target}
+                    if not reference(target, at, report_missing=True):
+                        resolved = False
+                self.row = {"instance_id": key}
+                if not resolved:
                     broken.setdefault(key, loc)
                     continue
                 if kind == "place_assembly":
@@ -484,7 +550,7 @@ class _Preflight:
                     self.kind = kind if isinstance(kind, str) and kind in rules else None
                     start = len(self.diagnostics)
                     self.check(check, loc, rules, ids)
-                    if len(self.diagnostics) != start or generated > MAX_GENERATED_PLACEMENTS:
+                    if len(self.diagnostics) != start or not identities_complete:
                         continue
                     for field in ("instance", "anchor", "other", "ids", "exclude_ids"):
                         if field not in check:
