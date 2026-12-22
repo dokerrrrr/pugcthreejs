@@ -162,8 +162,8 @@ def _record(path):
     return {"path": str(path), "sha256": file_sha256(path) if path.is_file() else None}
 
 
-def resource_manifest(recipe, *, profile, meshes, base_level):
-    """Pin local resources needed by the recipe; a position check has no mesh dependency."""
+def _resource_requirements(recipe):
+    """Report exact external resource types needed by the parsed native recipe."""
     operations, checks = recipe["operations"], recipe.get("checks", [])
     if any(op["op"] == "transform_set" and "selection_file" in op for op in operations):
         _fail("external_selection_not_frozen", "A candidate cannot reference an external selection file.",
@@ -184,7 +184,13 @@ def resource_manifest(recipe, *, profile, meshes, base_level):
     needs_terrain = (any(op.get("support") == "terrain" for op in operations)
                      or any(check.get("support") == "terrain" or check["type"] == "footprint_support"
                             or check["type"] == "walkable_route" and check.get("terrain", False) for check in checks))
-    if needs_terrain and base_level is None:
+    return {"profile"} | ({"meshes"} if needs_meshes else set()) | ({"base_level"} if needs_terrain else set())
+
+
+def resource_manifest(recipe, *, profile, meshes, base_level):
+    """Pin local resources needed by the recipe; a position check has no mesh dependency."""
+    required = _resource_requirements(recipe)
+    if "base_level" in required and base_level is None:
         from argparse import Namespace
 
         try:
@@ -192,8 +198,8 @@ def resource_manifest(recipe, *, profile, meshes, base_level):
         except cli.CliError:
             # A valid encoded map can still be saved when a verification check lacks coverage.
             base_level = ASSET_DIR / ISLAND_NAME
-    return {"profile": _record(profile), "meshes": _record(meshes or MESHES) if needs_meshes else None,
-            "base_level": _record(base_level) if needs_terrain else None}
+    return {"profile": _record(profile), "meshes": _record(meshes or MESHES) if "meshes" in required else None,
+            "base_level": _record(base_level) if "base_level" in required else None}
 
 
 def _resource_paths(resources, overrides, *, require):
@@ -221,6 +227,30 @@ def candidate_resources(candidate, *, meshes=None, base_level=None, profile=None
     paths = _resource_paths(candidate.manifest["resources"],
                             {"meshes": meshes, "base_level": base_level, "profile": profile}, require=require)
     return {**paths, "allowed_ids": candidate.manifest["allowed_ids"]}
+
+
+def revision_resources(candidate, recipe, *, meshes=None, base_level=None, profile=None):
+    """Reuse a parent's existing pins; bind newly used dependencies only for this revision."""
+    required = _resource_requirements(recipe)
+    overrides = {"profile": profile, "meshes": meshes, "base_level": base_level}
+    prior = candidate.manifest["resources"]
+    for key, value in overrides.items():
+        if value is not None and key not in required:
+            _fail("unused_candidate_resource", f"The revised recipe does not use {key}.",
+                  path=value, status=cli.USAGE)
+    paths = _resource_paths(prior, {key: value for key, value in overrides.items() if prior[key] is not None},
+                            require=False)
+    paths.update({key: value for key, value in overrides.items() if value is not None and prior[key] is None})
+    snapshot = resource_manifest(recipe, **paths)
+    for key in required:
+        entry = snapshot[key]
+        if prior[key] is not None and entry["sha256"] != prior[key]["sha256"]:
+            _fail("candidate_resource_changed", f"The {key} bytes differ from the frozen resource.",
+                  path=entry["path"], action="Supply a file with the recorded SHA-256.")
+        if overrides[key] is not None and entry["sha256"] is None:
+            _fail("candidate_resource_missing", f"The selected {key} is unavailable.", path=entry["path"],
+                  status=cli.RESOURCE, action="Supply a readable local resource.")
+    return snapshot, {**paths, "allowed_ids": candidate.manifest["allowed_ids"]}
 
 
 def save_candidate(directory, *, original, recipe, project, binary, receipt, result,

@@ -8,7 +8,7 @@ from zlib import crc32, decompressobj, error as ZlibError
 
 from . import cli_protocol as cli
 from .source_ref import is_sha256, source_ref
-from .ugc_storage import PublicationError, atomic_write, lock_outputs
+from .ugc_storage import PublicationError, atomic_write, json_bytes, lock_outputs, output_paths
 
 INDEX_SCHEMA = 1
 DEPTH_INDEX_SCHEMA = 2
@@ -273,7 +273,8 @@ def add_arguments(parser):
     parser.add_argument("--expect-pugc-sha256")
     parser.add_argument("--expect-camera-sha256")
     parser.add_argument("--expect-render-profile-sha256")
-    parser.add_argument("--source-ref-out", type=Path, help="Write the exact source_ref for a one-row visible page")
+    parser.add_argument("--source-ref-out", type=Path,
+                        help="Write a new source_ref JSON for one pixel placement hit or a one-row visible page")
     parser.add_argument("--contact-sheet", action="store_true", help="Map --pixel through a preview panel map instead of a pick index")
     parser.add_argument("--mask-index", type=Path, help="Target-only observation index for a silhouette comparison")
     parser.add_argument("--mask-frame", type=Path, help="Paired PNG for --mask-index")
@@ -284,6 +285,22 @@ def add_arguments(parser):
 
 def _arg_error(message):
     return cli.CliError(cli.USAGE, "invalid_arguments", message, "Run pugc pick --help.")
+
+
+def _export_pixel_ref(args, result):
+    if result["exit_code"]:
+        return result
+    data = result["data"]
+    if data.get("kind") != "placement" or data.get("coverage") != "complete" or "source_ref" not in data:
+        raise _arg_error("Export requires a pixel hitting a placement in a completely indexed saved PUGC frame.")
+    sidecar = args.map.with_suffix(args.map.suffix + ".json") if args.map else None
+    destination, = output_paths((args.source_ref_out,), inputs=(args.index, args.frame, args.map, sidecar))
+    with lock_outputs((destination,)):
+        if destination.exists() or args.source_ref_out.is_symlink():
+            raise _arg_error("Choose a new source-ref filename.")
+        atomic_write(destination, json_bytes(data["source_ref"]))
+    return cli.response(data, diagnostics=result["diagnostics"],
+                        artifacts={**result["artifacts"], "source_ref": destination})
 
 
 def run(args):
@@ -307,9 +324,13 @@ def run(args):
         if args.contact_sheet and args.pixel is None:
             raise _arg_error("Contact sheets support --pixel only. Use individual panel frames for area queries.")
         if args.pixel is not None:
-            if args.min_visible_px is not None or args.within or (args.require_alpha and not args.point) or args.source_ref_out or args.mask_frame or args.mask_index:
-                raise _arg_error("Use visibility conditions or source-ref export with --visible or --rect.")
+            if (args.min_visible_px is not None or args.within or (args.require_alpha and not args.point)
+                    or args.mask_frame or args.mask_index):
+                raise _arg_error("Use visibility conditions with --visible or --rect.")
             if args.point:
+                if args.source_ref_out:
+                    raise _arg_error("Use --source-ref-out with a placement pick without --point.")
+
                 from .pick_depth import observe
 
                 result = observe(args, expect)
@@ -319,6 +340,8 @@ def run(args):
                 result = pick_panel(args.index, args.frame, *args.pixel, expect)
             else:
                 result = pick(args.index, args.frame, *args.pixel, expect=expect)
+            if args.source_ref_out:
+                result = _export_pixel_ref(args, result)
         else:
             result = frame_observation.run(args, expect)
     except (cli.CliError, OSError, PublicationError) as exc:

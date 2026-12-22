@@ -48,39 +48,62 @@ def compose(args):
     includes = getattr(args, "include_assembly", ())
     history = {}
     palette_path = getattr(args, "palette", None)
-    palette_lock = None
 
-    def resolve(request):
-        nonlocal palette_lock
-        from .palette_refs import resolve as resolve_palette
+    def resolve_includes(request):
+        from .assembly_extract import include
 
-        if includes:
-            from .assembly_extract import include
-
-            request, sources = include(request, includes)
-            history.update(sources)
-        palette_lock = resolve_palette(request, palette_path, args.meshes, args.profile,
-                                       request.get("base_sha256") if isinstance(request, dict) else None)
+        request, sources = include(request, includes)
+        history.update(sources)
         return request
 
-    if getattr(args, "agent", False) or getattr(args, "save_candidate", None) or includes:
+    if getattr(args, "agent", False) or getattr(args, "save_candidate", None) or includes or palette_path is not None:
         from .recipe_diagnostics import read_authoring_request
 
         request, original, error = read_authoring_request("compose", args.project, args.recipe,
-                                                          preprocess=resolve)
+                                                          preprocess=resolve_includes if includes else None)
         if error is not None:
-            return error
+            return _palette_diagnostics(request, error) if palette_path is not None else error
     else:
         try:
             request = cli.read_request(args.recipe)
         except ValueError as exc:
             return cli.from_error(exc, path=args.recipe, code="invalid_recipe")
-        request = resolve(request)
+    # Structural preflight needs only the raw slot reference; open geometry only
+    # after the single pinned request/project pair passed that check.
+    from .palette_refs import resolve as resolve_palette
+
+    palette_lock = resolve_palette(request, palette_path, args.meshes, args.profile,
+                                   request.get("base_sha256") if isinstance(request, dict) else None)
     return compile_recipe(args, request, original=original, assembly_provenance=history, palette_lock=palette_lock)
 
 
+def _palette_diagnostics(request, error):
+    """Preserve the public palette diagnostics when the cheap schema check can prove them."""
+    from .palette_refs import NATIVE_FIELDS
+    from .recipe_diagnostics import pointer
+
+    if not isinstance(request, dict):
+        return error
+    ops, assemblies = request.get("operations"), request.get("assemblies")
+    authored = []
+    if isinstance(ops, list):
+        authored.extend((("operations", i), op) for i, op in enumerate(ops))
+    if isinstance(assemblies, dict):
+        authored.extend((("assemblies", name, i), part) for name, parts in assemblies.items()
+                        if isinstance(parts, list) for i, part in enumerate(parts))
+    refs = {pointer((*loc, "fields")): NATIVE_FIELDS & fields.keys() for loc, row in authored
+            if isinstance(row, dict) and isinstance(fields := row.get("fields"), dict) and "fit_ref" in fields}
+    for item in error["diagnostics"]:
+        address = item.get("pointer", "")
+        if item["code"] == "invalid_value" and address in refs and refs[address]:
+            fields = ", ".join(sorted(refs[address]))
+            item.update(code="palette_conflict", message=f"fit_ref conflicts with explicit {fields}.")
+        elif item.get("expected") == "palette slot like rail/0" and address.removesuffix("/fit_ref") in refs:
+            item.update(code="palette_slot_missing", message="Unknown palette slot.")
+    return error
+
 def compile_recipe(args, request, *, original=None, parent=None, compare=None, assembly_provenance=None,
-                   context=None, palette_lock=None):
+                   context=None, palette_lock=None, resource_snapshot=None):
     """Internal shared compiler; the request is parsed, but has not been applied."""
     expected = args.expect_pugc_sha256
     saved = getattr(args, "save_candidate", None)
@@ -99,10 +122,11 @@ def compile_recipe(args, request, *, original=None, parent=None, compare=None, a
         original = read_revision(args.project, revision)
     meshes, base_level = args.meshes, args.base_level
     resources = None
-    if saved:
+    if saved or resource_snapshot is not None:
         from .candidate import _resource_paths, resource_manifest
 
-        resources = resource_manifest(recipe, profile=args.profile, meshes=meshes, base_level=base_level)
+        resources = resource_snapshot if resource_snapshot is not None else resource_manifest(
+            recipe, profile=args.profile, meshes=meshes, base_level=base_level)
         frozen = _resource_paths(resources, {}, require=False)
         meshes, base_level = frozen["meshes"], frozen["base_level"]
     try:
@@ -164,6 +188,8 @@ def compile_recipe(args, request, *, original=None, parent=None, compare=None, a
                                 meshes=meshes,
                                 base_level=base_level, origins=origins,
                                 all_obstacles=bool(saved or getattr(args, "full_report", None)))
+        if resource_snapshot is not None:
+            _resource_paths(resource_snapshot, {}, require=False)
         if palette_lock is not None:
             palette_lock.confirm(args.meshes, args.profile)
         actual = receipt["pugc_sha256"]

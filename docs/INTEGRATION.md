@@ -21,7 +21,7 @@ pugc --json doctor --all
 pugc --json capabilities
 ```
 
-The expected review version is `1.1.0+staticreview.1`; plain `1.1.0` is a different build. The checked-in wheel renderer works without running npm. Use [geometry only](../README.md#installation) or no extras for core JSON workflows; the visual and terrain workflows in this document require the fuller install. An already installed Chromium can be selected explicitly via `--chromium /path/to/chromium` on supported commands. Releases/installation never require a merge into main. Keep the LFS resources on disk; by design the Python wheel does not bundle the meshes, island or textures.
+The expected review version is `1.1.0+staticreview.2`; plain `1.1.0` is a different build. The checked-in wheel renderer works without running npm. Use [geometry only](../README.md#installation) or no extras for core JSON workflows; the visual and terrain workflows in this document require the fuller install. An already installed Chromium can be selected explicitly via `--chromium /path/to/chromium` on supported commands. Releases/installation never require a merge into main. Keep the LFS resources on disk; by design the Python wheel does not bundle the meshes, island or textures.
 
 ## Scope
 

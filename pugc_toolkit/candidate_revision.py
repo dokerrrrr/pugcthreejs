@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from . import cli_protocol as cli
-from .candidate import candidate_resources, load_candidate
+from .candidate import load_candidate, revision_resources
 from .compose import compile_recipe
 from .recipe_diagnostics import MAX_ROWS, _read, diagnose, pointer, problem
 from .ugc_project import raw_with_receipt
@@ -351,8 +351,8 @@ def _revise(args, *, context=None, parent=None, patch=None):
     diagnostics = _authored_diagnostics(recipe, parent, base, mapped, args.patch)
     if diagnostics:
         return cli.response(diagnostics=diagnostics, exit_code=cli.INVALID)
-    resources = candidate_resources(parent, meshes=args.meshes, base_level=args.base_level, profile=args.profile,
-                                    require=False)
+    resource_snapshot, resources = revision_resources(parent, recipe, meshes=args.meshes,
+                                                     base_level=args.base_level, profile=args.profile)
     compiler = Namespace(project=parent.file("base.json"), recipe=args.patch, out=None,
                          expect_pugc_sha256=expected_hash, details=True, save_candidate=args.save_candidate, **resources)
     context = parent.context if context is None else context
@@ -365,7 +365,8 @@ def _revise(args, *, context=None, parent=None, patch=None):
         return diff
 
     try:
-        return compile_recipe(compiler, recipe, original=base, parent=parent, compare=report_diff, context=context)
+        return compile_recipe(compiler, recipe, original=base, parent=parent, compare=report_diff, context=context,
+                              resource_snapshot=resource_snapshot)
     except _ScopeExceeded as exc:
         return exc.response
 

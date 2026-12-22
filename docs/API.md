@@ -214,6 +214,8 @@ and approved road rules apply to generated parts.
 
 ## Verify a saved map
 
+Read the command exit code and the requested check statuses. `data.valid: true` only means that the native map itself is structurally valid: a wrong position can still give exit 2 (findings) and a failed check. For automation, require exit 0 and all requested checks to pass.
+
 Run `pugc --json verify map.pugc checks.json --meshes work/parts.zip`.
 The command reads the binary and its companion JSON once, validates the
 map, then reports each geometry check against the same `pugc_sha256`.
@@ -443,6 +445,8 @@ material. A `--render-profile` JSON can specify `style`, `exposure`,
 are recorded independently of the map.
 
 ## Pick a pixel
+
+For a single confirmed pixel hit, add `--source-ref-out new-ref.json` to that same `pick --pixel X Y` command to export its exact source reference. A miss, stale frame, ambiguous panel or existing destination writes nothing. Then use `pugc --agent inspect imported.json --source-ref new-ref.json`.
 
 ```sh
 pugc --json preview bare.pugc --meshes parts.zip --no-island --camera-file camera.json \

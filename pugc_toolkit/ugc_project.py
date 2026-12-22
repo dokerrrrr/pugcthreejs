@@ -714,6 +714,7 @@ def _run(args, parser, commands):
                           "playwright": find_spec("playwright") is not None,
                           "chromium_on_path": any(shutil.which(name) for name in ("chromium", "google-chrome")),
                           "web_bundle": web_bundle_available()},
+            "runtime_render": {"webgl": "not_probed", "probe": "pugc --json doctor --render --offline"},
             "scene_schema": 1, "receipt_schema": PROJECT_SCHEMA, "pick_index_schema": pick_index.INDEX_SCHEMA,
             "schema_topics": list(schema_cli.TOPICS),
             "check_types": list(verify_map.CHECK_FIELDS),
