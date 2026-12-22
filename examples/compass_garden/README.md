@@ -53,7 +53,13 @@ The maximum sampled bench relief dropped to 1.895931 cm. All 20 placements
 were read from the written binary; the central clear-volume check passed
 in independent verification. PUGC SHA-256:
 `f3256d0bd7965c860e66899013b2c059fe31f76c8a6ba3579e3a3081eed75c40`.
-Those hashes refer to this recorded run; the init project must match.
+Fresh `init` records the current creation time, so an otherwise identical garden
+will have a different map hash. To reproduce these recorded pairs byte-for-byte,
+copy [recorded-base.json](recorded-base.json) to `garden.json` **instead of**
+running `init`; use `pugc --agent inspect garden.json > init.json` and proceed
+with the author script. Both saved pairs were rebuilt this way from the installed
+.3 wheel. On a fresh init, `map-diff` reported 20/20 unchanged placements
+and only the map-level `editFileData` field differed.
 
 ## Cost and scope
 

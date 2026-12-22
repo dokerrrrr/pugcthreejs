@@ -1,0 +1,14 @@
+{
+  "release": "1.1.0+staticreview.3",
+  "base_commit": "d06d8654ef0c64e482e27a224efb0ad2bc2328ed",
+  "wheel": {
+    "name": "pubg_ugc_toolkit-1.1.0+staticreview.3-py3-none-any.whl",
+    "bytes": 850624,
+    "sha256": "89bfc6c7d4aaa3dea0ac43282eb28c304685cb745e6d70d0196e24322c83e789",
+    "source_date_epoch": 1797975082,
+    "python": "3.12.16",
+    "build": "1.6.1",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  }
+}

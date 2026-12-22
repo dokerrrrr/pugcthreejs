@@ -1,5 +1,7 @@
 # Integrated static-map authoring review
 
+**Newer stacked review:** [build .3 download, smoke test and independent evidence](ULTRA.ru.md). The instructions below describe the unchanged PR #72 baseline.
+
 **One installable candidate:** `1.1.0+staticreview.2` on `integration/static-authoring-review`. The 28 pinned input PRs [#44–71](integration/sources.json) are combined on this branch, not merged to main. [Инструкция по-русски](INTEGRATION.ru.md) · [Independent author feedback](integration/FEEDBACK.md) · [Machine-readable results](integration/results.json).
 
 ![One native promenade, with independently verified edits to a bench and a planter](integration/promenade-overview.webp)

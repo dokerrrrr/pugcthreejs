@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "id": "move-request",
+      "type": "position",
+      "instance": "bench-s-2",
+      "expected_cm": [
+        51650.0,
+        50370.0,
+        1063.756502446094
+      ],
+      "tolerance_cm": 0.005
+    }
+  ]
+}

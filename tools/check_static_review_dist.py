@@ -7,9 +7,12 @@ from zipfile import ZipFile
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    results = json.loads((root / "docs/integration/results.json").read_bytes())
+    manifest = root / "docs/ultra/distribution.json"
+    if not manifest.exists():
+        manifest = root / "docs/integration/results.json"
+    results = json.loads(manifest.read_bytes())
     released = results["wheel"]
-    wheel = root / "docs/integration/downloads" / released["name"]
+    wheel = manifest.parent / "downloads" / released["name"]
     if len(wheel.read_bytes()) != released["bytes"] or sha256(wheel.read_bytes()).hexdigest() != released["sha256"]:
         raise SystemExit("Review distribution digest or length changed.")
     checked = 0

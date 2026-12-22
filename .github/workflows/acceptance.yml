@@ -23,9 +23,12 @@ jobs:
       - run: python -m pip install '.[geometry]' 'jsonschema>=4.20,<5'
       - run: python -B -m unittest discover -s tests -v
       - name: Check integrated distribution and real source-reference handoff
-        if: github.event_name == 'pull_request' && github.head_ref == 'integration/static-authoring-review'
+        if: github.event_name == 'pull_request'
         run: |
           python tools/check_static_review_dist.py
+          python -m venv "$RUNNER_TEMP/downloaded-wheel"
+          "$RUNNER_TEMP/downloaded-wheel/bin/pip" install --no-deps docs/ultra/downloads/*.whl
+          python examples/review_gate/review.py --pugc "$RUNNER_TEMP/downloaded-wheel/bin/pugc"
           P="$RUNNER_TEMP/review-hand-off"
           mkdir "$P"
           R=examples/island_review/reference
