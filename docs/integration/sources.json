@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "scope": "Static authoring integration; original PRs remain open. Source heads are pinned, not runtime dependencies.",
+  "baseline": "feb73a573a252ffefa1b386964ec3141d5f21356",
+  "pull_requests": [
+    {
+      "number": 44,
+      "head": "743407feb3832de8dded031e7963fe5881e12608",
+      "common_ancestor": "feb73a573a252ffefa1b386964ec3141d5f21356",
+      "changed_files": 6
+    },
+    {
+      "number": 45,
+      "head": "4e76386b0adb628cb80f01067da904503ece2b4c",
+      "common_ancestor": "feb73a573a252ffefa1b386964ec3141d5f21356",
+      "changed_files": 10
+    },
+    {
+      "number": 46,
+      "head": "61f913710692eb7d3b3ed2c54fb0eee809aec534",
+      "common_ancestor": "feb73a573a252ffefa1b386964ec3141d5f21356",
+      "changed_files": 7
+    },
+    {
+      "number": 47,
+      "head": "3a7ab5e9a61111be9b937c819dcfef90c5429fdf",
+      "common_ancestor": "4e76386b0adb628cb80f01067da904503ece2b4c",
+      "changed_files": 5
+    },
+    {
+      "number": 48,
+      "head": "234f69ac6b839feb5ef002dd8be34c796f2e666f",
+      "common_ancestor": "61f913710692eb7d3b3ed2c54fb0eee809aec534",
+      "changed_files": 5
+    },
+    {
+      "number": 49,
+      "head": "d662b6dff06869ba57aec489b8e0fb27c10fa3e6",
+      "common_ancestor": "61f913710692eb7d3b3ed2c54fb0eee809aec534",
+      "changed_files": 4
+    },
+    {
+      "number": 50,
+      "head": "a6c329802fea661a0711ac23866cbb4bc37d4e88",
+      "common_ancestor": "61f913710692eb7d3b3ed2c54fb0eee809aec534",
+      "changed_files": 11
+    },
+    {
+      "number": 51,
+      "head": "dbca0683508af3ea20e19ea9f90ad5e67f7b7f1e",
+      "common_ancestor": "4e76386b0adb628cb80f01067da904503ece2b4c",
+      "changed_files": 15
+    },
+    {
+      "number": 52,
+      "head": "7f5fe31d7678a52b9b6b657a0449b53d36afda87",
+      "common_ancestor": "3a7ab5e9a61111be9b937c819dcfef90c5429fdf",
+      "changed_files": 14
+    },
+    {
+      "number": 53,
+      "head": "f4ee61c30d6d2a4c71e854942fc1333a5e87b8a7",
+      "common_ancestor": "a6c329802fea661a0711ac23866cbb4bc37d4e88",
+      "changed_files": 8
+    },
+    {
+      "number": 54,
+      "head": "267d0fcdad6d832cd1b056db59f04c995d87a08e",
+      "common_ancestor": "d662b6dff06869ba57aec489b8e0fb27c10fa3e6",
+      "changed_files": 4
+    },
+    {
+      "number": 55,
+      "head": "20aec9c4599803d8d709c98362bf7f568c0e337d",
+      "common_ancestor": "4e76386b0adb628cb80f01067da904503ece2b4c",
+      "changed_files": 10
+    },
+    {
+      "number": 56,
+      "head": "42efd912d45681ba03ae50bcd77115567c39bf34",
+      "common_ancestor": "7f5fe31d7678a52b9b6b657a0449b53d36afda87",
+      "changed_files": 6
+    },
+    {
+      "number": 57,
+      "head": "e392885cef9600e1a431e26a118706d59daa1f13",
+      "common_ancestor": "a6c329802fea661a0711ac23866cbb4bc37d4e88",
+      "changed_files": 9
+    },
+    {
+      "number": 58,
+      "head": "96f00766355d9b0642e0a5f6d13a276bd9fdd1e3",
+      "common_ancestor": "a6c329802fea661a0711ac23866cbb4bc37d4e88",
+      "changed_files": 9
+    },
+    {
+      "number": 59,
+      "head": "a5b4cfa044327733e0023f2bd697c6599caabbc7",
+      "common_ancestor": "feb73a573a252ffefa1b386964ec3141d5f21356",
+      "changed_files": 7
+    },
+    {
+      "number": 60,
+      "head": "4dcdca0f86f8867a73e81dbb78b120c4c6b0065b",
+      "common_ancestor": "4e76386b0adb628cb80f01067da904503ece2b4c",
+      "changed_files": 2
+    },
+    {
+      "number": 61,
+      "head": "9a7a118beea9f8f560a74783b32fa558d83b9f8b",
+      "common_ancestor": "7f5fe31d7678a52b9b6b657a0449b53d36afda87",
+      "changed_files": 11
+    },
+    {
+      "number": 62,
+      "head": "039cb8a3d35ee6832e1c23ed040e1fc187da08db",
+      "common_ancestor": "7f5fe31d7678a52b9b6b657a0449b53d36afda87",
+      "changed_files": 16
+    },
+    {
+      "number": 63,
+      "head": "c2b60b187b12ef9664ced55ea5ce93736c8b0453",
+      "common_ancestor": "20aec9c4599803d8d709c98362bf7f568c0e337d",
+      "changed_files": 11
+    },
+    {
+      "number": 64,
+      "head": "a9b14b847706d515afac9636c6040a95e3b31d00",
+      "common_ancestor": "afef717ce69ba9e75f08864bd9bb6815fe28b443",
+      "changed_files": 10
+    },
+    {
+      "number": 65,
+      "head": "b63ff4cd0792e73e47c247b4a2890e356bcb0730",
+      "common_ancestor": "beb7f12f87ba62c47f61f630b508794770c351ca",
+      "changed_files": 13
+    },
+    {
+      "number": 66,
+      "head": "a0afd8b9b15bb5fd54d74aeeac9f53121332cc05",
+      "common_ancestor": "20aec9c4599803d8d709c98362bf7f568c0e337d",
+      "changed_files": 22
+    },
+    {
+      "number": 67,
+      "head": "89fca7d26a272c4785e4c765ededf632cf612480",
+      "common_ancestor": "f4ee61c30d6d2a4c71e854942fc1333a5e87b8a7",
+      "changed_files": 5
+    },
+    {
+      "number": 68,
+      "head": "bbaa56b9871504216fa662cfe248c8da60039d70",
+      "common_ancestor": "feb73a573a252ffefa1b386964ec3141d5f21356",
+      "changed_files": 8
+    },
+    {
+      "number": 69,
+      "head": "8613cade1405d0b077494f5cd8d6cbc599628c89",
+      "common_ancestor": "3a7ab5e9a61111be9b937c819dcfef90c5429fdf",
+      "changed_files": 8
+    },
+    {
+      "number": 70,
+      "head": "5be7bf190d985e1b80436dba0a8136cd9cddedf9",
+      "common_ancestor": "feb73a573a252ffefa1b386964ec3141d5f21356",
+      "changed_files": 3
+    },
+    {
+      "number": 71,
+      "head": "008a39a1faa11325887621b0d47e5eaaa0ed6dd0",
+      "common_ancestor": "5a7a7e8a0e633ad61c22fd5e336f7fc357494004",
+      "changed_files": 6
+    }
+  ]
+}
