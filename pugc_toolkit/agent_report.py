@@ -19,7 +19,7 @@ PATH_ARGS = {
     "project", "pugc", "template", "version_from", "receipt", "raw_json", "output", "request",
     "recipe", "checks", "out", "profile", "meshes", "textures", "bindings", "obj", "thumbnail",
     "base_level", "map", "source_ref", "reference", "camera_file", "render_profile", "pick_index",
-    "report", "contact_sheet", "chromium", "frame", "index", "candidate", "patch", "save_candidate",
+    "report", "contact_sheet", "chromium", "frame", "index", "candidate", "patch", "save_candidate", "suggest",
 }
 
 
@@ -66,7 +66,8 @@ def target(args):
     try:
         resolved, = output_paths((path,), inputs=protected)
         candidate_dirs = [Path(item).resolve() for item in (getattr(args, "candidate", None),
-                                                           getattr(args, "save_candidate", None)) if item]
+                                                           getattr(args, "save_candidate", None),
+                                                           getattr(args, "suggest", None)) if item]
         if any(resolved.is_relative_to(directory) for directory in candidate_dirs):
             raise PublicationError("Save the agent report outside the immutable candidate directory.")
         if resolved.exists():

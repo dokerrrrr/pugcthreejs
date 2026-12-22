@@ -21,7 +21,9 @@ def add_arguments(commands):
     revise = commands.add_parser("revise", help="Compile a new candidate from a guarded recipe patch")
     revise.add_argument("candidate", type=Path)
     revise.add_argument("patch", type=cli.request_path)
-    revise.add_argument("--save-candidate", type=Path, required=True)
+    output = revise.add_mutually_exclusive_group(required=True)
+    output.add_argument("--save-candidate", type=Path)
+    output.add_argument("--suggest", type=Path, help="Save bounded, checked repair patches without creating a map")
     revise.add_argument("--meshes", type=Path)
     revise.add_argument("--base-level", type=Path)
     revise.add_argument("--profile", type=Path)
@@ -90,7 +92,7 @@ def _merge_patch(parent, patch, path):
         return None, None, None, _error(path, parts, code, text, status=status)
 
     if (not isinstance(patch, dict) or type(patch.get("schema")) is not int or patch["schema"] != 1
-            or patch.keys() - {"schema", "append", "replace", "only"} or not {"append", "replace"} & patch.keys()):
+            or patch.keys() - {"schema", "append", "replace", "only", "repair_guard"} or not {"append", "replace"} & patch.keys()):
         return bad((), "Use schema 1 with append or replace, and optional only.")
     if any(not isinstance(patch.get(name, []), list) or len(patch.get(name, [])) > MAX_ROWS
            for name in ("append", "replace", "only")):
@@ -220,6 +222,10 @@ def _compare(parent, only, patch_path):
 
 def _revise(args):
     parent = load_candidate(args.candidate)
+    if args.suggest:
+        from .bounded_repairs import suggest
+
+        return suggest(args, parent)
     dest = args.save_candidate.resolve()
     if dest == parent.directory or dest.is_relative_to(parent.directory):
         raise cli.CliError(cli.USAGE, "candidate_path_conflict", "A child cannot be written inside its parent.",
@@ -227,6 +233,13 @@ def _revise(args):
     patch, diagnostics = _read(args.patch)
     if diagnostics:
         return cli.response(diagnostics=diagnostics, exit_code=cli.INVALID)
+    expected_hash = None
+    if isinstance(patch, dict) and "repair_guard" in patch:
+        from .bounded_repairs import validate_guard
+
+        if error := validate_guard(parent, patch, args.patch):
+            return error
+        expected_hash = patch["repair_guard"]["pugc_sha256"]
     recipe, mapped, only, error = _merge_patch(parent.recipe, patch, args.patch)
     if error is not None:
         return error
@@ -237,7 +250,7 @@ def _revise(args):
     resources = candidate_resources(parent, meshes=args.meshes, base_level=args.base_level, profile=args.profile,
                                     require=False)
     compiler = Namespace(project=parent.file("base.json"), recipe=args.patch, out=None,
-                         expect_pugc_sha256=None, details=True, save_candidate=args.save_candidate, **resources)
+                         expect_pugc_sha256=expected_hash, details=True, save_candidate=args.save_candidate, **resources)
     try:
         return compile_recipe(compiler, recipe, original=base, parent=parent, compare=_compare(parent, only, args.patch))
     except _ScopeExceeded as exc:
