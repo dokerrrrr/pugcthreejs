@@ -1,6 +1,8 @@
 # Static-map authoring: review index for the original open issues
 
 This is a **review map**, not a release note or a statement that issues have been closed.
+All **25 substantive issues** have a tested feature/decision PR; this index covers the two coordination issues (#17 and #43). There are 28 PRs (#44–71) because related changes sometimes share a PR and some features have follow-ups. This is coverage, not 100% completion of external acceptance.
+
 The baseline for the work is [main at feb73a5](https://github.com/dokerrrrr/pugcthreejs/commit/feb73a573a252ffefa1b386964ec3141d5f21356);
 changes were submitted on separate feature branches. A user can inspect or install any complete tested branch.
 There is no claim that all siblings are one installed product. Ordinary authoring in Python remains supported.
@@ -12,12 +14,21 @@ files. [Measure actual CLI traffic](https://github.com/dokerrrrr/pugcthreejs/pul
 [compare real author attempts](https://github.com/dokerrrrr/pugcthreejs/pull/68) before drawing efficiency
 conclusions. Measured stdin/stdout, a tokenizer applied to fixtures and actual model billing are different quantities.
 
+### Actual gallery result
+
+![Three valid shoreline galleries and deliberately blocked control, two fixed camera views](acceptance/shore-gallery-overview.png)
+
+Columns are A (flat roof), B (stepped), C (wings), D (deliberate blocker). The first row is the
+entry camera, the second the shore view. D is retained for diagnosis rather than ranked or released.
+This is a [downloadable overview](acceptance/shore-gallery-overview.png), not an original frame accepted for
+picking; the [small native evidence record](acceptance/shore-gallery.json) names the exact selected map and sole edit.
+
 ## Coverage and evidence
 
 | Original issue | Review | Evidence or boundary |
 |---:|---|---|
-| [#17](https://github.com/dokerrrrr/pugcthreejs/issues/17) | This tracker | Original coordination issue; use this index and the gallery in #27. The 60% real-author target is not established. |
-| [#18](https://github.com/dokerrrrr/pugcthreejs/issues/18) | [#59](https://github.com/dokerrrrr/pugcthreejs/pull/59) | Five frozen public CLI tasks and matched prepared controls; online author context and billed tokens are explicitly unavailable. |
+| [#17](https://github.com/dokerrrrr/pugcthreejs/issues/17) | [#70 (this index)](https://github.com/dokerrrrr/pugcthreejs/pull/70) | Original coordination issue; use this index and the gallery in #27. The 60% real-author target is not established. |
+| [#18](https://github.com/dokerrrrr/pugcthreejs/issues/18) | [#59](https://github.com/dokerrrrr/pugcthreejs/pull/59) | All five frozen installed-CLI tasks completed. Three gate map/receipt pairs match byte-for-byte; named/bare pixel target changes from record 1 to 0. Billed model cost remains unknown. |
 | [#19](https://github.com/dokerrrrr/pugcthreejs/issues/19) | [#45](https://github.com/dokerrrrr/pugcthreejs/pull/45), [#60](https://github.com/dokerrrrr/pugcthreejs/pull/60) | Compact/ordinary replies, independent report paging and forward-compatible focused help. Eight walls 2,382→340 output tokens, not billing. |
 | [#20](https://github.com/dokerrrrr/pugcthreejs/issues/20) | [#52](https://github.com/dokerrrrr/pugcthreejs/pull/52) | Sealed independent candidates, exact provenance/revision guards, bounded revise and publication safeguards. |
 | [#21](https://github.com/dokerrrrr/pugcthreejs/issues/21) | [#51](https://github.com/dokerrrrr/pugcthreejs/pull/51) | Two rows of 50 can be recovered after receiptless import; group edit matches 50 explicit updates. |
@@ -27,12 +38,12 @@ conclusions. Measured stdin/stdout, a tokenizer applied to fixtures and actual m
 | [#25](https://github.com/dokerrrrr/pugcthreejs/issues/25) | [#64](https://github.com/dokerrrrr/pugcthreejs/pull/64), [#65](https://github.com/dokerrrrr/pugcthreejs/pull/65), [#67](https://github.com/dokerrrrr/pugcthreejs/pull/67) | Ring/path/keys/one-slot editing, real-terrain scatter and a fixed-yaw vertical support; separately pinned branches, not an integrated release. |
 | [#26](https://github.com/dokerrrrr/pugcthreejs/issues/26) | [#55](https://github.com/dokerrrrr/pugcthreejs/pull/55), [#63](https://github.com/dokerrrrr/pugcthreejs/pull/63), [#66](https://github.com/dokerrrrr/pugcthreejs/pull/66) | Frame/image/source binding, offline ROI/visibility, crops/sheet and later exact viewsets/depth. |
 | [#27](https://github.com/dokerrrrr/pugcthreejs/issues/27) | [#62](https://github.com/dokerrrrr/pugcthreejs/pull/62) | Real A/B/C versus failed D, transferable B, explicit +75 cm edit; independent verify, reverse edit and common auto-framing. |
-| [#28](https://github.com/dokerrrrr/pugcthreejs/issues/28) | [#47](https://github.com/dokerrrrr/pugcthreejs/pull/47), [review branch](https://github.com/dokerrrrr/pugcthreejs/tree/fix/28-extension-contracts) | Structured independent input diagnostics and documented cross-feature extension behavior. |
+| [#28](https://github.com/dokerrrrr/pugcthreejs/issues/28) | [#47](https://github.com/dokerrrrr/pugcthreejs/pull/47), [#69](https://github.com/dokerrrrr/pugcthreejs/pull/69) | Structured independent input diagnostics and documented cross-feature extension behavior. |
 | [#29](https://github.com/dokerrrrr/pugcthreejs/issues/29) | [#50](https://github.com/dokerrrrr/pugcthreejs/pull/50) | On native gallery variants, 8 support contacts and 72/72 overhead probes per layout; four deliberately broken cases rejected. |
 | [#30](https://github.com/dokerrrrr/pugcthreejs/issues/30) | [#56](https://github.com/dokerrrrr/pugcthreejs/pull/56) | Bounded exact repair (+150/-150 cm, none at 149). Four CLI calls vs 33 repeated validates, but 3 for a known direct fix. |
 | [#31](https://github.com/dokerrrrr/pugcthreejs/issues/31) | [#61](https://github.com/dokerrrrr/pugcthreejs/pull/61) | Source-bound portable assemblies, local frame, escaped addresses and guarded edits. Strong prepared Python also reconstructs exact outputs. |
 | [#32](https://github.com/dokerrrrr/pugcthreejs/issues/32) | [#66](https://github.com/dokerrrrr/pugcthreejs/pull/66) | Real Chromium fragment depth, XYZ and support verification. Near 20 m: 0.110 cm independent error; normals and real game physics not asserted. |
-| [#33](https://github.com/dokerrrrr/pugcthreejs/issues/33) | See issue; measured follow-up in progress | Decision experiment comparing irregular rows with best ordinary generation, including error/teaching costs; retain existing grammar unless threshold passes. |
+| [#33](https://github.com/dokerrrrr/pugcthreejs/issues/33) | [#71](https://github.com/dokerrrrr/pugcthreejs/pull/71) | Decision: do not add add_rows. The full cold/warm scripted comparison used 0.60–0.85% more text than prepared Python at 12/48 parts, with identical original/corrected native pairs. Actual model billing is unknown. |
 | [#34](https://github.com/dokerrrrr/pugcthreejs/issues/34) | [#44](https://github.com/dokerrrrr/pugcthreejs/pull/44) | 55/55 prior map pairs replayed as disclosed: 30 recipe recompositions and 25 normalized project rebuilds. This is not 55 fresh authors. |
 | [#35](https://github.com/dokerrrrr/pugcthreejs/issues/35) | [#46](https://github.com/dokerrrrr/pugcthreejs/pull/46) | Canonical scene/patch with stable source addressing and null-edit preservation for named and receiptless imports. |
 | [#36](https://github.com/dokerrrrr/pugcthreejs/issues/36) | [#48](https://github.com/dokerrrrr/pugcthreejs/pull/48) | Optional trusted local Python helper; same prepared 236-token author function yields equal outputs. No measured speedup over equally prepared ordinary Python. |
@@ -41,8 +52,8 @@ conclusions. Measured stdin/stdout, a tokenizer applied to fixtures and actual m
 | [#39](https://github.com/dokerrrrr/pugcthreejs/issues/39) | [#54](https://github.com/dokerrrrr/pugcthreejs/pull/54) | Two views of one scene, persistent key/patch capsules and a clean-session replay. Equal output from SQL and tabular editing. |
 | [#40](https://github.com/dokerrrrr/pugcthreejs/issues/40) | [#63](https://github.com/dokerrrrr/pugcthreejs/pull/63) | 9/9 real frames, five similar benches, source resolution after conflict; two anonymous model readings with hidden repeats, no human verdict. |
 | [#41](https://github.com/dokerrrrr/pugcthreejs/issues/41) | [#52](https://github.com/dokerrrrr/pugcthreejs/pull/52) | Stored/native-verified/published/waiting-for-client states separate. The manual PUBG PC round trip remains unrun. |
-| [#42](https://github.com/dokerrrrr/pugcthreejs/issues/42) | [#68](https://github.com/dokerrrrr/pugcthreejs/pull/68) | Four counterbalanced fresh model authors, eight native map outcomes, five independent 1k/3k/10k scale runs each. Cross-domain supremacy, billing and human/client acceptance remain undetermined. |
-| [#43](https://github.com/dokerrrrr/pugcthreejs/issues/43) | This tracker | Architecture coordination issue; optional interfaces are not promoted to mandatory defaults, and ordinary author code stays an equal control. |
+| [#42](https://github.com/dokerrrrr/pugcthreejs/issues/42) | [#68](https://github.com/dokerrrrr/pugcthreejs/pull/68) | Four fresh counterbalanced authors, eight accepted native outcomes, five 1k/3k/10k scale runs per size. Only 1/4 new-arm runs actually selected the native primitive; wider superiority and human/client acceptance are unproven. |
+| [#43](https://github.com/dokerrrrr/pugcthreejs/issues/43) | [#70 (this index)](https://github.com/dokerrrrr/pugcthreejs/pull/70) | Architecture coordination issue; optional interfaces are not promoted to mandatory defaults, and ordinary author code stays an equal control. |
 
 ## Dependencies and acceptance boundaries
 
