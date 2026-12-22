@@ -617,3 +617,50 @@ PNG/index pairs for each panel and `sheet.panels.json`. Use
 --pixel X Y` for a panel click. Captions and margins yield background;
 area measurements belong on the original panel. Mask, crop, and contact
 sheet outputs have no world-coordinate/depth payload.
+
+### Fixed plan, axonometry and eye-level viewsets
+
+```sh
+pugc --json viewset plaza.pugc --expect-pugc-sha256 "$MAP_SHA" \
+  --spec examples/signed_viewsets/cameras.json --meshes ARCHIVE.zip --out plaza-views
+pugc --json viewset-check plaza-views/viewset.json --map plaza.pugc
+pugc --json viewset-check plaza-views/viewset.json --map plaza.pugc \
+  --other revised-views/viewset.json --other-map revised.pugc
+pugc --agent pick plaza-views/plan.pick --frame plaza-views/plan.png --map plaza.pugc --pixel 345 125
+```
+
+The capture spec freezes one resolution and one explicit light/exposure
+configuration. The plan is a vertical orthographic camera, axonometry an oblique
+orthographic camera, and the eye camera a level perspective camera at declared
+ground elevation plus eye height. Ground elevation is supplied by the caller,
+not a terrain or collision claim. The full set has exactly three named slots;
+comparison never treats them as interchangeable. Use the same spec again after
+an edit instead of fitting cameras to the new scene.
+
+A new directory contains original PNG/index pairs and a manifest. Each indexed
+original embeds the slot and the matching contract digest. The manifest records
+the exact saved map SHA, PNG/index hashes, cameras, effective light settings,
+renderer bundle, browser version, geometry/material inputs and coverage. These
+hashes bind the inputs to the recorded outputs; they are not third-party
+signatures or proof of identical hardware/pixels across machines.
+`viewset-check` validates original pairs offline without launching Chromium; it
+can also constrain the exact saved map and manifest revision. Two sets pass the
+capture-condition comparison only if their contracts match; the maps themselves
+may differ. A missing material/geometry is shown as an unavailable view for
+comparison; no pass for a missing view. A fatal renderer error never publishes a
+replacement set. Geometry-only capture explicitly does not request materials.
+
+Use the original for picking, not an annotated copy. As with a standalone frame,
+a pixel from another revision or projection is not interchangeable with the
+indexed original. A background pick has no placement reference. After a
+receiptless import use the returned `source_ref` with `pugc inspect PROJECT
+--source-ref REF.json`; it identifies a record of that exact map, not a stable
+index across revisions. If an edit conflicts, reacquire the target in new
+originals and check its identity/pose before retrying. Standalone native
+target-only masks remain usable with these originals when rendered with the
+same camera, profile, map and resources.
+
+Capture and pick observations, geometry verification, and composition judgments
+are separate. Pixel coverage is not collision, and viewset status never scores
+aesthetics. The receiptless five-bench Chromium replay and two-assessor blind
+packet procedure are described in [the acceptance protocol](ACCEPTANCE.md).

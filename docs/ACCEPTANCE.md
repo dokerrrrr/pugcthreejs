@@ -323,3 +323,52 @@ identical-color captures with different instance tables. The recorded pixels
 are renderer observations, not game physics or human sightline/composition
 scores. The separate #27 B/B2 case and human blind walks were not rerun in
 this fixture; automatic release/draft gating is outside this command.
+
+### #40: reusable signed viewsets and blind-rating procedure
+
+`examples/signed_viewsets/replay.py` runs the five-bench fixture end to end with
+the installed public CLI, a local Chromium and actual source meshes:
+
+```sh
+python examples/signed_viewsets/replay.py --pugc /render-venv/bin/pugc \
+  --chromium /local/chrome-headless-shell --meshes ACCESSIBLE_MESHES.zip --out new-run
+```
+
+One marked original, a separate marked copy, its short pick reply, source
+reference, edited/unmodified receipts, and three views each of the original,
+conflicting and edited map are separate evidence. The source reference is
+resolved after binary-only import. The replay rejects a foreign projection,
+outdated pair on a new map, derived marked PNG, mixed panel files, and
+mislabeled projection; background has no target. It forces one stale edit,
+reacquires the same bench on fresh evidence, and verifies the new original and
+exact intended change without editing any neighbor in that second operation.
+The A/B capture conditions must match. This remains a controlled geometry
+presentation (no material assets requested), not a visual score, an external
+map study, or a client test.
+
+For **two independent blind assessments** use two people who have not seen the
+map history, annotations or answer key; record separately if an assessment is
+from a model, with model/settings/input policy, not as a human rating. Do not
+have the same person score both packets, do not share one assessor's ratings
+with the other, and do not expose original file metadata or provenance. Only
+the coordinator should have the researcher key:
+
+```sh
+python examples/signed_viewsets/blind_packets.py --pugc /render-venv/bin/pugc \
+  --first new-run/current/viewset.json --second new-run/after/viewset.json \
+  --out two-packets --key researcher-only.json
+```
+
+Use the same display size, order rules and rubric for each assessor. Share
+`assessor-1` and `assessor-2` separately without the key. Each sees both
+conditions and one anonymous hidden repeat (contrasting conditions across the
+packets). Capture source images are copied as pixel-only PNGs with neutral case
+labels. Collect per-view evidence plus the three ordinal scores (readability,
+composition, visual finish), in order, before revealing which condition each
+case is. Report paired A/B differences and absolute between-assessor differences
+by criterion, repeat drift per assessor, missing scores/views and the original
+ratings. For a single fixture these are descriptive differences, not a
+generalized reliability or preference claim. If independent people or two
+independent clean-context model sessions are unavailable, mark the respective
+experiment **not run**; packet generation and CLI repeatability are not
+ratings or evaluator independence.

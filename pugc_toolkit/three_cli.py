@@ -73,6 +73,24 @@ def add_commands(commands):
         sub.add_argument("--project", type=Path, help="Project containing reference annotations")
         sub.add_argument("--scene", help="Scene name inside the reference archive")
 
+    bundle = commands.add_parser("viewset", help="Capture fixed plan, axon and eye views of one saved map")
+    bundle.add_argument("pugc", type=Path)
+    bundle.add_argument("--spec", type=Path, required=True)
+    bundle.add_argument("--expect-pugc-sha256", required=True)
+    bundle.add_argument("--out", type=Path, required=True, help="New viewset directory")
+    bundle.add_argument("--receipt", type=Path)
+    bundle.add_argument("--no-island", action="store_true")
+    bundle.add_argument("--mode", choices=("geometry", "textured"))
+    bundle.add_argument("--chromium", type=Path)
+    add_scene_arguments(bundle)
+    check = commands.add_parser("viewset-check", help="Verify originals and comparison conditions without rendering")
+    check.add_argument("viewset", type=Path)
+    check.add_argument("--map", type=Path)
+    check.add_argument("--expect-viewset-sha256")
+    check.add_argument("--other", type=Path)
+    check.add_argument("--other-map", type=Path)
+    check.add_argument("--expect-other-sha256")
+
     audit = commands.add_parser("audit", help="Audit a written map with CPU geometry")
     audit.add_argument("pugc", type=Path)
     audit.add_argument("--project", required=True, type=Path)
@@ -111,6 +129,10 @@ def render_coverage(args, scene):
             "geometry_coverage": "partial" if geometry else "complete",
             "material_coverage": ("partial" if material else "complete") if args.mode == "textured" else "not_requested",
             **scene.material_report}
+    alpha_known = data["material_coverage"] == "complete" and all(
+        row.get("alpha_mode") in {"opaque", "cutout"}
+        for model in scene.manifest["models"].values() for row in model.get("materials", ()))
+    data["alpha_cutouts"] = "verified" if alpha_known else "unverified"
     return data, diagnostics, cli.RESOURCE if geometry or (material and not args.allow_partial_materials) else 0
 
 
@@ -219,10 +241,6 @@ def preview(args, scene, project, origin, island):
         pose = {"camera_pose": info}
     review = camera_review(scene, camera, ids)
     coverage, diagnostics, status = render_coverage(args, scene)
-    alpha_known = coverage["material_coverage"] == "complete" and all(
-        row.get("alpha_mode") in {"opaque", "cutout"}
-        for model in scene.manifest["models"].values() for row in model.get("materials", ()))
-    coverage["alpha_cutouts"] = "verified" if alpha_known else "unverified"
     if review["eye_overlaps_bounds"]:
         diagnostics.append(cli.diagnostic("camera_overlaps_bounds", "The camera is inside a placement's bounds.",
                                           "Move the camera or use --view approach.", severity="warning",
@@ -379,7 +397,10 @@ def comparison(args, result, project, origin, island):
 
 def run(args, parser):
     try:
-        if args.command == "audit":
+        if args.command == "viewset-check":
+            from .signed_viewsets import check
+            result = check(args)
+        elif args.command == "audit":
             from .audit_route import run as audit
 
             machine = parser if args.json else cli.MachineParser()
@@ -395,7 +416,10 @@ def run(args, parser):
             from .ugc_project import load_json
 
             scene = prepare(args, island)
-            if args.command == "flythrough":
+            if args.command == "viewset":
+                from .signed_viewsets import capture
+                result = capture(args, scene, *render_coverage(args, scene), island)
+            elif args.command == "flythrough":
                 from .camera_motion import render_flight
 
                 data, output = render_flight(args, scene, inputs=(*inputs(args), island))
