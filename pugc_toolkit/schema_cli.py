@@ -124,7 +124,14 @@ def _example(name, discriminator):
             "seat": {"support": "terrain"},
             "place_relative": {"anchor_id": "anchor", "objectId": 12005, "assembly": "rail", "axis": "+X", "gap_cm": 0},
             "place_assembly": {"assembly": "rail", "at_cm": fields["at_cm"]},
+            "attach": {"fields": {"objectId": 12005, "assembly": "rail"},
+                       "to": {"id": "anchor", "face": "+Z"}, "from": {"face": "-Z"}},
+            "span": {"fields": {"objectId": 12005, "assembly": "rail"},
+                     "to": [{"id": "left", "face": "+X"}, {"id": "right", "face": "-X"}],
+                     "from": [{"face": "-X"}, {"face": "+X"}], "stretch": {"axis": "X", "range": [.1, 8]}},
         }
+        if name not in operations:
+            return None
         result = {"schema": 1, "base_sha256": "0" * 64, "operations": [{"op": name, "id": "post", **operations[name]}]}
         if name == "place_assembly":
             result["assemblies"] = {"rail": [{"id": "foot", "fields": {"objectId": 12005, "at_cm": [0, 0, 0]}}]}
@@ -137,7 +144,13 @@ def _example(name, discriminator):
         "walkable_route": {"points_cm": [fields["at_cm"], [50200, 51000, 1064]], "width_cm": 90,
                            "height_cm": 180, "max_step_cm": 20},
         "footprint_support": {"instance": "post"},
+        "rests_on": {"instance": "post", "on": ["deck"], "tolerance_cm": 1},
+        "overhead": {"ids": ["roof"], "points_cm": [[50000, 51000, 1000], [50100, 51000, 1000]],
+                     "width_cm": 100, "height_range_cm": [180, 500], "min_fraction": .95},
+        "joint": {"a": {"id": "post", "face": "+Z"}, "b": {"id": "roof", "face": "-Z"}},
     }
+    if name not in checks:
+        return None
     return {"schema": 1, "checks": [{"id": "check", "type": name, **checks[name]}]}
 
 
@@ -164,8 +177,12 @@ def focused(topic, op=None, check=None):
         raise cli.CliError(cli.USAGE, "invalid_arguments", f"Unknown {flag} {selected!r}.",
                            "Choose one of: " + ", ".join(branches) + ".", field=flag)
     branch = branches[selected]
-    result = {"topic": topic, discriminator: selected, **_fields(branch, definitions, discriminator=discriminator),
-              "example": _example(selected, discriminator)}
+    result = {"topic": topic, discriminator: selected, **_fields(branch, definitions, discriminator=discriminator)}
+    example = _example(selected, discriminator)
+    if example is not None:
+        result["example"] = example
+    else:
+        result["example_status"] = "no_curated_example"
     if discriminator == "op":
         result["run"] = "Replace base_sha256 with inspect.project_sha256; use real placement IDs."
         defaults = {"zone": "near", "rotation_xyzw": [0, 0, 0, 1], "scale": [1, 1, 1]}
