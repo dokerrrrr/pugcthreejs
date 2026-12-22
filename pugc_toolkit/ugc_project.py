@@ -553,6 +553,8 @@ def _parser(prog, machine):
     from . import candidate_publish
     candidate_publish.add_arguments(commands)
     from . import repeat_route
+    from . import map_diff
+    map_diff.add_arguments(commands.add_parser("map-diff", help="Compare saved pairs and check an exact edit order"))
     repeat_route.arguments(commands.add_parser("repeat-route", help="Export a path axis for independent route verification"))
     inspect_project.add_arguments(commands.add_parser("inspect", help="Summarize a project and query placements"))
     search = action("search")
@@ -731,6 +733,13 @@ def _run(args, parser, commands):
             result = repeat_route.run(args)
         except cli.INPUT_ERRORS as exc:
             result = cli.from_error(exc, path=args.recipe, code="invalid_repeat_route")
+        if args.json:
+            return result
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return result["exit_code"]
+    if command == "map-diff":
+        from . import map_diff
+        result = map_diff.run(args)
         if args.json:
             return result
         print(json.dumps(result, ensure_ascii=False, indent=2))

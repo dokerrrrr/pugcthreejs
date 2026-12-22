@@ -13,7 +13,7 @@ SUPPORTED = {
     "capabilities", "schema", "inspect", "search", "asset", "init", "import", "build",
     "game-json", "migrate", "place", "group", "rotate", "approve-road", "edit", "compose",
     "validate", "verify", "preview", "pick", "area", "terrain", "terrain-area", "measure-gap",
-    "resume", "revise", "fit", "site-frame", "palette", "repeat-route",
+    "resume", "revise", "fit", "site-frame", "palette", "repeat-route", "map-diff",
 }
 PATH_ARGS = {
     "project", "pugc", "template", "version_from", "receipt", "raw_json", "output", "request",
@@ -22,7 +22,7 @@ PATH_ARGS = {
     "report", "contact_sheet", "chromium", "frame", "index", "save_selection",
     "candidate", "patch", "save_candidate", "suggest", "source_ref_out", "annotated", "zoom_out",
     "mask_out", "mask_frame", "mask_index", "save_assembly", "selection_file", "point_file", "point_map",
-    "palette", "brief", "sheet", "sites", "sites_report",
+    "before", "after", "palette", "brief", "sheet", "sites", "sites_report",
 }
 
 
@@ -46,6 +46,8 @@ def protected_paths(args):
         from .candidate import CANDIDATE_REQUIRED_FILES, CHECKS_FILE, CONTEXT_FILE, MANIFEST
 
         paths.update(args.candidate / name for name in (*CANDIDATE_REQUIRED_FILES, CHECKS_FILE, CONTEXT_FILE, MANIFEST))
+    if args.command == "map-diff":
+        paths.update(p.with_suffix(p.suffix + ".json") for p in (args.before, args.after))
     for path in tuple(paths):
         if path.suffix.lower() == ".pugc":
             paths.add(path.with_suffix(path.suffix + ".json"))

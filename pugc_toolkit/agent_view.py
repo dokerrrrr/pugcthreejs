@@ -178,7 +178,7 @@ def project(result, command, *, full_report=None):
         summary = {**data, "rows": [{**{key: value for key, value in row.items() if key != "source_ref"},
                                     **({"record_index": row["source_ref"]["record_index"]}
                                        if "source_ref" in row else {})} for row in data["rows"]]}
-    elif (command in {"schema", "report", "explore", "fit", "site-frame"} or "help" in data
+    elif (command in {"schema", "report", "explore", "fit", "site-frame", "map-diff"} or "help" in data
           or command in {"area", "terrain-area"} and "report_sha256" in data):
         summary = data
     elif command == "palette" and {"columns", "roles"} <= data.keys():
