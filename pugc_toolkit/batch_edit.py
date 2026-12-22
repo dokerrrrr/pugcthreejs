@@ -124,8 +124,18 @@ def _assembly_operations(op, parts, label):
         yield part_path, {"op": "add", "id": key, "fields": fields}, {"operation": label, "part": part_path}
 
 
+def _repeat_ops(prefix, stations, assemblies, profile_part, label):
+    for index, variant, point, yaw, coordinate, offset in stations:
+        copy = {"id": f"{prefix}-{index}", "at_cm": point, "yaw_deg": yaw}
+        for path, op, origin in _assembly_operations(copy, assemblies[variant], label):
+            part = op["id"].rsplit("/", 1)[1]
+            if part == profile_part:
+                op["fields"]["at_cm"][2] += offset
+            yield path, op, {**origin, "slot": index, "variant": variant, "part_id": part, **coordinate}
+
+
 def _expand_operations(operations, path, transform_field, assemblies):
-    generated = 0
+    generated = slots = 0
     for index, op in enumerate(operations):
         label = f"operations[{index}]"
         kind = op.get("op") if isinstance(op, dict) else None
@@ -135,6 +145,20 @@ def _expand_operations(operations, path, transform_field, assemblies):
             axes = _array_axes(op, path, label)
             generated += prod(axis["count"] for axis in axes)
             expanded, limit_field = _array_operations(op, axes, label), f"{label}.axes"
+        elif kind == "repeat" and assemblies is not None:
+            from .repeat_layout import plan
+            if transform_field != TRANSFORM:
+                _invalid(path, label, "Migrate the project to game space before repeating an assembly.")
+            try:
+                n, stations, profile_part = plan(op, {name: {part["id"] for _, part in parts}
+                                                      for name, parts in assemblies.items()},
+                                                 budget=MAX_GENERATED_PLACEMENTS - slots)
+                slots += n
+            except ValueError as exc:
+                _invalid(path, label, str(exc))
+            generated += sum(len(assemblies[variant]) for _, variant, *_ in stations)
+            expanded = _repeat_ops(op["id"], stations, assemblies, profile_part, label)
+            limit_field = label
         elif kind == "place_assembly" and assemblies is not None:
             if transform_field != TRANSFORM:
                 _invalid(path, label, "Migrate the project to game space before placing an assembly.")

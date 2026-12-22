@@ -164,7 +164,7 @@
       "properties": {
         "schema": {"const": 1}, "base_sha256": {"$ref": "#/$defs/hash", "description": "Use data.project_sha256 from init, import or inspect."},
         "operations": {"type": "array", "items": {"oneOf": [
-          {"$ref": "#/$defs/operation"}, {"$ref": "#/$defs/placeAssembly"}
+          {"$ref": "#/$defs/operation"}, {"$ref": "#/$defs/placeAssembly"}, {"$ref": "#/$defs/repeatAssembly"}
         ]}},
         "assemblies": {
           "type": "object", "propertyNames": {"$ref": "#/$defs/name"},
@@ -181,6 +181,28 @@
           {"$ref": "#/$defs/fields"},
           {"required": ["objectId", "at_cm"], "not": {"required": ["assembly"]}}
         ], "description": "at_cm is the part's local XYZ pivot offset from the copy origin."}
+      }
+    },
+    "repeatAssembly": {
+      "type": "object", "required": ["op", "id", "assembly"], "additionalProperties": false,
+      "oneOf": [{"required": ["ring"]}, {"required": ["path"]}],
+      "properties": {
+        "op": {"const": "repeat"}, "id": {"$ref": "#/$defs/name"}, "assembly": {"$ref": "#/$defs/name"},
+        "align": {"enum": ["fixed", "tangent", "inward", "outward"], "default": "tangent"},
+        "yaw_deg": {"type": "number"}, "lateral_cm": {"type": "number"},
+        "skip": {"type": "array", "uniqueItems": true, "maxItems": 10000, "items": {"type": "integer", "minimum": 0}},
+        "variants": {"type": "array", "minItems": 1, "maxItems": 10000, "items": {"$ref": "#/$defs/name"}},
+        "ring": {"type": "object", "required": ["center_cm", "radius_cm", "count"], "additionalProperties": false,
+          "properties": {"center_cm": {"$ref": "#/$defs/triple"}, "radius_cm": {"type": "number", "exclusiveMinimum": 0},
+            "count": {"type": "integer", "minimum": 1, "maximum": 10000},
+            "start_deg": {"type": "number"}, "sweep_deg": {"type": "number", "minimum": -360, "maximum": 360}}},
+        "path": {"type": "object", "required": ["points_cm", "step_cm"], "additionalProperties": false,
+          "properties": {"points_cm": {"type": "array", "minItems": 2, "maxItems": 10000, "items": {"$ref": "#/$defs/triple"}},
+                         "step_cm": {"type": "number", "exclusiveMinimum": 0}}},
+        "profile": {"type": "object", "required": ["part", "field", "keys"], "additionalProperties": false,
+          "properties": {"part": {"$ref": "#/$defs/name"}, "field": {"const": "offset_z_cm"},
+            "keys": {"type": "array", "minItems": 1, "maxItems": 10000, "items": {"type": "array", "minItems": 2, "maxItems": 2,
+              "prefixItems": [{"type": "integer", "minimum": 0},{"type": "number"}], "items": {"type": "number"}}}}}
       }
     },
     "placeAssembly": {

@@ -124,9 +124,10 @@ def _example(name, discriminator):
             "seat": {"support": "terrain"},
             "place_relative": {"anchor_id": "anchor", "objectId": 12005, "assembly": "rail", "axis": "+X", "gap_cm": 0},
             "place_assembly": {"assembly": "rail", "at_cm": fields["at_cm"]},
+            "repeat": {"assembly": "rail", "ring": {"center_cm": fields["at_cm"], "radius_cm": 400, "count": 8}},
         }
         result = {"schema": 1, "base_sha256": "0" * 64, "operations": [{"op": name, "id": "post", **operations[name]}]}
-        if name == "place_assembly":
+        if name in {"place_assembly", "repeat"}:
             result["assemblies"] = {"rail": [{"id": "foot", "fields": {"objectId": 12005, "at_cm": [0, 0, 0]}}]}
         return result
     checks = {
@@ -173,6 +174,10 @@ def focused(topic, op=None, check=None):
             result["placement_defaults"] = defaults
         if selected == "array":
             result["limit"] = "10000 generated placements per request; IDs append indices, last axis varies fastest."
+        if selected == "repeat":
+            result["exactly_one"] = ["ring", "path"]
+            result["limit"] = "Stable slot/part IDs; 10000 expanded parts shared across operations."
+            result["units"] = "XYZ cm, XY stations; yaw degrees about +Z"
         if selected == "place_assembly":
             result["part"] = _fields(definitions["assemblyPart"], definitions)
             result["limit"] = "10000 generated placements shared with arrays; IDs use copy-id/part-id; local at_cm."
