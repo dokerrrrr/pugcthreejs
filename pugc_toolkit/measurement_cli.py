@@ -25,7 +25,18 @@ def add_commands(commands):
     area.add_argument("--z-range-cm", type=float, nargs=2, metavar=("MIN", "MAX"), help="Consider hits in this Z band")
     area.add_argument("--samples", type=int, help="Samples along the longer axis (default 128 for map geometry)")
     area.add_argument("--grid", action="store_true", help="Include the sampled XY axes and Z grid in JSON")
-    for command in (terrain, area):
+    area.add_argument("--sites", type=Path, help="Find verified site options from a schema-1 request JSON")
+    area.add_argument("--sites-report", type=Path, help="Write the full reproducible site report JSON (with --sites)")
+    frame = commands.add_parser("site-frame", help="Turn one exact reported site letter into a place_assembly frame")
+    frame.add_argument("report", type=Path)
+    frame.add_argument("site", choices=("A", "B", "C"))
+    frame.add_argument("--expect-report-sha256", required=True)
+    frame.add_argument("--assembly", required=True)
+    frame.add_argument("--id", required=True)
+    frame.add_argument("--map", type=Path)
+    frame.add_argument("--receipt", type=Path)
+    frame.add_argument("--meshes", type=Path, default=MESHES)
+    for command in (terrain, area, frame):
         command.add_argument("--base-level", type=Path)
         command.add_argument("--offline", action="store_true", help="Use only the cached or supplied island")
     fit = commands.add_parser("fit", help="Measure a native pivot and suggest terrain seating at fixed XY")
@@ -62,7 +73,16 @@ def run(args):
             height = terrain_height(terrain_path(args.base_level, offline=args.offline), args.x_cm, args.y_cm)
             result = cli.response({"position_cm": [args.x_cm, args.y_cm], "terrain_z_cm": height,
                                    "water_z_cm": 0, "coverage": "complete"})
+        elif args.command == "site-frame":
+            from .terrain_sites import run_frame
+            result = run_frame(args)
+        elif args.command in {"area", "terrain-area"} and args.sites is not None:
+            from .terrain_area import terrain_bounds
+            from .terrain_sites import run_sites
+            result = run_sites(args, terrain_bounds(args.bounds_cm))
         elif args.command in {"area", "terrain-area"}:
+            if args.sites_report is not None:
+                raise ValueError("--sites-report requires --sites.")
             from .terrain_area import sampled_area, terrain_area, terrain_bounds
             from .ugc_storage import atomic_write, lock_outputs, output_paths
 

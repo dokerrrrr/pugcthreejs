@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "mode": "pier",
+  "footprint_cm": [300, 180],
+  "deck_cm": [500, 240],
+  "yaw_deg": [0, 90, 180, 270],
+  "max_relief_cm": 10,
+  "min_ground_cm": 0,
+  "prefer": "near_shore",
+  "min_separation_cm": 500,
+  "step_cm": 100,
+  "limit": 3
+}

@@ -504,3 +504,55 @@ returned in `artifacts.video`.
 [JSON Schema for projects, receipts, batch edits, verification requests, and responses](schemas/game-space-v2.schema.json)
 
 [Addressed placement snapshots and patches (Scene IR v1)](SCENE-IR.md)
+
+### Find and transfer terrain sites
+
+```sh
+pugc --json area 52000 49500 58000 53000 \
+  --sites examples/terrain_sites/pavilion.json --sites-report sites.json --out sites.png
+pugc --json site-frame sites.json A --expect-report-sha256 "$REPORT_SHA" \
+  --assembly pavilion --id pavilion-a
+```
+
+`--sites` searches an explicitly bounded game-XY rectangle, initially evaluating a
+sampled height grid. The request specifies the footprint in centimetres, 0°/90°
+orientations, a hard relief cap, minimum ground elevation (never below water in
+the dry footprint), centre separation, and preference for flatness or nearby
+shore. `step_cm` controls window centres, `--samples` controls the preview grid,
+and `exact_budget` limits confirmation work. The search refuses over 20,000
+windows; up to three options are returned. An exhausted lattice is not a
+continuous search, and hitting the exact budget or result limit leaves explicit
+unprocessed windows. The candidate ranking is not a global optimum.
+
+Every accepted option is measured from clipped triangles, including all four
+edges. Missing terrain is not water. Distance and direction reference the nearest
+confirmed ground contour **inside** the search bounds, not roofs, inferred
+coverage, or the entire island. A missing contour gives an unknown distance.
+The report includes candidate bounds and full-precision Z, reasons for refusals,
+and source hashes. Select a label from that exact report; `site-frame` gives an
+assembly transform with its origin Z at the highest clipped dry ground. Author
+the assembly around its intended footprint and account for each native asset's
+pivot. Then check actual support and access on the saved map. Results with no
+matching option return exit 2; missing meshes prevent declaring clearance.
+
+With `--map BASE.json --meshes ARCHIVE.zip` (or a PUGC with its matching receipt),
+supply `clearance_cm` in the request. The check rejects a transformed static
+render mesh entering the usable prism, conservatively from minimum ground Z up
+to maximum ground Z plus the requested clearance. It is not a check of the PUBG
+collision mesh, of an elevated floor, or of a route. Missing placement meshes
+are not considered clear. Supply the same source and mesh archive to
+`site-frame` for a checked report. Without a map, no obstacle claim is made.
+
+Pier searches have a distinct schema-1 mode, illustrated by
+[`examples/terrain_sites/pier.json`](../examples/terrain_sites/pier.json).
+`footprint_cm` is the dry entrance; `deck_cm` is a separate contiguous rectangle
+along local +X, which must span confirmed dry/underwater ground. This does not
+reduce the dry half's relief requirement. Deck elevation, support lengths,
+transition grade, and approach from beyond the dry footprint remain separate
+design/verification decisions. Run `walkable_route` from the landward side,
+across the actual entrance, and also inside the constructed deck to distinguish
+a broken connection from a usable internal route.
+
+Run [the native replay](../examples/terrain_sites/verify_native.py) with a
+public CLI, pinned island and full mesh archive to regenerate the demonstration
+and independently verify the assembly transferred to A/B.
