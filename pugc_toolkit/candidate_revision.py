@@ -21,7 +21,9 @@ def add_arguments(commands):
     revise = commands.add_parser("revise", help="Compile a new candidate from a guarded recipe patch")
     revise.add_argument("candidate", type=Path)
     revise.add_argument("patch", type=cli.request_path)
-    revise.add_argument("--save-candidate", type=Path, required=True)
+    output = revise.add_mutually_exclusive_group(required=True)
+    output.add_argument("--save-candidate", type=Path)
+    output.add_argument("--dry-run", action="store_true", help="Verify and show affected parts without saving a child")
     revise.add_argument("--meshes", type=Path)
     revise.add_argument("--base-level", type=Path)
     revise.add_argument("--profile", type=Path)
@@ -84,7 +86,51 @@ def _error(path, parts, code, message, *, status=cli.INVALID):
     return cli.response(diagnostics=[problem(path, parts, code, message)], exit_code=status)
 
 
-def _merge_patch(parent, patch, path):
+def _definition_address(recipe, edit):
+    """Resolve a versioned named local part to an ordinary native recipe pointer."""
+    from .assembly_extract import PART_FIELDS
+
+    keys = {"assembly", "part", "field", "expect", "value"}
+    if (not isinstance(edit, dict) or not keys <= edit.keys() or edit.keys() - keys - {"allow_shadowed"}
+            or not all(isinstance(edit[key], str) and edit[key] for key in ("assembly", "part", "field"))
+            or edit["field"] not in PART_FIELDS or type(edit.get("allow_shadowed", False)) is not bool):
+        return None, "Use assembly, part, field, expect and value (optional allow_shadowed)."
+    parts = recipe.get("assemblies", {}).get(edit["assembly"], [])
+    for index, part in enumerate(parts if isinstance(parts, list) else ()):
+        if isinstance(part, dict) and part.get("id") == edit["part"]:
+            return ("assemblies", edit["assembly"], str(index), "fields", edit["field"]), None
+    return None, "No part with that local ID in the inherited definition."
+
+
+def _definition_impact(recipe, edit):
+    """Find direct copies and explicit local overrides in their operation order."""
+    named = {}
+    changed = edit["field"]
+    fields = {changed} | ({"yaw_deg"} if changed == "rotation_xyzw" else set())
+    for op in recipe["operations"]:
+        kind, key = op.get("op"), op.get("id")
+        if kind == "place_assembly" and op.get("assembly") == edit["assembly"]:
+            named[f"{key}/{edit['part']}"] = "target"
+        elif kind == "delete" and key in named:
+            named[key] = "excluded"
+        elif (kind == "seat" and changed == "at_cm") or kind == "update" and op.get("fields", {}).keys() & fields:
+            if named.get(key) == "target":
+                named[key] = "shadowed"
+        elif kind == "transform_set" and changed in {"at_cm", "rotation_xyzw"}:
+            # A selector may match changed positions differently. Treat a non-exact
+            # selection conservatively, rather than claiming a copy is unshadowed.
+            selected = op.get("select", {}).get("ids")
+            if not isinstance(selected, list) or not all(isinstance(key, str) for key in selected):
+                selected = None
+            for identity in named if selected is None else selected:
+                if named.get(identity) == "target":
+                    named[identity] = "shadowed"
+    return {"assembly": edit["assembly"], "part": edit["part"], "field": changed,
+            **{label: [key for key, status in named.items() if status == state]
+               for label, state in (("targets", "target"), ("excluded", "excluded"), ("shadowed", "shadowed"))}}
+
+
+def _merge_patch(parent, patch, path, *, impact=None):
     """Return (recipe, source addresses, only-ID set, error response)."""
     def bad(parts, text, code="invalid_patch", status=cli.INVALID):
         return None, None, None, _error(path, parts, code, text, status=status)
@@ -102,14 +148,21 @@ def _merge_patch(parent, patch, path):
         return bad(("only",), "Choose distinct nonempty placement IDs.")
     recipe = deepcopy(parent)
     mapped = {}
+    named_edits = []
     for index, edit in enumerate(patch.get("replace", [])):
         loc = ("replace", index)
-        if not isinstance(edit, dict) or edit.keys() != {"pointer", "expect", "value"}:
-            return bad(loc, "Expected pointer, expect and value.")
-        try:
-            parts = _decode_pointer(edit["pointer"])
-        except ValueError as exc:
-            return bad((*loc, "pointer"), str(exc))
+        if isinstance(edit, dict) and "assembly" in edit:
+            parts, error = _definition_address(recipe, edit)
+            if error is not None:
+                return bad((*loc, "part"), error, "definition_part_missing" if error.startswith("No part") else "invalid_patch")
+            named_edits.append((loc, edit))
+        else:
+            if not isinstance(edit, dict) or edit.keys() != {"pointer", "expect", "value"}:
+                return bad(loc, "Expected pointer, expect and value.")
+            try:
+                parts = _decode_pointer(edit["pointer"])
+            except ValueError as exc:
+                return bad((*loc, "pointer"), str(exc))
         if parts[0] not in {"operations", "assemblies"} or len(parts) < 2:
             return bad((*loc, "pointer"), "Replace an existing operation or part value; checks stay inherited.")
         if any(parts[:len(other)] == other or other[:len(parts)] == parts for other in mapped):
@@ -137,6 +190,21 @@ def _merge_patch(parent, patch, path):
     for index, op in enumerate(patch.get("append", [])):
         mapped[("operations", str(len(recipe["operations"])))] = ("append", index)
         recipe["operations"].append(op)
+    for loc, edit in named_edits:
+        if not all(isinstance(op, dict) and isinstance(op.get("op"), str)
+                   and (isinstance(op.get("id"), str) or op["op"] == "transform_set")
+                   and (op["op"] != "update" or isinstance(op.get("fields"), dict))
+                   and (op["op"] != "transform_set" or isinstance(op.get("select", {}), dict))
+                   for op in recipe["operations"]):
+            break  # The normal structure diagnostics will address malformed operations.
+        affected = _definition_impact(recipe, edit)
+        if affected["shadowed"] and not edit.get("allow_shadowed", False):
+            error = _error(path, (*loc, "part"), "definition_override_conflict",
+                           "Existing local overrides intersect this shared definition field.", status=cli.FAILED)
+            error["data"]["definition_impact"] = [{**affected, "shadowed": affected["shadowed"][:10]}]
+            return None, None, None, error
+        if impact is not None:
+            impact.append(affected)
     return recipe, mapped, set(only) if only is not None else None, None
 
 
@@ -220,14 +288,15 @@ def _compare(parent, only, patch_path):
 
 def _revise(args):
     parent = load_candidate(args.candidate)
-    dest = args.save_candidate.resolve()
-    if dest == parent.directory or dest.is_relative_to(parent.directory):
+    dest = args.save_candidate.resolve() if args.save_candidate is not None else None
+    if dest is not None and (dest == parent.directory or dest.is_relative_to(parent.directory)):
         raise cli.CliError(cli.USAGE, "candidate_path_conflict", "A child cannot be written inside its parent.",
                            "Use a new sibling or another directory.", path=dest)
     patch, diagnostics = _read(args.patch)
     if diagnostics:
         return cli.response(diagnostics=diagnostics, exit_code=cli.INVALID)
-    recipe, mapped, only, error = _merge_patch(parent.recipe, patch, args.patch)
+    impact = []
+    recipe, mapped, only, error = _merge_patch(parent.recipe, patch, args.patch, impact=impact)
     if error is not None:
         return error
     base = parent.read("base.json")
@@ -238,8 +307,16 @@ def _revise(args):
                                     require=False)
     compiler = Namespace(project=parent.file("base.json"), recipe=args.patch, out=None,
                          expect_pugc_sha256=None, details=True, save_candidate=args.save_candidate, **resources)
+    compare = _compare(parent, only, args.patch)
+
+    def report_diff(raw, receipt, result):
+        diff = compare(raw, receipt, result)
+        if impact:
+            diff["revision"]["definition_impact"] = impact
+        return diff
+
     try:
-        return compile_recipe(compiler, recipe, original=base, parent=parent, compare=_compare(parent, only, args.patch))
+        return compile_recipe(compiler, recipe, original=base, parent=parent, compare=report_diff)
     except _ScopeExceeded as exc:
         return exc.response
 

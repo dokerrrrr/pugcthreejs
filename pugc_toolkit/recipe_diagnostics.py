@@ -532,7 +532,7 @@ def diagnose(mode, request, *, request_path=None, project=None):
     return _Preflight(mode, request_path, transform).validate(request, project)
 
 
-def read_authoring_request(mode, project_path, request_path):
+def read_authoring_request(mode, project_path, request_path, *, preprocess=None):
     """Read once and preflight against exactly the revision that will be executed.
 
     Returns (request, original project bytes, error response). No geometry, locks or
@@ -555,6 +555,8 @@ def read_authoring_request(mode, project_path, request_path):
         except (ValueError, RecursionError):
             # Execution retains its established handling for an invalid base project.
             pass
+    if preprocess is not None:
+        request = preprocess(request)
     diagnostics = diagnose(mode, request, request_path=request_path, project=project)
     if diagnostics:
         return request, original, cli.response(diagnostics=diagnostics, exit_code=cli.INVALID)

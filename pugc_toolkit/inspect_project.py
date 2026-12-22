@@ -123,9 +123,30 @@ def add_arguments(parser):
     parser.add_argument("--base-level", type=Path)
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--profile", type=Path, default=PROFILE)
+    parser.add_argument("--save-assembly", type=Path, help="Export the full static selection as a new assembly template")
+    parser.add_argument("--name", help="Local name for the reusable assembly")
+    parser.add_argument("--origin-cm", type=float, nargs=3, metavar=("X", "Y", "Z"))
+    parser.add_argument("--yaw-deg", type=float, help="World yaw of the assembly frame's local +X")
+    parser.add_argument("--selection-file", type=Path, help="Use an exact verified inspect selection snapshot")
 
 
 def run(args):
+    if any(getattr(args, key, None) is not None for key in
+           ("save_assembly", "name", "origin_cm", "yaw_deg", "selection_file")):
+        from .assembly_extract import export
+
+        try:
+            if args.save_assembly is None:
+                raise cli.CliError(cli.USAGE, "invalid_assembly_arguments", "Assembly options require --save-assembly.",
+                                   "Choose a new output filename.")
+            result = export(args)
+        except cli.INPUT_ERRORS as exc:
+            result = cli.from_error(exc, path=args.project, code="invalid_assembly")
+        if args.json:
+            return result
+        print(json.dumps(result["data"] if result["exit_code"] == 0 else result["diagnostics"],
+                         ensure_ascii=False, indent=2))
+        return result["exit_code"]
     try:
         geometry = None
         if args.meshes or args.terrain:

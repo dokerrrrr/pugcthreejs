@@ -39,6 +39,7 @@ def _identity(manifest):
         "allowed_ids": manifest["allowed_ids"],
         "result": manifest["result"],
         "origins": manifest["origins"],
+        **({"assembly_provenance": manifest["assembly_provenance"]} if "assembly_provenance" in manifest else {}),
     }
 
 
@@ -201,7 +202,8 @@ def candidate_resources(candidate, *, meshes=None, base_level=None, profile=None
 
 
 def save_candidate(directory, *, original, recipe, project, binary, receipt, result,
-                   source_project, resources, allowed_ids, origins, parent_sha256=None, inputs=()):
+                   source_project, resources, allowed_ids, origins, parent_sha256=None, inputs=(),
+                   assembly_provenance=None):
     requested = Path(directory)
     if requested.exists() or requested.is_symlink():
         _fail("candidate_exists", "Refusing to overwrite an existing snapshot or path.", path=requested)
@@ -224,6 +226,8 @@ def save_candidate(directory, *, original, recipe, project, binary, receipt, res
                 "base_sha256": digests["base.json"], "recipe_sha256": digests["recipe.json"],
                 "checks_sha256": digests.get(CHECKS_FILE), "pugc_sha256": digests["map.pugc"],
                 "receipt_sha256": digests["map.pugc.json"]}
+    if assembly_provenance:
+        manifest["assembly_provenance"] = assembly_provenance
     manifest["candidate_sha256"] = _candidate_sha256(manifest)
     manifest["seal_sha256"] = _seal_sha256(manifest)
     # Commit the complete directory in one rename under the Toolkit's path lock.

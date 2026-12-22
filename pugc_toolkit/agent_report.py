@@ -19,7 +19,7 @@ PATH_ARGS = {
     "project", "pugc", "template", "version_from", "receipt", "raw_json", "output", "request",
     "recipe", "checks", "out", "profile", "meshes", "textures", "bindings", "obj", "thumbnail",
     "base_level", "map", "source_ref", "reference", "camera_file", "render_profile", "pick_index",
-    "report", "contact_sheet", "chromium", "frame", "index", "candidate", "patch", "save_candidate",
+    "report", "contact_sheet", "chromium", "frame", "index", "candidate", "patch", "save_candidate", "save_assembly", "selection_file",
 }
 
 
@@ -34,6 +34,7 @@ def protected_paths(args):
     from .ugc_project import _import_sources
 
     paths = {Path(getattr(args, key)) for key in PATH_ARGS if getattr(args, key, None) not in (None, "-")}
+    paths.update(getattr(args, "include_assembly", ()) or ())
     paths.update((ASSET_DIR / ISLAND_NAME, user_cache_dir() / ISLAND_NAME,
                   user_cache_dir() / LEGACY_ISLAND_CACHE_NAME, MESHES, TEXTURES, PROFILE, TEMPLATE, CATALOG / "texture_id_index.json",
                   CATALOG / "texture_material_candidates.json"))

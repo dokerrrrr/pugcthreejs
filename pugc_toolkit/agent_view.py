@@ -261,7 +261,7 @@ def _check(row):
 
 def _checks(data):
     summary = _select(data, ("base_sha256", "pugc_sha256", "valid", "coverage", "instances", "changes", "publication",
-                             "candidate_sha256", "parent_sha256"))
+                             "candidate_sha256", "parent_sha256", "included_assemblies", "included_assemblies_count"))
     checks = data["checks"]
     if not checks:
         return {**summary, "checks": []}, False
@@ -285,6 +285,13 @@ def _compact_revision(revision):
             result[key] = items[:PAGE]
             if len(items) > PAGE:
                 result[f"{key}_count"] = len(items)
+    if impact := revision.get("definition_impact"):
+        result["definition_impact"] = [
+            {**_select(row, ("assembly", "part", "field")),
+             **{key: row[key][:PAGE] for key in ("targets", "excluded", "shadowed")},
+             **{f"{key}_count": len(row[key]) for key in ("targets", "excluded", "shadowed") if len(row[key]) > PAGE}}
+            for row in impact[:PAGE]
+        ]
     return result
 
 

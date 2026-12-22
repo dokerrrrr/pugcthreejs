@@ -24,6 +24,8 @@ def add_arguments(parser):
     parser.add_argument("--meshes", type=Path, default=MESHES)
     parser.add_argument("--base-level", type=Path)
     parser.add_argument("--profile", type=Path, default=PROFILE)
+    parser.add_argument("--include-assembly", type=Path, action="append", default=[],
+                        help="Include a portable template exported by inspect (repeatable)")
     parser.add_argument("--allowed-ids", nargs="*", type=int)
 
 
@@ -41,10 +43,21 @@ def compose(args):
                            "Use --expect-pugc-sha256 with a 64-digit hash and --out.",
                            "Pass the pugc_sha256 from a successful preview.", field="--expect-pugc-sha256")
     original = None
-    if getattr(args, "agent", False) or getattr(args, "save_candidate", None):
+    includes = getattr(args, "include_assembly", ())
+    history = {}
+
+    def resolve(request):
+        from .assembly_extract import include
+
+        merged, sources = include(request, includes)
+        history.update(sources)
+        return merged
+
+    if getattr(args, "agent", False) or getattr(args, "save_candidate", None) or includes:
         from .recipe_diagnostics import read_authoring_request
 
-        request, original, error = read_authoring_request("compose", args.project, args.recipe)
+        request, original, error = read_authoring_request("compose", args.project, args.recipe,
+                                                          preprocess=resolve if includes else None)
         if error is not None:
             return error
     else:
@@ -52,14 +65,16 @@ def compose(args):
             request = cli.read_request(args.recipe)
         except ValueError as exc:
             return cli.from_error(exc, path=args.recipe, code="invalid_recipe")
-    return compile_recipe(args, request, original=original)
+    return compile_recipe(args, request, original=original, assembly_provenance=history)
 
 
-def compile_recipe(args, request, *, original=None, parent=None, compare=None):
+def compile_recipe(args, request, *, original=None, parent=None, compare=None, assembly_provenance=None):
     """Internal shared compiler; the request is parsed, but has not been applied."""
     expected = args.expect_pugc_sha256
     saved = getattr(args, "save_candidate", None)
     recipe = request.copy() if isinstance(request, dict) else request
+    history = assembly_provenance or (parent.manifest.get("assembly_provenance") if parent else None)
+    includes = getattr(args, "include_assembly", ())
     checks = []
     assemblies = {}
     if isinstance(request, dict):
@@ -82,6 +97,10 @@ def compile_recipe(args, request, *, original=None, parent=None, compare=None):
         profile = load_json(args.profile)
     except (OSError, ValueError) as exc:
         return cli.from_error(exc, path=args.profile, code="invalid_profile")
+    if history:
+        from .assembly_extract import validate_included
+
+        validate_included(recipe.get("assemblies", {}), history, profile, args.allowed_ids, args.recipe)
     origins = {} if args.details or saved else None
     try:
         plan = prepare_edit(original, operations, request_path=args.recipe, profile=profile,
@@ -93,10 +112,12 @@ def compile_recipe(args, request, *, original=None, parent=None, compare=None):
     paths = None
     if args.out is not None:
         paths = _map_outputs(args.out, inputs=(args.project, args.recipe, args.meshes, args.base_level,
-                                               args.profile, *_import_sources(plan.project)))
+                                               args.profile, *includes, *_import_sources(plan.project)))
     counts = Counter(change["change"] for change in plan.changes)
     summary = {"base_sha256": revision, "instances": len(plan.project["instances"]),
                "changes": {kind: counts[kind] for kind in ("add", "update", "delete")}}
+    if history:
+        summary.update(included_assemblies=list(history)[:3], included_assemblies_count=len(history))
     result = None
     built = None
 
@@ -119,10 +140,10 @@ def compile_recipe(args, request, *, original=None, parent=None, compare=None):
                                      expected_sha256=expected.lower(), current_sha256=actual)
             result = cli.response(result["data"], diagnostics=[problem, *result["diagnostics"]],
                                   exit_code=cli.FAILED)
+        if compare is not None and result["exit_code"] in (0, cli.FINDINGS, cli.RESOURCE):
+            result["data"].update(compare(raw, receipt, result))
         if result["exit_code"] and (not saved or result["exit_code"] not in (cli.FINDINGS, cli.RESOURCE)):
             raise _ChecksFailed(result)
-        if compare is not None:
-            result["data"].update(compare(raw, receipt, result))
 
     try:
         with lock_outputs(paths) if paths else nullcontext():
@@ -143,7 +164,8 @@ def compile_recipe(args, request, *, original=None, parent=None, compare=None):
             result=result, source_project=parent.manifest["source_project"] if parent else args.project,
             resources=resources, allowed_ids=args.allowed_ids, origins=origins,
             parent_sha256=parent.manifest["candidate_sha256"] if parent else None,
-            inputs=(args.project, args.recipe, args.profile, meshes, base_level, *_import_sources(plan.project),
+            assembly_provenance=history,
+            inputs=(args.project, args.recipe, args.profile, meshes, base_level, *includes, *_import_sources(plan.project),
                     *((parent.directory,) if parent else ())),
         )
         result["data"].update(candidate_sha256=candidate.manifest["candidate_sha256"],
