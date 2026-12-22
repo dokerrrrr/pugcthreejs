@@ -162,6 +162,11 @@ def project(result, command, *, full_report=None):
         summary, truncated = _edit(data)
     elif command == "preview" and "pugc_sha256" in data:
         summary, truncated = _preview(data), True
+    elif command == "pick" and "rows" in data:
+        # The row's original map hash is shared at data.pugc_sha256.
+        summary = {**data, "rows": [{**{key: value for key, value in row.items() if key != "source_ref"},
+                                    **({"record_index": row["source_ref"]["record_index"]}
+                                       if "source_ref" in row else {})} for row in data["rows"]]}
     elif command in {"schema", "report"} or "help" in data:
         summary = data
     else:
@@ -280,7 +285,8 @@ def _edit(data):
 def _preview(data):
     fields = ("pugc_sha256", "project_sha256", "mesh_sha256", "material_sha256", "island_sha256",
               "renderer_sha256", "render_profile_sha256", "render_fingerprint", "camera", "resolution",
-              "coverage", "coverage_complete", "published", "status")
+              "frame_sha256", "index_sha256", "camera_sha256", "geometry_coverage", "material_coverage",
+              "alpha_cutouts", "coverage", "coverage_complete", "published", "status")
     summary = _select(data, fields)
     for key, value in data.items():
         if key.startswith(("missing", "unavailable", "unresolved", "material_")) and isinstance(value, (list, dict)):

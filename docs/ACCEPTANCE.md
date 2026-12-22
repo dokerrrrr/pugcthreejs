@@ -291,3 +291,35 @@ volume obstacles (legacy still returns ten), exact source-ref inspection,
 a failure after 100 passing checks, status parity, non-writing path collisions,
 and Cyrillic. These are deterministic CLI checks, not model-usage or success-rate
 measurements; the independent clean-context model trial from #18 remains open.
+
+### Issues #26 and #40: frame observations
+
+Run the real Chromium probe against a render installation and query the
+original files through a base-only installation of the same wheel. Use a
+local Chromium and pre-populated tokenizer cache to keep the run offline.
+
+```sh
+python tests/pick_acceptance.py --pugc /render-venv/bin/pugc   --base-pugc /base-venv/bin/pugc --chromium /local/chrome-headless-shell
+PUGC_PICK_TEST_ENTRY=/base-venv/bin/pugc python -m unittest discover -s tests -p test_pick_index.py
+```
+
+On the 320 × 180 controlled gate scene, changing only gate-a's Y by +300 cm
+made gate-b go from **0 to 200 observed pixels**. The 100-pixel condition
+returned 2 and then 0, and pixel `[160,90]` changed from gate-a to gate-b.
+The selected sample pixel for each region row returned the same source ID.
+With explicit target-only renders, measured retained pixels agreed with the
+complete frame; a mask from the other revision was refused. The annotated copy
+was rejected with the original index. The 2× crop was 64 × 88, a contact-sheet
+panel click resolved through its paired original, and its caption resolved to
+background. The base-only query exported a source reference that resolved
+after a binary-only import.
+
+The tested rectangle reply took **263 o200k_base tokens** and ten successive
+queries produced identical output without a browser. A separate generated
+three-visible-ID fixture used **370 tokens**. Tests also exercised rotated and
+clipped orthographic views, available and unavailable alpha cutouts, terrain,
+water, missing meshes, a truncated or unknown-code plane, and swapped
+identical-color captures with different instance tables. The recorded pixels
+are renderer observations, not game physics or human sightline/composition
+scores. The separate #27 B/B2 case and human blind walks were not rerun in
+this fixture; automatic release/draft gating is outside this command.

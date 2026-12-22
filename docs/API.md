@@ -558,3 +558,62 @@ must be new. Without a saved report, a read-only query can be inspected via
 maps, receipts, projects and frames, inspect the artifacts that already exist.
 Some commands with open-ended external inputs or generated output trees
 (e.g. `blender`, `compare`, `fetch-pack`) do not support `--full-report`.
+
+## Frame observations
+
+`preview --pick-index` embeds a binding in the original PNG and records the
+PNG, exact map, camera, mesh, material and render-profile hashes where
+available. These checks bind artifacts to each other; they are not a third
+party's signature or a visual-quality score. Existing pairs remain readable.
+Use the unedited original PNG and pass `--map` (or `--expect-pugc-sha256`)
+to reject an otherwise valid pair from a previous map. Camera and profile
+constraints are available as `--expect-camera-sha256` and
+`--expect-render-profile-sha256`.
+
+```sh
+pugc --agent pick before.pick --frame before.png --map col.pugc   --rect 144 68 176 112 --limit 3
+pugc --agent pick before.pick --frame before.png --visible gate-b   --min-visible-px 100 --within 0.25 0.25 0.75 0.75
+pugc --agent pick before.pick --frame before.png --rect 144 68 176 112   --limit 1 --source-ref-out selected.json
+pugc --agent inspect imported.json --source-ref selected.json
+```
+
+The origin is top-left. Rectangles and visible bounds exclude their right
+and bottom boundaries. `sample_px` is a known occupied integer pixel;
+`center_px` averages pixel centers (the center of pixel `[0,0]` is
+`[0.5,0.5]`). Fraction of area = visible pixels divided by the queried
+rectangle area, **not** by the object's silhouette. `--within` is normalized
+to the full frame; its fraction divides by that object's visible pixels.
+Rectangle results rank visible placements by pixels then ID. Surface counts
+separately cover background, terrain and water. `placements_px` includes
+placements beyond the current page. `--json` rows contain exact
+`source_ref` values; `--agent` shares `data.pugc_sha256` and gives each row's
+`record_index`. Exporting a row writes the full reference.
+
+`--visible` distinguishes an unknown ID (code 1), zero visible pixels on
+complete data, and missing geometry (unavailable, code 4). A mandatory
+pixel threshold is code 2 when the measured count is below it. Ordinary
+queries measure the recorded render; for material-sensitive cutouts use
+`--require-alpha`. A geometry-only, older, unknown-alpha, or material-incomplete
+index does not certify cutouts. The ID pass is not a quantitative measurement
+of partially blended surfaces or of optical transparency. Old indices without capture provenance also do
+not certify a fixed-camera threshold. These are visual observations, not
+game collision or proof of why a hidden prop is hidden.
+
+Render a target alone with the same camera to recover the visible fraction of
+its **full silhouette** and identify which visible surfaces cover its pixels:
+
+```sh
+pugc --agent preview col.pugc --no-island --meshes parts.zip   --eye-cm 48800 51000 1300 --target-cm 50000 51000 1300 --size 320 180   --out view.png --pick-index view.pick --mask-id gate-b --mask-out gate-mask.png
+pugc --agent pick view.pick --frame view.png --visible gate-b   --mask-frame gate-mask.png --mask-index gate-mask.pick
+```
+
+A mask from another revision, camera, resolution, profile or placement is
+refused. Zero mask pixels have no silhouette fraction. No occluders are
+guessed without this separate capture. `--annotated` and
+`--zoom X0 Y0 X1 Y1 --zoom-out CROP.png` write derived, unpickable copies;
+they never replace the original. `--contact-sheet sheet.png` writes original
+PNG/index pairs for each panel and `sheet.panels.json`. Use
+`pugc --agent pick sheet.panels.json --frame sheet.png --contact-sheet
+--pixel X Y` for a panel click. Captions and margins yield background;
+area measurements belong on the original panel. Mask, crop, and contact
+sheet outputs have no world-coordinate/depth payload.
