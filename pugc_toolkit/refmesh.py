@@ -183,8 +183,11 @@ def _obj_lines(data):
     _need(not pending, "unterminated OBJ line continuation")
 
 
-def _obj(data, name):
+def _obj(data, name, *, surfaces=False):
     vertices, groups = [], {}
+    vt = []
+    corners = {}
+    colored_vertices = set()
     obj, group, material = name, "", ""
     ignored = set()
     normals = texcoords = face_count = 0
@@ -205,27 +208,39 @@ def _obj(data, name):
             _need(len(v) in (3, 4, 6, 7), "unsupported OBJ vertex record")
             # The optional fourth value is the weight for rational curves
             # and surfaces, not a scale on the XYZ of polygonal faces.
+            if surfaces and len(v) in (6, 7):
+                colored_vertices.add(len(vertices))
             vertices.append(v[:3])
         elif op == "vt":
             _need(1 <= len(fields) <= 3, "invalid OBJ texture coordinate")
-            _numbers(fields)
+            values = _numbers(fields)
+            if surfaces:
+                vt.append((values[0], values[1] if len(values) >= 2 else 0.0))
+                _need(len(vt) <= _MAX_ITEMS, "OBJ exceeds UV limit")
             texcoords += 1
         elif op == "vn":
             _numbers(fields, 3)
             normals += 1
         elif op == "f":
-            indices = []
+            indices, uv_indices = [], []
             for field in fields:
                 sub = field.split("/")
                 _need(1 <= len(sub) <= 3 and bool(sub[0]), "invalid OBJ face index")
                 indices.append(resolve_idx(sub[0], len(vertices)))
-                if len(sub) >= 2 and sub[1]:
-                    resolve_idx(sub[1], texcoords)
+                tf = resolve_idx(sub[1], texcoords) if len(sub) >= 2 and sub[1] else -1
+                if surfaces:
+                    uv_indices.append(tf)
                 if len(sub) == 3 and sub[2]:
                     resolve_idx(sub[2], normals)
-            triangles = _triangulate(vertices, indices)
+            key = (obj, group, material)
+            if surfaces:
+                corners_ = _triangulate([vertices[i] for i in indices], list(range(len(indices))))
+                triangles = [[indices[i] for i in t] for t in corners_]
+                corners.setdefault(key, []).extend(tuple(uv_indices[i] for i in t) for t in corners_)
+            else:
+                triangles = _triangulate(vertices, indices)
             face_count += len(triangles)
-            groups.setdefault((obj, group, material), []).extend(triangles)
+            groups.setdefault(key, []).extend(triangles)
         elif op == "o":
             obj, group = " ".join(fields) or name, ""
         elif op == "g":
@@ -241,8 +256,15 @@ def _obj(data, name):
         _need(len(vertices) + face_count <= _MAX_ITEMS, "OBJ exceeds geometry limit")
     parts = [_part("/".join(filter(None, (obj, group))), m, vertices, faces)
              for (obj, group, m), faces in groups.items()]
+    if surfaces:
+        for part, key in zip(parts, groups):
+            part["_obj_corners"] = corners[key]
+            part["_obj_vertex_rgb_present"] = any(v in colored_vertices for t in groups[key] for v in t)
     warnings = [f"OBJ directive ignored: {op}" for op in sorted(ignored)]
-    return _result(parts, None, None, warnings)
+    result = _result(parts, None, None, warnings)
+    if surfaces:
+        result["_obj_uvs"] = vt
+    return result
 
 
 def _stl_part(name, triangles):
@@ -366,12 +388,16 @@ class _GLTF:
     _types = {5120: "b", 5121: "B", 5122: "h", 5123: "H", 5125: "I", 5126: "f"}
     _uint = {5121, 5123, 5125}
 
-    def __init__(self, doc, bin_data, directory, source_size):
+    def __init__(self, doc, bin_data, directory, source_size, *, allowed_required=(), external_buffer=None):
         _need(isinstance(doc, dict) and doc.get("asset", {}).get("version") == "2.0"
               and doc["asset"].get("minVersion", "2.0") in ("2.0", "1.0"),
               "only glTF 2.0 is supported")
         required = doc.get("extensionsRequired", [])
-        _need(not required, f"required glTF extensions not supported: {required}")
+        _need(isinstance(required, list) and all(isinstance(x, str) for x in required),
+              "invalid glTF required extensions")
+        unsupported = [x for x in required if x not in allowed_required]
+        _need(not unsupported, f"required glTF extensions not supported: {unsupported}")
+        self.external_buffer = external_buffer
         self.doc, self.bin, self.directory = doc, bin_data, directory
         self.cache, self.buffers = {}, {}
         self.sidecar_remaining = _MAX_BYTES - source_size
@@ -397,7 +423,8 @@ class _GLTF:
                     raw = base64.b64decode(encoded, validate=True)
                 else:
                     _need(length <= self.sidecar_remaining, "glTF sidecars exceed byte limit")
-                    raw = _buffer_sidecar(self.directory, uri, length)
+                    raw = (_buffer_sidecar(self.directory, uri, length)
+                           if self.external_buffer is None else self.external_buffer(uri, length))
                     self.sidecar_remaining -= len(raw)
                 _need(len(raw) == length, "glTF buffer byteLength mismatch")
             self.buffers[index] = memoryview(raw)[:length]
@@ -501,10 +528,11 @@ def _gltf_faces(indices, mode):
     raise MeshFormatError(f"unsupported glTF primitive mode: {mode}")
 
 
-def _gltf(data, path):
+def _gltf(data, path, *, surfaces=False, external_buffer=None, allowed_required=()):
     json_data, bin_data = _glb(data) if path.suffix.lower() == ".glb" else (data, None)
     doc = json.loads(json_data.decode("utf-8-sig"))
-    parser = _GLTF(doc, bin_data, path.parent.resolve(), len(data))
+    parser = _GLTF(doc, bin_data, path.parent.resolve(), len(data),
+                   external_buffer=external_buffer, allowed_required=allowed_required)
     nodes, meshes, scenes = (doc.get(k, []) for k in ("nodes", "meshes", "scenes"))
     _need(all(isinstance(x, list) for x in (nodes, meshes, scenes)), "invalid glTF scene lists")
     warnings = []
@@ -566,8 +594,16 @@ def _gltf(data, path):
                     appearance = {"material_name": material, "base_color_rgba": list(rgba),
                                   "base_color_space": "linear-srgb", "texture_present": texture is not None}
                 mesh_name = _named(mesh.get("name"), f"mesh_{node['mesh']}")
-                part = _part(f"{label}/{mesh_name}:{j}", material, vertices,
-                             _gltf_faces(indices, mode), world)
+                faces = _gltf_faces(indices, mode)
+                if surfaces:
+                    faces = list(faces)
+                part = _part(f"{label}/{mesh_name}:{j}", material, vertices, faces, world)
+                if surfaces:
+                    part["_gltf_corners"] = (
+                        [(a, c, b) for a, b, c in faces] if _det(world) < 0 else faces
+                    )
+                    part["_gltf_attrs"] = attrs
+                    part["_gltf_material"] = primitive.get("material")
                 if appearance is not None:
                     part["appearance"] = appearance
                 parts.append(part)
@@ -579,7 +615,10 @@ def _gltf(data, path):
         visit(root, _IDENTITY, "", 0)
     if not scenes:
         _need(len(seen) == len(nodes), "glTF scene graph contains unreachable cyclic nodes")
-    return _result(parts, 100.0, "Y", warnings)
+    result = _result(parts, 100.0, "Y", warnings)
+    if surfaces:
+        result["_gltf_parser"] = parser
+    return result
 
 
 def _collada(data):

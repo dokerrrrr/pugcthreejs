@@ -99,7 +99,7 @@ def _obb(vertices):
     }
 
 
-def _component_faces(vertices, faces, split):
+def _component_faces(vertices, faces, split, *, with_source_indices=False):
     """Weld exact canonical points, then split edge-connected triangles; keep named material boundary."""
     np = numpy()
     vertices, inverse = np.unique(vertices, axis=0, return_inverse=True)
@@ -113,7 +113,7 @@ def _component_faces(vertices, faces, split):
     faces = faces[use]
     if not len(faces):
         return [], dropped
-    groups = [faces]
+    components = [None]
     if split and len(faces) > 1:
         # Sparse connectivity without quadratic adjacency; each corner belongs to only a few edges.
         parent = list(range(len(faces)))
@@ -136,22 +136,29 @@ def _component_faces(vertices, faces, split):
         bucket = {}
         for i in range(len(faces)):
             bucket.setdefault(find(i), []).append(i)
-        groups = [faces[t] for t in bucket.values()]
+        components = list(bucket.values())
+    source_indices = np.flatnonzero(use) if with_source_indices else None
     result = []
-    for f in groups:
+    for component in components:
+        f = faces if component is None else faces[component]
         idx, remap = np.unique(f.ravel(), return_inverse=True)
-        result.append((vertices[idx], remap.reshape(-1, 3)))
+        entry = (vertices[idx], remap.reshape(-1, 3))
+        if with_source_indices:
+            entry += (source_indices if component is None else source_indices[component],)
+        result.append(entry)
     return result, dropped
 
 
-def _attach_mtl(data, path):
+def _attach_mtl(data, path, *, raw=None):
     """Only interpret explicitly supplied color metadata. Never load maps or follow an MTL path."""
     path = Path(path)
-    if path.suffix.lower() != ".mtl" or path.stat().st_size > 2 * 1024 * 1024:
+    size = path.stat().st_size if raw is None else len(raw)
+    if path.suffix.lower() != ".mtl" or size > 2 * 1024 * 1024:
         raise ValueError("Use one explicitly chosen .mtl file up to 2 MiB.")
     materials = {}
     cur = None
-    for line in path.read_text(encoding="utf-8-sig").splitlines():
+    mtl_text = path.read_text(encoding="utf-8-sig") if raw is None else raw.decode("utf-8-sig")
+    for line in mtl_text.splitlines():
         fields = line.partition("#")[0].split()
         if not fields:
             continue
@@ -188,7 +195,8 @@ def _attach_mtl(data, path):
     data["warnings"].append(
         f"Explicit MTL matched {matched}/{len(data['parts'])} adapter material groups. No texture images loaded."
     )
-    return {"name": path.name, "sha256": file_sha256(path), "kind": "explicit_mtl"}
+    sha = file_sha256(path) if raw is None else hashlib.sha256(raw).hexdigest()
+    return {"name": path.name, "sha256": sha, "kind": "explicit_mtl"}
 
 
 def build(
@@ -202,6 +210,10 @@ def build(
     mirror_x=False,
     split=True,
     material_file=None,
+    _adapter_data=None,
+    _source_digest=None,
+    _surface_hook=None,
+    _material_bytes=None,
 ):
     np = numpy()
     path = Path(path)
@@ -218,12 +230,12 @@ def build(
         from .reflevel import read_level as reader
     else:
         from .refmesh import read_mesh as reader
-    data = reader(path)
+    data = reader(path) if _adapter_data is None else _adapter_data
     dependencies = []
     if material_file is not None:
         if ext != ".obj":
             raise ValueError("--mtl is only for OBJ materials.")
-        dependencies.append(_attach_mtl(data, material_file))
+        dependencies.append(_attach_mtl(data, material_file, raw=_material_bytes))
     scale = data.get("units_cm") if units_cm is None else units_cm
     up = data.get("up_axis") if up_axis is None else up_axis
     if scale is None or not math.isfinite(scale) or scale <= 0:
@@ -287,19 +299,24 @@ def build(
                 "Unreasonable transformed cm coordinates; check units and origin."
             )
         groups, skipped = _component_faces(
-            verts, raw_f[:, ::-1] if mirror_x else raw_f, split
+            verts, raw_f[:, ::-1] if mirror_x else raw_f, split,
+            with_source_indices=_surface_hook is not None,
         )
         dropped += skipped
-        for subid, (v, f) in enumerate(groups):
+        for subid, component in enumerate(groups):
+            v, f = component[:2]
             if len(rows) >= MAX_PARTS:
                 raise ValueError("Too many islands; reduce scope or try --keep-groups.")
             normals = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
             areas2 = np.linalg.norm(normals, axis=1)
             flatness = np.abs(normals[:, 2]) / areas2
             total = areas2.sum()
+            role = f"r{len(rows) + 1:05}"
+            if _surface_hook is not None:
+                _surface_hook(part, role, v, f, component[2])
             rows.append(
                 {
-                    "id": f"r{len(rows) + 1:05}",
+                    "id": role,
                     "name": str(part["name"])[:240],
                     "material": str(part["material"])[:240],
                     **(
@@ -347,7 +364,7 @@ def build(
         "space": "game XYZ cm; Z up; source is reference only",
         "source": {
             "name": path.name,
-            "sha256": file_sha256(path),
+            "sha256": file_sha256(path) if _source_digest is None else _source_digest,
             "format": ext[1:],
             "explicit_material_files": dependencies,
             "adapter_unit_cm": data.get("units_cm"),

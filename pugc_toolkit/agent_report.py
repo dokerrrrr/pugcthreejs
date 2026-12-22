@@ -13,7 +13,7 @@ SUPPORTED = {
     "capabilities", "schema", "inspect", "search", "asset", "init", "import", "build",
     "game-json", "migrate", "place", "group", "rotate", "approve-road", "edit", "compose",
     "validate", "verify", "preview", "pick", "area", "terrain", "terrain-area", "measure-gap",
-    "resume", "revise", "fit", "site-frame", "palette", "repeat-route", "map-diff", "reference",
+    "resume", "revise", "fit", "site-frame", "palette", "repeat-route", "map-diff", "reference", "appearance",
 }
 PATH_ARGS = {
     "project", "pugc", "template", "version_from", "receipt", "raw_json", "output", "request",
@@ -46,6 +46,9 @@ def protected_paths(args):
         from .candidate import CANDIDATE_REQUIRED_FILES, CHECKS_FILE, CONTEXT_FILE, MANIFEST
 
         paths.update(args.candidate / name for name in (*CANDIDATE_REQUIRED_FILES, CHECKS_FILE, CONTEXT_FILE, MANIFEST))
+    if args.command == "appearance":
+        paths.update(v for v in (getattr(args, "cameras", None), getattr(args, "source", None), getattr(args, "mtl", None)) if v is not None)
+        paths.update(Path(value) for _, value in getattr(args, "texture_file", ()))
     if args.command == "reference" and getattr(args, "source", None):
         paths.add(args.source)
         if getattr(args, "mtl", None):

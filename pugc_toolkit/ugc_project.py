@@ -603,7 +603,8 @@ def _parser(prog, machine):
     blender = commands.add_parser("blender", help="Run an optional geometry workflow in Blender")
     blender_cli.add_arguments(blender)
     measurement_cli.add_commands(commands)
-    from . import palette, reference_cli
+    from . import appearance_cli, palette, reference_cli
+    appearance_cli.add_arguments(commands.add_parser("appearance", help="Use real reference UV/color and native finishes in measured whole-map remakes"))
     reference_cli.add_arguments(commands.add_parser("reference", help="Measure local reference geometry and compare native static remakes"))
     palette.add_arguments(commands.add_parser("palette", help="Rank static native resources for named scene roles"))
     three_cli.add_commands(commands)
@@ -710,6 +711,9 @@ def _run(args, parser, commands):
 
     command = args.command
     sub = commands[command]
+    if command == "appearance":
+        from . import appearance_cli
+        return appearance_cli.run(args)
     if command == "reference":
         from . import reference_cli
         return reference_cli.run(args, sub)

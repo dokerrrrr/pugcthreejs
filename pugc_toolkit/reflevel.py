@@ -24,7 +24,7 @@ _TOKEN = re.compile(
 _FLOAT = re.compile(r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?')
 
 
-def read_level(path: Path) -> dict:
+def read_level(path: Path, *, _raw: bytes | None = None, _surfaces: bool = False) -> dict:
     """Read an uncompressed .map, .vmf or .bsp without resolving external files.
 
     Geometry uses original coordinates and material labels; the result describes
@@ -35,11 +35,14 @@ def read_level(path: Path) -> dict:
     if suffix not in {".map", ".vmf", ".bsp"}:
         raise ValueError("level format must be .map, .vmf or .bsp")
     limit = _MAX_BSP_BYTES if suffix == ".bsp" else _MAX_MAP_BYTES
-    with path.open("rb") as stream:
-        data = stream.read(limit + 1)
+    if _raw is None:
+        with path.open("rb") as stream:
+            data = stream.read(limit + 1)
+    else:
+        data = _raw
     if len(data) > limit:
         raise ValueError(f"{suffix} file exceeds the {limit // (1024 * 1024)} MiB limit")
-    result = _Geometry()
+    result = _Geometry(surfaces=_surfaces)
     if suffix == ".bsp":
         _read_bsp(data, result)
     else:
@@ -66,13 +69,14 @@ def read_level(path: Path) -> dict:
 
 
 class _Geometry:
-    def __init__(self):
+    def __init__(self, *, surfaces=False):
+        self.surfaces = surfaces
         self.parts: list[dict] = []
         self.warnings: list[str] = []
         self.triangles = 0
         self.brush_checks = 0
 
-    def add(self, name, material, vertices, faces):
+    def add(self, name, material, vertices, faces, *, surface_data=None):
         if not faces:
             return
         self.triangles += len(faces)
@@ -81,6 +85,7 @@ class _Geometry:
         self.parts.append({
             "name": name, "material": material,
             "vertices": [list(v) for v in vertices], "faces": [list(f) for f in faces],
+            **({"_level_surface": surface_data} if surface_data is not None else {}),
         })
 
     def brush(self, name, sides):
@@ -459,7 +464,7 @@ def _position(point):
     return point
 
 
-def _quake_miptex(data):
+def _quake_miptex(data, *, dimensions=False):
     if len(data) < 4:
         raise ValueError("truncated BSP29 miptex table")
     count, = struct.unpack_from("<i", data)
@@ -470,17 +475,25 @@ def _quake_miptex(data):
     for i in range(count):
         offset, = struct.unpack_from("<i", data, 4 + i * 4)
         if offset == -1:
-            materials.append(f"miptex:{i}")
+            label = f"miptex:{i}"
+            materials.append((label, None) if dimensions else label)
         elif offset < end or offset + 40 > len(data):
             raise ValueError("BSP29 miptex header outside lump")
         else:
-            materials.append(_label(bytes(data[offset:offset+16]), f"miptex:{i}"))
+            label = _label(bytes(data[offset:offset+16]), f"miptex:{i}")
+            # Header dimensions suffice for the authored UV projection. Never
+            # open the palette, unpack texels or interpret mip offsets here.
+            if dimensions:
+                dims = struct.unpack_from("<2I", data, offset + 16)
+                materials.append((label, dims if all(dims) else None))
+            else:
+                materials.append(label)
     return materials
 
 
 def _quake29(bsp, geometry):
     planes = bsp.records(1, "<4fi")
-    materials = _quake_miptex(bsp.lumps[2])
+    materials = _quake_miptex(bsp.lumps[2], dimensions=geometry.surfaces)
     vertices = bsp.records(3, "<3f")
     texinfos = bsp.records(6, "<8fii")
     faces = bsp.records(7, "<Hhihh4Bi")
@@ -494,10 +507,14 @@ def _quake29(bsp, geometry):
         plane, side, start, nedge, texinfo, *_ = faces.at(index)
         if side not in (0, 1) or nedge < 3:
             raise ValueError(f"BSP29 face {index} has invalid side/edge count")
-        miptex = texinfos.at(texinfo)[8]
+        texture_info = texinfos.at(texinfo)
+        miptex, texture_flags = texture_info[8:10]
         if not 0 <= miptex < len(materials):
             raise ValueError(f"BSP29 face {index} refers to an unknown miptex")
-        material = materials[miptex]
+        if geometry.surfaces:
+            material, dims = materials[miptex]
+        else:
+            material = materials[miptex]
         linked = []
         for i in surfedges.interval(start, nedge):
             edge, = surfedges.at(i)
@@ -518,7 +535,16 @@ def _quake29(bsp, geometry):
         points, triangles = _mesh([ring])
         if not triangles:
             raise ValueError(f"BSP29 face {index} has no area")
-        geometry.add(f"world/face:{index}", material, points, triangles)
+        surface = None
+        if geometry.surfaces:
+            uvs = None
+            if dims is not None and all(math.isfinite(x) for x in texture_info[:8]):
+                s_axis, t_axis = texture_info[:4], texture_info[4:8]
+                uvs = [((_dot(p, s_axis[:3]) + s_axis[3]) / dims[0],
+                        (_dot(p, t_axis[:3]) + t_axis[3]) / dims[1]) for p in points]
+            surface = {"mode": "quake29", "index": miptex, "uv": uvs, "texture_flags": texture_flags,
+                       "texinfo_index": texinfo, "texture_dimensions": dims}
+        geometry.add(f"world/face:{index}", material, points, triangles, surface_data=surface)
 
 
 def _idtech3(bsp, geometry):
@@ -536,19 +562,31 @@ def _idtech3(bsp, geometry):
         if kind not in {1, 3}:  # planar and indexed triangle-soup draw surfaces
             skipped[kind] += 1
             continue
-        material = _label(shaders.at(shader)[0], f"shader:{shader}")
+        shader_name, surface_flags, contents_flags = shaders.at(shader)
+        material = _label(shader_name, f"shader:{shader}")
         if nv < 3 or ni < 3 or ni % 3:
             raise ValueError(f"IBSP 46 surface {i} has an invalid triangle count")
         if geometry.triangles + ni // 3 > _MAX_TRIANGLES or nv > 1_000_000:
             raise ValueError("IBSP 46 exceeds output geometry limits")
         vertex_range = vertices.interval(vbase, nv)
         index_range = draw_indexes.interval(ibase, ni)
-        points = [_position(vertices.at(j)[:3]) for j in vertex_range]
+        surface = None
+        if geometry.surfaces:
+            points, uvs = [], []
+            for j in vertex_range:
+                v = vertices.at(j)
+                points.append(_position(v[:3]))
+                # st[2] is base image UV. lightmap[2] is distinct and not substituted.
+                uvs.append(v[3:5])
+            surface = {"mode": "ibsp46", "index": shader, "uv": uvs, "kind": kind,
+                       "surface_flags": surface_flags, "contents_flags": contents_flags}
+        else:
+            points = [_position(vertices.at(j)[:3]) for j in vertex_range]
         indices = [draw_indexes.at(j)[0] for j in index_range]
         if any(j < 0 or j >= nv for j in indices):
             raise ValueError(f"IBSP 46 surface {i} has an out-of-range local index")
         triangles = [indices[j:j+3] for j in range(0, ni, 3)]
-        geometry.add(f"world/surface:{i}", material, points, triangles)
+        geometry.add(f"world/surface:{i}", material, points, triangles, surface_data=surface)
     for kind, number in sorted(skipped.items()):
         label = {2: "patch", 4: "flare"}.get(kind, f"unknown type {kind}")
         geometry.warnings.append(f"IBSP 46 omitted {number} {label} draw surface(s).")

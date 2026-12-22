@@ -149,7 +149,10 @@ def _short_data(data):
 def project(result, command, *, full_report=None):
     data = result["data"]
     truncated = False
-    if command == "reference":
+    if command == "appearance":
+        from .appearance_cli import agent_data
+        summary, truncated = agent_data(data), bool(data)
+    elif command == "reference":
         from .reference_cli import agent_data
         summary = agent_data(data)
         truncated = "candidates" in data or "total_matching" in data or "witnesses" in data
