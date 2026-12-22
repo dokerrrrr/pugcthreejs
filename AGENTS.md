@@ -44,3 +44,5 @@ For a foreign map without a sidecar, use `pugc import MAP.pugc BASE.json
 --ignore-receipt` and inspect the generated IDs. For one automatic shared
 view, set `"auto_camera":true` in the explore spec and verify its reported
 framing coverage before treating the comparison as complete.
+
+For a remake from external geometry, use [the reference workflow](docs/reference-geometry/README.ru.md): import measured, separate game-space reference triangles; check source units/orientation and actual site elevation; inspect openings and sections before fitting native static Props. The saved PUGC may contain only native records. Check multiple fixed views, negative spaces, stock materials, the island and the companion; do not infer client playability.

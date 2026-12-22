@@ -144,6 +144,53 @@ def _component_faces(vertices, faces, split):
     return result, dropped
 
 
+def _attach_mtl(data, path):
+    """Only interpret explicitly supplied color metadata. Never load maps or follow an MTL path."""
+    path = Path(path)
+    if path.suffix.lower() != ".mtl" or path.stat().st_size > 2 * 1024 * 1024:
+        raise ValueError("Use one explicitly chosen .mtl file up to 2 MiB.")
+    materials = {}
+    cur = None
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        fields = line.partition("#")[0].split()
+        if not fields:
+            continue
+        cmd = fields[0].lower()
+        args = fields[1:]
+        if cmd == "newmtl":
+            name = " ".join(args)
+            if not name or len(materials) >= 4096 or name in materials:
+                raise ValueError(
+                    "Invalid/duplicate material name or more than 4096 materials."
+                )
+            cur = {"material_name": name, "texture_present": False}
+            materials[name] = cur
+        elif cur is not None:
+            if (
+                cmd == "kd"
+                and len(args) == 3
+                and args[0].lower() not in ("spectral", "xyz")
+            ):
+                rgb = [float(x) for x in args]
+                if not all(math.isfinite(x) for x in rgb):
+                    raise ValueError("MTL Kd coefficients must be finite.")
+                cur.update(
+                    diffuse_rgb=rgb,
+                    diffuse_space="Wavefront Kd; transfer function unspecified",
+                )
+            elif cmd == "map_kd":
+                cur["texture_present"] = True
+    matched = 0
+    for part in data["parts"]:
+        if part["material"] in materials:
+            part["appearance"] = materials[part["material"]].copy()
+            matched += 1
+    data["warnings"].append(
+        f"Explicit MTL matched {matched}/{len(data['parts'])} adapter material groups. No texture images loaded."
+    )
+    return {"name": path.name, "sha256": file_sha256(path), "kind": "explicit_mtl"}
+
+
 def build(
     path,
     *,
@@ -154,6 +201,7 @@ def build(
     yaw_deg=0,
     mirror_x=False,
     split=True,
+    material_file=None,
 ):
     np = numpy()
     path = Path(path)
@@ -171,6 +219,11 @@ def build(
     else:
         from .refmesh import read_mesh as reader
     data = reader(path)
+    dependencies = []
+    if material_file is not None:
+        if ext != ".obj":
+            raise ValueError("--mtl is only for OBJ materials.")
+        dependencies.append(_attach_mtl(data, material_file))
     scale = data.get("units_cm") if units_cm is None else units_cm
     up = data.get("up_axis") if up_axis is None else up_axis
     if scale is None or not math.isfinite(scale) or scale <= 0:
@@ -274,6 +327,18 @@ def build(
     if not rows:
         raise ValueError("No measured non-degenerate triangles in this reference.")
     warnings = list(data.get("warnings", []))
+    if up_axis is not None and data.get("up_axis") and up_axis != data["up_axis"]:
+        warnings.append(
+            "Explicit up-axis overrides the adapter output axis, not a pre-conversion authoring axis."
+        )
+    if (
+        units_cm is not None
+        and data.get("units_cm")
+        and not math.isclose(units_cm, data["units_cm"])
+    ):
+        warnings.append(
+            "Explicit unit-cm differs from the adapter-reported physical scale."
+        )
     if dropped:
         warnings.append(f"Dropped {dropped} zero-area triangles.")
     bounds = np.array([r["bounds_cm"] for r in rows])
@@ -284,6 +349,7 @@ def build(
             "name": path.name,
             "sha256": file_sha256(path),
             "format": ext[1:],
+            "explicit_material_files": dependencies,
             "adapter_unit_cm": data.get("units_cm"),
             "adapter_up": data.get("up_axis"),
         },

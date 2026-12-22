@@ -12,6 +12,11 @@ def add_arguments(p):
     imp = actions.add_parser(
         "import", help="Import local static triangles as a separate measured reference."
     )
+    imp.add_argument(
+        "--mtl",
+        type=Path,
+        help="Explicit OBJ MTL for diffuse RGB hints; never resolves texture files.",
+    )
     imp.add_argument("source", type=Path)
     imp.add_argument("--out", type=Path, required=True)
     imp.add_argument(
@@ -98,6 +103,14 @@ def add_arguments(p):
     terrain.add_argument(
         "--base-level", type=Path, help="Local native island GLB; never downloads."
     )
+    witness = actions.add_parser(
+        "witness",
+        help="Compare declared surface and empty-space rays on reference and saved stock geometry.",
+    )
+    witness.add_argument("reference", type=Path)
+    witness.add_argument("pugc", type=Path)
+    witness.add_argument("checks", type=Path)
+    witness.add_argument("--meshes", type=Path, default=MESHES)
     fit = actions.add_parser(
         "fit",
         help="Propose native static assets, transforms and measured tradeoffs for a source part.",
@@ -165,7 +178,7 @@ def run(args, sub):
     code = 0
     try:
         if action == "import":
-            protected = (args.source,)
+            protected = (args.source, args.mtl)
             if args.out.exists():
                 # Do not clobber source buffers, textures, game maps, LFS packs or other user files.
                 try:
@@ -185,6 +198,7 @@ def run(args, sub):
                 yaw_deg=args.yaw_deg,
                 mirror_x=args.mirror_x,
                 split=not args.keep_groups,
+                material_file=args.mtl,
             )
             refscene.write_ref(ref, args.out, inputs=protected)
             data = refscene.summary(ref)
@@ -267,6 +281,12 @@ def run(args, sub):
                     step_cm=args.step_cm,
                     parts=args.part,
                 )
+            elif action == "witness":
+                from .refwitness import check, load_spec
+
+                data = check(ref, args.pugc, args.meshes, load_spec(args.checks))
+                if not data["passed"]:
+                    code = cli.INVALID
             elif action == "fit":
                 from .reffit import suggest
 
@@ -311,7 +331,7 @@ def run(args, sub):
             else [
                 cli.diagnostic(
                     "reference_gate_failed",
-                    "One or more declared per-view gates failed.",
+                    "One or more declared geometric gates failed.",
                     "Inspect the overlay and fix specific misses before publishing.",
                 )
             ]
@@ -351,6 +371,13 @@ def agent_data(data):
             }
 
         return {**data, "parts": [part(p) for p in data["parts"]]}
+    if "witnesses" in data:
+        bad = [x for x in data["witnesses"] if x["status"] != "pass"]
+        return {
+            **{k: v for k, v in data.items() if k != "witnesses"},
+            "first_failures": bad[:12],
+            "more_failures": max(0, len(bad) - 12),
+        }
     if "candidates" in data:
         rows = []
         for c in data["candidates"]:

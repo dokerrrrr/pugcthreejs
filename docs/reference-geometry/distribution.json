@@ -1,0 +1,13 @@
+{
+  "base_commit": "e2a885e15b109920ef3e3b95fa43b9c83359fc30",
+  "wheel": {
+    "name": "pubg_ugc_toolkit-1.2.0+refgeo.1-py3-none-any.whl",
+    "bytes": 899434,
+    "sha256": "dd51b7df149e9edbb8f925dfdd5e192cbae9baf728d4197f83a6261a267090f5",
+    "source_date_epoch": 1797976351,
+    "python": "3.12.16",
+    "build": "1.6.1",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  }
+}

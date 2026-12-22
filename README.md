@@ -1,5 +1,7 @@
 # PUGC Three.js Toolkit
 
+**Reference geometry preview (stacked, not merged):** [download, import formats and AI remake workflow](docs/reference-geometry/README.ru.md) · [independent trials, real maps and results](docs/reference-geometry/RESULTS.ru.md). Foreign geometry is read-only; maps contain native stock props.
+
 **Integration review build (not merged):** [install and try the combined static-map authoring CLI](docs/INTEGRATION.md).
 
 A local toolkit for creating, editing, and verifying static PUBG UGC maps.

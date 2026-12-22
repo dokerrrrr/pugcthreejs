@@ -31,8 +31,7 @@ rendered color:
 
 RGB factors are linear-sRGB and alpha is linear; omitted factors are glTF's
 default [1,1,1,1]. If a base-color texture is declared, white can be only the
-texture multiplier. No image, map, texture, MTL, shader or external world asset
-is fetched. A JSON glTF may read the explicitly referenced geometry .bin,
+texture multiplier. No image, map, texture, MTL, shader or external world asset is fetched automatically. For OBJ, explicitly pass a local `--mtl FILE.mtl` to attach `Kd` coefficients and whether `map_Kd` exists. The transfer function is not standardized; these are raw hints, not measured color. No texture path is opened. A JSON glTF may read the explicitly referenced geometry .bin,
 relative to the model folder (including subfolders). Remote, absolute, escaped
 parent, symlink and non-.bin references are rejected. Use GLB to carry geometry
 as a single file. XML entities/DTDs and external XML instance references are

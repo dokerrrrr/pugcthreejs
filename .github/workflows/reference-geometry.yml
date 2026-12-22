@@ -1,0 +1,40 @@
+name: Reference geometry
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  format-wheel:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify bytes; install actual downloadable wheel with geometry
+        run: |
+          python tools/check_static_review_dist.py
+          python -m venv "$RUNNER_TEMP/ref"
+          P="$RUNNER_TEMP/ref/bin"
+          "$P/pip" install "$(echo "$GITHUB_WORKSPACE"/docs/reference-geometry/downloads/*.whl)[geometry]"
+          cd "$RUNNER_TEMP"
+          "$P/python" "$GITHUB_WORKSPACE/tools/check_reference_formats.py" --pugc "$P/pugc" > ref-no-fbx.json
+          "$P/python" -c 'import json; d=json.load(open("ref-no-fbx.json")); assert d["fixture_passed"]==12 and d["fbx_checked"]==0'
+      - name: Build pinned optional FBX adapter and require all 15 real inputs
+        env:
+          CC: gcc
+          CXX: g++
+          CMAKE_BUILD_PARALLEL_LEVEL: '2'
+        run: |
+          P="$RUNNER_TEMP/ref/bin"
+          "$P/pip" install 'pyfbx-ufbx @ git+https://github.com/Digon-SK/PyFBX.git@463cdccc7a1b7c201b0deac8f99aceeb3ef51982'
+          cd "$RUNNER_TEMP"
+          "$P/python" "$GITHUB_WORKSPACE/tools/check_reference_formats.py" --pugc "$P/pugc" --require-fbx > ref-full.json
+          "$P/python" -c 'import json; d=json.load(open("ref-full.json")); assert d["fixture_passed"]==15 and d["fbx_checked"]==3'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference-format-receipts
+          path: |
+            ${{ runner.temp }}/ref-no-fbx.json
+            ${{ runner.temp }}/ref-full.json

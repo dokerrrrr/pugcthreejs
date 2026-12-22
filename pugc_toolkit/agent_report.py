@@ -48,6 +48,8 @@ def protected_paths(args):
         paths.update(args.candidate / name for name in (*CANDIDATE_REQUIRED_FILES, CHECKS_FILE, CONTEXT_FILE, MANIFEST))
     if args.command == "reference" and getattr(args, "source", None):
         paths.add(args.source)
+        if getattr(args, "mtl", None):
+            paths.add(args.mtl)
     if args.command == "map-diff":
         paths.update(p.with_suffix(p.suffix + ".json") for p in (args.before, args.after))
     for path in tuple(paths):

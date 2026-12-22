@@ -1,0 +1,264 @@
+{
+  "geometry_sha256": "404e696eaf7ee76024a32559b6cdbeeb082fbb83c54ada83a6e73e2bc9ab801b",
+  "pugc_sha256": "52fa4fbcdd56f5f233fb9a883fc48bdd7fdc496cc1593eb391423879ca21fbaf",
+  "receipt_sha256": "bbc86b7962207a2ae4783a194805a75ab37c6373b9bca6a6164e557b5fdb04fc",
+  "meshes_sha256": "fd0354e746b0f51c0479f4e9629277fd3e3abd6f4f90cff87aaf30346138e7a2",
+  "placements": 112,
+  "triangles": 332604,
+  "assembly": null,
+  "passed": true,
+  "pass_count": 9,
+  "total": 9,
+  "witnesses": [
+    {
+      "id": "roof-512--5",
+      "start_cm": [
+        51510.051685,
+        50955.37626,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16,
+      "reference": {
+        "id": "r00008",
+        "point_cm": [
+          51510.05168,
+          50955.37626,
+          1481.4694
+        ],
+        "distance_cm": 138.5306
+      },
+      "native": {
+        "id": "canopy-crown-02",
+        "point_cm": [
+          51510.05168,
+          50955.37626,
+          1481.94051
+        ],
+        "distance_cm": 138.05949
+      },
+      "native_minus_reference_distance_cm": -0.47111,
+      "status": "pass"
+    },
+    {
+      "id": "roof-512-12",
+      "start_cm": [
+        51500.811572,
+        51106.450786,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16,
+      "reference": {
+        "id": "r00008",
+        "point_cm": [
+          51500.81157,
+          51106.45079,
+          1486.10206
+        ],
+        "distance_cm": 133.89794
+      },
+      "native": {
+        "id": "canopy-crown-05",
+        "point_cm": [
+          51500.81157,
+          51106.45079,
+          1486.43081
+        ],
+        "distance_cm": 133.56919
+      },
+      "native_minus_reference_distance_cm": -0.32875,
+      "status": "pass"
+    },
+    {
+      "id": "roof-512-31",
+      "start_cm": [
+        51438.869658,
+        51263.699494,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16,
+      "reference": {
+        "id": "r00008",
+        "point_cm": [
+          51438.86966,
+          51263.69949,
+          1489.90624
+        ],
+        "distance_cm": 130.09376
+      },
+      "native": {
+        "id": "canopy-crown-09",
+        "point_cm": [
+          51438.86966,
+          51263.69949,
+          1489.88107
+        ],
+        "distance_cm": 130.11893
+      },
+      "native_minus_reference_distance_cm": 0.02517,
+      "status": "pass"
+    },
+    {
+      "id": "roof-805--5",
+      "start_cm": [
+        51801.936732,
+        50929.839627,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16,
+      "reference": {
+        "id": "r00008",
+        "point_cm": [
+          51801.93673,
+          50929.83963,
+          1509.30281
+        ],
+        "distance_cm": 110.69719
+      },
+      "native": {
+        "id": "canopy-crown-01",
+        "point_cm": [
+          51801.93673,
+          50929.83963,
+          1509.52996
+        ],
+        "distance_cm": 110.47004
+      },
+      "native_minus_reference_distance_cm": -0.22715,
+      "status": "pass"
+    },
+    {
+      "id": "roof-805-12",
+      "start_cm": [
+        51787.408819,
+        51167.368911,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16,
+      "reference": {
+        "id": "r00008",
+        "point_cm": [
+          51787.40882,
+          51167.36891,
+          1513.94379
+        ],
+        "distance_cm": 106.05621
+      },
+      "native": {
+        "id": "canopy-crown-05",
+        "point_cm": [
+          51787.40882,
+          51167.36891,
+          1514.21127
+        ],
+        "distance_cm": 105.78873
+      },
+      "native_minus_reference_distance_cm": -0.26748,
+      "status": "pass"
+    },
+    {
+      "id": "roof-805-31",
+      "start_cm": [
+        51690.019677,
+        51414.60565,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16,
+      "reference": {
+        "id": "r00008",
+        "point_cm": [
+          51690.01968,
+          51414.60565,
+          1517.74656
+        ],
+        "distance_cm": 102.25344
+      },
+      "native": {
+        "id": "canopy-crown-09",
+        "point_cm": [
+          51690.01968,
+          51414.60565,
+          1517.69511
+        ],
+        "distance_cm": 102.30489
+      },
+      "native_minus_reference_distance_cm": 0.05145,
+      "status": "pass"
+    },
+    {
+      "id": "slot--104.5",
+      "start_cm": [
+        50782.670156,
+        50159.647848,
+        1200
+      ],
+      "direction": [
+        0.2503800040544414,
+        0.9681476403781077,
+        0
+      ],
+      "length_cm": 124,
+      "expect": "clear",
+      "reference": null,
+      "native": null,
+      "native_minus_reference_distance_cm": null,
+      "status": "pass"
+    },
+    {
+      "id": "slot--74.5",
+      "start_cm": [
+        51231.96291,
+        50163.568767,
+        1200
+      ],
+      "direction": [
+        -0.26723837607825696,
+        0.963630453208623,
+        0
+      ],
+      "length_cm": 124,
+      "expect": "clear",
+      "reference": null,
+      "native": null,
+      "native_minus_reference_distance_cm": null,
+      "status": "pass"
+    },
+    {
+      "id": "slot--40",
+      "start_cm": [
+        51664.926577,
+        50442.060355,
+        1268.3720930232557
+      ],
+      "direction": [
+        -0.766044443118978,
+        0.6427876096865393,
+        0
+      ],
+      "length_cm": 124,
+      "expect": "clear",
+      "reference": null,
+      "native": null,
+      "native_minus_reference_distance_cm": null,
+      "status": "pass"
+    }
+  ],
+  "coverage": "Two-sided first mesh intersection within each explicit common ray, not game collision. A clear check is a line, not a swept player volume. No site terrain is included."
+}

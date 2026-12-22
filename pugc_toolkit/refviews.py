@@ -43,7 +43,7 @@ def triangles(ref):
         yield np.asarray(p["vertices_cm"], dtype=float)[p["faces"]], style
 
 
-def native(map_path, mesh_path, assembly=None):
+def native(map_path, mesh_path, assembly=None, *, label_instances=False):
     from .game_space import TRANSFORM
     from .mesh_library import MeshLibrary
     from .placement_geometry import world_vertices
@@ -79,6 +79,9 @@ def native(map_path, mesh_path, assembly=None):
             points = world_vertices(mesh, record[TRANSFORM])
             # Material sections are the real archive labels. Use every triangle, even if no section is assigned.
             tris = points[mesh.triangles]
+            if label_instances:
+                chunks.append((tris, meta["id"]))
+                continue
             if not mesh.sections:
                 chunks.append((tris, str(oid)))
                 continue

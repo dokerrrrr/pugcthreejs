@@ -152,7 +152,7 @@ def project(result, command, *, full_report=None):
     if command == "reference":
         from .reference_cli import agent_data
         summary = agent_data(data)
-        truncated = "candidates" in data or "total_matching" in data
+        truncated = "candidates" in data or "total_matching" in data or "witnesses" in data
     elif command == "search" and "results" in data:
         summary = _search(data)
         truncated = bool(data["results"])

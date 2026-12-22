@@ -220,6 +220,80 @@ class ReferenceWorkflow(unittest.TestCase):
         self.assertEqual(out["suggested_min_raise_cm"], 2)
         self.assertEqual(out["above_floor_samples"], 6)
 
+    def test_explicit_obj_mtl_reads_hints_not_texture(self):
+        mtl = self.root / "test.mtl"
+        mtl.write_text("newmtl stone\nKd 0.6 0.3 0.1\nmap_Kd missing-image.png\n")
+        self.cli(
+            "import",
+            self.source,
+            "--mtl",
+            mtl,
+            "--out",
+            self.ir,
+            "--unit-cm",
+            1,
+            "--up",
+            "Y",
+        )
+        ref = refscene.read_ref(self.ir)
+        self.assertEqual(
+            ref["source"]["explicit_material_files"][0]["kind"], "explicit_mtl"
+        )
+        hint = self.cli("show", self.ir, "--part", "r00001")["parts"][0]["appearance"]
+        self.assertTrue(hint["texture_present"])
+        self.assertEqual(hint["diffuse_rgb"], [0.6, 0.3, 0.1])
+
+    def test_local_surface_and_void_witnesses_have_native_instance_ids(self):
+        from pugc_toolkit.refwitness import check
+        import numpy as np
+
+        t = np.array([[[-5.0, -5, 0], [5, -5, 0], [0, 5, 0]]])
+        r = {
+            "geometry_sha256": "unit",
+            "parts": [
+                {"id": "slab", "vertices_cm": t[0].tolist(), "faces": [[0, 1, 2]]}
+            ],
+        }
+        spec = {
+            "schema": 1,
+            "rays": [
+                {
+                    "id": "top",
+                    "start_cm": [0, 0, 50],
+                    "axis": "-Z",
+                    "length_cm": 100,
+                    "expect": "surface",
+                    "tolerance_cm": 3,
+                },
+                {
+                    "id": "void",
+                    "start_cm": [10, 10, 5],
+                    "direction": [0, 0, -2],
+                    "length_cm": 10,
+                    "expect": "clear",
+                },
+            ],
+        }
+        with patch(
+            "pugc_toolkit.refviews.native",
+            return_value=([(t - [0, 0, 12], "native-slab")], {}),
+        ):
+            d = check(r, None, None, spec)
+        self.assertFalse(d["passed"])
+        self.assertEqual(d["pass_count"], 1)
+        hit = d["witnesses"][0]
+        self.assertEqual(hit["native"]["id"], "native-slab")
+        self.assertEqual(hit["native_minus_reference_distance_cm"], 12)
+        self.assertEqual(hit["reference"]["id"], "slab")
+        bad = {"schema": 1, "rays": [{**spec["rays"][1], "start_cm": [0, 0, 5]}]}
+        with patch(
+            "pugc_toolkit.refviews.native", return_value=([(t, "native-slab")], {})
+        ):
+            self.assertEqual(
+                check(r, None, None, bad)["witnesses"][0]["status"],
+                "invalid_reference_expectation",
+            )
+
     def test_z_buffer_samples_plane_and_frontmost(self):
         import numpy as np
 
