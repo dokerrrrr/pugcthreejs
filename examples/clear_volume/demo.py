@@ -44,24 +44,10 @@ def write_request(path, request):
     path.write_text(json.dumps(request, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-def run(command, work, native_meshes=None):
-    work.mkdir(parents=True, exist_ok=True)
-    meshes = native_meshes or work / "parts.zip"
-    if native_meshes is None:
-        write_meshes(meshes, {12005: box_triangles((-.5, -.5, 0), (.5, .5, 2))})
-    calls = []
+FIXTURE_FILES = ("base.json", "parts.zip", "checks.json", "empty.json", "blocked.json")
 
-    def pugc(*args, request=None, code=0, save=None):
-        result = subprocess.run([*command, "--json", *map(str, args)], cwd=work, capture_output=True, timeout=30)
-        if result.returncode != code:
-            raise RuntimeError(f"{args}: {result.stdout.decode()}\n{result.stderr.decode()}")
-        reply = json.loads(result.stdout)
-        assert reply["exit_code"] == code
-        calls.append((request, len(result.stdout)))
-        if save:
-            (work / save).write_bytes(result.stdout)
-        return reply["data"]
 
+def prepare_fixture(pugc, work, meshes, native_meshes):
     base = pugc("init", "base.json", "--name", "Clear gate")["project_sha256"]
     shutil.copyfile(work / "base.json", work / "probe.json")
     pugc("place", "probe.json", "probe", 12005, "--at-cm", 0, 0, 0, "--assembly", "Gate")
@@ -85,10 +71,46 @@ def run(command, work, native_meshes=None):
                                      "fields": {"objectId": 12005, "assembly": "Gate", "at_cm": [position, y, z]}})
     write_request(work / "empty.json", {**recipe, "operations": recipe["operations"][:2]})
     pugc("compose", "base.json", "empty.json", "--out", "empty.pugc", "--meshes", meshes)
-    empty = pugc("verify", "empty.pugc", "checks.json", "--meshes", meshes, save="empty.verify.json")
-    assert [check["status"] for check in empty["checks"]] == ["pass", "pass"]
     write_request(work / "blocked.json", {**recipe, "checks": checks[:1]})
     pugc("compose", "base.json", "blocked.json", "--out", "blocked.pugc", "--meshes", meshes)
+
+    return {"pillar_bounds_cm": [low, high]}
+
+
+def run(command, work, native_meshes=None, *, fixture_from=None, prepare_only=False):
+    work.mkdir(parents=True, exist_ok=True)
+    meshes = native_meshes or work / "parts.zip"
+    if native_meshes is None and fixture_from is None:
+        write_meshes(meshes, {12005: box_triangles((-.5, -.5, 0), (.5, .5, 2))})
+    calls = []
+
+    def pugc(*args, request=None, code=0, save=None):
+        result = subprocess.run([*command, "--json", *map(str, args)], cwd=work, capture_output=True, timeout=30)
+        if result.returncode != code:
+            raise RuntimeError(f"{args}: {result.stdout.decode()}\n{result.stderr.decode()}")
+        reply = json.loads(result.stdout)
+        assert reply["exit_code"] == code
+        calls.append((request, len(result.stdout)))
+        if save:
+            (work / save).write_bytes(result.stdout)
+        return reply["data"]
+
+    if fixture_from is None:
+        fixture = prepare_fixture(pugc, work, meshes, native_meshes)
+    else:
+        for name in FIXTURE_FILES:
+            shutil.copyfile(fixture_from / name, work / name)
+        fixture = json.loads((fixture_from / "gate-fixture.json").read_bytes())
+        # These replays are byte checks on the common inputs, not separate independently initialized maps.
+        for phase in ("empty", "blocked"):
+            pugc("compose", "base.json", phase + ".json", "--out", phase + ".pugc", "--meshes", meshes)
+    if prepare_only:
+        (work / "gate-fixture.json").write_text(json.dumps(fixture), encoding="utf-8")
+        return fixture
+    low, high = fixture["pillar_bounds_cm"]
+    checks = json.loads((work / "checks.json").read_bytes())["checks"]
+    empty = pugc("verify", "empty.pugc", "checks.json", "--meshes", meshes, save="empty.verify.json")
+    assert [check["status"] for check in empty["checks"]] == ["pass", "pass"]
 
     calls.clear()
     blocked = pugc("verify", "blocked.pugc", "checks.json", "--meshes", meshes,
@@ -97,7 +119,8 @@ def run(command, work, native_meshes=None):
     blocker, = blocked["checks"][1]["obstacles"]
     key = blocker["instance_id"]
     assert key == "blocker"
-    pugc("import", "blocked.pugc", "imported.json")
+    # Both replays import exactly the same pair and locator when measuring matched wheels.
+    pugc("import", fixture_from / "blocked.pugc" if fixture_from else "blocked.pugc", "imported.json")
     inspected = pugc("inspect", "imported.json", "--id", key)
     pivot = inspected["placements"][0]["spawnTransform"]["translation"]
     repair = {"schema": 1, "base_sha256": inspected["project_sha256"], "checks": checks,
@@ -131,12 +154,19 @@ def main():
     parser.add_argument("--work", required=True, type=Path)
     parser.add_argument("--pugc", default="pugc")
     parser.add_argument("--meshes", type=Path, help="Use a native pack from pugc fetch-pack small")
+    fixture = parser.add_mutually_exclusive_group()
+    fixture.add_argument("--prepare-only", action="store_true", help="Write a shared native gate fixture")
+    fixture.add_argument("--fixture-from", type=Path, help="Replay against an already prepared gate fixture")
     args = parser.parse_args()
+    if args.meshes is not None and (args.fixture_from is not None or args.prepare_only):
+        parser.error("Shared fixture modes use the deterministic synthetic mesh ZIP.")
     executable = shutil.which(args.pugc)
     if executable is None:
         parser.error("Install the wheel or provide its executable with --pugc")
     print(json.dumps(run([str(Path(executable).resolve())], args.work.resolve(),
-                         args.meshes.resolve() if args.meshes else None), indent=2))
+                         args.meshes.resolve() if args.meshes else None,
+                         fixture_from=args.fixture_from.resolve() if args.fixture_from else None,
+                         prepare_only=args.prepare_only), indent=2))
 
 
 if __name__ == "__main__":

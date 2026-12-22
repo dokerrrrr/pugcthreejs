@@ -45,6 +45,36 @@ class BenchmarkAccountingTests(unittest.TestCase):
         self.assertEqual({case["id"] for case in data["scenarios"]},
                          {"select-wall", "place-array", "shift-row", "clear-gate", "pixel-pick"})
 
+    def test_exact_pair_guard_rejects_a_changed_receipt(self):
+        with tempfile.TemporaryDirectory() as td:
+            a, b = Path(td) / "a", Path(td) / "b"
+            for folder in (a, b):
+                folder.mkdir()
+                (folder / "shape.pugc").write_bytes(b"same-map")
+                (folder / "shape.pugc.json").write_bytes(b"same-receipt")
+            benchmark_agent.exact_files(a, b, ("shape.pugc", "shape.pugc.json"))
+            (b / "shape.pugc.json").write_bytes(b"same-receipt\n")
+            with self.assertRaisesRegex(AssertionError, "shape.pugc.json"):
+                benchmark_agent.exact_files(a, b, ("shape.pugc", "shape.pugc.json"))
+
+    def test_public_report_omits_private_paths_and_raw_replies(self):
+        observation = {"request_sha256": "1" * 64, "stdout_sha256": "2" * 64, "request_bytes": 4,
+                       "command": ["/private/work/pugc"], "stdout": "unpublished per-call content",
+                       "return_code": 0, "reported_exit_code": 0, "diagnostic_codes": []}
+        report = {"scenario_set": "v1", "scenarios_sha256": "0" * 64, "tokenizer": {},
+                  "environment": {}, "benchmark_source_revision": "fixed", "wheel_sha256": {},
+                  "wheel_source_revisions": {}, "scenarios": [
+                      {"id": "select-wall", "status": "failed", "success": False,
+                       "failure": {"type": "AssertionError", "message": "/private/raw/path"},
+                       "baseline": {"calls": [observation]}}]}
+        sanitized = benchmark_agent.public_report(report)
+        s = json.dumps(sanitized)
+        self.assertNotIn("/private", s)
+        self.assertNotIn("unpublished per-call content", s)
+        self.assertTrue(sanitized["scenarios"][0]["baseline"]["stdout_sha256"])
+        self.assertIsNone(sanitized["authored_tokens"])
+        self.assertIsNone(sanitized["exact_billing"])
+
     @unittest.skipUnless(importlib.util.find_spec("tiktoken"), "optional benchmark extra is not installed")
     def test_optional_tokenizer_contract(self):
         package, encoding = benchmark_agent.get_encoding()
