@@ -530,6 +530,8 @@ def _parser(prog, machine):
     action("approve-road", "project")
     batch_edit.add_arguments(commands.add_parser("edit", help="Validate and apply a batch of edits by instance ID"))
     compose.add_arguments(commands.add_parser("compose", help="Preview or publish a layout after checking its built map"))
+    from . import scene_ir
+    scene_ir.add_arguments(commands)
     inspect_project.add_arguments(commands.add_parser("inspect", help="Summarize a project and query placements"))
     search = action("search")
     query = search.add_mutually_exclusive_group(required=True)
@@ -666,6 +668,9 @@ def _run(args, parser, commands):
         return batch_edit.run(args)
     if command == "compose":
         return compose.run(args)
+    if command == "scene-ir":
+        from . import scene_ir
+        return scene_ir.run(args)
     if command == "inspect":
         return inspect_project.run(args)
     if command in {"doctor", "fetch-pack"}:
