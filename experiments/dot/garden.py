@@ -177,6 +177,11 @@ def garden_check(case,fmt,d,text):
             base='base-'+case+'.json'
             engine.call('import',prev+'.pugc',base)
         changes=lower(fmt,text,start,case)
+        # Common transport envelope: required constant namespace, like the square lab.
+        # No coordinates, ids, transforms or author source are edited.
+        for op in changes['operations']:
+            if op.get('op') in ('add','array'):
+                op.setdefault('fields',{}).setdefault('assembly','garden')
         checks=[dict(id='aisle',type='clear_volume',min_cm=[38500,50890,Z],max_cm=[41500,51110,Z+220])]
         req=dict(schema=1,base_sha256=file_sha(d/base),checks=checks,**changes)
         dump(d/'request.json',req);dump(d/'checks.json',dict(schema=1,checks=checks))
