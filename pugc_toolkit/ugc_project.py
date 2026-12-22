@@ -564,6 +564,8 @@ def _parser(prog, machine):
     blender = commands.add_parser("blender", help="Run an optional geometry workflow in Blender")
     blender_cli.add_arguments(blender)
     measurement_cli.add_commands(commands)
+    from . import palette
+    palette.add_arguments(commands.add_parser("palette", help="Rank static native resources for named scene roles"))
     three_cli.add_commands(commands)
     pick_index.add_arguments(commands.add_parser("pick", help="Identify the surface visible at a preview pixel"))
     return parser, commands.choices
@@ -629,6 +631,9 @@ def _run(args, parser, commands):
 
     command = args.command
     sub = commands[command]
+    if command == "palette":
+        from . import palette
+        return palette.run(args)
     if command in {"terrain", "terrain-area", "area", "measure-gap", "fit"}:
         return measurement_cli.run(args)
     if command in {"preview", "compare", "audit", "flythrough"}:

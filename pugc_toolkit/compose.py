@@ -22,6 +22,7 @@ def add_arguments(parser):
     parser.add_argument("--meshes", type=Path, default=MESHES)
     parser.add_argument("--base-level", type=Path)
     parser.add_argument("--profile", type=Path, default=PROFILE)
+    parser.add_argument("--palette", type=Path, help="Read the explicitly pinned palette for fit_ref choices")
     parser.add_argument("--allowed-ids", nargs="*", type=int)
 
 
@@ -42,6 +43,11 @@ def compose(args):
         request = cli.read_request(args.recipe)
     except ValueError as exc:
         return cli.from_error(exc, path=args.recipe, code="invalid_recipe")
+    from .palette_refs import resolve
+
+    palette_path = getattr(args, "palette", None)
+    palette_lock = resolve(request, palette_path, args.meshes, args.profile,
+                           request.get("base_sha256") if isinstance(request, dict) else None)
     checks = []
     assemblies = {}
     if isinstance(request, dict):
@@ -66,10 +72,12 @@ def compose(args):
     paths = None
     if args.out is not None:
         paths = _map_outputs(args.out, inputs=(args.project, args.recipe, args.meshes, args.base_level,
-                                               args.profile, *_import_sources(plan.project)))
+                                               args.profile, palette_path, *_import_sources(plan.project)))
     counts = Counter(change["change"] for change in plan.changes)
     summary = {"base_sha256": revision, "instances": len(plan.project["instances"]),
                "changes": {kind: counts[kind] for kind in ("add", "update", "delete")}}
+    if palette_lock is not None:
+        summary["palette"] = palette_lock.report()
     result = None
 
     def check(raw, receipt):
@@ -77,6 +85,8 @@ def compose(args):
         result = verify_decoded(raw, receipt, checks, profile=profile, allowed_ids=args.allowed_ids,
                                 map_path=args.out, checks_path=args.recipe, meshes=args.meshes,
                                 base_level=args.base_level, origins=origins)
+        if palette_lock is not None:
+            palette_lock.confirm(args.meshes, args.profile)
         actual = receipt["pugc_sha256"]
         if expected is not None and expected.lower() != actual:
             problem = cli.diagnostic("candidate_changed", "The staged PUGC differs from the expected preview.",

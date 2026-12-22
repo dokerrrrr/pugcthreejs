@@ -139,6 +139,7 @@
         "objectId": {"type": "integer"}, "assembly": {"$ref": "#/$defs/name"}, "zone": {"$ref": "#/$defs/zone"},
         "source": {"$ref": "#/$defs/clearableName"}, "role": {"$ref": "#/$defs/clearableName"},
         "at_cm": {"$ref": "#/$defs/triple"}, "scale": {"$ref": "#/$defs/triple"},
+        "fit_ref": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}/[0-2]$"},
         "rotation_xyzw": {"$ref": "#/$defs/quad"}, "yaw_deg": {"type": "number"}
       }
     },
@@ -186,11 +187,22 @@
         }
       ]
     },
+    "assetChoice": {
+      "oneOf": [
+        {"required": ["objectId"], "not": {"required": ["fit_ref"]}},
+        {"required": ["fit_ref"], "not": {"anyOf": [{"required": ["objectId"]}, {"required": ["scale"]},
+           {"required": ["rotation_xyzw"]}, {"required": ["yaw_deg"]}]}}
+      ]
+    },
     "addFields": {
-      "allOf": [{"$ref": "#/$defs/fields"}, {"required": ["objectId", "assembly", "at_cm"]}]
+      "allOf": [{"$ref": "#/$defs/fields"}, {"$ref": "#/$defs/assetChoice"},
+                {"required": ["assembly", "at_cm"]}]
     },
     "edit": {
       "type": "object", "required": ["schema", "base_sha256", "operations"], "additionalProperties": false,
+      "allOf": [{"properties": {"operations": {"items": {
+        "not": {"required": ["fields"], "properties": {"fields": {"required": ["fit_ref"]}}}
+      }}}}],
       "properties": {
         "schema": {"const": 1}, "base_sha256": {"$ref": "#/$defs/hash"},
         "operations": {"type": "array", "items": {"$ref": "#/$defs/operation"}}
@@ -203,11 +215,33 @@
         "checks": {"$ref": "#/$defs/checks"}
       }
     },
+    "paletteBrief": {
+      "type": "object", "required": ["schema", "roles"], "additionalProperties": false,
+      "properties": {
+        "schema": {"const": 1}, "limit_per_role": {"type": "integer", "minimum": 1, "maximum": 3},
+        "roles": {"type": "array", "minItems": 1, "maxItems": 20, "items": {
+          "type": "object", "required": ["id"], "additionalProperties": false,
+          "anyOf": [{"required": ["query"]}, {"required": ["shape_cm"]}],
+          "properties": {
+            "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},
+            "query": {"type": "string", "maxLength": 160},
+            "prefer": {"type": "array", "maxItems": 4, "items": {"type": "string"}},
+            "shape_cm": {"type": "array", "minItems": 3, "maxItems": 3,
+                         "items": {"type": "number", "exclusiveMinimum": 0}},
+            "scale_range": {"type": "array", "minItems": 2, "maxItems": 2,
+                            "items": {"type": "number", "exclusiveMinimum": 0}},
+            "tolerance_cm": {"type": "number", "minimum": 0}, "max_weight": {"type": "number", "minimum": 0},
+            "copies": {"type": "integer", "minimum": 1, "maximum": 10000}
+          }
+        }}
+      }
+    },
     "compose": {
       "type": "object", "required": ["schema", "base_sha256", "operations"], "additionalProperties": false,
       "description": "Preview a map from a fixed base project, or publish the candidate and receipt when all checks pass.",
       "properties": {
         "schema": {"const": 1}, "base_sha256": {"$ref": "#/$defs/hash", "description": "Use data.project_sha256 from init, import or inspect."},
+        "palette_sha256": {"$ref": "#/$defs/meshDigest", "description": "Pin the file passed via --palette for fit_ref."},
         "operations": {"type": "array", "items": {"oneOf": [
           {"$ref": "#/$defs/operation"}, {"$ref": "#/$defs/placeAssembly"}
         ]}},
@@ -223,8 +257,8 @@
       "properties": {
         "id": {"$ref": "#/$defs/name", "pattern": "^[^/]+$"},
         "fields": {"allOf": [
-          {"$ref": "#/$defs/fields"},
-          {"required": ["objectId", "at_cm"], "not": {"required": ["assembly"]}}
+          {"$ref": "#/$defs/fields"}, {"$ref": "#/$defs/assetChoice"},
+          {"required": ["at_cm"], "not": {"required": ["assembly"]}}
         ], "description": "at_cm is the part's local XYZ pivot offset from the copy origin."}
       }
     },
