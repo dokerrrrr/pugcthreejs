@@ -8,10 +8,55 @@
     {"$ref": "#/$defs/compose"},
     {"$ref": "#/$defs/verification"},
     {"$ref": "#/$defs/response"},
-    {"$ref": "#/$defs/sourceRef"}
+    {"$ref": "#/$defs/sourceRef"},
+    {"$ref": "#/$defs/sceneIR"},
+    {"$ref": "#/$defs/sceneIRPatch"}
   ],
   "$defs": {
     "hash": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "optionalSceneSource": {"oneOf": [{"$ref": "#/$defs/sourceRef"}, {"type": "null"}]},
+    "sceneIR": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "project_sha256", "coordinate_space", "profile", "source_pugc_sha256", "placements"],
+      "properties": {
+        "schema": {"const": "pugc-scene/1"}, "coordinate_space": {"const": "game-xyz-cm"},
+        "project_sha256": {"$ref": "#/$defs/hash"},
+        "source_pugc_sha256": {"oneOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]},
+        "profile": {"type": "object", "required": ["id", "revision", "sha256"], "additionalProperties": false,
+          "properties": {"id": {"type": "string"}, "revision": {"type": "string"}, "sha256": {"$ref": "#/$defs/hash"}}},
+        "placements": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": [
+            "key", "placement_id", "asset_ref", "source_ref", "readonly_reason",
+            "assembly", "zone", "at_cm", "rotation_xyzw", "scale"
+          ],
+          "properties": {
+            "key": {"$ref": "#/$defs/name"}, "placement_id": {"$ref": "#/$defs/name"},
+            "asset_ref": {"type": "object", "required": ["objectId"], "additionalProperties": false,
+                          "properties": {"objectId": {"type": "integer"}}},
+            "source_ref": {"$ref": "#/$defs/optionalSceneSource"},
+            "readonly_reason": {"enum": [null, "approved_road_or_opaque", "unknown_or_nonstatic"]},
+            "assembly": {"$ref": "#/$defs/name"}, "zone": {"$ref": "#/$defs/zone"}, "role": {},
+            "at_cm": {"$ref": "#/$defs/triple"}, "rotation_xyzw": {"$ref": "#/$defs/quad"}, "scale": {"$ref": "#/$defs/triple"}
+          }
+        }}
+      }
+    },
+    "sceneIRPatch": {
+      "type": "object", "additionalProperties": false, "required": ["schema", "coordinate_space", "base_sha256", "changes"],
+      "properties": {
+        "schema": {"const": "pugc-scene-patch/1"}, "coordinate_space": {"const": "game-xyz-cm"},
+        "base_sha256": {"$ref": "#/$defs/hash"},
+        "changes": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["key", "set"],
+          "properties": {
+            "key": {"$ref": "#/$defs/name"}, "source_ref": {"$ref": "#/$defs/optionalSceneSource"},
+            "set": {"type": "object", "additionalProperties": false, "minProperties": 1, "properties": {
+              "at_cm": {"$ref": "#/$defs/triple"}, "rotation_xyzw": {"$ref": "#/$defs/quad"}, "scale": {"$ref": "#/$defs/triple"}
+            }}
+          }
+        }}
+      }
+    },
     "sourceRef": {
       "type": "object", "required": ["pugc_sha256", "record_index"], "additionalProperties": false,
       "properties": {

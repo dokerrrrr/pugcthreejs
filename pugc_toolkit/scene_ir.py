@@ -33,9 +33,12 @@ def _constant(token):
     raise ValueError(f"Not a finite JSON number: {token}.")
 
 
-def _read(path):
-    data = Path(path).read_bytes()
+def _parse(data):
     return json.loads(data, object_pairs_hook=_pairs, parse_constant=_constant), sha256(data).hexdigest()
+
+
+def _read(path):
+    return _parse(Path(path).read_bytes())
 
 
 def _fail(code, message, *, status=cli.INVALID, action="Read the scene from the exact base and correct the input."):
@@ -152,7 +155,8 @@ def run(args):
     from .ugc_project import check_project_output, _import_sources
 
     try:
-        base, digest = _read(args.project)
+        base_bytes = Path(args.project).read_bytes()
+        base, digest = _parse(base_bytes)
         profile, profile_digest = _read(PROFILE)
         observed = project_scene(base, digest, profile, profile_digest)
         lower = args.ir_action == "lower"
@@ -184,7 +188,7 @@ def run(args):
             artifact = "project"
         else:
             generated, artifact = observed, "scene"
-        encoded = json_bytes(generated)
+        encoded = base_bytes if lower and not patch["changes"] else json_bytes(generated)
         with lock_outputs((dest,)):
             atomic_write(dest, encoded)
         result = cli.response({"kind": artifact, "base_sha256": digest, "placements": len(observed["placements"]),

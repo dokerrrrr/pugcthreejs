@@ -502,3 +502,5 @@ returned in `artifacts.video`.
 ```
 
 [JSON Schema for projects, receipts, batch edits, verification requests, and responses](schemas/game-space-v2.schema.json)
+
+[Addressed placement snapshots and patches (Scene IR v1)](SCENE-IR.md)

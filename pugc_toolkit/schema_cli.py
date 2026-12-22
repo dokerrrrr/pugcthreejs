@@ -5,6 +5,7 @@ from . import cli_protocol as cli
 from .resources import ROOT
 
 TOPICS = {"compose": "compose", "edit": "edit", "verify": "verification",
+          "scene-ir": "sceneIR", "scene-ir-patch": "sceneIRPatch",
           "project": "project", "receipt": "receipt", "response": "response", "source-ref": "sourceRef"}
 
 
