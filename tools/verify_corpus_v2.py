@@ -394,17 +394,21 @@ def live_controls(projects, outputs, metas, evidence, temp, meshes):
             action()
         except Difference as error:
             same(f"controls.{name}.first_difference", field, error.detail["field"])
-            results[name] = {"expected": "reject", "observed": "reject", **error.detail}
+            results[name] = {"expect": "reject", "observed": "reject", **error.detail}
             return
         raise Difference(f"controls.{name}", "reject", "accept")
 
     p = deepcopy(base)
     p["instances"][0]["id"] = "foreign"
     must_reject("foreign_id", f"semantic.{key}.ids[0][0]", lambda: game_and_id(p, key, base["game"], metas[key]))
-    p = deepcopy(base)
-    p["game"]["editFileData"]["createTime"] += 1
-    must_reject("opaque_game_fields", f"semantic.{key}.game.editFileData.createTime",
-                lambda: game_and_id(p, key, base["game"], metas[key]))
+    # An extension unknown to the oracle is just as protected as a familiar field.
+    opaque = deepcopy(base)
+    opaque["game"]["fixtureExtension"] = {"data": [True, "ёж", None]}
+    game_and_id(opaque, key, opaque["game"], metas[key])
+    p = deepcopy(opaque)
+    p["game"]["fixtureExtension"]["data"][1] = "a"
+    must_reject("opaque_game_fields", f"semantic.{key}.game.fixtureExtension.data[1]",
+                lambda: game_and_id(p, key, opaque["game"], metas[key]))
     for name, role, field, delta in (("wrong_pivot", "0.slab", "pivot", 100),
                                       ("lost_correction", "2.high", "exception", -30)):
         p = deepcopy(base)
@@ -422,7 +426,7 @@ def live_controls(projects, outputs, metas, evidence, temp, meshes):
     same("controls.unsupported_geometry.coverage", "partial", missing["coverage"])
     same("controls.unsupported_geometry.object_ids", [13001], sorted(
         {row["object_id"] for check in missing["checks"] for row in check["missing_geometry"]}))
-    results["unsupported_geometry"] = {"expected": "reject", "observed": "reject", "exit_code": 4}
+    results["unsupported_geometry"] = {"expect": "reject", "observed": "reject", "exit_code": 4}
     return results
 
 
