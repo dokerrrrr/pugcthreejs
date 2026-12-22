@@ -211,7 +211,8 @@ def _map_surfaces(path, meshes, receipt, ids, values, x, y, z_range):
         raise ValueError(f"Unknown placement IDs: {sorted(unknown)}")
     cli.archive_input(meshes, "--meshes", machine=True)
     issues = []
-    with MeshLibrary(meshes) as library:
+    with MeshLibrary(meshes) as library, library.archive_snapshot() as mesh_digest:
+        hashes["mesh_sha256"] = mesh_digest
         for row, record in zip(labels, raw["objects"], strict=True):
             if ids is not None and row["id"] not in ids:
                 continue

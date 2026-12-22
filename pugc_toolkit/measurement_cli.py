@@ -28,6 +28,16 @@ def add_commands(commands):
     for command in (terrain, area):
         command.add_argument("--base-level", type=Path)
         command.add_argument("--offline", action="store_true", help="Use only the cached or supplied island")
+    fit = commands.add_parser("fit", help="Measure a native pivot and suggest terrain seating at fixed XY")
+    fit.add_argument("object_id", type=int)
+    fit.add_argument("--yaw-deg", type=float, default=0)
+    fit.add_argument("--scale", type=float, nargs=3, default=(1, 1, 1))
+    fit.add_argument("--at-xy-cm", type=float, nargs=2, metavar=("X", "Y"))
+    fit.add_argument("--tolerance-cm", type=float, default=1)
+    fit.add_argument("--meshes", type=Path, default=MESHES)
+    fit.add_argument("--base-level", type=Path)
+    fit.add_argument("--expect-mesh-sha256")
+    fit.add_argument("--offline", action="store_true", help="Use only the cached or supplied island")
     measure = commands.add_parser("measure-gap", help="Check passage width in a written map")
     measure.add_argument("pugc", type=Path)
     measure.add_argument("anchor")
@@ -86,6 +96,8 @@ def run(args):
                     data["z_range_cm"] = z_range
                 if args.ids:
                     data["ids"] = args.ids
+            data.update(units="cm", details="pugc area ... --grid" if data["method"] == "highest_hit_per_sample"
+                        else "pugc area ... --out PATH.png")
             if png is not None:
                 output.parent.mkdir(parents=True, exist_ok=True)
                 sidecar = args.map.with_suffix(".pugc.json") if args.map and args.map.suffix.lower() == ".pugc" else None
@@ -102,6 +114,22 @@ def run(args):
                     field="bounds_cm"))
             result = cli.response(data, artifacts=artifacts, diagnostics=diagnostics,
                                   exit_code=cli.RESOURCE if diagnostics else 0)
+        elif args.command == "fit":
+            from .contact_geometry import fit_asset
+            from .source_ref import is_sha256
+            if args.expect_mesh_sha256 is not None and (not is_sha256(args.expect_mesh_sha256) or args.expect_mesh_sha256.lower() != args.expect_mesh_sha256):
+                raise ValueError("--expect-mesh-sha256 requires a lowercase SHA-256.")
+            if args.base_level is not None and args.at_xy_cm is None:
+                raise ValueError("--base-level requires --at-xy-cm.")
+            island = terrain_path(args.base_level, offline=args.offline) if args.at_xy_cm is not None else None
+            data = fit_asset(args.object_id, PlacementGeometry(args.meshes, island), yaw=args.yaw_deg,
+                             scale=args.scale, xy=args.at_xy_cm, island=island, tolerance=args.tolerance_cm,
+                             expected_mesh=args.expect_mesh_sha256)
+            fail = data.get("status") == "fail"
+            result = cli.response(data, diagnostics=[cli.diagnostic(
+                "fit_terrain_uneven", "Not all contact points can sit on the terrain at the same pivot height.",
+                "Review terrain or select another XY/rotation.", field="--at-xy-cm")] if fail else [],
+                exit_code=cli.FINDINGS if fail else 0)
         else:
             geometries = PlacementGeometry(args.meshes, args.base_level)
             data = verify_gap(args.pugc, args.anchor, args.other, args.axis, geometries,
@@ -121,7 +149,10 @@ def run(args):
     except ModuleNotFoundError as exc:
         if exc.name not in {"numpy", "PIL"}:
             raise
-        result = cli.response({"coverage": "partial"}, diagnostics=[cli.diagnostic(
+        data = {"coverage": "partial"}
+        if args.command == "fit":
+            data.update(status="unavailable", pivot=None)
+        result = cli.response(data, diagnostics=[cli.diagnostic(
             "geometry_dependencies_missing", str(exc), "Install the toolkit with the [geometry] extra.",
         )], exit_code=cli.RESOURCE)
     except cli.INPUT_ERRORS as exc:
@@ -129,6 +160,8 @@ def run(args):
                                 code="invalid_map" if args.command == "measure-gap" else "invalid_input")
         if result["exit_code"] == cli.RESOURCE:
             result["data"]["coverage"] = "partial"
+            if args.command == "fit":
+                result["data"].update(status="unavailable", pivot=None)
     if args.json:
         return result
     print(json.dumps(result if args.command in {"area", "terrain-area"} and result["diagnostics"] else

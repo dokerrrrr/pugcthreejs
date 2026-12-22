@@ -629,7 +629,7 @@ def _run(args, parser, commands):
 
     command = args.command
     sub = commands[command]
-    if command in {"terrain", "terrain-area", "area", "measure-gap"}:
+    if command in {"terrain", "terrain-area", "area", "measure-gap", "fit"}:
         return measurement_cli.run(args)
     if command in {"preview", "compare", "audit", "flythrough"}:
         return three_cli.run(args, sub)
