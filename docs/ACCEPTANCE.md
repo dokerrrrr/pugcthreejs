@@ -291,3 +291,25 @@ volume obstacles (legacy still returns ten), exact source-ref inspection,
 a failure after 100 passing checks, status parity, non-writing path collisions,
 and Cyrillic. These are deterministic CLI checks, not model-usage or success-rate
 measurements; the independent clean-context model trial from #18 remains open.
+
+### Issue #21: choose and transform a row
+
+```sh
+python tests/benchmark_group_selection.py --pugc /candidate-venv/bin/pugc
+PUGC_TEST_ENTRY=/candidate-venv/bin/pugc python -m unittest discover -s tests -p test_compose.py
+python -m unittest discover -s tests -p test_batch_edit.py
+```
+
+The controlled viewpoint is on the lower-Y side; orientation is not guessed.
+For the bare import, two calls discover and lock the chosen row (353 and 327
+stdout tokens); the summary locates Y=51,000/51,600 cm, 50 parts each, at
+200-cm spacing along X. The snapshot pins source indices 50–99 without
+copying the IDs through the model context. The saved selection command used
+71 command tokens including its revision pin. JSON request cost was 77 tokens
+using the file or 104 for the inline filter, versus 1,402 for fifty explicit
+updates. Dry-run/application replies were 309/327 tokens; confirming
+`[59800,51700,1200]` cost 263. Hash and path token widths vary by run.
+The test compares the exact map and receipt bytes against fifty explicit
+updates, preserving the other 50 records and all heights. Separate tests
+cover a similar third row, a gap, shuffled order, count/hash/revision
+conflicts, device and road protection, mesh-resource refusal, and yaw.

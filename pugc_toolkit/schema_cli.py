@@ -46,7 +46,7 @@ def run(args):
 def _branches(node, definitions, discriminator):
     if "$ref" in node:
         yield from _branches(definitions[node["$ref"].split("/")[-1]], definitions, discriminator)
-    elif "oneOf" in node:
+    elif "oneOf" in node and discriminator not in node.get("properties", {}):
         for branch in node["oneOf"]:
             yield from _branches(branch, definitions, discriminator)
     else:
@@ -124,8 +124,11 @@ def _example(name, discriminator):
             "seat": {"support": "terrain"},
             "place_relative": {"anchor_id": "anchor", "objectId": 12005, "assembly": "rail", "axis": "+X", "gap_cm": 0},
             "place_assembly": {"assembly": "rail", "at_cm": fields["at_cm"]},
+            "transform_set": {"select": {"assembly": "rail"}, "expect_count": 1, "translate_cm": [0, 100, 0]},
         }
         result = {"schema": 1, "base_sha256": "0" * 64, "operations": [{"op": name, "id": "post", **operations[name]}]}
+        if name == "transform_set":
+            del result["operations"][0]["id"]
         if name == "place_assembly":
             result["assemblies"] = {"rail": [{"id": "foot", "fields": {"objectId": 12005, "at_cm": [0, 0, 0]}}]}
         return result
@@ -173,6 +176,10 @@ def focused(topic, op=None, check=None):
             result["placement_defaults"] = defaults
         if selected == "array":
             result["limit"] = "10000 generated placements per request; IDs append indices, last axis varies fastest."
+        if selected == "transform_set":
+            result["exactly_one"] = ["select", "selection_file"]
+            result["requires"] = "translate_cm and/or yaw_deg with center_cm; filters combine with AND."
+            result["units"] = "XYZ cm; yaw degrees about +Z"
         if selected == "place_assembly":
             result["part"] = _fields(definitions["assemblyPart"], definitions)
             result["limit"] = "10000 generated placements shared with arrays; IDs use copy-id/part-id; local at_cm."

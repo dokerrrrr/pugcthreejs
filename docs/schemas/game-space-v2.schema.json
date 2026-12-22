@@ -138,8 +138,36 @@
             "support": {"$ref": "#/$defs/support"}, "scale": {"$ref": "#/$defs/triple"},
             "rotation_xyzw": {"$ref": "#/$defs/quad"}, "yaw_deg": {"type": "number"}
           }
-        }
+        },
+        {"$ref": "#/$defs/transformSet"}
       ]
+    },
+    "placementSelection": {
+      "type": "object", "additionalProperties": false,
+      "anyOf": [{"required": ["ids"]}, {"required": ["objectId"]}, {"required": ["assembly"]},
+                {"required": ["role"]}, {"required": ["zone"]}, {"required": ["bounds_cm"]}],
+      "if": {"required": ["by"], "properties": {"by": {"const": "mesh"}}},
+      "then": {"required": ["bounds_cm"]},
+      "properties": {
+        "ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/name"}},
+        "objectId": {"type": "integer"}, "assembly": {"$ref": "#/$defs/name"},
+        "role": {"$ref": "#/$defs/name"}, "zone": {"$ref": "#/$defs/zone"},
+        "bounds_cm": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "number"}},
+        "by": {"enum": ["pivot", "mesh"], "default": "pivot"}
+      }
+    },
+    "transformSet": {
+      "type": "object", "required": ["op", "expect_count"], "additionalProperties": false,
+      "oneOf": [{"required": ["select"]}, {"required": ["selection_file"]}],
+      "dependentRequired": {"yaw_deg": ["center_cm"], "center_cm": ["yaw_deg"]},
+      "anyOf": [{"required": ["translate_cm"]}, {"required": ["yaw_deg"]}],
+      "properties": {
+        "op": {"const": "transform_set"}, "expect_count": {"type": "integer", "minimum": 1},
+        "select": {"$ref": "#/$defs/placementSelection"}, "selection_file": {"$ref": "#/$defs/name"},
+        "expect_selection_sha256": {"$ref": "#/$defs/hash"},
+        "translate_cm": {"$ref": "#/$defs/triple"}, "center_cm": {"$ref": "#/$defs/triple"},
+        "yaw_deg": {"type": "number"}
+      }
     },
     "addFields": {
       "allOf": [{"$ref": "#/$defs/fields"}, {"required": ["objectId", "assembly", "at_cm"]}]
@@ -278,9 +306,9 @@
             "instance_id": {"$ref": "#/$defs/name"}, "object_id": {"type": "integer"},
             "reason": {"enum": ["triangle_intersection", "encloses_volume"]},
             "origin": {
-              "type": "object", "required": ["operation"],
+              "type": "object", "anyOf": [{"required": ["operation"]}, {"required": ["last_operation"]}],
               "properties": {
-                "operation": {"type": "string"},
+                "operation": {"type": "string"}, "last_operation": {"type": "string"},
                 "array_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
                 "part": {"type": "string"}
               }

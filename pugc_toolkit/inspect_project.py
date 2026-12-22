@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from . import cli_protocol as cli
+from . import cli_protocol as cli, inspect_query, selection
 from .game_space import SPACE, TRANSFORM
 from .resources import PROFILE, load_placement_geometry
 from .source_ref import read_source_ref, resolve_source_ref
@@ -52,9 +52,10 @@ def inspect(path, *, instance_id=None, assembly=None, zone=None, bounds=None, li
     placements, omissions = [], []
     matches = 0
     selected = list_all or any(value is not None for value in (instance_id, assembly, zone, bounds))
+    query = {key: value for key, value in (("ids", {instance_id} if instance_id is not None else None),
+                                            ("assembly", assembly), ("zone", zone)) if value is not None}
     for entry, record in zip(entries, game["objects"], strict=True) if selected else ():
-        if any(value is not None and entry[key] != value
-               for key, value in (("id", instance_id), ("assembly", assembly), ("zone", zone))):
+        if not selection.metadata_matches(entry, query):
             continue
         transform = record[TRANSFORM]
         position = xyz(transform["translation"])
@@ -77,7 +78,7 @@ def inspect(path, *, instance_id=None, assembly=None, zone=None, bounds=None, li
                 low = high = position
         else:
             low = high = position
-        if bounds and not all(a <= q and p <= b for a, b, p, q in zip(bounds[:3], bounds[3:], low, high)):
+        if bounds and not selection.intersects(bounds, low, high):
             if bounds and row.get("geometry_unavailable"):
                 omissions.append({"id": row["id"], "objectId": row["objectId"], "reason": row["geometry_unavailable"]})
             continue
@@ -117,21 +118,41 @@ def add_arguments(parser):
     parser.add_argument("--assembly")
     parser.add_argument("--zone", choices=ZONES)
     parser.add_argument("--bounds", type=float, nargs=6, metavar=("XMIN", "YMIN", "ZMIN", "XMAX", "YMAX", "ZMAX"))
-    parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--limit", type=int)
     parser.add_argument("--meshes", type=Path, help="Include native mesh bounds and use them for area selection")
     parser.add_argument("--terrain", action="store_true", help="Sample terrain at returned placement pivots")
     parser.add_argument("--base-level", type=Path)
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--profile", type=Path, default=PROFILE)
+    parser.add_argument("--summary", action="store_true", help="Summarize all matches, including geometric rows")
+    parser.add_argument("--object-id", type=int)
+    parser.add_argument("--ids", nargs="+")
+    parser.add_argument("--role")
+    parser.add_argument("--by", choices=("pivot", "mesh"), help="Select bounds by pivot or mesh AABB intersection")
+    parser.add_argument("--group-by", choices=("objectId",), help="Show group counts across the whole selection")
+    parser.add_argument("--row", help="Choose a geometric row ID from the overview")
+    parser.add_argument("--expect-project-sha256", help="Use only the exact revision shown in inspect")
+    parser.add_argument("--save-selection", type=Path, help="Save the exact membership and pose fingerprints")
+    parser.add_argument("--near", help="Show placements nearest this existing ID")
+    parser.add_argument("--radius-cm", type=float, help="Limit --near results by a radius in game cm")
 
 
 def run(args):
+    if inspect_query.requested(args):
+        try:
+            result = inspect_query.run(args)
+        except cli.INPUT_ERRORS as exc:
+            result = cli.from_error(exc, path=args.project, code="invalid_project")
+        if args.json:
+            return result
+        print(json.dumps(result["data"] if result["exit_code"] == 0 else result["diagnostics"], ensure_ascii=False, indent=2))
+        return result["exit_code"]
     try:
         geometry = None
         if args.meshes or args.terrain:
             geometry = load_placement_geometry(args.meshes, args.base_level)
         data = inspect(args.project, instance_id=args.id, assembly=args.assembly, zone=args.zone,
-                       bounds=args.bounds, limit=args.limit, offset=args.offset, profile=args.profile,
+                       bounds=args.bounds, limit=args.limit if args.limit is not None else 20, offset=args.offset, profile=args.profile,
                        geometry=geometry, terrain=args.terrain, list_all=args.list, source_ref_path=args.source_ref)
         diagnostics = [cli.diagnostic(row["reason"], "Geometry coverage is incomplete.",
                                       "Supply the mesh or terrain resource.", instance_id=row["id"],

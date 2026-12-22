@@ -65,7 +65,8 @@ def _search(data):
 
 def _inspect(data):
     summary = {key: value for key, value in data.items() if key not in {"placements", "budget", "missing_geometry"}}
-    summary["budget"] = {row["key"]: row.get("remaining") for row in data["budget"]}
+    if isinstance(data["budget"], list):
+        summary["budget"] = {row["key"]: row.get("remaining") for row in data["budget"]}
     return {**summary, **table([_placement(row) for row in data["placements"]],
                               ("id", "objectId", "at_cm", "rotation_xyzw", "scale"))}
 
@@ -113,7 +114,7 @@ def _diagnostics(rows):
         else:
             grouped[key] = _select(row, ("code", "severity", "pointer", "suggest", "unit", "field",
                                          "instance_id", "object_id", "check_id", "action", "expected_sha256",
-                                         "current_sha256", "line", "column", "depends_on"))
+                                         "current_sha256", "line", "column", "depends_on", "expected_count", "actual_count", "examples", "reason"))
             grouped[key] = {k: v for k, v in grouped[key].items() if v is not None}
             if "pointer" in row:
                 grouped[key].pop("field", None)
@@ -154,6 +155,9 @@ def project(result, command, *, full_report=None):
     elif command == "inspect" and "placements" in data:
         summary = _inspect(data)
         truncated = True
+    elif command == "inspect" and "method" in data:
+        summary = data
+        truncated = False
     elif command == "capabilities" and "available" in data:
         summary = capabilities(data)
     elif command in {"verify", "compose"} and "checks" in data:
@@ -251,6 +255,9 @@ def _check(row):
 
 def _checks(data):
     summary = _select(data, ("base_sha256", "pugc_sha256", "valid", "coverage", "instances", "changes", "publication"))
+    if "selections" in data:
+        summary["selections"] = data["selections"][:PAGE]
+        summary["selections_count"] = len(data["selections"])
     checks = data["checks"]
     if not checks:
         return {**summary, "checks": []}, False
@@ -274,7 +281,10 @@ def _edit(data):
     if "measurements" in data:
         summary["measurements_count"] = len(data["measurements"])
         summary["measurements"] = data["measurements"][:1]
-    return summary, len(changes) > PAGE or len(data.get("measurements", ())) > 1
+    if "selections" in data:
+        summary["selections"] = data["selections"][:PAGE]
+        summary["selections_count"] = len(data["selections"])
+    return summary, len(changes) > PAGE or len(data.get("measurements", ())) > 1 or len(data.get("selections", ())) > PAGE
 
 
 def _preview(data):

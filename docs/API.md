@@ -558,3 +558,57 @@ must be new. Without a saved report, a read-only query can be inspected via
 maps, receipts, projects and frames, inspect the artifacts that already exist.
 Some commands with open-ended external inputs or generated output trees
 (e.g. `blender`, `compare`, `fetch-pack`) do not support `--full-report`.
+
+## Review and transform a selection
+
+Use a geometry-first overview when names are absent, including an import
+without its receipt. Rows are proposals: same model, equally spaced axis-aligned
+pivots at a common cross coordinate and elevation. A gap separates runs; other
+geometry remains unexplained. The CLI does not infer a viewpoint, `near`/`far`
+roles, stable scene keys, or original-record identity from those proposals.
+
+```sh
+pugc --agent inspect bare.json --summary
+pugc --agent inspect bare.json --summary --row ROW --expect-project-sha256 REV   --save-selection chosen.json
+pugc --agent inspect bare.json --row ROW --list --limit 20
+pugc --agent inspect bare.json --near KNOWN_ID --radius-cm 400 --list
+pugc --agent inspect bare.json --assembly Colonnade --group-by objectId
+pugc --agent schema edit --op transform_set
+```
+
+Use the exact row ID and revision returned by the same filtered overview.
+The summary covers all selected records, and `--list` pages exact placements.
+Model groups are `[objectId,count]`; budget counts are profile weights, with
+`budget_complete` reporting whether every selected record is priced. A
+selection file stores IDs, poses, query, revision, fingerprint, and genuine
+imported source references where available. It is a snapshot, not a new
+placement ID. An observed `source_ref` still resolves through the normal
+`inspect --source-ref` workflow.
+
+One operation in an `edit` or `compose` request can use that saved file:
+
+```json
+{"op":"transform_set","selection_file":"chosen.json","expect_count":50,"translate_cm":[0,100,0]}
+```
+
+Alternatively:
+
+```json
+{"op":"transform_set","select":{"assembly":"Colonnade","bounds_cm":[49000,51500,0,61000,51700,3000],"by":"pivot"},"expect_count":50,"translate_cm":[0,100,0]}
+```
+
+Selectors combine `ids`, `objectId`, `assembly`, `role`, `zone`, and
+`bounds_cm` with AND. Specify `by: "mesh"` for mesh AABB intersection and
+supply verified local geometry; unavailable geometry prevents the operation.
+The default `by: "pivot"` is authoritative even when a mesh ZIP is supplied.
+Set `expect_selection_sha256` to pin a filter's saved membership and poses;
+a `selection_file` already verifies that evidence against the current revision.
+Relative filenames are resolved from the command's working directory.
+
+The selection is frozen once at its operation index, after preceding adds or
+edits (including `array` and `place_assembly`). An additional `yaw_deg` requires
+`center_cm`: yaw is applied around world +Z before `translate_cm`. The operation
+preserves scale, unmodified metadata and record order, and rejects the entire
+selection if it contains a device or an approved road. Dry-run before applying.
+A detailed compose obstruction can show both the generating operation and
+`last_operation` without changing the saved map or receipt's identity fields.

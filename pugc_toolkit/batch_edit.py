@@ -8,7 +8,7 @@ from math import cos, prod, radians, sin
 from pathlib import Path
 import re
 
-from . import cli_protocol as cli
+from . import cli_protocol as cli, transform_set
 from .game_space import HORIZONTAL_AXES, TRANSFORM, prepend_yaw, transform_cm, transform_key
 from .resources import PROFILE, load_placement_geometry
 from .ugc_project import BuildValidationError, check_project_output, load_json, xyz
@@ -337,6 +337,7 @@ class PreparedEdit:
     report: dict
     changes: list
     measurements: list
+    selections: list
 
 
 def prepare_edit(original, operations, *, request_path, profile, allowed_ids=None,
@@ -352,11 +353,24 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
     transform_field = transform_key(project)
     before = {row["id"]: row for row in project["instances"]}
     after = before.copy()
-    touched, measurements = [], []
+    touched, measurements, selections = [], [], []
+    revision = sha256(original).hexdigest()
     track_origins = origins is not None or bool(assemblies)
     if origins is None:
         origins = {}
     for label, op, origin in _expand_operations(operations, request_path, transform_field, assemblies):
+        if isinstance(op, dict) and op.get("op") == "transform_set":
+            if transform_field != TRANSFORM:
+                _invalid(request_path, label, "Migrate the project to game space before transforming a set.")
+            keys, summary, geometry = transform_set.apply(op, after, path=request_path, label=label, revision=revision,
+                                               approved=project.get("approved_road", {}), meshes=meshes,
+                                               base_level=base_level, geometry=geometry)
+            touched.extend(keys)
+            selections.append(summary)
+            if track_origins:
+                for key in keys:
+                    origins.setdefault(key, {})["last_operation"] = label
+            continue
         if isinstance(op, dict) and op.get("op") in ("place_relative", "seat"):
             if geometry is None:
                 geometry = load_placement_geometry(meshes, base_level)
@@ -370,6 +384,8 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
                 origins[key] = origin
             elif op["op"] == "delete":
                 origins.pop(key, None)
+            elif key in origins and "last_operation" in origins[key]:
+                origins[key]["last_operation"] = label
         touched.append(key)
         if key in project.get("approved_road", {}):
             previous, current = before[key], after.get(key)
@@ -383,13 +399,13 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
     payload, report = check_project_output(project, profile, allowed_ids)
     if not report["valid"]:
         raise BuildValidationError(report)
-    return PreparedEdit(project, payload, report, changes, measurements)
+    return PreparedEdit(project, payload, report, changes, measurements, selections)
 
 
 def edit_request(project_path, request, *, request_path=None, dry_run=False, profile=PROFILE, allowed_ids=None,
                  geometry=None, meshes=None, base_level=None):
     revision, operations = parse_request(request, request_path)
-    (path,) = output_paths((project_path,), inputs=(request_path, profile, meshes, base_level))
+    (path,) = output_paths((project_path,), inputs=(request_path, profile, meshes, base_level, *transform_set.inputs(operations)))
     with nullcontext() if dry_run else lock_outputs((path,)):
         original = read_revision(path, revision)
         try:
@@ -409,6 +425,8 @@ def edit_request(project_path, request, *, request_path=None, dry_run=False, pro
         }
         if plan.measurements:
             data.update(measurements=plan.measurements, coverage="complete")
+        if plan.selections:
+            data["selections"] = plan.selections
         return cli.validation_response(plan.report, path, "invalid_project", data=data,
                                        artifacts={"project": path} if changes and not dry_run else None)
 

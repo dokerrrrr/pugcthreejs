@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from . import cli_protocol as cli
+from . import cli_protocol as cli, transform_set
 from .batch_edit import parse_assemblies, parse_request, prepare_edit, read_revision
 from .resources import MESHES, PROFILE
 from .ugc_project import BuildValidationError, _import_sources, _map_outputs, _write_build, load_json
@@ -66,10 +66,12 @@ def compose(args):
     paths = None
     if args.out is not None:
         paths = _map_outputs(args.out, inputs=(args.project, args.recipe, args.meshes, args.base_level,
-                                               args.profile, *_import_sources(plan.project)))
+                                               args.profile, *_import_sources(plan.project), *transform_set.inputs(operations)))
     counts = Counter(change["change"] for change in plan.changes)
     summary = {"base_sha256": revision, "instances": len(plan.project["instances"]),
                "changes": {kind: counts[kind] for kind in ("add", "update", "delete")}}
+    if plan.selections:
+        summary["selections"] = plan.selections
     result = None
 
     def check(raw, receipt):
