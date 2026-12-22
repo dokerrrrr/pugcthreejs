@@ -1,0 +1,14 @@
+{
+  "native-pairs.zip": {
+    "sha256": "c8fc2aff81e017542ce479370df0850bee293544a87dc7624ac0a4ec670e1806",
+    "zip_bytes": 33053,
+    "transport": "native-pairs.zip.b64",
+    "transport_utf8": 44652
+  },
+  "source-views.zip": {
+    "sha256": "cdad470b102ec57ca1887d26916e4848da0e3142ce4157a66496e17f07dffdd0",
+    "zip_bytes": 1735539,
+    "transport": "source-views.zip.b64",
+    "transport_utf8": 2344501
+  }
+}
