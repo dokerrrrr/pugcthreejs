@@ -540,6 +540,8 @@ def _parser(prog, machine):
     batch_edit.add_arguments(commands.add_parser("edit", help="Validate and apply a batch of edits by instance ID"))
     compose.add_arguments(commands.add_parser("compose", help="Preview or publish a layout after checking its built map"))
     candidate_revision.add_arguments(commands)
+    from . import explore
+    explore.add_arguments(commands)
     from . import candidate_publish
     candidate_publish.add_arguments(commands)
     inspect_project.add_arguments(commands.add_parser("inspect", help="Summarize a project and query placements"))
@@ -730,6 +732,9 @@ def _run(args, parser, commands):
         return candidate_publish.run(args)
     if command in {"resume", "revise"}:
         return candidate_revision.run(args)
+    if command == "explore":
+        from . import explore
+        return explore.run(args)
     if command == "inspect":
         return inspect_project.run(args)
     if command in {"doctor", "fetch-pack"}:

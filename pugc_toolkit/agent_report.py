@@ -38,9 +38,9 @@ def protected_paths(args):
                   user_cache_dir() / LEGACY_ISLAND_CACHE_NAME, MESHES, TEXTURES, PROFILE, TEMPLATE, CATALOG / "texture_id_index.json",
                   CATALOG / "texture_material_candidates.json"))
     if args.command in {"resume", "revise"}:
-        from .candidate import CANDIDATE_REQUIRED_FILES, CHECKS_FILE, MANIFEST
+        from .candidate import CANDIDATE_REQUIRED_FILES, CHECKS_FILE, CONTEXT_FILE, MANIFEST
 
-        paths.update(args.candidate / name for name in (*CANDIDATE_REQUIRED_FILES, CHECKS_FILE, MANIFEST))
+        paths.update(args.candidate / name for name in (*CANDIDATE_REQUIRED_FILES, CHECKS_FILE, CONTEXT_FILE, MANIFEST))
     for path in tuple(paths):
         if path.suffix.lower() == ".pugc":
             paths.add(path.with_suffix(path.suffix + ".json"))

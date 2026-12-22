@@ -158,6 +158,40 @@
         "checks": {"$ref": "#/$defs/checks"}
       }
     },
+    "explore": {
+      "type": "object", "required": ["schema", "variants"], "additionalProperties": false,
+      "properties": {
+        "schema": {"const": 1},
+        "variants": {"type": "array", "minItems": 2, "maxItems": 6, "items": {
+          "type": "object", "required": ["id", "patch", "intent"], "additionalProperties": false,
+          "properties": {
+            "id": {"$ref": "#/$defs/exploreName"}, "patch": {"type": "string", "minLength": 1, "maxLength": 1000},
+            "intent": {"type": "string", "minLength": 1, "maxLength": 100}
+          }
+        }},
+        "cameras": {"type": "array", "maxItems": 3, "items": {"oneOf": [
+          {"type": "string", "minLength": 1, "maxLength": 1000},
+          {"type": "object", "required": ["id", "pose"], "additionalProperties": false,
+           "properties": {"id": {"$ref": "#/$defs/exploreName"}, "pose": {"$ref": "#/$defs/exploreCamera"}}}
+        ]}},
+        "size": {"type": "array", "minItems": 2, "maxItems": 2,
+                 "items": {"type": "integer", "minimum": 64, "maximum": 1024}},
+        "protect": {"type": "array", "uniqueItems": true, "maxItems": 10000,
+                    "items": {"type": "string", "minLength": 1, "maxLength": 128}}
+      }
+    },
+    "exploreName": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$"},
+    "exploreCamera": {
+      "type": "object", "required": ["eye_cm", "target_cm"], "additionalProperties": false,
+      "not": {"required": ["ortho_height_cm", "fov_deg"]},
+      "properties": {
+        "eye_cm": {"$ref": "#/$defs/triple"}, "target_cm": {"$ref": "#/$defs/triple"},
+        "fov_deg": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180},
+        "roll_deg": {"type": "number"}, "ortho_height_cm": {"type": "number", "exclusiveMinimum": 0},
+        "clip_cm": {"type": "array", "minItems": 2, "maxItems": 2,
+                    "items": {"type": "number", "exclusiveMinimum": 0}}
+      }
+    },
     "compose": {
       "type": "object", "required": ["schema", "base_sha256", "operations"], "additionalProperties": false,
       "description": "Preview a map from a fixed base project, or publish the candidate and receipt when all checks pass.",

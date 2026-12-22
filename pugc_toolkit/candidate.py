@@ -15,6 +15,7 @@ from .ugc_storage import _sync_directory, _write_bytes, json_bytes, lock_outputs
 SCHEMA = 1
 CANDIDATE_REQUIRED_FILES = frozenset({"base.json", "recipe.json", "project.json", "map.pugc", "map.pugc.json", "report.json"})
 CHECKS_FILE = "checks.json"
+CONTEXT_FILE = "context.json"
 MANIFEST = "candidate.json"
 NAMES = ("profile", "meshes", "base_level")
 
@@ -84,6 +85,10 @@ class Candidate:
         return json.loads(self.read("recipe.json"))
 
     @property
+    def context(self):
+        return json.loads(self.read(CONTEXT_FILE)) if CONTEXT_FILE in self.manifest["files"] else None
+
+    @property
     def report(self):
         return json.loads(self.read("report.json"))["response"]
 
@@ -113,6 +118,8 @@ def load_candidate(directory):
                 or type(result["checks_count"]) is not int or result["checks_count"] < 0):
             raise ValueError("Invalid saved verification state.")
         expected = CANDIDATE_REQUIRED_FILES | ({CHECKS_FILE} if result["checks_count"] else set())
+        if CONTEXT_FILE in files:
+            expected |= {CONTEXT_FILE}
         if set(files) != expected or {item.name for item in directory.iterdir()} != expected | {MANIFEST}:
             raise ValueError("Candidate file inventory differs from the sealed layout.")
         resources = manifest["resources"]
@@ -132,6 +139,13 @@ def load_candidate(directory):
             if (not is_sha256(digest) or not path.is_file() or path.is_symlink()
                     or file_sha256(path) != digest):
                 raise ValueError(f"Snapshot file changed: {name}.")
+        if CONTEXT_FILE in files:
+            context = json.loads((directory / CONTEXT_FILE).read_bytes())
+            if (type(context.get("schema")) is not int or context["schema"] != 1
+                    or not all(isinstance(context.get(k), str) and context[k] for k in ("variant", "intent"))
+                    or not isinstance(context.get("cameras"), list) or not isinstance(context.get("protect"), list)
+                    or not all(isinstance(key, str) and key for key in context["protect"])):
+                raise ValueError("Invalid optional candidate context.")
         convenience = {"base_sha256": "base.json", "recipe_sha256": "recipe.json",
                        "checks_sha256": CHECKS_FILE, "pugc_sha256": "map.pugc", "receipt_sha256": "map.pugc.json"}
         for key, member in convenience.items():
@@ -201,7 +215,7 @@ def candidate_resources(candidate, *, meshes=None, base_level=None, profile=None
 
 
 def save_candidate(directory, *, original, recipe, project, binary, receipt, result,
-                   source_project, resources, allowed_ids, origins, parent_sha256=None, inputs=()):
+                   source_project, resources, allowed_ids, origins, parent_sha256=None, inputs=(), context=None):
     requested = Path(directory)
     if requested.exists() or requested.is_symlink():
         _fail("candidate_exists", "Refusing to overwrite an existing snapshot or path.", path=requested)
@@ -215,6 +229,8 @@ def save_candidate(directory, *, original, recipe, project, binary, receipt, res
                                         "protected_paths": []})}
     if checks:
         files[CHECKS_FILE] = json_bytes({"schema": 1, "checks": checks})
+    if context is not None:
+        files[CONTEXT_FILE] = json_bytes(context)
     digests = {name: _hash(content) for name, content in files.items()}
     manifest = {"schema": SCHEMA, "parent_sha256": parent_sha256, "files": digests,
                 "source_project": str(Path(source_project).resolve()), "resources": resources,

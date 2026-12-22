@@ -240,3 +240,6 @@ git clone --single-branch --branch archive/before-agent-workflow-cbffb2b https:/
 For a ZIP download, extract the source and place the three asset downloads
 in its `assets/` directory, replacing the Git LFS pointers.
 [Source ZIP](https://github.com/dokerrrrr/pugcthreejs/archive/cbffb2beeadaea3757557f82d7c2f866696f474d.zip) · [Meshes](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/ugc_meshes_all.zip) · [Textures](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/PUGC_Textures_Ready.zip) · [Island](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/mod_main_level.glb)
+
+[Compare independently resumable scene variants](docs/EXPLORE.md), with a
+headless shoreline fixture and optional fixed-camera comparison overview.

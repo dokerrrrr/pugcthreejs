@@ -34,3 +34,8 @@
   with keyframes in game centimeters.
 
 [Examples and setup](README.md) · [Scene manifest](docs/SCENE.md)
+
+For named alternatives, seal a common candidate, declare identical cameras
+and run `pugc --agent explore … --dir …`. Choose a branch explicitly; use
+`resume` and inspect the target before a guarded `revise`. A rejected branch
+can be revised but cannot be published. See [the variant workflow](docs/EXPLORE.md).

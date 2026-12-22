@@ -55,3 +55,9 @@ batch fields and the [map rules](../../../AGENTS.md) for placement
 constraints. Run the [gate example](../../../examples/clear_volume/demo.py)
 or the [pixel example](../../../examples/pixel_pick/demo.py) to
 reproduce these workflows on small meshes.
+
+For alternatives, start with a sealed candidate and run `pugc --agent
+explore CANDIDATE variants.json --dir OPTIONS`. Keep cameras shared and
+choose explicitly. Resume the selected directory, inspect placement IDs, and
+guard the patch with `only`; do not release a rejected alternative. See
+`docs/EXPLORE.md` for transfer and publication.

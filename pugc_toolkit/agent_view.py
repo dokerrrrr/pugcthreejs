@@ -172,7 +172,7 @@ def project(result, command, *, full_report=None):
         summary, truncated = _edit(data)
     elif command == "preview" and "pugc_sha256" in data:
         summary, truncated = _preview(data), True
-    elif command in {"schema", "report"} or "help" in data:
+    elif command in {"schema", "report", "explore"} or "help" in data:
         summary = data
     else:
         summary, truncated = _short_data(data)

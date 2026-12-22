@@ -59,6 +59,13 @@ def _resume(args):
             "checks": {"total": len(statuses), "unresolved": len(problems),
                        "first": [{"id": row["id"], "status": row["status"]} for row in problems[:3]]},
             "next": "pugc --agent " + command}
+    if context := item.context:
+        data["intent"] = context["intent"]
+        data["variant"] = context["variant"]
+        data["protected_count"] = len(context.get("protect", []))
+        data["camera_count"] = len(context.get("cameras", []))
+        data["paths"] = {"project": "project.json", "checks": "checks.json" if statuses else None,
+                         "recipe": "recipe.json", "context": "context.json"}
     if selection is not None:
         data["selection"] = selection
     return cli.response(data, artifacts={"candidate": item.directory})
@@ -187,7 +194,7 @@ class _ScopeExceeded(ValueError):
         super().__init__("Revision changed a placement outside only.")
 
 
-def _compare(parent, only, patch_path):
+def _compare(parent, only, patch_path, protect=()):
     old_raw, old_receipt = raw_with_receipt(parent.file("map.pugc"))
     if old_receipt["pugc_sha256"] != parent.manifest["pugc_sha256"] or not _exact(
             old_receipt, json.loads(parent.read("map.pugc.json"))):
@@ -197,7 +204,13 @@ def _compare(parent, only, patch_path):
 
     def compare(raw, receipt, result):
         changes = _difference(old_raw, old_receipt, raw, receipt)
-        extra = sorted({row["id"] for row in changes} - only) if only is not None else []
+        changed_ids = {row["id"] for row in changes}
+        if protected := sorted(changed_ids.intersection(protect)):
+            error = _error(patch_path, ("protect",), "revision_protected_changed",
+                           "The revision changes a placement protected by the candidate context.", status=cli.FAILED)
+            error["data"]["unexpected_ids"] = protected
+            raise _ScopeExceeded(error)
+        extra = sorted(changed_ids - only) if only is not None else []
         if extra:
             error = _error(patch_path, ("only",), "revision_scope_exceeded",
                            "The compiled candidate also changes placements outside only.", status=cli.FAILED)
@@ -218,15 +231,16 @@ def _compare(parent, only, patch_path):
     return compare
 
 
-def _revise(args):
-    parent = load_candidate(args.candidate)
+def _revise(args, *, context=None, parent=None, patch=None):
+    parent = parent or load_candidate(args.candidate)
     dest = args.save_candidate.resolve()
     if dest == parent.directory or dest.is_relative_to(parent.directory):
         raise cli.CliError(cli.USAGE, "candidate_path_conflict", "A child cannot be written inside its parent.",
                            "Use a new sibling or another directory.", path=dest)
-    patch, diagnostics = _read(args.patch)
-    if diagnostics:
-        return cli.response(diagnostics=diagnostics, exit_code=cli.INVALID)
+    if patch is None:
+        patch, diagnostics = _read(args.patch)
+        if diagnostics:
+            return cli.response(diagnostics=diagnostics, exit_code=cli.INVALID)
     recipe, mapped, only, error = _merge_patch(parent.recipe, patch, args.patch)
     if error is not None:
         return error
@@ -238,8 +252,11 @@ def _revise(args):
                                     require=False)
     compiler = Namespace(project=parent.file("base.json"), recipe=args.patch, out=None,
                          expect_pugc_sha256=None, details=True, save_candidate=args.save_candidate, **resources)
+    context = parent.context if context is None else context
+    guard = (context or {}).get("protect", [])
     try:
-        return compile_recipe(compiler, recipe, original=base, parent=parent, compare=_compare(parent, only, args.patch))
+        return compile_recipe(compiler, recipe, original=base, parent=parent,
+                              compare=_compare(parent, only, args.patch, guard), context=context)
     except _ScopeExceeded as exc:
         return exc.response
 

@@ -55,7 +55,7 @@ def compose(args):
     return compile_recipe(args, request, original=original)
 
 
-def compile_recipe(args, request, *, original=None, parent=None, compare=None):
+def compile_recipe(args, request, *, original=None, parent=None, compare=None, context=None):
     """Internal shared compiler; the request is parsed, but has not been applied."""
     expected = args.expect_pugc_sha256
     saved = getattr(args, "save_candidate", None)
@@ -141,7 +141,7 @@ def compile_recipe(args, request, *, original=None, parent=None, compare=None):
         candidate = save_candidate(
             saved, original=original, recipe=recipe, project=plan.project, binary=binary, receipt=receipt,
             result=result, source_project=parent.manifest["source_project"] if parent else args.project,
-            resources=resources, allowed_ids=args.allowed_ids, origins=origins,
+            resources=resources, allowed_ids=args.allowed_ids, origins=origins, context=context,
             parent_sha256=parent.manifest["candidate_sha256"] if parent else None,
             inputs=(args.project, args.recipe, args.profile, meshes, base_level, *_import_sources(plan.project),
                     *((parent.directory,) if parent else ())),
