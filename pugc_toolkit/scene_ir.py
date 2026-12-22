@@ -142,8 +142,9 @@ def lower_patch(project, snapshot, patch):
 def add_arguments(commands):
     root = commands.add_parser("scene-ir", help="Read a versioned scene or lower addressed static transform edits")
     sub = root.add_subparsers(dest="ir_action", required=True)
-    from . import scene_overrides
+    from . import scene_overrides, scene_views
     scene_overrides.add_arguments(sub)
+    scene_views.add_arguments(sub)
     read = sub.add_parser("read", help="Project an immutable schema-2 JSON base into a separate scene snapshot")
     lower = sub.add_parser("lower", help="Validate a snapshot and patch and write a new Toolkit project")
     for parser in (read, lower):
@@ -159,6 +160,9 @@ def run(args):
     if args.ir_action == "replay":
         from . import scene_overrides
         return scene_overrides.run(args)
+    if args.ir_action in ("session", "view", "plan"):
+        from . import scene_views
+        return scene_views.run(args)
     try:
         base_bytes = Path(args.project).read_bytes()
         base, digest = _parse(base_bytes)

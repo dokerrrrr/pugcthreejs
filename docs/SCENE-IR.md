@@ -105,3 +105,85 @@ fields: inspect those and write a new journal against the intended baseline.
 Limit: 10,000 operations and 50,000 explicit key visits per journal. A replay
 writes a reviewed ordinary IR patch, not a published map, and makes no
 statement about the client's collisions or appearance.
+
+## Portable sessions and bounded views
+
+A new session can open a selected, already materialized variant without the recipe
+that created it. Make the choice explicit by name and exact project file SHA
+(`pugc --json inspect B.json` reports `project_sha256`):
+
+```sh
+pugc --json scene-ir session B.json --variant B --expect-sha256 "$B_SHA" \
+  --assembly Plaza --out handoff.json
+pugc --json scene-ir view B.json handoff.json query.json
+pugc --json scene-ir plan B.json handoff.json move.json --out bench.patch.json
+pugc --json scene-ir read B.json --out scene.json
+pugc --json scene-ir lower B.json scene.json bench.patch.json --out B-edited.json
+```
+
+The capsule contains no path and no full scene. It records the caller's variant
+label, exact project revision, profile, source digest, optional exact
+assembly/zone scope, coverage, samples of real keys/roles, units, and operations.
+The recipient needs access to the **same materialized project** and Toolkit
+profile to execute commands, but need not read the project contents or have the
+generator, original competing variant, or agent history. Variant labels do not
+identify a branch independently of the exact SHA. `session_sha256` identifies the
+scope and contract, not an authentication secret. Capsule and patch output paths
+must be new and must not be a map, map receipt, or input.
+
+Requests use `pugc-scene-view/1`. For a SQL-view page:
+
+```json
+{
+  "schema": "pugc-scene-view/1",
+  "variant": "B",
+  "base_sha256": "<copy from handoff.json>",
+  "session_sha256": "<copy from handoff.json>",
+  "view": "sql",
+  "query": "role",
+  "params": ["bench"],
+  "page": {"offset": 0, "limit": 10}
+}
+```
+
+- Queries: `all` with `[]`, or `key` / `role` with one exact, case-sensitive
+  string, or `objectId` with one JSON integer (not a string or Boolean). The SQL
+  adapter executes only those built-in SELECTs with bound parameters against a
+  temporary in-memory index, never external SQL, files or a persistent database.
+- Rows sort by stable placement key. Each page returns at most 50 rows and
+  reports total matches, writable/partial counts across all matches, and the
+  next offset. Index/offset, role, and resource ID are not placement identities.
+- To preview a move, remove `page`. Include `expect_keys` (the full nonempty
+  set of 1–25 distinct keys matched by the query, not positions or a count) and
+  `"move":{"op":"move_xy_cm","delta":[-100,0]}`. Only a finite, nonzero XY
+  translation in game centimeters is supported by SQL. Rotation, scale, Z,
+  source references, and all untouched native fields are preserved; protected
+  placements are read-only. A narrower query is required if the selection is too big.
+- For `"view":"grid"`, include
+  `"grid":{"origin_xy_cm":[50000,51000],"step_cm":100,"z_cm":1200}`.
+  Cells count along game +X and +Y from the given origin. Use
+  `"move":{"op":"move_cells","delta":[-1,0]}` with integer cell offsets.
+  There is no implicit snapping. Only exact lattice positions on the named Z
+  plane, identity rotation, unit scale, unprotected non-imported rows, and
+  uniquely occupied pivot cells are editable. Checks for occupied destination
+  cells include the entire scene, not just the page or capsule scope. The grid
+  is about pivots, not mesh bounds, support, overlap, or navigation.
+- `lossless` means the supported move can be lowered without loss, not that the
+  projection can reconstruct a map. Any unsupported row is `partial-readonly`
+  with machine-readable reasons. A write that includes a read-only row fails
+  atomically. Use direct `scene-ir read` and `lower` for supported native
+  transformations outside the grid subset. Native protections continue to apply.
+- Planning validates a staged Toolkit project and returns exact before/after
+  coordinates, patch SHA and affected key count. It never writes a project or
+  publishes a map. Apply through the ordinary `lower` on that exact base;
+  stale revisions fail. For a reverse move, start a new session on the new
+  revision and check the target cell again, or keep the unchanged base. These
+  commands do not verify meshes or PUBG-client behavior.
+
+Acceptance: `tests/test_scene_session_views.py` runs both adapters through the
+public CLI in different directories/processes, compares their patches and
+lowered output with direct native lowering, and tests refusals without modifying
+either original variant. Set `PUGC_TEST_CLI` to a wheel-installed executable to
+run outside the source package; optional `PUGC_SESSION_METRICS` writes compact
+UTF-8 contract/page/preview byte counts. This is a fixture for repeatability, not
+a measure of model behavior, API tokens, or billing.
