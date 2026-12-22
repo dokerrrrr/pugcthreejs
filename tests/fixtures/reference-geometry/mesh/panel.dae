@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <contributor>
+      <author>Assimp</author>
+      <authoring_tool>Khronos glTF Blender I/O v4.3.47</authoring_tool>
+    </contributor>
+    <created>2026-12-23T02:09:33</created>
+    <modified>2026-12-23T02:09:33</modified>
+    <unit name="meter" meter="1" />
+    <up_axis>Y_UP</up_axis>
+  </asset>
+  <library_images>
+  </library_images>
+  <library_effects>
+    <effect id="Brick-fx" name="Brick">
+      <profile_COMMON>
+        <technique sid="standard">
+          <phong>
+            <emission>
+              <color sid="emission">0   0   0   1</color>
+            </emission>
+            <diffuse>
+              <color sid="diffuse">0.800000012   0.800000012   0.800000012   1</color>
+            </diffuse>
+            <shininess>
+              <float sid="shininess">360</float>
+            </shininess>
+            <transparency>
+              <float sid="transparency">1</float>
+            </transparency>
+          </phong>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="Lime-fx" name="Lime">
+      <profile_COMMON>
+        <technique sid="standard">
+          <phong>
+            <emission>
+              <color sid="emission">0   0   0   1</color>
+            </emission>
+            <diffuse>
+              <color sid="diffuse">0.800000012   0.800000012   0.800000012   1</color>
+            </diffuse>
+            <shininess>
+              <float sid="shininess">360</float>
+            </shininess>
+            <transparency>
+              <float sid="transparency">1</float>
+            </transparency>
+          </phong>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="material_2-fx" name="">
+      <profile_COMMON>
+        <technique sid="standard">
+          <phong>
+            <emission>
+              <color sid="emission">0   0   0   1</color>
+            </emission>
+            <diffuse>
+              <color sid="diffuse">1   1   1   1</color>
+            </diffuse>
+            <shininess>
+              <float sid="shininess">0</float>
+            </shininess>
+            <transparency>
+              <float sid="transparency">1</float>
+            </transparency>
+          </phong>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="Brick" name="Brick">
+      <instance_effect url="#Brick-fx"/>
+    </material>
+    <material id="Lime" name="Lime">
+      <instance_effect url="#Lime-fx"/>
+    </material>
+    <material id="material_2" name="">
+      <instance_effect url="#material_2-fx"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="RefPanel-0" name="RefPanel-0" >
+      <mesh>
+        <source id="RefPanel-0-positions" name="RefPanel-0-positions">
+          <float_array id="RefPanel-0-positions-array" count="9"> 0 0 -0 2 0 -0 2 0 -1 </float_array>
+          <technique_common>
+            <accessor count="3" offset="0" source="#RefPanel-0-positions-array" stride="3">
+              <param name="X" type="float" />
+              <param name="Y" type="float" />
+              <param name="Z" type="float" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="RefPanel-0-normals" name="RefPanel-0-normals">
+          <float_array id="RefPanel-0-normals-array" count="9"> 0 1 0 0 1 0 0 1 0 </float_array>
+          <technique_common>
+            <accessor count="3" offset="0" source="#RefPanel-0-normals-array" stride="3">
+              <param name="X" type="float" />
+              <param name="Y" type="float" />
+              <param name="Z" type="float" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="RefPanel-0-vertices">
+          <input semantic="POSITION" source="#RefPanel-0-positions" />
+        </vertices>
+        <polylist count="1" material="defaultMaterial">
+          <input offset="0" semantic="VERTEX" source="#RefPanel-0-vertices" />
+          <input offset="0" semantic="NORMAL" source="#RefPanel-0-normals" />
+          <vcount>3 </vcount>
+          <p>0 1 2 </p>
+        </polylist>
+      </mesh>
+    </geometry>
+    <geometry id="RefPanel-1" name="RefPanel-1" >
+      <mesh>
+        <source id="RefPanel-1-positions" name="RefPanel-1-positions">
+          <float_array id="RefPanel-1-positions-array" count="9"> 0 0 -0 2 0 -1 0 0 -1 </float_array>
+          <technique_common>
+            <accessor count="3" offset="0" source="#RefPanel-1-positions-array" stride="3">
+              <param name="X" type="float" />
+              <param name="Y" type="float" />
+              <param name="Z" type="float" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="RefPanel-1-normals" name="RefPanel-1-normals">
+          <float_array id="RefPanel-1-normals-array" count="9"> 0 1 0 0 1 0 0 1 0 </float_array>
+          <technique_common>
+            <accessor count="3" offset="0" source="#RefPanel-1-normals-array" stride="3">
+              <param name="X" type="float" />
+              <param name="Y" type="float" />
+              <param name="Z" type="float" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="RefPanel-1-vertices">
+          <input semantic="POSITION" source="#RefPanel-1-positions" />
+        </vertices>
+        <polylist count="1" material="defaultMaterial">
+          <input offset="0" semantic="VERTEX" source="#RefPanel-1-vertices" />
+          <input offset="0" semantic="NORMAL" source="#RefPanel-1-normals" />
+          <vcount>3 </vcount>
+          <p>0 1 2 </p>
+        </polylist>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_controllers>
+  </library_controllers>
+  <library_visual_scenes>
+    <visual_scene id="ROOT" name="ROOT">
+      <node id="Offset" name="Offset" type="NODE">
+        <matrix sid="matrix">1 0 0 2 0 1 0 4 0 0 1 -3 0 0 0 1</matrix>
+        <node id="Panel" name="Panel" type="NODE">
+          <matrix sid="matrix">1 0 0 1 0 1 0 0 0 0 2 0 0 0 0 1</matrix>
+          <instance_geometry url="#RefPanel-0">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="defaultMaterial" target="#Brick">
+                </instance_material>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+          <instance_geometry url="#RefPanel-1">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="defaultMaterial" target="#Lime">
+                </instance_material>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+      </node>
+      <node id="Mirrored" name="Mirrored" type="NODE">
+        <matrix sid="matrix">-1 0 0 -1 0 1 0 1 0 0 1 0 0 0 0 1</matrix>
+        <instance_geometry url="#RefPanel-0">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="defaultMaterial" target="#Brick">
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+        <instance_geometry url="#RefPanel-1">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="defaultMaterial" target="#Lime">
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#ROOT" />
+  </scene>
+</COLLADA>

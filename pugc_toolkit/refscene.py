@@ -1,0 +1,470 @@
+"""Read-only, game-coordinate triangle reference IR. Never serializes geometry to PUGC."""
+
+from __future__ import annotations
+
+from collections import Counter
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from .resources import file_sha256
+from .ugc_storage import atomic_write, output_paths
+
+SCHEMA = "pugc.reference/1"
+MAX_TRIS, MAX_VERTS, MAX_PARTS = 750_000, 1_500_000, 65_536
+MAX_IR_BYTES = 256 * 1024 * 1024
+EXTENSIONS = (".obj", ".stl", ".gltf", ".glb", ".dae", ".fbx", ".vmf", ".map", ".bsp")
+
+
+def numpy():
+    try:
+        import numpy as np
+
+        return np
+    except ModuleNotFoundError as exc:
+        from .cli_protocol import CliError, RESOURCE
+
+        raise CliError(
+            RESOURCE,
+            "reference_dependencies_missing",
+            "Reference geometry requires NumPy.",
+            "Install pubg-ugc-toolkit[geometry].",
+        ) from exc
+
+
+def encoded(value):
+    return json.dumps(
+        value, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+    ).encode("utf8")
+
+
+def _finite_vec(value, length, name):
+    np = numpy()
+    a = np.asarray(value, dtype=float)
+    if a.shape != (length,) or not np.isfinite(a).all():
+        raise ValueError(f"{name} requires {length} finite numbers")
+    return a
+
+
+def _obb(vertices):
+    """Minimum-area XY rectangle on the convex hull; bounded angular sampling for huge hulls."""
+    np = numpy()
+    a = np.unique(vertices[:, :2], axis=0)
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    def half(points):
+        chain = []
+        for p in points:
+            while len(chain) >= 2 and cross(chain[-2], chain[-1], p) <= 0:
+                chain.pop()
+            chain.append(p)
+        return chain
+
+    raw = a.tolist()
+    hull = np.asarray(half(raw)[:-1] + half(raw[::-1])[:-1] or raw)
+    edges = np.roll(hull, -1, axis=0) - hull
+    angles = np.unique(
+        np.round(np.mod(np.arctan2(edges[:, 1], edges[:, 0]), math.pi / 2), 9)
+    )
+    sampled = len(angles) > 128
+    if sampled:
+        angles = angles[np.linspace(0, len(angles) - 1, 128, dtype=int)]
+    best = None
+    for angle in angles:
+        c, s = math.cos(angle), math.sin(angle)
+        basis = np.array([[c, s], [-s, c]])
+        points = hull @ basis.T
+        low, high = points.min(0), points.max(0)
+        dims = high - low
+        key = (round(float(dims.prod()), 5), round(max(dims), 7), float(angle))
+        if best is None or key < best[0]:
+            best = key, (low + high) / 2 @ basis, dims, angle
+    _, ctr, dims, angle = best
+    if dims[1] > dims[0]:
+        dims = dims[::-1]
+        angle += math.pi / 2
+    zlo, zhi = np.min(vertices[:, 2]), np.max(vertices[:, 2])
+    yaw = (math.degrees(angle) + 90) % 180 - 90
+    if abs(yaw - 90) < 1e-6 or abs(yaw + 90) < 1e-6:
+        yaw = -90.0
+    return {
+        "center_cm": [*ctr.round(5).tolist(), round(float((zhi + zlo) / 2), 5)],
+        "size_cm": [*dims.round(5).tolist(), round(float(zhi - zlo), 5)],
+        "yaw_deg": round(yaw, 6),
+        "method": "hull_edge_sample" if sampled else "hull_min_area",
+    }
+
+
+def _component_faces(vertices, faces, split):
+    """Weld exact canonical points, then split edge-connected triangles; keep named material boundary."""
+    np = numpy()
+    vertices, inverse = np.unique(vertices, axis=0, return_inverse=True)
+    faces = inverse[faces]
+    areas = np.cross(
+        vertices[faces[:, 1]] - vertices[faces[:, 0]],
+        vertices[faces[:, 2]] - vertices[faces[:, 0]],
+    )
+    use = np.linalg.norm(areas, axis=1) > 1e-8
+    dropped = int((~use).sum())
+    faces = faces[use]
+    if not len(faces):
+        return [], dropped
+    groups = [faces]
+    if split and len(faces) > 1:
+        # Sparse connectivity without quadratic adjacency; each corner belongs to only a few edges.
+        parent = list(range(len(faces)))
+
+        def find(i):
+            while i != parent[i]:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+
+        owner = {}
+        for i, (a, b, c) in enumerate(faces.tolist()):
+            for e, f in ((a, b), (b, c), (c, a)):
+                k = (min(e, f), max(e, f))
+                prev = owner.setdefault(k, i)
+                if prev != i:
+                    r, t = find(i), find(prev)
+                    if r != t:
+                        parent[max(r, t)] = min(r, t)
+        bucket = {}
+        for i in range(len(faces)):
+            bucket.setdefault(find(i), []).append(i)
+        groups = [faces[t] for t in bucket.values()]
+    result = []
+    for f in groups:
+        idx, remap = np.unique(f.ravel(), return_inverse=True)
+        result.append((vertices[idx], remap.reshape(-1, 3)))
+    return result, dropped
+
+
+def build(
+    path,
+    *,
+    units_cm=None,
+    up_axis=None,
+    source_origin=(0, 0, 0),
+    origin_cm=(0, 0, 0),
+    yaw_deg=0,
+    mirror_x=False,
+    split=True,
+):
+    np = numpy()
+    path = Path(path)
+    ext = path.suffix.lower()
+    if ext not in EXTENSIONS:
+        raise ValueError(
+            "Unsupported reference extension. Use an advertised adapter; pictures use reference image."
+        )
+    if path.stat().st_size > MAX_IR_BYTES:
+        raise ValueError(
+            "Reference exceeds the 256 MiB per-file import limit; export a region first."
+        )
+    if ext in (".map", ".vmf", ".bsp"):
+        from .reflevel import read_level as reader
+    else:
+        from .refmesh import read_mesh as reader
+    data = reader(path)
+    scale = data.get("units_cm") if units_cm is None else units_cm
+    up = data.get("up_axis") if up_axis is None else up_axis
+    if scale is None or not math.isfinite(scale) or scale <= 0:
+        raise ValueError(
+            "Unknown or invalid physical units: measure a feature, then supply positive --unit-cm (cm/source unit)."
+        )
+    if up not in ("X", "Y", "Z"):
+        raise ValueError(
+            "Unknown up axis; supply --up X, Y or Z after checking the source."
+        )
+    orig, dst = (
+        _finite_vec(source_origin, 3, "source origin"),
+        _finite_vec(origin_cm, 3, "game origin"),
+    )
+    angle = math.radians(float(yaw_deg))
+    if not math.isfinite(angle):
+        raise ValueError("yaw must be finite")
+    # Proper rotations to Z up. Y maps (x,y,z)->(x,-z,y); X maps (x,y,z)->(y,z,x).
+    mat = np.array(
+        {
+            "Z": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+            "Y": [[1, 0, 0], [0, 0, -1], [0, 1, 0]],
+            "X": [[0, 1, 0], [0, 0, 1], [1, 0, 0]],
+        }[up],
+        dtype=float,
+    )
+    if mirror_x:
+        mat[0] *= -1
+    c, s = math.cos(angle), math.sin(angle)
+    mat = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]) @ mat * scale
+    rows, vcount, fcount, dropped = [], 0, 0, 0
+    for i, part in enumerate(data["parts"]):
+        raw_v = np.asarray(part["vertices"], dtype=float)
+        raw_f = np.asarray(part["faces"])
+        if not len(raw_f):
+            continue
+        if (
+            raw_v.ndim != 2
+            or raw_v.shape[1] != 3
+            or not len(raw_v)
+            or not np.isfinite(raw_v).all()
+        ):
+            raise ValueError(f"Invalid source vertices in part {i}")
+        if (
+            raw_f.ndim != 2
+            or raw_f.shape[1] != 3
+            or raw_f.dtype.kind not in "iu"
+            or raw_f.min() < 0
+            or raw_f.max() >= len(raw_v)
+        ):
+            raise ValueError(f"Invalid triangle indices in part {i}")
+        vcount += len(raw_v)
+        fcount += len(raw_f)
+        if vcount > MAX_VERTS or fcount > MAX_TRIS:
+            raise ValueError(
+                "Reference exceeds 750k source triangles or 1.5M vertices; export a region first."
+            )
+        verts = ((raw_v - orig) @ mat.T + dst).round(5)
+        if not np.isfinite(verts).all() or np.max(np.abs(verts)) > 1e10:
+            raise ValueError(
+                "Unreasonable transformed cm coordinates; check units and origin."
+            )
+        groups, skipped = _component_faces(
+            verts, raw_f[:, ::-1] if mirror_x else raw_f, split
+        )
+        dropped += skipped
+        for subid, (v, f) in enumerate(groups):
+            if len(rows) >= MAX_PARTS:
+                raise ValueError("Too many islands; reduce scope or try --keep-groups.")
+            normals = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+            areas2 = np.linalg.norm(normals, axis=1)
+            flatness = np.abs(normals[:, 2]) / areas2
+            total = areas2.sum()
+            rows.append(
+                {
+                    "id": f"r{len(rows) + 1:05}",
+                    "name": str(part["name"])[:240],
+                    "material": str(part["material"])[:240],
+                    **(
+                        {"appearance": part["appearance"]}
+                        if part.get("appearance")
+                        else {}
+                    ),
+                    "source_group": i,
+                    "island": subid,
+                    "bounds_cm": [v.min(0).tolist(), v.max(0).tolist()],
+                    "obb": _obb(v),
+                    "area_m2": round(float(total / 20000), 7),
+                    "area_fraction": {
+                        "horizontal": round(
+                            float(areas2[flatness > 0.95].sum() / total), 5
+                        ),
+                        "vertical": round(
+                            float(areas2[flatness < 0.15].sum() / total), 5
+                        ),
+                    },
+                    "vertices_cm": v.tolist(),
+                    "faces": f.tolist(),
+                }
+            )
+    if not rows:
+        raise ValueError("No measured non-degenerate triangles in this reference.")
+    warnings = list(data.get("warnings", []))
+    if dropped:
+        warnings.append(f"Dropped {dropped} zero-area triangles.")
+    bounds = np.array([r["bounds_cm"] for r in rows])
+    result = {
+        "schema": SCHEMA,
+        "space": "game XYZ cm; Z up; source is reference only",
+        "source": {
+            "name": path.name,
+            "sha256": file_sha256(path),
+            "format": ext[1:],
+            "adapter_unit_cm": data.get("units_cm"),
+            "adapter_up": data.get("up_axis"),
+        },
+        "alignment": {
+            "unit_cm": scale,
+            "up": up,
+            "origin_cm": dst.tolist(),
+            "source_origin": orig.tolist(),
+            "yaw_deg": yaw_deg,
+            "mirror_x": bool(mirror_x),
+            "split_edge_islands": bool(split),
+        },
+        "bounds_cm": [bounds[:, 0].min(0).tolist(), bounds[:, 1].max(0).tolist()],
+        "warnings": warnings,
+        "parts": rows,
+    }
+    result["geometry_sha256"] = hashlib.sha256(encoded(rows)).hexdigest()
+    return result
+
+
+def write_ref(ref, path, *, inputs):
+    (path,) = output_paths([path], inputs=inputs)
+    data = encoded(ref)
+    if len(data) > MAX_IR_BYTES:
+        raise ValueError("Expanded reference exceeds 256 MiB; export a region.")
+    atomic_write(path, gzip.compress(data, mtime=0) if path.suffix == ".gz" else data)
+
+
+def read_ref(path):
+    path = Path(path)
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rb") as stream:
+        data = stream.read(MAX_IR_BYTES + 1)
+    if len(data) > MAX_IR_BYTES:
+        raise ValueError("Reference IR exceeds 256 MiB.")
+    ref = json.loads(data)
+    if (
+        not isinstance(ref, dict)
+        or ref.get("schema") != SCHEMA
+        or not isinstance(ref.get("parts"), list)
+        or not 1 <= len(ref["parts"]) <= MAX_PARTS
+    ):
+        raise ValueError("Expected a pugc.reference/1 document from reference import.")
+    if hashlib.sha256(encoded(ref["parts"])).hexdigest() != ref.get("geometry_sha256"):
+        raise ValueError(
+            "Reference part content changed; re-import the correct source."
+        )
+    return ref
+
+
+def summary(ref):
+    parts = ref["parts"]
+    mats = Counter(p["material"] for p in parts)
+    return {
+        k: ref[k]
+        for k in (
+            "schema",
+            "source",
+            "geometry_sha256",
+            "bounds_cm",
+            "alignment",
+            "warnings",
+        )
+    } | {
+        "part_count": len(parts),
+        "triangles": sum(len(p["faces"]) for p in parts),
+        "material_count": len(mats),
+        "top_materials": mats.most_common(10),
+    }
+
+
+def browse(ref, *, part=None, region=None, offset=0, limit=12):
+    np = numpy()
+    if not 1 <= limit <= 100 or offset < 0:
+        raise ValueError("limit must be 1–100 and offset >=0")
+    all_rows = ref["parts"]
+    selected = all_rows
+    if region is not None:
+        r = _finite_vec(region, 6, "region")
+        if np.any(r[:3] > r[3:]):
+            raise ValueError("region min must not exceed max")
+        selected = [
+            p
+            for p in selected
+            if np.all(np.asarray(p["bounds_cm"][0]) <= r[3:])
+            and np.all(np.asarray(p["bounds_cm"][1]) >= r[:3])
+        ]
+    if part:
+        selected = [p for p in selected if p["id"] == part]
+        if not selected:
+            raise ValueError(f"No matching part {part} in the region")
+
+    def card(p):
+        return (
+            {
+                k: p[k]
+                for k in (
+                    "id",
+                    "name",
+                    "material",
+                    "source_group",
+                    "island",
+                    "obb",
+                    "bounds_cm",
+                    "area_m2",
+                    "area_fraction",
+                )
+            }
+            | ({"appearance": p["appearance"]} if p.get("appearance") else {})
+            | {"triangles": len(p["faces"])}
+        )
+
+    result = {
+        "total_matching": len(selected),
+        "offset": offset,
+        "next_offset": offset + limit if offset + limit < len(selected) else None,
+        "parts": [card(p) for p in selected[offset : offset + limit]],
+    }
+    if part:
+        a = selected[0]
+        ba = np.asarray(a["bounds_cm"])
+
+        def rel(p):
+            bb = np.asarray(p["bounds_cm"])
+            gap = np.maximum(0, np.maximum(ba[0] - bb[1], bb[0] - ba[1]))
+            return {
+                "id": p["id"],
+                "box_gap_cm": round(float(np.linalg.norm(gap)), 4),
+                "center_delta_cm": (
+                    np.asarray(p["obb"]["center_cm"]) - a["obb"]["center_cm"]
+                )
+                .round(3)
+                .tolist(),
+            }
+
+        near = sorted(
+            (rel(p) for p in all_rows if p is not a),
+            key=lambda d: (
+                d["box_gap_cm"],
+                sum(c * c for c in d["center_delta_cm"]),
+                d["id"],
+            ),
+        )
+        result["nearby_bounds_not_contacts"] = near[:8]
+    return result
+
+
+def probe(ref, point, axis="Z"):
+    """Line-of-sight intersections on actual triangles (not bounding hulls). point is in the other axes."""
+    np = numpy()
+    axis = "XYZ".index(axis)
+    others = [i for i in range(3) if i != axis]
+    q = _finite_vec(point, 2, "probe coordinates")
+    hits = []
+    for p in ref["parts"]:
+        b = np.asarray(p["bounds_cm"])[:, others]
+        if np.any(q < b[0] - 1e-7) or np.any(q > b[1] + 1e-7):
+            continue
+        t = np.asarray(p["vertices_cm"])[p["faces"]]
+        a = t[:, 0]
+        e = t[:, 1] - a
+        f = t[:, 2] - a
+        u, v = others
+        d = e[:, u] * f[:, v] - e[:, v] * f[:, u]
+        dx, dy = q[0] - a[:, u], q[1] - a[:, v]
+        s = np.divide(
+            dx * f[:, v] - dy * f[:, u], d, out=np.zeros(len(d)), where=abs(d) > 1e-9
+        )
+        h = np.divide(
+            e[:, u] * dy - e[:, v] * dx, d, out=np.zeros(len(d)), where=abs(d) > 1e-9
+        )
+        mask = (abs(d) > 1e-9) & (s >= -1e-8) & (h >= -1e-8) & (s + h <= 1 + 1e-8)
+        zs = a[:, axis] + s * e[:, axis] + h * f[:, axis]
+        hits.extend((float(k), p["id"]) for k in np.unique(zs[mask].round(4)))
+    hits.sort()
+    return {
+        "axis": "XYZ"[axis],
+        "other_axes": "".join("XYZ"[i] for i in others),
+        "point_cm": q.tolist(),
+        "count": len(hits),
+        "hits": [{"at_cm": v, "id": p} for v, p in hits[:128]],
+        "truncated": len(hits) > 128,
+        "coverage": "all imported triangles, two-sided; coplanar triangles excluded, not game collision",
+    }

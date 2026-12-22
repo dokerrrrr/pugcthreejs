@@ -1,0 +1,12 @@
+newmtl stone
+Kd 0.839216 0.768627 0.650980
+
+newmtl amber
+Kd 0.694118 0.396078 0.211765
+
+newmtl teal
+Kd 0.254902 0.466667 0.462745
+
+newmtl charcoal
+Kd 0.250980 0.294118 0.298039
+

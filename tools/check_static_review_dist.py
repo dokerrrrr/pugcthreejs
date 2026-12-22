@@ -7,7 +7,9 @@ from zipfile import ZipFile
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    manifest = root / "docs/ultra/distribution.json"
+    manifest = root / "docs/reference-geometry/distribution.json"
+    if not manifest.exists():
+        manifest = root / "docs/ultra/distribution.json"
     if not manifest.exists():
         manifest = root / "docs/integration/results.json"
     results = json.loads(manifest.read_bytes())
