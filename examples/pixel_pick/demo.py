@@ -23,6 +23,7 @@ SIZE = (192, 108)
 CENTER = (96, 54)
 POSE = {"eye_cm": [50000, 51800, 1300], "target_cm": [50000, 51000, 1300], "fov_deg": 50}
 MOVED = [50300, 51100, 1200]
+FIXTURE_FILES = ("parts.zip", "named.pugc", "named.pugc.json", "bare.pugc", "camera.json", "checks.json")
 POST = box_triangles((-.5, -.5, 0), (.5, .5, 2))
 
 
@@ -137,7 +138,7 @@ def run_case(command, picker, work, mode, digest, chromium):
     fixed = f"{mode}/fixed.pugc"
     published = offline("compose", project, recipe, "--out", fixed, "--expect-pugc-sha256", preview["pugc_sha256"])
     write_request(work / mode / "position.json", {"schema": 1, "checks": checks})
-    verified = offline("verify", fixed, f"{mode}/position.json")
+    verified = offline("verify", fixed, f"{mode}/position.json", save=f"{mode}/fixed.verify.json")
     fixed_digest = sha256((work / fixed).read_bytes()).hexdigest()
     assert fixed_digest == preview["pugc_sha256"] == published["pugc_sha256"] == verified["pugc_sha256"]
     assert published["changes"] == {"add": 0, "update": 1, "delete": 0}
@@ -169,6 +170,9 @@ def main():
     parser.add_argument("--pugc", default="pugc")
     parser.add_argument("--base-pugc", help="Executable from a base-only wheel installation for offline commands")
     parser.add_argument("--chromium", type=Path)
+    sources = parser.add_mutually_exclusive_group()
+    sources.add_argument("--prepare-only", action="store_true", help="Write the shared input fixture")
+    sources.add_argument("--fixture-from", type=Path, help="Replay the same fixed input fixture")
     args = parser.parse_args()
     commands = [shutil.which(name) for name in (args.pugc, args.base_pugc or args.pugc)]
     if not all(commands):
@@ -176,7 +180,16 @@ def main():
     command, picker = ([str(Path(executable).resolve())] for executable in commands)
     work = args.work.resolve()
     chromium = args.chromium.resolve() if args.chromium else None
-    digest = fixture(work)
+    if args.fixture_from is None:
+        digest = fixture(work)
+    else:
+        work.mkdir(parents=True, exist_ok=True)
+        for name in FIXTURE_FILES:
+            shutil.copyfile(args.fixture_from / name, work / name)
+        digest = sha256((work / "named.pugc").read_bytes()).hexdigest()
+    if args.prepare_only:
+        print(json.dumps({"source_pugc_sha256": digest}))
+        return
     metrics = {mode: run_case(command, picker, work, mode, digest, chromium)
                for mode in ("named", "bare")}
     write_request(work / "metrics.json", metrics)

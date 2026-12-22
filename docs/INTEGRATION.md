@@ -9,6 +9,7 @@ In a new directory, with Python 3.11+ and Git LFS installed:
 ```sh
 GIT_LFS_SKIP_SMUDGE=1 git clone --single-branch --branch integration/static-authoring-review https://github.com/dokerrrrr/pugcthreejs.git pugc-static-review
 cd pugc-static-review
+git lfs install --local
 git lfs pull
 export PUGCTHREEJS_ASSET_DIR="$PWD/assets"
 python -m venv .venv

@@ -34,3 +34,13 @@
   with keyframes in game centimeters.
 
 [Examples and setup](README.md) · [Scene manifest](docs/SCENE.md)
+
+For named alternatives, seal a common candidate, declare identical cameras
+and run `pugc --agent explore … --dir …`. Choose a branch explicitly; use
+`resume` and inspect the target before a guarded `revise`. A rejected branch
+can be revised but cannot be published. See [the variant workflow](docs/EXPLORE.md).
+
+For a foreign map without a sidecar, use `pugc import MAP.pugc BASE.json
+--ignore-receipt` and inspect the generated IDs. For one automatic shared
+view, set `"auto_camera":true` in the explore spec and verify its reported
+framing coverage before treating the comparison as complete.

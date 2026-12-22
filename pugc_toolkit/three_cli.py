@@ -42,8 +42,16 @@ def add_commands(commands):
     preview.add_argument("--reference", type=Path)
     preview.add_argument("--view", choices=("top", "side", "iso", "approach"), help="Preset view (default iso)")
     preview.add_argument("--pick-index", type=Path, help="Write a pixel index paired with the PNG for pugc pick")
+    preview.add_argument("--pick-depth", action="store_true", help="Register a depth plane and the exact camera in the pick index")
     preview.add_argument("--report", type=Path, help="Write complete camera and material evidence as JSON")
-    preview.add_argument("--contact-sheet", type=Path, help="Write an overview, top and approach PNG sheet")
+    preview.add_argument("--contact-sheet", type=Path, help="Write a PNG sheet plus the original indexed panel frames")
+    preview.add_argument("--annotated", type=Path, help="Write a separate PNG copy labeled with visible IDs")
+    preview.add_argument("--zoom", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"),
+                         help="Original pixel rectangle to enlarge; right and bottom are excluded")
+    preview.add_argument("--zoom-out", type=Path, help="Write the enlarged pixels to this separate PNG")
+    preview.add_argument("--zoom-scale", type=int, default=2, help="Nearest-neighbor integer enlargement (1–8)")
+    preview.add_argument("--mask-id", help="Render this exact placement alone in the same camera")
+    preview.add_argument("--mask-out", type=Path, help="Write a separate target-only PNG and accompanying .pick")
     preview.add_argument("--margin", type=float, default=.08, help="Framing margin on each side (0–0.35)")
     preview.add_argument("--style", choices=("diagnostic", "material-check", "presentation"), default="diagnostic")
     preview.add_argument("--render-profile", type=Path, help="JSON with light, exposure, fog and water settings")
@@ -65,6 +73,24 @@ def add_commands(commands):
     for sub in (preview, compare):
         sub.add_argument("--project", type=Path, help="Project containing reference annotations")
         sub.add_argument("--scene", help="Scene name inside the reference archive")
+
+    bundle = commands.add_parser("viewset", help="Capture fixed plan, axon and eye views of one saved map")
+    bundle.add_argument("pugc", type=Path)
+    bundle.add_argument("--spec", type=Path, required=True)
+    bundle.add_argument("--expect-pugc-sha256", required=True)
+    bundle.add_argument("--out", type=Path, required=True, help="New viewset directory")
+    bundle.add_argument("--receipt", type=Path)
+    bundle.add_argument("--no-island", action="store_true")
+    bundle.add_argument("--mode", choices=("geometry", "textured"))
+    bundle.add_argument("--chromium", type=Path)
+    add_scene_arguments(bundle)
+    check = commands.add_parser("viewset-check", help="Verify originals and comparison conditions without rendering")
+    check.add_argument("viewset", type=Path)
+    check.add_argument("--map", type=Path)
+    check.add_argument("--expect-viewset-sha256")
+    check.add_argument("--other", type=Path)
+    check.add_argument("--other-map", type=Path)
+    check.add_argument("--expect-other-sha256")
 
     audit = commands.add_parser("audit", help="Audit a written map with CPU geometry")
     audit.add_argument("pugc", type=Path)
@@ -104,32 +130,57 @@ def render_coverage(args, scene):
             "geometry_coverage": "partial" if geometry else "complete",
             "material_coverage": ("partial" if material else "complete") if args.mode == "textured" else "not_requested",
             **scene.material_report}
+    alpha_known = data["material_coverage"] == "complete" and all(
+        row.get("alpha_mode") in {"opaque", "cutout"}
+        for model in scene.manifest["models"].values() for row in model.get("materials", ()))
+    data["alpha_cutouts"] = "verified" if alpha_known else "unverified"
     return data, diagnostics, cli.RESOURCE if geometry or (material and not args.allow_partial_materials) else 0
 
 
-def _contact_sheet(render, url, scene, args, ids, output):
-    from io import BytesIO
+def _observed(provenance, camera, resolution, coverage):
+    from .ugc_storage import json_bytes
 
+    return {
+        **{key: value for key, value in provenance.items() if value is not None},
+        "material_coverage": coverage["material_coverage"],
+        "geometry_coverage": coverage["geometry_coverage"], "alpha_cutouts": coverage["alpha_cutouts"],
+        "camera_sha256": sha256(json_bytes(camera)).hexdigest(),
+        "render_fingerprint": sha256(json_bytes({"sources": provenance, "camera": camera,
+                                                 "size": resolution})).hexdigest(),
+    }
+
+
+def _contact_sheet(render, url, scene, args, ids, artifacts, provenance, coverage):
     from PIL import Image, ImageDraw
+
+    from .frame_annotation import VIEWS, write_sheet
+    from .pick_index import publish_frame
     from .preview_tools import fitted_camera
-    from .ugc_storage import atomic_write
 
     width, height = 400, 255
-    names = ("iso", "top", "approach")
-    sheet = Image.new("RGB", (width * len(names), height + 27), "#28313c")
+    sheet = Image.new("RGB", (width * len(VIEWS), height + 27), "#28313c")
     draw = ImageDraw.Draw(sheet)
-    poses = {}
-    for index, view in enumerate(names):
+    poses, panels = {}, []
+    for i, view in enumerate(VIEWS):
         camera, pose, _ = fitted_camera(scene, view, (width, height), ids, args.frame, args.margin)
-        png, _, _ = render.capture(url, output, resolution=(width, height), camera=camera, preset=view,
-                                   ids=ids, island=False)
-        with Image.open(BytesIO(png)) as image:
-            sheet.paste(image, (width * index, 0))
-        draw.text((width * index + 12, height + 7), view.title(), fill="white")
+        frame, index = artifacts[f"panel_{view}"], artifacts[f"index_{view}"]
+        png, _, pixels = render.capture(url, frame, resolution=(width, height), camera=camera, preset=view,
+                                        ids=ids, island=False, pick=coverage["geometry_coverage"] == "complete")
+        observation = _observed(provenance, camera, (width, height), coverage)
+        hashes = publish_frame(frame, index, png=png, pixels=pixels, resolution=(width, height),
+                               manifest=scene.manifest, observation=observation)
+        with Image.open(frame) as image:
+            sheet.paste(image, (width * i, 0))
+        draw.text((width * i + 12, height + 7), view.title(), fill="white")
         poses[view] = pose
-    payload = BytesIO()
-    sheet.save(payload, format="PNG")
-    atomic_write(output, payload.getvalue())
+        panels.append({"view": view, "rect_px": [width * i, 0, width * (i + 1), height], "scale": 1,
+                       "frame": frame.name, "index": index.name, "resolution": [width, height], "camera": camera,
+                       **hashes, **{key: observation[key] for key in ("camera_sha256", "render_fingerprint")}})
+    output = artifacts["contact_sheet"]
+    write_sheet(sheet, output, artifacts["panel_map"], {
+        "schema": 1, "sheet": output.name, "pugc_sha256": provenance["pugc_sha256"], "panels": panels,
+        "rule": "Only listed image rectangles map to original pixels; captions and margins are not pickable.",
+    })
     return poses
 
 
@@ -138,6 +189,7 @@ def preview(args, scene, project, origin, island):
 
     from .camera_motion import FIELDS, camera_record
     from .game_space import game_to_view
+    from .frame_annotation import VIEWS, annotate, contact_paths, crop
     from .pick_index import publish_frame
     from .preview_tools import camera_review, fitted_camera, render_profile, sight_obstruction
     from .rendering import renderer
@@ -206,39 +258,99 @@ def preview(args, scene, project, origin, island):
                                           instance_id=review["cropped"][0]))
     render_options = dict(camera=camera, resolution=(width, height), preset=preset,
                           ids=ids, island=args.frame != "objects")
+    if (args.annotated or args.pick_depth) and not args.pick_index:
+        raise ValueError("--annotated and --pick-depth require the original --pick-index.")
+    mask_scene, mask_record = None, None
+    if args.mask_id is not None or args.mask_out:
+        from dataclasses import replace
+
+        if not args.mask_id or not args.mask_out or not args.pick_index or args.mask_out.suffix.lower() != ".png":
+            raise ValueError("Use --mask-id with a .png --mask-out and the original --pick-index.")
+        mask_record = next(((i, item) for i, item in enumerate(instances) if item["id"] == args.mask_id), None)
+        if mask_record is None:
+            raise ValueError("The requested mask ID does not exist in this scene.")
+        if coverage["geometry_coverage"] != "complete" or not mask_record[1].get("model"):
+            raise cli.CliError(cli.RESOURCE, "pick_coverage_partial", "Incomplete scene geometry cannot certify this mask.",
+                               "Supply meshes for the scene and rerender.", instance_id=args.mask_id)
+        model_key = mask_record[1]["model"]
+        mask_scene = replace(scene, manifest={**scene.manifest, "instances": [mask_record[1]], "environment": None,
+                                              "models": {model_key: scene.manifest["models"][model_key]}})
+    if bool(args.zoom) != bool(args.zoom_out):
+        raise ValueError("Use both --zoom and --zoom-out.")
+    if args.zoom:
+        x0, y0, x1, y1 = args.zoom
+        if (not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height) or not 1 <= args.zoom_scale <= 8
+                or max(x1 - x0, y1 - y0) * args.zoom_scale > 4096):
+            raise ValueError("Choose a rectangle inside the original and a zoom scale from 1 to 8, up to 4096 pixels.")
     requested = {key: path for key, path in (("frame", args.out), ("pick_index", args.pick_index),
-                 ("report", args.report), ("contact_sheet", args.contact_sheet)) if path}
-    if args.contact_sheet and args.contact_sheet.suffix.lower() != ".png":
-        raise ValueError("--contact-sheet expects a PNG output")
+                 ("report", args.report), ("contact_sheet", args.contact_sheet), ("annotated", args.annotated),
+                 ("zoom", args.zoom_out)) if path}
+    if any(path and path.suffix.lower() != ".png" for path in (args.contact_sheet, args.annotated, args.zoom_out)):
+        raise ValueError("Contact sheets, annotated views and enlarged crops require .png outputs.")
+    if args.contact_sheet:
+        requested.update(contact_paths(args.contact_sheet))
+    if args.mask_out:
+        requested.update(mask_frame=args.mask_out, mask_index=args.mask_out.with_suffix(".pick"))
     for path in requested.values():
         path.parent.mkdir(parents=True, exist_ok=True)
     artifacts = dict(zip(requested, output_paths(requested.values(), inputs=(*inputs(args), island)), strict=True))
     output = artifacts["frame"]
-    poses = {}
-    with renderer(scene, chromium=args.chromium, profile=style) as (render, (url,)):
-        if "pick_index" in artifacts:
-            png, metrics, pixels = render.capture(
-                url, output, pick=coverage["geometry_coverage"] == "complete", **render_options)
-            publish_frame(output, artifacts["pick_index"], png=png, pixels=pixels,
-                          resolution=(width, height), manifest=scene.manifest)
-        else:
-            metrics = render.frame(url, output, **render_options)
-        if "contact_sheet" in artifacts:
-            poses = _contact_sheet(render, url, scene, args, ids, artifacts["contact_sheet"])
     environment = scene.manifest["environment"]
     provenance = {"pugc_sha256": scene.manifest["pugc_sha256"], "project_sha256": scene.manifest["project_sha256"],
                   "mesh_sha256": scene.manifest["mesh_sha256"], "material_sha256": coverage.get("material_sha256"),
                   "island_sha256": environment.get("island_sha256") if environment else None,
                   "renderer_sha256": sha256(load_web_bundle()["/render.js"]).hexdigest(),
                   "render_profile_sha256": sha256(json_bytes(style)).hexdigest()}
-    fingerprint = sha256(json_bytes({"sources": provenance, "camera": camera, "size": args.size})).hexdigest()
+    observation = _observed(provenance, camera, args.size, coverage)
+    fingerprint = observation["render_fingerprint"]
+    poses, capture_hashes = {}, {}
+    with renderer(scene, *([mask_scene] if mask_scene else []),
+                  chromium=args.chromium, profile=style) as (render, urls):
+        url = urls[0]
+        if "pick_index" in artifacts:
+            png, metrics, pixels = render.capture(
+                url, output, pick=coverage["geometry_coverage"] == "complete", pick_depth=args.pick_depth,
+                **render_options)
+            depth = None
+            if args.pick_depth and pixels is not None:
+                depth = {"plane": pixels["depth"], "camera": pixels["camera"]}
+                pixels = pixels["ids"]
+                observation["captured_map"] = str(args.pugc.absolute())
+            capture_hashes = publish_frame(output, artifacts["pick_index"], png=png, pixels=pixels,
+                                          resolution=(width, height), manifest=scene.manifest, observation=observation,
+                                          depth=depth)
+        else:
+            metrics = render.frame(url, output, **render_options)
+        if mask_scene:
+            mask_frame, mask_index = artifacts["mask_frame"], artifacts["mask_index"]
+            png, _, pixels = render.capture(urls[1], mask_frame, camera=camera, resolution=(width, height),
+                                            ids=None, island=False, preset=preset, pick=True)
+            mask_hashes = publish_frame(mask_frame, mask_index, png=png, pixels=pixels, resolution=(width, height),
+                                        manifest=mask_scene.manifest, observation={
+                **observation, "target_only": args.mask_id, "target_record_index": mask_record[0]})
+        if "contact_sheet" in artifacts:
+            poses = _contact_sheet(render, url, scene, args, ids, artifacts, provenance, coverage)
+    if args.annotated:
+        annotate(output, artifacts["pick_index"], artifacts["annotated"])
+    if args.zoom_out:
+        crop(output, artifacts["zoom"], args.zoom, args.zoom_scale)
     projected = review.pop("projected_bounds_ndc")
     data = {**provenance, **coverage, **pose, "render_fingerprint": fingerprint, "render_profile": style,
             "camera": args.camera or ("manual" if manual else preset), "resolution": [width, height],
             "frame_bounds_m": bounds.tolist() if bounds is not None else None,
             "camera_review": review, "render": metrics}
+    if capture_hashes:
+        data.update(capture_hashes, camera_sha256=observation["camera_sha256"])
+    if args.pick_depth:
+        data["depth_recorded"] = depth is not None
+    if mask_scene:
+        data["target_mask"] = {"id": args.mask_id, "record_index": mask_record[0], **mask_hashes}
+    if args.zoom:
+        data["zoom_source"] = {"rect_px": args.zoom, "scale": args.zoom_scale}
     if poses:
         data["contact_sheet_cameras"] = poses
+        artifacts["panel_frames"] = [artifacts.pop(f"panel_{view}") for view in VIEWS]
+        artifacts["panel_indexes"] = [artifacts.pop(f"index_{view}") for view in VIEWS]
     if "report" in artifacts:
         models = [{"model": key, "materials": row["materials"]} for key, row in scene.manifest["models"].items()
                   if "materials" in row]
@@ -295,7 +407,10 @@ def comparison(args, result, project, origin, island):
 
 def run(args, parser):
     try:
-        if args.command == "audit":
+        if args.command == "viewset-check":
+            from .signed_viewsets import check
+            result = check(args)
+        elif args.command == "audit":
             from .audit_route import run as audit
 
             machine = parser if args.json else cli.MachineParser()
@@ -311,7 +426,10 @@ def run(args, parser):
             from .ugc_project import load_json
 
             scene = prepare(args, island)
-            if args.command == "flythrough":
+            if args.command == "viewset":
+                from .signed_viewsets import capture
+                result = capture(args, scene, *render_coverage(args, scene), island)
+            elif args.command == "flythrough":
                 from .camera_motion import render_flight
 
                 data, output = render_flight(args, scene, inputs=(*inputs(args), island))

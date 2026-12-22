@@ -1,5 +1,7 @@
 # PUGC Three.js Toolkit
 
+**Integration review build (not merged):** [install and try the combined static-map authoring CLI](docs/INTEGRATION.md).
+
 A local toolkit for creating, editing, and verifying static PUBG UGC maps.
 Python preserves native `spawnTransform` values and writes PUGC v3 files.
 Three.js opens drafts and saved maps. [Original Toolkit 1.0.1](https://github.com/sashakykyshka17-pixel/test-private-repository/tree/a660066f7133edaea76805338c05bec4d72cfd5b)
@@ -240,3 +242,21 @@ git clone --single-branch --branch archive/before-agent-workflow-cbffb2b https:/
 For a ZIP download, extract the source and place the three asset downloads
 in its `assets/` directory, replacing the Git LFS pointers.
 [Source ZIP](https://github.com/dokerrrrr/pugcthreejs/archive/cbffb2beeadaea3757557f82d7c2f866696f474d.zip) · [Meshes](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/ugc_meshes_all.zip) · [Textures](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/PUGC_Textures_Ready.zip) · [Island](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/mod_main_level.glb)
+
+The historical AI V2 comparison has an [offline corpus verifier](docs/CORPUS_V2.md).
+[Compare independently resumable scene variants](docs/EXPLORE.md), with a
+headless shoreline fixture and optional fixed-camera comparison overview.
+
+For a foreign map without a receipt, start a separate authoring copy:
+
+```sh
+pugc --json import foreign.pugc work/base.json --ignore-receipt
+pugc --agent inspect work/base.json --list --limit 10
+pugc --agent compose work/base.json common.json --save-candidate work/common
+pugc --agent explore work/common variants.json --dir work/options
+```
+
+Use the imported IDs and new revision in `common.json`. In
+`variants.json`, set `"auto_camera":true` for one measured camera across the
+variants; add `--render --chromium "$CHROMIUM"` to render that comparison.
+Only the branch you copy is available to resume at the destination.

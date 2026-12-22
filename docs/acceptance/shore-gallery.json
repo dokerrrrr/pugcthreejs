@@ -1,0 +1,48 @@
+{
+  "native_disposition": "recompiled_and_checked",
+  "client_status": "awaiting_pubg_pc",
+  "released_sha256": "fc0f8f5cc3789e07ce8b9fd0dbacce99f883abe417c70c9b45fdd20a783f1a02",
+  "only_changed": "bench.spawnTransform.translation.y",
+  "bench_y_before_cm": 51120,
+  "bench_y_after_cm": 51195,
+  "reverse_recovered_both_bytes": true,
+  "b2_bound_frames": 2,
+  "variant_counts": [
+    [
+      "A",
+      "accepted",
+      26
+    ],
+    [
+      "B",
+      "accepted",
+      30
+    ],
+    [
+      "C",
+      "accepted",
+      27
+    ],
+    [
+      "D",
+      "rejected",
+      27
+    ]
+  ],
+  "selected_by": "explicit choice in fixture, not a model ranking",
+  "center_hits": {
+    "A": "accent0",
+    "B": "accent0",
+    "C": "accent0"
+  },
+  "overview": {
+    "name": "shore-gallery-overview.png",
+    "pixels": [
+      1344,
+      460
+    ],
+    "bytes": 136526,
+    "sha256": "9fc9a73704ce018ce51b05cba6759a56a46ad3d46e2dfbf479e3d9b1f8440fab",
+    "role": "display contact sheet, not an original pixel index"
+  }
+}

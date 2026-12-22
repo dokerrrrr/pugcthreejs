@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source_revision": "feb73a573a252ffefa1b386964ec3141d5f21356",
+  "frozen": true,
+  "scenarios": [
+    {"id":"select-wall","task":"Choose eight wall candidates retaining IDs, names, dimensions provenance and placement constraints.","acceptance":"eight matching candidates; IDs, names, profile metadata, dimension provenance and constraints verified against frozen catalog"},
+    {"id":"place-array","task":"Place two 50-post rows. Preserve row/column order and all placement metadata.","acceptance":"100 expected placements, order, transforms and metadata decoded and checked; exact output map/receipt equality"},
+    {"id":"shift-row","task":"After import, shift exactly one row of 50 placements along Y.","acceptance":"exactly 50 Y coordinates changed; all other records unchanged"},
+    {"id":"clear-gate","task":"Clear the gate opening and publish only after both conditions pass.","acceptance":"only allowed blocker changed and separate verification passes both checks"},
+    {"id":"pixel-pick","task":"Select the visible placement from a frame, correct it, then select the newly exposed placement.","acceptance":"frame reference matches source record and after correction the new selection resolves"}
+  ]
+}

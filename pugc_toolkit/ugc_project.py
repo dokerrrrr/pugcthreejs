@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 from copy import deepcopy
 import hashlib
 from importlib.util import find_spec
@@ -255,7 +256,7 @@ def build(project, output, raw_json=None, *, profile=None, allowed_ids=None, ver
     return _checked_build(project, paths, profile, allowed_ids, build_version=build_version)[0]
 
 
-def _write_build(project, payload, paths, *, check=None):
+def _write_build(project, payload, paths, *, check=None, capture=None):
     encoded = encode_raw(payload)
     excluded = {"transform", TRANSFORM, "game_original", SOURCE_INDEX}
     receipt = {
@@ -290,6 +291,8 @@ def _write_build(project, payload, paths, *, check=None):
         verify(encoded, json.loads(contents[1]))
     else:
         publish_outputs(paths, contents, verify_staged)
+    if capture is not None:
+        capture(encoded, contents[1])
     return receipt
 
 
@@ -459,7 +462,7 @@ def export_obj(geometry, output):
 
 def _parser(prog, machine):
     from . import asset_bundle, asset_packs, batch_edit, blender_cli, inspect_project, measurement_cli, three_cli, validate_pugc
-    from . import compose, pick_index, schema_cli, verify_map
+    from . import agent_report, candidate_revision, compose, pick_index, schema_cli, verify_map
 
     parser_type = cli.MachineParser if machine else argparse.ArgumentParser
     parser = parser_type(prog=prog, description=__doc__, allow_abbrev=False)
@@ -467,11 +470,17 @@ def _parser(prog, machine):
         parser.add_argument("--version", action="store_true", help="Show the tool version")
     else:
         parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    parser.add_argument("--json", action="store_true", help="Emit one versioned JSON response (place before the command)")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--json", action="store_true", help="Emit one versioned JSON response (place before the command)")
+    mode.add_argument("--agent", action="store_true", help="Emit compact UTF-8 JSON for agents (before the command)")
+    parser.add_argument("--full-report", type=Path, help="Save the complete agent response atomically (before the command)")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities", help="List versions, commands and optional executables")
+    agent_report.add_arguments(commands.add_parser("report", help="Page recorded --agent full report details"))
     schemas = commands.add_parser("schema", help="Return a standalone game-space JSON Schema")
     schemas.add_argument("topic", choices=schema_cli.TOPICS)
+    schemas.add_argument("--op", help="Show only this compose or edit operation in agent mode")
+    schemas.add_argument("--check", help="Show only this verify check in agent mode")
     asset_packs.add_doctor_arguments(commands.add_parser("doctor", help="Inspect asset packs without downloading"))
     asset_packs.add_fetch_arguments(commands.add_parser("fetch-pack", help="Install a verified asset pack"))
     asset_bundle.add_arguments(commands.add_parser("fetch-assets", help="Collect meshes and textures by object ID"))
@@ -513,6 +522,12 @@ def _parser(prog, machine):
     position.add_argument("--at", type=float, nargs=3, help="Centimetres for schema 2; authoring metres for schema 1")
     position.add_argument("--at-m", type=float, nargs=3, dest="at_m", metavar=("X", "Y", "Z"),
                           help="Legacy authoring coordinates in metres")
+    position.add_argument("--point-file", type=Path, help="Replay a confirmed surface pick in this unchanged native scene")
+    add.add_argument("--point-anchor", choices=("bottom-center",), help="Explicit new model anchor for a surface point")
+    add.add_argument("--point-map", type=Path, help="Current location of the unchanged map that was captured")
+    add.add_argument("--meshes", type=Path, help="Exact mesh ZIP used for the point capture")
+    add.add_argument("--base-level", type=Path, help="Exact island GLB used for a terrain pick")
+    add.add_argument("--dry-run", action="store_true", help="Check a point placement without writing the project")
     add.add_argument("--yaw-deg", "--yaw", type=float, default=0, help="Rotation about Z in degrees")
     add.add_argument("--scale", type=float, nargs=3, default=(1, 1, 1), metavar=("X", "Y", "Z"),
                      help="Scale factors")
@@ -530,6 +545,15 @@ def _parser(prog, machine):
     action("approve-road", "project")
     batch_edit.add_arguments(commands.add_parser("edit", help="Validate and apply a batch of edits by instance ID"))
     compose.add_arguments(commands.add_parser("compose", help="Preview or publish a layout after checking its built map"))
+    from . import scene_ir
+    scene_ir.add_arguments(commands)
+    candidate_revision.add_arguments(commands)
+    from . import explore
+    explore.add_arguments(commands)
+    from . import candidate_publish
+    candidate_publish.add_arguments(commands)
+    from . import repeat_route
+    repeat_route.arguments(commands.add_parser("repeat-route", help="Export a path axis for independent route verification"))
     inspect_project.add_arguments(commands.add_parser("inspect", help="Summarize a project and query placements"))
     search = action("search")
     query = search.add_mutually_exclusive_group(required=True)
@@ -562,6 +586,8 @@ def _parser(prog, machine):
     blender = commands.add_parser("blender", help="Run an optional geometry workflow in Blender")
     blender_cli.add_arguments(blender)
     measurement_cli.add_commands(commands)
+    from . import palette
+    palette.add_arguments(commands.add_parser("palette", help="Rank static native resources for named scene roles"))
     three_cli.add_commands(commands)
     pick_index.add_arguments(commands.add_parser("pick", help="Identify the surface visible at a preview pixel"))
     return parser, commands.choices
@@ -585,32 +611,71 @@ COMMAND_HELP = {
 
 def main(argv=None, *, prog=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
-    machine = arguments[:1] == ["--json"]
+    agent = arguments[:1] == ["--agent"]
+    machine = agent or arguments[:1] == ["--json"]
     parser, commands = _parser(prog, machine)
     if not machine:
-        return _run(parser.parse_args(arguments), parser, commands)
+        args = parser.parse_args(arguments)
+        if args.full_report or args.agent:
+            parser.error("Place --agent first and --full-report before the command.")
+        return _run(args, parser, commands)
+
+    from . import agent_report
 
     args = None
-    try:
-        if arguments[1:] == ["--version"]:
-            result = cli.response({"version": __version__})
-        else:
-            args = parser.parse_args(arguments)
-            if args.version:
-                parser.error("Use --version without a command")
-            result = _run(args, parser, commands)
-    except cli.HelpRequested as exc:
-        result = cli.response({"help": str(exc)})
-    except cli.INPUT_ERRORS as exc:
-        path = None if args is None else (
-            getattr(args, "project", None) or getattr(args, "pugc", None) or getattr(args, "template", None))
-        result = cli.from_error(exc, path=path)
-    except Exception:
-        traceback.print_exc(file=sys.stderr)
-        result = cli.response(diagnostics=[
-            cli.diagnostic("internal_error", "The command encountered an unexpected error.",
-                           "Review stderr and report the command and toolkit version.")
-        ], exit_code=cli.FAILED)
+    saved = None
+    with ExitStack() as report_lock:
+        pending = None
+        try:
+            if arguments[1:] == ["--version"]:
+                result = cli.response({"version": __version__})
+            else:
+                args = parser.parse_args(arguments)
+                if args.version:
+                    parser.error("Use --version without a command")
+                args.json = True
+                if args.full_report:
+                    if not agent:
+                        parser.error("--full-report requires --agent.")
+                    destination, protected = agent_report.target(args)
+                    report_lock.enter_context(lock_outputs((destination,)))
+                    pending = (destination, protected)
+                result = _run(args, parser, commands)
+        except cli.HelpRequested as exc:
+            result = cli.response({"help": str(exc)})
+        except cli.INPUT_ERRORS as exc:
+            path = None if args is None else (
+                getattr(args, "project", None) or getattr(args, "pugc", None) or getattr(args, "template", None))
+            result = cli.from_error(exc, path=path)
+        except Exception:
+            traceback.print_exc(file=sys.stderr)
+            result = cli.response(diagnostics=[
+                cli.diagnostic("internal_error", "The command encountered an unexpected error.",
+                               "Review stderr and report the command and toolkit version.")
+            ], exit_code=cli.FAILED)
+        if pending:
+            destination, protected = pending
+            try:
+                agent_report.save(destination, args, result, protected)
+            except (ValueError, OSError) as exc:
+                problem = cli.diagnostic("report_failed", str(exc), "Use a separate writable report path.",
+                                         path=destination, field="--full-report")
+                result = cli.response(result["data"], diagnostics=[*result["diagnostics"], problem],
+                                      artifacts=result["artifacts"], exit_code=result["exit_code"] or cli.FAILED)
+            else:
+                saved = destination
+                result = {**result, "artifacts": {**result["artifacts"], "full_report": str(saved)}}
+    if agent:
+        from .agent_view import compact_json, project
+        command = args.command if args is not None else None
+        try:
+            sys.stdout.buffer.write((compact_json(project(result, command, full_report=saved)) + "\n").encode("utf-8"))
+        except ValueError as exc:
+            result = cli.response(artifacts=result["artifacts"], diagnostics=[
+                cli.diagnostic("invalid_response_data", str(exc), "Check the input for non-finite numbers.")
+            ], exit_code=cli.INVALID)
+            sys.stdout.buffer.write((compact_json(project(result, command)) + "\n").encode("utf-8"))
+        return result["exit_code"]
     try:
         cli.write_response(result, sys.stdout)
     except ValueError as exc:
@@ -623,13 +688,16 @@ def main(argv=None, *, prog=None):
 
 def _run(args, parser, commands):
     from . import asset_bundle, asset_packs, batch_edit, blender_cli, inspect_project, measurement_cli, three_cli, validate_pugc
-    from . import compose, pick_index, schema_cli, verify_map
+    from . import candidate_revision, compose, pick_index, schema_cli, verify_map
 
     command = args.command
     sub = commands[command]
-    if command in {"terrain", "terrain-area", "area", "measure-gap"}:
+    if command == "palette":
+        from . import palette
+        return palette.run(args)
+    if command in {"terrain", "terrain-area", "area", "site-frame", "measure-gap", "fit"}:
         return measurement_cli.run(args)
-    if command in {"preview", "compare", "audit", "flythrough"}:
+    if command in {"preview", "compare", "audit", "flythrough", "viewset", "viewset-check"}:
         return three_cli.run(args, sub)
     if command == "pick":
         return pick_index.run(args)
@@ -638,7 +706,7 @@ def _run(args, parser, commands):
 
         result = {
             "version": __version__, "response_schema": cli.SCHEMA_VERSION, "project_schema": PROJECT_SCHEMA, "coordinate_space": SPACE,
-            "pugc_version": CONTAINER_VERSION, "commands": list(commands),
+            "pugc_version": CONTAINER_VERSION, "commands": [name for name in commands if args.agent or name != "report"],
             "blender_operations": list(blender_cli.OPERATIONS),
             "available": {**{name: shutil.which(name) is not None for name in ("openssl", "blender", "ffmpeg")},
                           "numpy": find_spec("numpy") is not None,
@@ -649,12 +717,32 @@ def _run(args, parser, commands):
             "scene_schema": 1, "receipt_schema": PROJECT_SCHEMA, "pick_index_schema": pick_index.INDEX_SCHEMA,
             "schema_topics": list(schema_cli.TOPICS),
             "check_types": list(verify_map.CHECK_FIELDS),
+            "native_joint_operations": ["attach", "span"],
         }
         if args.json:
             return cli.response(result)
         print(json.dumps(result, indent=2))
         return 0
+    if command == "repeat-route":
+        from . import repeat_route
+
+        try:
+            result = repeat_route.run(args)
+        except cli.INPUT_ERRORS as exc:
+            result = cli.from_error(exc, path=args.recipe, code="invalid_repeat_route")
+        if args.json:
+            return result
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return result["exit_code"]
+    if command == "report":
+        from . import agent_report
+
+        if not args.agent:
+            sub.error("report requires --agent")
+        return agent_report.run(args)
     if command == "schema":
+        if not args.agent and (args.op or args.check):
+            sub.error("--op and --check require --agent")
         return schema_cli.run(args)
     if command == "validate":
         return validate_pugc.run(args, sub)
@@ -666,6 +754,17 @@ def _run(args, parser, commands):
         return batch_edit.run(args)
     if command == "compose":
         return compose.run(args)
+    if command == "scene-ir":
+        from . import scene_ir
+        return scene_ir.run(args)
+    if command in {"publish", "release-status"}:
+        from . import candidate_publish
+        return candidate_publish.run(args)
+    if command in {"resume", "revise"}:
+        return candidate_revision.run(args)
+    if command == "explore":
+        from . import explore
+        return explore.run(args)
     if command == "inspect":
         return inspect_project.run(args)
     if command in {"doctor", "fetch-pack"}:
@@ -936,6 +1035,18 @@ def _run(args, parser, commands):
         from .inspect_project import read_project
 
         project, revision = read_project(args.project)
+        if args.point_file:
+            from .point_placement import place_on_point
+
+            if args.point_anchor != "bottom-center" or not is_native(project):
+                sub.error("--point-file requires game space and an explicit --point-anchor bottom-center.")
+            result = place_on_point(args, project, revision)
+            if args.json:
+                return result
+            print(json.dumps(result["diagnostics"] if result["exit_code"] else result["data"], ensure_ascii=False, indent=2))
+            return result["exit_code"]
+        if args.point_anchor or args.point_map or args.meshes or args.base_level or args.dry_run:
+            sub.error("--point-anchor, --point-map, --meshes, --base-level and --dry-run require --point-file.")
         if is_native(project):
             if args.at_m is not None:
                 sub.error("Game-space projects require --at-cm")

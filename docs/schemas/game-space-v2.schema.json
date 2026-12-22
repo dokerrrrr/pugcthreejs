@@ -8,10 +8,55 @@
     {"$ref": "#/$defs/compose"},
     {"$ref": "#/$defs/verification"},
     {"$ref": "#/$defs/response"},
-    {"$ref": "#/$defs/sourceRef"}
+    {"$ref": "#/$defs/sourceRef"},
+    {"$ref": "#/$defs/sceneIR"},
+    {"$ref": "#/$defs/sceneIRPatch"}
   ],
   "$defs": {
     "hash": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "optionalSceneSource": {"oneOf": [{"$ref": "#/$defs/sourceRef"}, {"type": "null"}]},
+    "sceneIR": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "project_sha256", "coordinate_space", "profile", "source_pugc_sha256", "placements"],
+      "properties": {
+        "schema": {"const": "pugc-scene/1"}, "coordinate_space": {"const": "game-xyz-cm"},
+        "project_sha256": {"$ref": "#/$defs/hash"},
+        "source_pugc_sha256": {"oneOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]},
+        "profile": {"type": "object", "required": ["id", "revision", "sha256"], "additionalProperties": false,
+          "properties": {"id": {"type": "string"}, "revision": {"type": "string"}, "sha256": {"$ref": "#/$defs/hash"}}},
+        "placements": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": [
+            "key", "placement_id", "asset_ref", "source_ref", "readonly_reason",
+            "assembly", "zone", "at_cm", "rotation_xyzw", "scale"
+          ],
+          "properties": {
+            "key": {"$ref": "#/$defs/name"}, "placement_id": {"$ref": "#/$defs/name"},
+            "asset_ref": {"type": "object", "required": ["objectId"], "additionalProperties": false,
+                          "properties": {"objectId": {"type": "integer"}}},
+            "source_ref": {"$ref": "#/$defs/optionalSceneSource"},
+            "readonly_reason": {"enum": [null, "approved_road_or_opaque", "unknown_or_nonstatic"]},
+            "assembly": {"$ref": "#/$defs/name"}, "zone": {"$ref": "#/$defs/zone"}, "role": {},
+            "at_cm": {"$ref": "#/$defs/triple"}, "rotation_xyzw": {"$ref": "#/$defs/quad"}, "scale": {"$ref": "#/$defs/triple"}
+          }
+        }}
+      }
+    },
+    "sceneIRPatch": {
+      "type": "object", "additionalProperties": false, "required": ["schema", "coordinate_space", "base_sha256", "changes"],
+      "properties": {
+        "schema": {"const": "pugc-scene-patch/1"}, "coordinate_space": {"const": "game-xyz-cm"},
+        "base_sha256": {"$ref": "#/$defs/hash"},
+        "changes": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["key", "set"],
+          "properties": {
+            "key": {"$ref": "#/$defs/name"}, "source_ref": {"$ref": "#/$defs/optionalSceneSource"},
+            "set": {"type": "object", "additionalProperties": false, "minProperties": 1, "properties": {
+              "at_cm": {"$ref": "#/$defs/triple"}, "rotation_xyzw": {"$ref": "#/$defs/quad"}, "scale": {"$ref": "#/$defs/triple"}
+            }}
+          }
+        }}
+      }
+    },
     "sourceRef": {
       "type": "object", "required": ["pugc_sha256", "record_index"], "additionalProperties": false,
       "properties": {
@@ -94,11 +139,14 @@
         "objectId": {"type": "integer"}, "assembly": {"$ref": "#/$defs/name"}, "zone": {"$ref": "#/$defs/zone"},
         "source": {"$ref": "#/$defs/clearableName"}, "role": {"$ref": "#/$defs/clearableName"},
         "at_cm": {"$ref": "#/$defs/triple"}, "scale": {"$ref": "#/$defs/triple"},
+        "fit_ref": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}/[0-2]$"},
         "rotation_xyzw": {"$ref": "#/$defs/quad"}, "yaw_deg": {"type": "number"}
       }
     },
     "operation": {
       "oneOf": [
+        {"$ref": "#/$defs/attachOp"}, {"$ref": "#/$defs/spanOp"},
+        {"$ref": "#/$defs/transformSet"},
         {
           "type": "object", "required": ["op", "id", "fields"], "additionalProperties": false,
           "properties": {"op": {"const": "add"}, "id": {"$ref": "#/$defs/name"}, "fields": {"$ref": "#/$defs/addFields"}}
@@ -117,7 +165,8 @@
         },
         {
           "type": "object", "required": ["op", "id", "fields"], "additionalProperties": false,
-          "properties": {"op": {"const": "update"}, "id": {"$ref": "#/$defs/name"}, "fields": {"$ref": "#/$defs/fields"}}
+          "properties": {"op": {"const": "update"}, "id": {"$ref": "#/$defs/name"},
+                         "fields": {"allOf": [{"$ref": "#/$defs/fields"}, {"not": {"required": ["fit_ref"]}}]}}
         },
         {
           "type": "object", "required": ["op", "id"], "additionalProperties": false,
@@ -141,11 +190,121 @@
         }
       ]
     },
+    "jointFace": {"enum": ["+X", "-X", "+Y", "-Y", "+Z", "-Z"]},
+    "jointLocalRef": {
+      "type": "object", "additionalProperties": false,
+      "oneOf": [
+        {"required": ["face"], "not": {"anyOf": [{"required": ["point_cm"]}, {"required": ["normal"]}]}},
+        {"required": ["point_cm"], "not": {"required": ["face"]}}
+      ],
+      "properties": {"face": {"$ref": "#/$defs/jointFace"}, "point_cm": {"$ref": "#/$defs/triple"},
+                     "normal": {"$ref": "#/$defs/triple"}}
+    },
+    "jointAddress": {
+      "type": "object", "required": ["id"], "additionalProperties": false,
+      "oneOf": [
+        {"required": ["face"], "not": {"anyOf": [{"required": ["point_cm"]}, {"required": ["normal"]}]}},
+        {"required": ["point_cm"], "not": {"required": ["face"]}}
+      ],
+      "properties": {"id": {"$ref": "#/$defs/name"}, "face": {"$ref": "#/$defs/jointFace"},
+                     "point_cm": {"$ref": "#/$defs/triple"}, "normal": {"$ref": "#/$defs/triple"}}
+    },
+    "opJointFields": {
+      "allOf": [{"$ref": "#/$defs/fields"}, {"$ref": "#/$defs/assetChoice"}, {"required": ["assembly"],
+                "not": {"required": ["at_cm"]}}]
+    },
+    "jointAngleTolerance": {"type": "number", "minimum": 0, "maximum": 10, "default": 0.5},
+    "attachOp": {
+      "type": "object", "required": ["op", "id", "fields", "to", "from"], "additionalProperties": false,
+      "properties": {
+        "op": {"const": "attach"}, "id": {"$ref": "#/$defs/name"}, "fields": {"$ref": "#/$defs/opJointFields"},
+        "to": {"$ref": "#/$defs/jointAddress"}, "from": {"$ref": "#/$defs/jointLocalRef"},
+        "gap_cm": {"type": "number"}, "offset_cm": {"$ref": "#/$defs/triple"},
+        "angle_tolerance_deg": {"$ref": "#/$defs/jointAngleTolerance"}, "mesh_sha256": {"$ref": "#/$defs/meshDigest"}
+      }
+    },
+    "spanOp": {
+      "type": "object", "required": ["op", "id", "fields", "to", "from", "stretch"], "additionalProperties": false,
+      "if": {"required": ["stretch"], "properties": {"stretch": {
+        "type": "object", "required": ["axis"], "properties": {"axis": {"const": "Z"}}
+      }}},
+      "then": {"required": ["yaw_deg"]}, "else": {"not": {"required": ["yaw_deg"]}},
+      "properties": {
+        "op": {"const": "span"}, "id": {"$ref": "#/$defs/name"},
+        "fields": {"allOf": [{"$ref": "#/$defs/opJointFields"},
+                             {"not": {"anyOf": [{"required": ["yaw_deg"]}, {"required": ["rotation_xyzw"]},
+                                                {"required": ["fit_ref"]}]}}]},
+        "to": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/jointAddress"}},
+        "from": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/jointLocalRef"}},
+        "stretch": {"type": "object", "required": ["axis", "range"], "additionalProperties": false,
+                    "properties": {"axis": {"enum": ["X", "Y", "Z"]},
+                                   "range": {"type": "array", "minItems": 2, "maxItems": 2,
+                                             "items": {"type": "number", "exclusiveMinimum": 0}}}},
+        "yaw_deg": {"type": "number", "minimum": -360, "maximum": 360},
+        "tolerance_cm": {"type": "number", "minimum": 0}, "mesh_sha256": {"$ref": "#/$defs/meshDigest"}
+      }
+    },
+    "localAttach": {
+      "type": "object", "required": ["to", "from"], "additionalProperties": false,
+      "properties": {
+        "to": {"$ref": "#/$defs/jointAddress"}, "from": {"$ref": "#/$defs/jointLocalRef"},
+        "gap_cm": {"type": "number"}, "offset_cm": {"$ref": "#/$defs/triple"},
+        "angle_tolerance_deg": {"$ref": "#/$defs/jointAngleTolerance"}, "mesh_sha256": {"$ref": "#/$defs/meshDigest"}
+      }
+    },
+    "jointCheck": {
+      "type": "object", "required": ["id", "type", "a", "b"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/name"}, "type": {"const": "joint"},
+        "a": {"$ref": "#/$defs/jointAddress"}, "b": {"$ref": "#/$defs/jointAddress"},
+        "expected_gap_cm": {"type": "number"}, "offset_cm": {"$ref": "#/$defs/triple"},
+        "tolerance_cm": {"type": "number", "minimum": 0}, "angle_tolerance_deg": {"$ref": "#/$defs/jointAngleTolerance"},
+        "mesh_sha256": {"$ref": "#/$defs/meshDigest"}, "surface_check_cm": {"type": "number", "minimum": 0}
+      }
+    },
+    "placementSelection": {
+      "type": "object", "additionalProperties": false,
+      "anyOf": [{"required": ["ids"]}, {"required": ["objectId"]}, {"required": ["assembly"]},
+                {"required": ["role"]}, {"required": ["zone"]}, {"required": ["bounds_cm"]}],
+      "if": {"required": ["by"], "properties": {"by": {"const": "mesh"}}},
+      "then": {"required": ["bounds_cm"]},
+      "properties": {
+        "ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/name"}},
+        "objectId": {"type": "integer"}, "assembly": {"$ref": "#/$defs/name"},
+        "role": {"$ref": "#/$defs/name"}, "zone": {"$ref": "#/$defs/zone"},
+        "bounds_cm": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "number"}},
+        "by": {"enum": ["pivot", "mesh"], "default": "pivot"}
+      }
+    },
+    "transformSet": {
+      "type": "object", "required": ["op", "expect_count"], "additionalProperties": false,
+      "oneOf": [{"required": ["select"]}, {"required": ["selection_file"]}],
+      "dependentRequired": {"yaw_deg": ["center_cm"], "center_cm": ["yaw_deg"]},
+      "anyOf": [{"required": ["translate_cm"]}, {"required": ["yaw_deg"]}],
+      "properties": {
+        "op": {"const": "transform_set"}, "expect_count": {"type": "integer", "minimum": 1},
+        "select": {"$ref": "#/$defs/placementSelection"}, "selection_file": {"$ref": "#/$defs/name"},
+        "expect_selection_sha256": {"$ref": "#/$defs/hash"},
+        "translate_cm": {"$ref": "#/$defs/triple"}, "center_cm": {"$ref": "#/$defs/triple"},
+        "yaw_deg": {"type": "number"}
+      }
+    },
+    "assetChoice": {
+      "oneOf": [
+        {"required": ["objectId"], "not": {"required": ["fit_ref"]}},
+        {"required": ["fit_ref"], "not": {"anyOf": [{"required": ["objectId"]}, {"required": ["scale"]},
+           {"required": ["rotation_xyzw"]}, {"required": ["yaw_deg"]}]}}
+      ]
+    },
     "addFields": {
-      "allOf": [{"$ref": "#/$defs/fields"}, {"required": ["objectId", "assembly", "at_cm"]}]
+      "allOf": [{"$ref": "#/$defs/fields"}, {"$ref": "#/$defs/assetChoice"},
+                {"required": ["assembly", "at_cm"]}]
     },
     "edit": {
       "type": "object", "required": ["schema", "base_sha256", "operations"], "additionalProperties": false,
+      "allOf": [{"properties": {"operations": {"items": {
+        "not": {"required": ["fields"], "properties": {"fields": {"required": ["fit_ref"]}}}
+      }}}}],
       "properties": {
         "schema": {"const": 1}, "base_sha256": {"$ref": "#/$defs/hash"},
         "operations": {"type": "array", "items": {"$ref": "#/$defs/operation"}}
@@ -158,13 +317,73 @@
         "checks": {"$ref": "#/$defs/checks"}
       }
     },
+    "paletteBrief": {
+      "type": "object", "required": ["schema", "roles"], "additionalProperties": false,
+      "properties": {
+        "schema": {"const": 1}, "limit_per_role": {"type": "integer", "minimum": 1, "maximum": 3},
+        "roles": {"type": "array", "minItems": 1, "maxItems": 20, "items": {
+          "type": "object", "required": ["id"], "additionalProperties": false,
+          "anyOf": [{"required": ["query"]}, {"required": ["shape_cm"]}],
+          "properties": {
+            "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},
+            "query": {"type": "string", "maxLength": 160},
+            "prefer": {"type": "array", "maxItems": 4, "items": {"type": "string"}},
+            "shape_cm": {"type": "array", "minItems": 3, "maxItems": 3,
+                         "items": {"type": "number", "exclusiveMinimum": 0}},
+            "scale_range": {"type": "array", "minItems": 2, "maxItems": 2,
+                            "items": {"type": "number", "exclusiveMinimum": 0}},
+            "tolerance_cm": {"type": "number", "minimum": 0}, "max_weight": {"type": "number", "minimum": 0},
+            "copies": {"type": "integer", "minimum": 1, "maximum": 10000}
+          }
+        }}
+      }
+    },
+    "explore": {
+      "type": "object", "required": ["schema", "variants"], "additionalProperties": false,
+      "not": {"required": ["auto_camera", "cameras"],
+              "properties": {"auto_camera": {"const": true}, "cameras": {"minItems": 1}}},
+      "properties": {
+        "schema": {"const": 1},
+        "variants": {"type": "array", "minItems": 2, "maxItems": 6, "items": {
+          "type": "object", "required": ["id", "patch", "intent"], "additionalProperties": false,
+          "properties": {
+            "id": {"$ref": "#/$defs/exploreName"}, "patch": {"type": "string", "minLength": 1, "maxLength": 1000},
+            "intent": {"type": "string", "minLength": 1, "maxLength": 100}
+          }
+        }},
+        "auto_camera": {"type": "boolean", "default": false},
+        "cameras": {"type": "array", "maxItems": 3, "items": {"oneOf": [
+          {"type": "string", "minLength": 1, "maxLength": 1000},
+          {"type": "object", "required": ["id", "pose"], "additionalProperties": false,
+           "properties": {"id": {"$ref": "#/$defs/exploreName"}, "pose": {"$ref": "#/$defs/exploreCamera"}}}
+        ]}},
+        "size": {"type": "array", "minItems": 2, "maxItems": 2,
+                 "items": {"type": "integer", "minimum": 64, "maximum": 1024}},
+        "protect": {"type": "array", "uniqueItems": true, "maxItems": 10000,
+                    "items": {"type": "string", "minLength": 1, "maxLength": 128}}
+      }
+    },
+    "exploreName": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$"},
+    "exploreCamera": {
+      "type": "object", "required": ["eye_cm", "target_cm"], "additionalProperties": false,
+      "not": {"required": ["ortho_height_cm", "fov_deg"]},
+      "properties": {
+        "eye_cm": {"$ref": "#/$defs/triple"}, "target_cm": {"$ref": "#/$defs/triple"},
+        "fov_deg": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180},
+        "roll_deg": {"type": "number"}, "ortho_height_cm": {"type": "number", "exclusiveMinimum": 0},
+        "clip_cm": {"type": "array", "minItems": 2, "maxItems": 2,
+                    "items": {"type": "number", "exclusiveMinimum": 0}}
+      }
+    },
     "compose": {
       "type": "object", "required": ["schema", "base_sha256", "operations"], "additionalProperties": false,
       "description": "Preview a map from a fixed base project, or publish the candidate and receipt when all checks pass.",
       "properties": {
         "schema": {"const": 1}, "base_sha256": {"$ref": "#/$defs/hash", "description": "Use data.project_sha256 from init, import or inspect."},
+        "palette_sha256": {"$ref": "#/$defs/meshDigest", "description": "Pin the file passed via --palette for fit_ref."},
         "operations": {"type": "array", "items": {"oneOf": [
-          {"$ref": "#/$defs/operation"}, {"$ref": "#/$defs/placeAssembly"}
+          {"$ref": "#/$defs/operation"}, {"$ref": "#/$defs/placeAssembly"},
+          {"$ref": "#/$defs/repeatAssembly"}, {"$ref": "#/$defs/scatterAssembly"}
         ]}},
         "assemblies": {
           "type": "object", "propertyNames": {"$ref": "#/$defs/name"},
@@ -173,14 +392,60 @@
         "checks": {"$ref": "#/$defs/checks"}
       }
     },
+    "scatterXY": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "scatterAssembly": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "id", "assembly", "polygon_cm", "count", "seed", "min_distance_cm", "support"],
+      "not": {"required": ["yaw_deg", "yaw_range_deg"]},
+      "properties": {
+        "op": {"const": "scatter"}, "id": {"$ref": "#/$defs/name"},
+        "assembly": {"$ref": "#/$defs/name"},
+        "polygon_cm": {"type": "array", "minItems": 3, "maxItems": 129, "items": {"$ref": "#/$defs/scatterXY"}},
+        "count": {"type": "integer", "minimum": 1, "maximum": 128},
+        "seed": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+        "min_distance_cm": {"type": "number", "minimum": 0, "maximum": 1000000},
+        "support": {"$ref": "#/$defs/support"},
+        "exclude": {"type": "array", "maxItems": 64, "items": {
+          "type": "object", "additionalProperties": false, "required": ["bounds_cm"],
+          "properties": {"bounds_cm": {"$ref": "#/$defs/quad"}}
+        }},
+        "max_attempts": {"type": "integer", "minimum": 1, "maximum": 4096, "default": 4096},
+        "yaw_deg": {"type": "number"}, "yaw_range_deg": {"$ref": "#/$defs/scatterXY"}
+      }
+    },
     "assemblyPart": {
       "type": "object", "required": ["id", "fields"], "additionalProperties": false,
+      "if": {"required": ["attach"]},
+      "then": {"properties": {"fields": {"not": {"required": ["at_cm"]}}}},
+      "else": {"properties": {"fields": {"required": ["at_cm"]}}},
       "properties": {
-        "id": {"$ref": "#/$defs/name", "pattern": "^[^/]+$"},
+        "id": {"$ref": "#/$defs/name", "pattern": "^[^/]+$"}, "attach": {"$ref": "#/$defs/localAttach"},
         "fields": {"allOf": [
-          {"$ref": "#/$defs/fields"},
-          {"required": ["objectId", "at_cm"], "not": {"required": ["assembly"]}}
-        ], "description": "at_cm is the part's local XYZ pivot offset from the copy origin."}
+          {"$ref": "#/$defs/fields"}, {"$ref": "#/$defs/assetChoice"},
+          {"not": {"required": ["assembly"]}}
+        ], "description": "Use either local at_cm or an attach that references an earlier local part."}
+      }
+    },
+    "repeatAssembly": {
+      "type": "object", "required": ["op", "id", "assembly"], "additionalProperties": false,
+      "oneOf": [{"required": ["ring"]}, {"required": ["path"]}],
+      "properties": {
+        "op": {"const": "repeat"}, "id": {"$ref": "#/$defs/name"}, "assembly": {"$ref": "#/$defs/name"},
+        "align": {"enum": ["fixed", "tangent", "inward", "outward"], "default": "tangent"},
+        "yaw_deg": {"type": "number"}, "lateral_cm": {"type": "number"},
+        "skip": {"type": "array", "uniqueItems": true, "maxItems": 10000, "items": {"type": "integer", "minimum": 0}},
+        "variants": {"type": "array", "minItems": 1, "maxItems": 10000, "items": {"$ref": "#/$defs/name"}},
+        "ring": {"type": "object", "required": ["center_cm", "radius_cm", "count"], "additionalProperties": false,
+          "properties": {"center_cm": {"$ref": "#/$defs/triple"}, "radius_cm": {"type": "number", "exclusiveMinimum": 0},
+            "count": {"type": "integer", "minimum": 1, "maximum": 10000},
+            "start_deg": {"type": "number"}, "sweep_deg": {"type": "number", "minimum": -360, "maximum": 360}}},
+        "path": {"type": "object", "required": ["points_cm", "step_cm"], "additionalProperties": false,
+          "properties": {"points_cm": {"type": "array", "minItems": 2, "maxItems": 10000, "items": {"$ref": "#/$defs/triple"}},
+                         "step_cm": {"type": "number", "exclusiveMinimum": 0}}},
+        "profile": {"type": "object", "required": ["part", "field", "keys"], "additionalProperties": false,
+          "properties": {"part": {"$ref": "#/$defs/name"}, "field": {"const": "offset_z_cm"},
+            "keys": {"type": "array", "minItems": 1, "maxItems": 10000, "items": {"type": "array", "minItems": 2, "maxItems": 2,
+              "prefixItems": [{"type": "integer", "minimum": 0},{"type": "number"}], "items": {"type": "number"}}}}}
       }
     },
     "placeAssembly": {
@@ -194,9 +459,10 @@
     },
     "checks": {
       "type": "array", "minItems": 1, "items": {"oneOf": [
-        {"$ref": "#/$defs/gapCheck"}, {"$ref": "#/$defs/boundsCheck"},
+        {"$ref": "#/$defs/gapCheck"}, {"$ref": "#/$defs/jointCheck"}, {"$ref": "#/$defs/boundsCheck"},
         {"$ref": "#/$defs/positionCheck"}, {"$ref": "#/$defs/clearVolumeCheck"},
-        {"$ref": "#/$defs/routeCheck"}, {"$ref": "#/$defs/footprintCheck"}
+        {"$ref": "#/$defs/routeCheck"}, {"$ref": "#/$defs/footprintCheck"},
+        {"$ref": "#/$defs/restsOnCheck"}, {"$ref": "#/$defs/overheadCheck"}
       ]}
     },
     "positionCheck": {
@@ -232,6 +498,7 @@
         "id": {"$ref": "#/$defs/name"}, "type": {"const": "clear_volume"},
         "min_cm": {"$ref": "#/$defs/triple"}, "max_cm": {"$ref": "#/$defs/triple"},
         "exclude_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/name"}},
+        "mesh_sha256": {"$ref": "#/$defs/meshDigest"},
         "tolerance_cm": {"type": "number", "minimum": 0, "default": 0}
       }
     },
@@ -262,6 +529,40 @@
         "tolerance_cm": {"type": "number", "minimum": 0}
       }
     },
+    "uniqueIds": {
+      "type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/name"}
+    },
+    "pairNumbers": {
+      "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}
+    },
+    "meshDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "restsOnCheck": {
+      "type": "object", "required": ["id", "type", "instance", "on"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/name"}, "type": {"const": "rests_on"},
+        "instance": {"$ref": "#/$defs/name"}, "on": {"$ref": "#/$defs/uniqueIds"},
+        "tolerance_cm": {"type": "number", "minimum": 0},
+        "contact_band_cm": {"type": "number", "minimum": 0},
+        "max_surface_delta_cm": {"type": "number", "minimum": 0},
+        "surface_z_range_cm": {"$ref": "#/$defs/pairNumbers"},
+        "contact_points_cm": {"type": "array", "minItems": 1, "maxItems": 512, "uniqueItems": true,
+                              "items": {"$ref": "#/$defs/triple"}},
+        "mesh_sha256": {"$ref": "#/$defs/meshDigest"}, "details": {"type": "boolean", "default": false}
+      }
+    },
+    "overheadCheck": {
+      "type": "object", "required": ["id", "type", "ids", "points_cm", "width_cm", "height_range_cm", "min_fraction"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/name"}, "type": {"const": "overhead"}, "ids": {"$ref": "#/$defs/uniqueIds"},
+        "points_cm": {"type": "array", "minItems": 2, "maxItems": 512, "items": {"$ref": "#/$defs/triple"}},
+        "width_cm": {"type": "number", "exclusiveMinimum": 0},
+        "step_cm": {"type": "number", "exclusiveMinimum": 0},
+        "height_range_cm": {"$ref": "#/$defs/pairNumbers"},
+        "min_fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "mesh_sha256": {"$ref": "#/$defs/meshDigest"}, "details": {"type": "boolean", "default": false}
+      }
+    },
     "clearVolumeResult": {
       "type": "object",
       "required": ["id", "type", "min_cm", "max_cm", "tolerance_cm", "status", "coverage", "obstacle_count", "obstacles", "missing_geometry"],
@@ -278,9 +579,9 @@
             "instance_id": {"$ref": "#/$defs/name"}, "object_id": {"type": "integer"},
             "reason": {"enum": ["triangle_intersection", "encloses_volume"]},
             "origin": {
-              "type": "object", "required": ["operation"],
+              "type": "object", "anyOf": [{"required": ["operation"]}, {"required": ["last_operation"]}],
               "properties": {
-                "operation": {"type": "string"},
+                "operation": {"type": "string"}, "last_operation": {"type": "string"},
                 "array_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
                 "part": {"type": "string"}
               }

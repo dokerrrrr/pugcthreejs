@@ -53,6 +53,30 @@ using its current fields, and refresh the recipe's `base_sha256` with
 describe native game-space projects. With `--json`, the schema is in
 `data`. The wheel includes the contracts. [Runnable layout example](../README.md#make-a-layout-from-one-request)
 
+### Repair a recipe in one pass
+
+`pugc --agent compose BASE.json RECIPE.json` and
+`pugc --agent edit BASE.json EDITS.json --dry-run` gather independent
+authoring errors before opening geometry or creating a candidate. There
+is no extra validation command on success. `--json` and human output keep
+their existing behavior.
+
+Diagnostics carry an RFC 6901 `pointer` to the authored JSON field.
+`path` is still the request filename (null for stdin); syntax errors include
+one-based `line` and `column`. For example, an unknown field at
+`/operations/1/fields/yaw_deq` suggests `yaw_deg` with `unit: "deg"`.
+Suggestions never change the input. A `dependent` diagnostic carries
+`depends_on`, the source pointer to repair first. Bad structure exits 1;
+a stale, correctly formed `base_sha256` exits 5 before any dependent work.
+
+Agent requests are limited to 4 MiB UTF-8 and 64 nested levels. Duplicate
+JSON keys are rejected; the agent checks up to 10,000 authoring operations,
+assembly parts and checks per collection. Arrays and assembly copies
+share the existing 10,000-placement expansion cap, checked before expansion.
+Keep the full list with `pugc --agent --full-report diagnostic.json compose BASE.json RECIPE.json`,
+then page it with `pugc --agent report diagnostic.json --field diagnostics --offset 3`.
+The report is written only if requested, including on a structure error.
+
 ## Assemble from parts
 
 `search` accepts a purpose, dimensions in meters, a tolerance, a maximum
@@ -502,3 +526,347 @@ returned in `artifacts.video`.
 ```
 
 [JSON Schema for projects, receipts, batch edits, verification requests, and responses](schemas/game-space-v2.schema.json)
+
+## Compact agent CLI (agent/1)
+
+Put `--agent` **before** the command. It emits one compact UTF-8 JSON
+envelope with `schema: 1` and `data.view: "agent/1"`. Outcome and exit
+codes match `--json` for the same operation; `--json` remains the full
+interface. A report-path or publication failure is itself an error. Use
+`pugc --agent capabilities` to get a first command, units, local resource
+presence and separately identified untested capabilities. It does not launch
+Chromium. Discover one operation or check without loading the whole schema:
+
+```sh
+pugc --agent schema compose --op array
+pugc --agent schema compose --op place_assembly
+pugc --agent schema verify --check walkable_route
+pugc --agent search wall --limit 8
+pugc --agent inspect col.json --list --limit 20
+```
+
+For each search/inspect row, copy `shared` and add the values named by
+`columns` in the same order. `missing`, when present, is an array of
+zero-based `[row,column]` positions to leave **absent**. A `null` value
+without an entry in `missing` remains `null`; neither zero nor an ID's type
+changes. Search uses `total`; inspect uses `matches`. Both set
+`next_offset` to null on the last page. `approx_cm` contains whole-centimetre
+catalog estimates, not exact placement geometry. An inspected transform is
+game-space `at_cm`, `rotation_xyzw`, and `scale`; values are not rounded.
+For the full selection card, use `pugc --json asset ID` with the same
+profile/ZIP options; for the full placement use
+`pugc --json inspect PROJECT --id ID`.
+
+Request details **before** a command that might mutate files. The report records
+the current command's raw response and exit code, including refused requests and
+unavailable resources. A legacy `clear_volume` response shows at most ten
+obstacles; a newly recorded full agent report includes all known obstacles.
+Unknown geometry remains separate from observed obstacles. Reports are local,
+saved atomically, and reject collisions with inputs and command artifacts.
+
+```sh
+pugc --agent --full-report walk.json verify col.pugc checks.json --meshes route-meshes.zip
+pugc --agent report walk.json --check walk --offset 0 --limit 3
+pugc --agent report walk.json --check walk --field samples --offset 126 --limit 3
+pugc --agent report volume.json --check gate --field obstacles --offset 11 --limit 1 --source-ref-out obstacle.json
+pugc --agent inspect imported.json --source-ref obstacle.json
+```
+
+`report` performs no verification or edits, and an opened page returns
+its own status plus `original_exit_code`, `returned`, `recorded`, `total`
+and `next_offset`. `--field` is a slash-separated path relative to the
+selected check or the full response (e.g. `data/changes`, `data/results`,
+`diagnostics`). Exported `source_ref` values are exact; the destination
+must be new. Without a saved report, a read-only query can be inspected via
+`--json`; do not reapply a change just to obtain its output. For existing
+maps, receipts, projects and frames, inspect the artifacts that already exist.
+Some commands with open-ended external inputs or generated output trees
+(e.g. `blender`, `compare`, `fetch-pack`) do not support `--full-report`.
+[Addressed placement snapshots and patches (Scene IR v1)](SCENE-IR.md)
+
+## Review and transform a selection
+
+Use a geometry-first overview when names are absent, including an import
+without its receipt. Rows are proposals: same model, equally spaced axis-aligned
+pivots at a common cross coordinate and elevation. A gap separates runs; other
+geometry remains unexplained. The CLI does not infer a viewpoint, `near`/`far`
+roles, stable scene keys, or original-record identity from those proposals.
+
+```sh
+pugc --agent inspect bare.json --summary
+pugc --agent inspect bare.json --summary --row ROW --expect-project-sha256 REV   --save-selection chosen.json
+pugc --agent inspect bare.json --row ROW --list --limit 20
+pugc --agent inspect bare.json --near KNOWN_ID --radius-cm 400 --list
+pugc --agent inspect bare.json --assembly Colonnade --group-by objectId
+pugc --agent schema edit --op transform_set
+```
+
+Use the exact row ID and revision returned by the same filtered overview.
+The summary covers all selected records, and `--list` pages exact placements.
+Model groups are `[objectId,count]`; budget counts are profile weights, with
+`budget_complete` reporting whether every selected record is priced. A
+selection file stores IDs, poses, query, revision, fingerprint, and genuine
+imported source references where available. It is a snapshot, not a new
+placement ID. An observed `source_ref` still resolves through the normal
+`inspect --source-ref` workflow.
+
+One operation in an `edit` or `compose` request can use that saved file:
+
+```json
+{"op":"transform_set","selection_file":"chosen.json","expect_count":50,"translate_cm":[0,100,0]}
+```
+
+Alternatively:
+
+```json
+{"op":"transform_set","select":{"assembly":"Colonnade","bounds_cm":[49000,51500,0,61000,51700,3000],"by":"pivot"},"expect_count":50,"translate_cm":[0,100,0]}
+```
+
+Selectors combine `ids`, `objectId`, `assembly`, `role`, `zone`, and
+`bounds_cm` with AND. Specify `by: "mesh"` for mesh AABB intersection and
+supply verified local geometry; unavailable geometry prevents the operation.
+The default `by: "pivot"` is authoritative even when a mesh ZIP is supplied.
+Set `expect_selection_sha256` to pin a filter's saved membership and poses;
+a `selection_file` already verifies that evidence against the current revision.
+Relative filenames are resolved from the command's working directory.
+
+The selection is frozen once at its operation index, after preceding adds or
+edits (including `array` and `place_assembly`). An additional `yaw_deg` requires
+`center_cm`: yaw is applied around world +Z before `translate_cm`. The operation
+preserves scale, unmodified metadata and record order, and rejects the entire
+selection if it contains a device or an approved road. Dry-run before applying.
+A detailed compose obstruction can show both the generating operation and
+`last_operation` without changing the saved map or receipt's identity fields.
+
+## Frame observations
+
+`preview --pick-index` embeds a binding in the original PNG and records the
+PNG, exact map, camera, mesh, material and render-profile hashes where
+available. These checks bind artifacts to each other; they are not a third
+party's signature or a visual-quality score. Existing pairs remain readable.
+Use the unedited original PNG and pass `--map` (or `--expect-pugc-sha256`)
+to reject an otherwise valid pair from a previous map. Camera and profile
+constraints are available as `--expect-camera-sha256` and
+`--expect-render-profile-sha256`.
+
+```sh
+pugc --agent pick before.pick --frame before.png --map col.pugc   --rect 144 68 176 112 --limit 3
+pugc --agent pick before.pick --frame before.png --visible gate-b   --min-visible-px 100 --within 0.25 0.25 0.75 0.75
+pugc --agent pick before.pick --frame before.png --rect 144 68 176 112   --limit 1 --source-ref-out selected.json
+pugc --agent inspect imported.json --source-ref selected.json
+```
+
+The origin is top-left. Rectangles and visible bounds exclude their right
+and bottom boundaries. `sample_px` is a known occupied integer pixel;
+`center_px` averages pixel centers (the center of pixel `[0,0]` is
+`[0.5,0.5]`). Fraction of area = visible pixels divided by the queried
+rectangle area, **not** by the object's silhouette. `--within` is normalized
+to the full frame; its fraction divides by that object's visible pixels.
+Rectangle results rank visible placements by pixels then ID. Surface counts
+separately cover background, terrain and water. `placements_px` includes
+placements beyond the current page. `--json` rows contain exact
+`source_ref` values; `--agent` shares `data.pugc_sha256` and gives each row's
+`record_index`. Exporting a row writes the full reference.
+
+`--visible` distinguishes an unknown ID (code 1), zero visible pixels on
+complete data, and missing geometry (unavailable, code 4). A mandatory
+pixel threshold is code 2 when the measured count is below it. Ordinary
+queries measure the recorded render; for material-sensitive cutouts use
+`--require-alpha`. A geometry-only, older, unknown-alpha, or material-incomplete
+index does not certify cutouts. The ID pass is not a quantitative measurement
+of partially blended surfaces or of optical transparency. Old indices without capture provenance also do
+not certify a fixed-camera threshold. These are visual observations, not
+game collision or proof of why a hidden prop is hidden.
+
+Render a target alone with the same camera to recover the visible fraction of
+its **full silhouette** and identify which visible surfaces cover its pixels:
+
+```sh
+pugc --agent preview col.pugc --no-island --meshes parts.zip   --eye-cm 48800 51000 1300 --target-cm 50000 51000 1300 --size 320 180   --out view.png --pick-index view.pick --mask-id gate-b --mask-out gate-mask.png
+pugc --agent pick view.pick --frame view.png --visible gate-b   --mask-frame gate-mask.png --mask-index gate-mask.pick
+```
+
+A mask from another revision, camera, resolution, profile or placement is
+refused. Zero mask pixels have no silhouette fraction. No occluders are
+guessed without this separate capture. `--annotated` and
+`--zoom X0 Y0 X1 Y1 --zoom-out CROP.png` write derived, unpickable copies;
+they never replace the original. `--contact-sheet sheet.png` writes original
+PNG/index pairs for each panel and `sheet.panels.json`. Use
+`pugc --agent pick sheet.panels.json --frame sheet.png --contact-sheet
+--pixel X Y` for a panel click. Captions and margins yield background;
+area measurements belong on the original panel. Mask, crop, and contact
+sheet outputs have no world-coordinate/depth payload.
+### Find and transfer terrain sites
+
+```sh
+pugc --json area 52000 49500 58000 53000 \
+  --sites examples/terrain_sites/pavilion.json --sites-report sites.json --out sites.png
+pugc --json site-frame sites.json A --expect-report-sha256 "$REPORT_SHA" \
+  --assembly pavilion --id pavilion-a
+```
+
+`--sites` searches an explicitly bounded game-XY rectangle, initially evaluating a
+sampled height grid. The request specifies the footprint in centimetres, 0°/90°
+orientations, a hard relief cap, minimum ground elevation (never below water in
+the dry footprint), centre separation, and preference for flatness or nearby
+shore. `step_cm` controls window centres, `--samples` controls the preview grid,
+and `exact_budget` limits confirmation work. The search refuses over 20,000
+windows; up to three options are returned. An exhausted lattice is not a
+continuous search, and hitting the exact budget or result limit leaves explicit
+unprocessed windows. The candidate ranking is not a global optimum.
+
+Every accepted option is measured from clipped triangles, including all four
+edges. Missing terrain is not water. Distance and direction reference the nearest
+confirmed ground contour **inside** the search bounds, not roofs, inferred
+coverage, or the entire island. A missing contour gives an unknown distance.
+The report includes candidate bounds and full-precision Z, reasons for refusals,
+and source hashes. Select a label from that exact report; `site-frame` gives an
+assembly transform with its origin Z at the highest clipped dry ground. Author
+the assembly around its intended footprint and account for each native asset's
+pivot. Then check actual support and access on the saved map. Results with no
+matching option return exit 2; missing meshes prevent declaring clearance.
+
+With `--map BASE.json --meshes ARCHIVE.zip` (or a PUGC with its matching receipt),
+supply `clearance_cm` in the request. The check rejects a transformed static
+render mesh entering the usable prism, conservatively from minimum ground Z up
+to maximum ground Z plus the requested clearance. It is not a check of the PUBG
+collision mesh, of an elevated floor, or of a route. Missing placement meshes
+are not considered clear. Supply the same source and mesh archive to
+`site-frame` for a checked report. Without a map, no obstacle claim is made.
+
+Pier searches have a distinct schema-1 mode, illustrated by
+[`examples/terrain_sites/pier.json`](../examples/terrain_sites/pier.json).
+`footprint_cm` is the dry entrance; `deck_cm` is a separate contiguous rectangle
+along local +X, which must span confirmed dry/underwater ground. This does not
+reduce the dry half's relief requirement. Deck elevation, support lengths,
+transition grade, and approach from beyond the dry footprint remain separate
+design/verification decisions. Run `walkable_route` from the landward side,
+across the actual entrance, and also inside the constructed deck to distinguish
+a broken connection from a usable internal route.
+
+Run [the native replay](../examples/terrain_sites/verify_native.py) with a
+public CLI, pinned island and full mesh archive to regenerate the demonstration
+and independently verify the assembly transferred to A/B.
+
+### Fixed plan, axonometry and eye-level viewsets
+
+```sh
+pugc --json viewset plaza.pugc --expect-pugc-sha256 "$MAP_SHA" \
+  --spec examples/signed_viewsets/cameras.json --meshes ARCHIVE.zip --out plaza-views
+pugc --json viewset-check plaza-views/viewset.json --map plaza.pugc
+pugc --json viewset-check plaza-views/viewset.json --map plaza.pugc \
+  --other revised-views/viewset.json --other-map revised.pugc
+pugc --agent pick plaza-views/plan.pick --frame plaza-views/plan.png --map plaza.pugc --pixel 345 125
+```
+
+The capture spec freezes one resolution and one explicit light/exposure
+configuration. The plan is a vertical orthographic camera, axonometry an oblique
+orthographic camera, and the eye camera a level perspective camera at declared
+ground elevation plus eye height. Ground elevation is supplied by the caller,
+not a terrain or collision claim. The full set has exactly three named slots;
+comparison never treats them as interchangeable. Use the same spec again after
+an edit instead of fitting cameras to the new scene.
+
+A new directory contains original PNG/index pairs and a manifest. Each indexed
+original embeds the slot and the matching contract digest. The manifest records
+the exact saved map SHA, PNG/index hashes, cameras, effective light settings,
+renderer bundle, browser version, geometry/material inputs and coverage. These
+hashes bind the inputs to the recorded outputs; they are not third-party
+signatures or proof of identical hardware/pixels across machines.
+`viewset-check` validates original pairs offline without launching Chromium; it
+can also constrain the exact saved map and manifest revision. Two sets pass the
+capture-condition comparison only if their contracts match; the maps themselves
+may differ. A missing material/geometry is shown as an unavailable view for
+comparison; no pass for a missing view. A fatal renderer error never publishes a
+replacement set. Geometry-only capture explicitly does not request materials.
+
+Use the original for picking, not an annotated copy. As with a standalone frame,
+a pixel from another revision or projection is not interchangeable with the
+indexed original. A background pick has no placement reference. After a
+receiptless import use the returned `source_ref` with `pugc inspect PROJECT
+--source-ref REF.json`; it identifies a record of that exact map, not a stable
+index across revisions. If an edit conflicts, reacquire the target in new
+originals and check its identity/pose before retrying. Standalone native
+target-only masks remain usable with these originals when rendered with the
+same camera, profile, map and resources.
+
+Capture and pick observations, geometry verification, and composition judgments
+are separate. Pixel coverage is not collision, and viewset status never scores
+aesthetics. The receiptless five-bench Chromium replay and two-assessor blind
+packet procedure are described in [the acceptance protocol](ACCEPTANCE.md).
+
+Static ring/path assembly layouts and independent route export: [Repeat guide](REPEAT.md).
+
+### Irregular static copies
+
+`scatter` uses the existing named `assemblies` in an ordinary compose
+recipe. Set an explicit XY polygon, slot count, seed, minimum center
+distance, support, and optional exclusion boxes. In the
+[complete example](SCATTER.md), twelve static assemblies avoid a 300 cm
+corridor, seat rigidly on verified terrain, and keep stable
+`grove-SLOT/PART` placement IDs.
+
+## Reconstruct an XYZ point and recheck support
+
+Depth is opt-in, on the original unedited PNG only:
+
+```sh
+pugc --agent preview map.pugc --camera-file entry.json --size 640 360   --out entry.png --pick-index entry.pick --pick-depth
+pugc --agent pick entry.pick --frame entry.png --pixel 320 280 --point --out point.json
+```
+
+The two attachments of a single WebGL pick draw record a surface ID and
+32-bit window depth from the same fragment. The original cutout and depth
+tests decide which fragment writes both. Depth index schema 2 binds both
+compressed planes to the original PNG and records the actual renderer
+projection/view matrices, near/far planes, and per-placement local transforms.
+Without `--pick-depth` the index remains schema 1 and contains no depth.
+The base wheel reads both offline; older indexes still support ordinary ID picks.
+
+The returned `point_cm` is the selected pixel's center reconstructed in
+game XYZ (Z up); `local_point_cm` is relative to the selected model's native
+pivot, with its captured rotation and scale undone. Source references
+still mean the original record, not the surface position. Background has
+no point; water can have an XYZ but is not a support candidate. Normals
+are not inferred. Unknown geometry, missing depth and uncertified cutouts
+when `--require-alpha` is supplied are explicit refusals.
+
+The numerical `error_estimate_cm` is sensitive to depth precision and the
+clip range. It includes a conservative allowance for the validation renderer;
+it is not a universal mesh error guarantee. Use a near/far range that fits the
+scene; the default `--max-error-cm 1` rejects a point whose estimate is too
+large instead of publishing a point file. A `--point` query may also pin the
+map, exact camera, or profile using the existing `pick` constraints.
+
+To seat an explicit static prop on that same observed terrain or static mesh,
+supply the original matching mesh ZIP and the current authoring project:
+
+```sh
+pugc --agent place imported.json bench-new 16052 --assembly Gallery   --point-file point.json --point-anchor bottom-center --meshes parts.zip --dry-run
+pugc --agent place imported.json bench-new 16052 --assembly Gallery   --point-file point.json --point-anchor bottom-center --meshes parts.zip
+```
+
+The new model's rotated/scaled AABB bottom center is the specified anchor.
+Its XY is transferred, then a 7×7 grid over the low-vertex footprint samples
+the same source mesh or terrain for elevation. A missing sample, wrong
+surface, different mesh archive or relief beyond 1 cm stops the placement
+without writing. The diagnostic shows sampled support, not clearance, route
+access or in-game collision. Run the corresponding checks on the written map
+before use. The operation checks the original artifacts and rejects a changed
+scene before applying; it never treats an old pixel as a point on a new map.
+`--point-map` can locate the unchanged captured binary after moving files.
+A separately chosen absolute XYZ is possible through the existing `--at-cm`
+interface; it is not implied by any stale point reference.
+### Vertical native span
+
+For a post between already placed lower and upper references, use ordinary
+`span` with `"stretch":{"axis":"Z","range":[1,2]}` and a top-level fixed
+`"yaw_deg":37`. The two target points must share game XY, and the local
+references must differ only in Z and have the same order. Any supplied
+endpoint normals must be vertical. X/Y scales remain unchanged; Z is
+quantized to the current placement profile within the explicit range.
+A large endpoint tolerance does not authorize a tilted support. The
+operation does not move the deck, canopy or other target placements.
+Use independent native `joint` witness checks for the saved geometry;
+coincident anchors alone do not establish surface or client contact.
+Horizontal X/Y span retains its original derived-yaw behavior.

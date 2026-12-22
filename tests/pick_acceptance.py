@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import shutil
 import struct
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -143,7 +144,88 @@ def run(work, command, picker, chromium):
     publish_frame(frame, index, png=png, pixels=pixels, resolution=SIZE, manifest=scene.manifest)
     assert query("island")["data"]["kind"] == "terrain"
     assert query("island", (4, 4))["data"]["kind"] == "water"
+    # Region checks use the exact same saved frames, and do not load a renderer.
+    selected = call(picker, work, "pick", "rotated.pick", "--frame", "rotated.png", "--rect", 0, 0, *SIZE,
+                    "--limit", 1, "--source-ref-out", "selected-ref.json")["data"]["rows"][0]
+    call(command, work, "import", "bare.pugc", "selected-project.json")
+    imported = call(command, work, "inspect", "selected-project.json", "--source-ref", "selected-ref.json")["data"]
+    assert imported["placements"][0]["source_ref"] == selected["source_ref"]
+    area = call(picker, work, "pick", "alpha.pick", "--frame", "alpha.png", "--rect", 0, 0, *SIZE)["data"]
+    assert area["placements_px"] + sum(area["surfaces_px"].values()) == SIZE[0] * SIZE[1]
+    for row in area["rows"]:
+        assert query("alpha", row["sample_px"])["data"]["source_ref"] == row["source_ref"]
+    for stamp, expected in (("alpha", 0), ("missing-texture", 4), ("missing", 4)):
+        call(picker, work, "pick", f"{stamp}.pick", "--frame", f"{stamp}.png", "--visible", "objects[1]",
+             "--require-alpha", code=expected)
+    gated_visibility(work / "gate", command, picker, chromium)
+
     print("Chromium pixel picking passed rotated, orthographic, clipped, alpha cutout, missing mesh and island cases")
+
+
+def gated_visibility(work, command, picker, chromium):
+    from clear_volume.demo import run as gate_fixture
+
+    gate_fixture(command, work)
+    project = call(command, work, "import", "empty.pugc", "gate.json")["data"]["project_sha256"]
+    write_request(work / "move.json", {"schema": 1, "base_sha256": project, "operations": [
+        {"op": "update", "id": "gate-a", "fields": {"at_cm": [50000, 51300, 1200]}}]})
+    call(command, work, "compose", "gate.json", "move.json", "--out", "moved.pugc")
+    args = ("--offline", "--no-island", "--meshes", "parts.zip", "--eye-cm", 48800, 51000, 1300,
+            "--target-cm", 50000, 51000, 1300, "--fov-deg", 50, "--size", 320, 180,
+            *(("--chromium", chromium) if chromium else ()))
+    for name, source in (("before", "empty.pugc"), ("after", "moved.pugc")):
+        extra = ("--annotated", "labeled.png", "--zoom", 144, 68, 176, 112, "--zoom-out", "zoomed.png",
+                 "--contact-sheet", "sheet.png") if name == "after" else ()
+        call(command, work, "preview", source, *args, "--out", f"{name}.png", "--pick-index", f"{name}.pick",
+             "--mask-id", "gate-b", "--mask-out", f"{name}.mask.png", *extra)
+    visibility = []
+    for stamp, status in (("before", 2), ("after", 0)):
+        result = call(picker, work, "pick", f"{stamp}.pick", "--frame", f"{stamp}.png", "--visible", "gate-b",
+                      "--min-visible-px", 100, "--mask-index", f"{stamp}.mask.pick", "--mask-frame", f"{stamp}.mask.png",
+                      code=status)["data"]
+        visibility.append(result["rows"][0]["visible_px"])
+        ratio = result["silhouette"]["fraction_of_silhouette"]
+        assert 0 <= ratio <= 1
+        assert result["silhouette"]["retained_px"] == result["rows"][0]["visible_px"]
+        assert result["condition"]["camera_sha256"]
+        assert result["condition"]["render_profile_sha256"]
+    assert visibility[0] == 0 and visibility[1] >= 100, visibility
+    assert call(picker, work, "pick", "after.pick", "--frame", "after.png", "--visible", "gate-b",
+                "--map", "empty.pugc", code=2)["diagnostics"][0]["code"] == "pick_observation_mismatch"
+    assert call(picker, work, "pick", "after.pick", "--frame", "after.png", "--visible", "gate-b",
+                "--mask-index", "before.mask.pick", "--mask-frame", "before.mask.png", code=2)["diagnostics"][0][
+                "code"] == "pick_mask_mismatch"
+    assert call(picker, work, "pick", "after.pick", "--frame", "labeled.png", "--pixel", 160, 90,
+                code=2)["diagnostics"][0]["code"] == "pick_frame_mismatch"
+    with Image.open(work / "zoomed.png") as image:
+        assert image.size == (64, 88)
+    before = call(picker, work, "pick", "before.pick", "--frame", "before.png", "--pixel", 160, 90)["data"]
+    after = call(picker, work, "pick", "after.pick", "--frame", "after.png", "--pixel", 160, 90)["data"]
+    assert (before["instance_id"], after["instance_id"]) == ("gate-a", "gate-b")
+    panel_map = json.loads((work / "sheet.panels.json").read_bytes())
+    panel = panel_map["panels"][0]
+    view = call(picker, work, "pick", panel["index"], "--frame", panel["frame"],
+                "--rect", 0, 0, *panel["resolution"])["data"]
+    sample = view["rows"][0]["sample_px"]
+    sheet_sample = [sample[i] + panel["rect_px"][i] for i in range(2)]
+    resolved = call(picker, work, "pick", "sheet.panels.json", "--frame", "sheet.png", "--contact-sheet",
+                    "--pixel", *sheet_sample)["data"]
+    assert resolved["source_ref"] == view["rows"][0]["source_ref"]
+    assert call(picker, work, "pick", "sheet.panels.json", "--frame", "sheet.png", "--contact-sheet",
+                "--pixel", 5, 260)["data"]["reason"] == "outside_image_panels"
+    read = [*picker, "--agent", "pick", "after.pick", "--frame", "after.png",
+            "--rect", "144", "68", "176", "112", "--limit", "3"]
+    replies = [subprocess.run(read, cwd=work, capture_output=True, check=True, timeout=15).stdout for _ in range(10)]
+    assert all(reply == replies[0] for reply in replies)
+    try:
+        import tiktoken
+    except ImportError:
+        pass
+    else:
+        size = len(tiktoken.get_encoding("o200k_base").encode_ordinary(replies[0].decode("utf-8")))
+        assert size <= 500, size
+        print(f"Agent area response: {size} o200k_base tokens; ten repeat reads of saved files.")
+    print(f"Fixed gate-b visibility: {visibility}; mask, panel mapping and distinct derived PNGs verified.")
 
 
 if __name__ == "__main__":
