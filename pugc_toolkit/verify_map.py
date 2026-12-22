@@ -5,7 +5,8 @@ from pathlib import Path
 from zlib import error as ZlibError
 
 from . import cli_protocol as cli
-from .game_space import HORIZONTAL_AXES, TRANSFORM, placements_by_id
+from .game_space import HORIZONTAL_AXES, SPACE, TRANSFORM, placements_by_id
+from .joint_refs import digest_valid, oriented, selector_error, vector
 from .resources import MESHES, file_sha256, load_placement_geometry
 from .source_ref import is_sha256, source_ref
 from .ugc_project import load_json, raw_with_receipt, xyz
@@ -15,6 +16,7 @@ from .validate_pugc import add_saved_map_options, saved_map_report
 COMMON_FIELDS = {"id", "type", "tolerance_cm"}
 CHECK_FIELDS = {
     "gap": {"anchor", "other", "axis", "support", "expected_cm"},
+    "joint": {"a", "b", "expected_gap_cm", "offset_cm", "angle_tolerance_deg", "surface_check_cm", "mesh_sha256"},
     "bounds": {"ids", "expected_cm"},
     "position": {"instance", "expected_cm"},
     "clear_volume": {"min_cm", "max_cm", "exclude_ids", "mesh_sha256"},
@@ -104,6 +106,24 @@ def parse_checks(checks, path):
         if (kind in {"clear_volume", "rests_on", "overhead"} and "mesh_sha256" in check
                 and (not is_sha256(check["mesh_sha256"]) or check["mesh_sha256"].lower() != check["mesh_sha256"])):
             _invalid(path, f"{field}.mesh_sha256", "Expected a lowercase SHA-256.")
+        if kind == "joint":
+            for side in ("a", "b"):
+                if error := selector_error(check.get(side), addressed=True):
+                    _invalid(path, f"{field}.{side}", error)
+            if check["a"]["id"] == check["b"]["id"]:
+                _invalid(path, f"{field}.b.id", "Select a different placement.")
+            gap, angle = check.get("expected_gap_cm", 0), check.get("angle_tolerance_deg", .5)
+            if not finite(gap) or (gap != 0 and not oriented(check["a"])):
+                _invalid(path, f"{field}.expected_gap_cm", "A nonzero finite gap requires a normal on a.")
+            if not finite(angle) or not 0 <= angle <= 10:
+                _invalid(path, f"{field}.angle_tolerance_deg", "Expected a tolerance from 0 to 10 degrees.")
+            if "offset_cm" in check and not vector(check["offset_cm"]):
+                _invalid(path, f"{field}.offset_cm", "Expected three finite local centimetres.")
+            if "surface_check_cm" in check and (not finite(check["surface_check_cm"]) or check["surface_check_cm"] < 0):
+                _invalid(path, f"{field}.surface_check_cm", "Expected a nonnegative finite mesh witness tolerance.")
+            if "mesh_sha256" in check and not digest_valid(check["mesh_sha256"]):
+                _invalid(path, f"{field}.mesh_sha256", "Expected a lowercase SHA-256.")
+            continue
         if kind == "clear_volume":
             for corner in ("min_cm", "max_cm"):
                 if not _valid_point(check.get(corner)):
@@ -377,6 +397,34 @@ def _check_contact(check, static, get_geometry, path, index):
     return {**identity, "mesh_sha256": digest, **result}, diagnostic
 
 
+def _check_joint(check, placements, get_geometry, path, index):
+    field = f"checks[{index}]"
+    a, b = check["a"]["id"], check["b"]["id"]
+    identity = {"id": check["id"], "type": "joint", "a": a, "b": b,
+                "client_collision": "unknown", "coordinate_space": SPACE}
+    if missing := [key for key in (a, b) if key not in placements]:
+        problem = cli.diagnostic("placement_missing", "Expected static joint instance not found.",
+                                 "Compare the saved instance IDs with the request.",
+                                 path=path, field=field, instance_id=missing[0], check_id=check["id"])
+        return {**identity, "status": "fail", "coverage": "complete", "missing_ids": missing}, problem
+    try:
+        geometry = get_geometry()
+        from .joint_geometry import measure
+
+        result = measure(check, placements[a], placements[b], geometry)
+        json.dumps(result, allow_nan=False)
+    except (*VOLUME_ERRORS, RuntimeError) as exc:
+        problem = cli.from_error(exc, path=path, code="joint_unavailable")["diagnostics"][0]
+        return {**identity, "status": "unavailable", "coverage": "partial"}, {
+            **problem, "field": field, "check_id": check["id"]}
+    problem = None
+    if result["status"] != "pass":
+        problem = cli.diagnostic("joint_mismatch", f"Joint between {a} and {b} is out of tolerance.",
+                                 "Review signed gap, in-plane error, normals and optional triangle witnesses.",
+                                 path=path, field=field, instance_id=b, check_id=check["id"])
+    return {**identity, **result}, problem
+
+
 def verify_decoded(raw, receipt, checks, *, profile, allowed_ids, strict_scale=False, map_path,
                    checks_path, meshes, base_level, origins=None):
     report = saved_map_report(raw, receipt, profile, allowed_ids, strict_scale=strict_scale)
@@ -417,7 +465,10 @@ def verify_decoded(raw, receipt, checks, *, profile, allowed_ids, strict_scale=F
             data["checks"].append(row)
             diagnostics.extend(problems)
             continue
-        if check["type"] in {"rests_on", "overhead"}:
+        if check["type"] == "joint":
+            row, diagnostic = _check_joint(check, {item["id"]: item for item in static_placements()},
+                                           get_geometry, checks_path, index)
+        elif check["type"] in {"rests_on", "overhead"}:
             row, diagnostic = _check_contact(check, {item["id"]: item for item in static_placements()},
                                              get_geometry, checks_path, index)
         elif check["type"] in {"walkable_route", "footprint_support"}:

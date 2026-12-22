@@ -10,6 +10,7 @@ import re
 
 from . import cli_protocol as cli
 from .game_space import HORIZONTAL_AXES, TRANSFORM, prepend_yaw, transform_cm, transform_key
+from .joint_refs import digest_valid, oriented, selector_error, vector
 from .resources import PROFILE, load_placement_geometry
 from .ugc_project import BuildValidationError, check_project_output, load_json, xyz
 from .ugc_storage import atomic_write, json_bytes, lock_outputs, output_paths
@@ -121,7 +122,14 @@ def _assembly_operations(op, parts, label):
         fields.update(assembly=op["id"], at_cm=[x + cosine * dx - sine * dy, y + sine * dx + cosine * dy, z + dz],
                       rotation_xyzw=[rotation[axis] for axis in "xyzw"], scale=xyz(local["scale3D"]))
         key = f"{op['id']}/{part['id']}"
-        yield part_path, {"op": "add", "id": key, "fields": fields}, {"operation": label, "part": part_path}
+        if "attachment" in part:
+            attachment = part["attachment"]
+            fields.pop("at_cm")
+            target = {**attachment["to"], "id": f"{op['id']}/{attachment['to']['id']}"}
+            expanded = {**attachment, "op": "attach", "id": key, "fields": fields, "to": target}
+        else:
+            expanded = {"op": "add", "id": key, "fields": fields}
+        yield part_path, expanded, {"operation": label, "part": part_path}
 
 
 def _expand_operations(operations, path, transform_field, assemblies):
@@ -195,22 +203,35 @@ def parse_assemblies(request, path):
         normalized = []
         for index, part in enumerate(parts):
             part_path = f"{label}[{index}]"
-            if not isinstance(part, dict) or part.keys() != {"id", "fields"}:
-                _invalid(path, part_path, "Expected a part with id and fields.")
+            if (not isinstance(part, dict) or not {"id", "fields"} <= part.keys()
+                    or part.keys() - {"id", "fields", "attach"}):
+                _invalid(path, part_path, "Expected a part with id, fields and optional attach.")
             key, fields = part["id"], part["fields"]
             if not isinstance(key, str) or not key or "/" in key or key in ids:
                 _invalid(path, f"{part_path}.id", "Expected a unique nonempty local ID without '/'.",
                          instance_id=key if isinstance(key, str) else None)
-            ids.add(key)
-            if (not isinstance(fields, dict) or not {"at_cm", "objectId"} <= fields.keys()
+            attached = "attach" in part
+            if (not isinstance(fields, dict) or "objectId" not in fields or ("at_cm" in fields) == attached
                     or {"assembly", "at_m"} & fields.keys()):
-                _invalid(path, f"{part_path}.fields", "Expected objectId and a local at_cm offset, with optional part fields.")
+                _invalid(path, f"{part_path}.fields", "Expected objectId and exactly one local at_cm or attach.")
+            metadata = {"id": key, TRANSFORM: transform_cm((0, 0, 0))}
+            if attached:
+                attachment = part["attach"]
+                if not isinstance(attachment, dict):
+                    _invalid(path, f"{part_path}.attach", "Expected a local attachment object.")
+                if attachment.keys() & {"op", "id", "fields"}:
+                    _invalid(path, f"{part_path}.attach", "Local attachment has no op, id or fields keys.")
+                _binding_spec({**attachment, "op": "attach", "id": key, "fields": {**fields, "assembly": name}},
+                              path, f"{part_path}.attach")
+                if attachment["to"]["id"] not in ids:
+                    _invalid(path, f"{part_path}.attach.to.id", "Reference a previous part of this assembly.")
+                metadata["attachment"] = attachment
+            ids.add(key)
 
             def error(field, message):
                 _invalid(path, f"{part_path}.fields.{field}", message, instance_id=key)
 
-            normalized.append((part_path, _updated({"id": key, TRANSFORM: transform_cm((0, 0, 0))},
-                                                   fields, error, TRANSFORM)))
+            normalized.append((part_path, _updated(metadata, fields, error, TRANSFORM)))
         assemblies[name] = normalized
     return assemblies
 
@@ -220,7 +241,7 @@ def _apply_operation(entries, op, label, path, original_ids, transform_field, or
         _invalid(path, label, "Expected an operation object.")
     kind, key = op.get("op"), op.get("id")
     if kind not in ("add", "update", "delete"):
-        _invalid(path, f"{label}.op", "Expected add, update, delete, array, seat or place_relative.")
+        _invalid(path, f"{label}.op", "Expected add, update, delete, array, seat, place_relative, attach or span.")
     if not isinstance(key, str) or not key:
         _invalid(path, f"{label}.id", "Expected a nonempty stable instance ID.")
     fields_required = kind != "delete"
@@ -319,6 +340,80 @@ def _geometry_operation(operation, entries, geometry, label, path, original_ids,
                  "gap": measure, "contact": contact}
 
 
+def _binding_spec(op, path, label):
+    kind = op["op"]
+    required = {"op", "id", "fields", "to", "from"}
+    if kind == "span":
+        required.add("stretch")
+    allowed = ({"gap_cm", "offset_cm", "angle_tolerance_deg"} if kind == "attach" else {"tolerance_cm"})
+    if not required <= op.keys() or op.keys() - required - allowed - {"mesh_sha256"}:
+        _invalid(path, label, f"Missing required or unsupported {kind} fields.")
+    fields = op["fields"]
+    if (not isinstance(fields, dict) or not {"objectId", "assembly"} <= fields.keys()
+            or {"at_cm", "at_m"} & fields.keys()):
+        _invalid(path, f"{label}.fields", "Specify objectId and assembly, without explicit pivot coordinates.")
+    if "mesh_sha256" in op and not digest_valid(op["mesh_sha256"]):
+        _invalid(path, f"{label}.mesh_sha256", "Expected a lowercase SHA-256.")
+    if kind == "attach":
+        for field in ("to", "from"):
+            if error := selector_error(op[field], addressed=field == "to"):
+                _invalid(path, f"{label}.{field}", error)
+        if "offset_cm" in op and not vector(op["offset_cm"]):
+            _invalid(path, f"{label}.offset_cm", "Expected three finite local centimetres.")
+        gap, angle = op.get("gap_cm", 0), op.get("angle_tolerance_deg", .5)
+        if not finite(gap) or (gap != 0 and not oriented(op["to"])):
+            _invalid(path, f"{label}.gap_cm", "A nonzero finite gap requires a target normal.")
+        if not finite(angle) or not 0 <= angle <= 10:
+            _invalid(path, f"{label}.angle_tolerance_deg", "Expected a tolerance from 0 to 10 degrees.")
+        return
+    if fields.keys() & {"yaw_deg", "rotation_xyzw"}:
+        _invalid(path, f"{label}.fields", "Span computes game yaw; do not supply another rotation.")
+    for field in ("to", "from"):
+        values = op[field]
+        if not isinstance(values, list) or len(values) != 2:
+            _invalid(path, f"{label}.{field}", "Expected exactly two ordered reference points.")
+        for i, value in enumerate(values):
+            if error := selector_error(value, addressed=field == "to"):
+                _invalid(path, f"{label}.{field}[{i}]", error)
+    if op["to"][0]["id"] == op["to"][1]["id"]:
+        _invalid(path, f"{label}.to", "Select two distinct supports.")
+    stretch = op["stretch"]
+    if (not isinstance(stretch, dict) or stretch.keys() != {"axis", "range"} or stretch["axis"] not in ("X", "Y")
+            or not vector(stretch["range"], 2) or not 0 < stretch["range"][0] <= stretch["range"][1]):
+        _invalid(path, f"{label}.stretch", "Expected an X or Y stretch axis and positive ordered scale limits.")
+    tol = op.get("tolerance_cm", .1)
+    if not finite(tol) or tol < 0:
+        _invalid(path, f"{label}.tolerance_cm", "Expected a nonnegative finite centimetre tolerance.")
+
+
+def _binding_operation(op, entries, geometry, label, path, original_ids, transform_field, origins, profile):
+    from .joint_geometry import align, solve_span
+
+    if transform_field != TRANSFORM:
+        _invalid(path, label, "Migrate the project to game XYZ before binding native parts.")
+    _binding_spec(op, path, label)
+    targets = [op["to"]] if op["op"] == "attach" else op["to"]
+    for target in targets:
+        if target["id"] not in entries:
+            _invalid(path, f"{label}.to", f"Reference an already placed target: {target['id']}.",
+                     instance_id=target["id"])
+    key = op["id"]
+    normalized = {"op": "add", "id": key, "fields": {**op["fields"], "at_cm": [0, 0, 0]}}
+    _apply_operation(entries, normalized, label, path, original_ids, transform_field, origins)
+    item = entries[key]
+    references = [entries[ref["id"]] for ref in targets]
+    try:
+        result = (align(op, item, references[0], geometry) if op["op"] == "attach"
+                  else solve_span(op, item, references, geometry, profile))
+    except cli.CliError as exc:
+        if exc.diagnostic.get("field") is None:
+            exc.diagnostic["field"] = label
+        raise
+    except ValueError as exc:
+        _invalid(path, label, str(exc), instance_id=key)
+    return key, result
+
+
 def read_revision(path, wanted):
     original = Path(path).read_bytes()
     revision = sha256(original).hexdigest()
@@ -357,7 +452,13 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
     if origins is None:
         origins = {}
     for label, op, origin in _expand_operations(operations, request_path, transform_field, assemblies):
-        if isinstance(op, dict) and op.get("op") in ("place_relative", "seat"):
+        if isinstance(op, dict) and op.get("op") in ("attach", "span"):
+            if geometry is None:
+                geometry = load_placement_geometry(meshes, base_level)
+            key, measurement = _binding_operation(op, after, geometry, label, request_path,
+                                                   before.keys(), transform_field, origins, profile)
+            measurements.append(measurement)
+        elif isinstance(op, dict) and op.get("op") in ("place_relative", "seat"):
             if geometry is None:
                 geometry = load_placement_geometry(meshes, base_level)
             key, measurement = _geometry_operation(op, after, geometry, label, request_path,
@@ -366,7 +467,7 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
         else:
             key = _apply_operation(after, op, label, request_path, before.keys(), transform_field, origins)
         if track_origins:
-            if op["op"] in ("add", "place_relative"):
+            if op["op"] in ("add", "place_relative", "attach", "span"):
                 origins[key] = origin
             elif op["op"] == "delete":
                 origins.pop(key, None)

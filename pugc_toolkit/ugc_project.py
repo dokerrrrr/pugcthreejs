@@ -651,6 +651,7 @@ def _run(args, parser, commands):
             "scene_schema": 1, "receipt_schema": PROJECT_SCHEMA, "pick_index_schema": pick_index.INDEX_SCHEMA,
             "schema_topics": list(schema_cli.TOPICS),
             "check_types": list(verify_map.CHECK_FIELDS),
+            "native_joint_operations": ["attach", "span"],
         }
         if args.json:
             return cli.response(result)
