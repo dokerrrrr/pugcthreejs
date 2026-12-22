@@ -1,5 +1,5 @@
 """Audit remedy: common measured observation broker for both authoring arms on unfamiliar imports."""
-# One author. Only data from real Toolkit operations enters compact observations.
+# Two authors, opposite orders. Only data from real Toolkit operations enters compact observations.
 from pathlib import Path
 from copy import deepcopy
 from math import atan2,degrees
