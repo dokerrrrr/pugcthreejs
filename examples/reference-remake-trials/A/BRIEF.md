@@ -1,0 +1,11 @@
+# Trial A: Meridian Garden Gallery
+
+Remake the supplied fictional architectural reference as an ordinary native PUBG UGC map using only stock static props. The reference was independently modeled without using any PUBG assets, dimensions or solved maps. Treat the supplied geometry, not an existing map, as your design brief. Native prop choices and decomposition are yours.
+
+Read reference.obj and reference.mtl for the shape in Z-up XYZ centimeters, reference.glb for the same shape in conventional Y-up meters, and views.png for four renders of actual reference triangles. GLB convention: (x, y, z) in game centimeters maps to (x, z, -y)/100. Place the stock approximation with the fixed translation **[51000, 51000, 1060] cm**, without extra global scaling, rotation or reflection. This is the geometric evaluation frame, not a promise that terrain is flat throughout the building footprint.
+
+Keep the visual hierarchy and literal negative spaces: low rectilinear gallery and raised **+28°** wing; lower roof over the front arcade; unequal open front passages; three narrow and genuinely clear rear slots; stepped connection; raised terrace and tilted canopy held by four visibly separated supports. The render indicates material priorities: warm masonry against pale stone and a cooler roof. Match those contrasts with stock appearances where practical, not by attaching decorative props that block the openings.
+
+Budget: **100 native placements**, not including the existing starting island. No custom meshes or textures, devices, gameplay or map settings changes, foliage, backdrop or view-dependent stand-ins. Do not inspect another author's work or evaluator implementation before submission. Judge from the brief and your own inspections.
+
+Return the verified native PUGC + matching JSON pair, repeatable build input/script, and a concise note identifying compromises, elapsed time and actions/tests actually performed. Submit one first complete artifact without evaluator feedback. Include at least two normal stock-material views if the toolkit and packs can render them; report holes, missing mesh/texture coverage, and anything not verified in the PUBG client. Independent evaluation compares real native triangles in fixed views and measurement windows; no convenient post-hoc alignment.
