@@ -111,11 +111,12 @@ def _resolve(rule, definitions):
 
 def _variants(rule, definitions, discriminator):
     rule = _resolve(rule, definitions)
-    if "oneOf" in rule:
+    choice = rule.get("properties", {}).get(discriminator, {})
+    if "const" in choice:
+        yield choice["const"], rule
+    else:
         for subrule in rule["oneOf"]:
             yield from _variants(subrule, definitions, discriminator)
-    else:
-        yield rule["properties"][discriminator]["const"], rule
 
 
 def _type(value, expected):
@@ -185,6 +186,7 @@ class _Preflight:
         for subrule in rule.get("allOf", ()):
             self.shape(value, subrule, parts, shallow=shallow)
         if isinstance(value, dict):
+            self.object_constraints(value, rule, parts)
             forbidden = rule.get("not", {}).get("required", ())
             if forbidden and all(key in value for key in forbidden):
                 message = "Do not combine these fields." if len(forbidden) > 1 else "Not allowed here."
@@ -243,6 +245,30 @@ class _Preflight:
                 if bound in rule and not compare(value, rule[bound]):
                     self.add(parts, "invalid_value", "Value outside range.", expected=f"{symbol}{rule[bound]}")
                     break
+
+    def object_constraints(self, value, rule, parts):
+        # Choice clauses of the form {required: [...]} describe one-of fields, not
+        # an operation discriminator. Emit one diagnostic instead of all branches.
+        for kind in ("oneOf", "anyOf"):
+            options = rule.get(kind, ())
+            if options and all(branch.keys() == {"required"} for branch in options):
+                matches = sum(all(field in value for field in branch["required"]) for branch in options)
+                if not matches or (kind == "oneOf" and matches != 1):
+                    expected = " or ".join("+".join(branch["required"]) for branch in options)
+                    self.add(parts, "invalid_choice", "Choose one field group." if kind == "oneOf"
+                             else "At least one field group is required.", expected=expected)
+        for field, required in rule.get("dependentRequired", {}).items():
+            if field in value:
+                for key in required:
+                    if key not in value:
+                        self.add((*parts, key), "missing_field", f"Required with {field}.", expected=key)
+        condition = rule.get("if")
+        if condition and all(key in value for key in condition.get("required", ())):
+            constants = condition.get("properties", {})
+            if all("const" in child and (key not in value or value[key] == child["const"])
+                   for key, child in constants.items()):
+                if "then" in rule:
+                    self.shape(value, rule["then"], parts)
 
     def field_parser(self, fields, parts, transform):
         """Run the same field conversion and finite checks as execution."""
@@ -444,7 +470,10 @@ class _Preflight:
 
         if generated <= MAX_GENERATED_PLACEMENTS:
             for loc, op in valid_ops:
-                kind, key = op["op"], op["id"]
+                kind, key = op["op"], op.get("id")
+                if kind not in {"add", "update", "delete", "array", "seat", "place_relative", "place_assembly"}:
+                    # Selector-based transforms do not change the set of placement IDs.
+                    continue
                 self.row = {"instance_id": key}
                 if kind in {"update", "delete", "seat"}:
                     if reference(key, (*loc, "id"), report_missing=True) and kind == "delete":

@@ -158,6 +158,16 @@ def project(result, command, *, full_report=None):
         summary = capabilities(data)
     elif command in {"verify", "compose"} and "checks" in data:
         summary, truncated = _checks(data)
+    elif command == "revise" and "revision" in data:
+        summary = _select(data, ("candidate_sha256", "parent_sha256", "pugc_sha256", "publication"))
+        summary.update(revision=_compact_revision(data["revision"]))
+        truncated = any(len(data["revision"][key]) > PAGE for key in
+                        ("placements", "checks", "new_problems", "remaining_problems"))
+    elif command == "resume" and "name" in data:
+        summary = dict(data)
+        if "placements" in summary.get("changes", {}):
+            summary["changes"] = _compact_revision(summary["changes"])
+            truncated = len(data["changes"]["placements"]) > PAGE
     elif command == "edit" and "changes" in data:
         summary, truncated = _edit(data)
     elif command == "preview" and "pugc_sha256" in data:
@@ -250,7 +260,8 @@ def _check(row):
 
 
 def _checks(data):
-    summary = _select(data, ("base_sha256", "pugc_sha256", "valid", "coverage", "instances", "changes", "publication"))
+    summary = _select(data, ("base_sha256", "pugc_sha256", "valid", "coverage", "instances", "changes", "publication",
+                             "candidate_sha256", "parent_sha256"))
     checks = data["checks"]
     if not checks:
         return {**summary, "checks": []}, False
@@ -264,6 +275,17 @@ def _checks(data):
     page = [*first_by_status.values(), *(row for row in candidates if row is not first_by_status[row["status"]])]
     summary["checks"] = [_check(row) for row in page[:PAGE]]
     return summary, True
+
+
+def _compact_revision(revision):
+    result = {"fixed": revision["fixed"]}
+    for key in ("placements", "checks", "new_problems", "remaining_problems"):
+        items = revision[key]
+        if items:
+            result[key] = items[:PAGE]
+            if len(items) > PAGE:
+                result[f"{key}_count"] = len(items)
+    return result
 
 
 def _edit(data):

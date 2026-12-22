@@ -16,7 +16,9 @@ from .verify_map import parse_checks, verify_decoded
 def add_arguments(parser):
     parser.add_argument("project", type=Path, help="Base project from init or import")
     parser.add_argument("recipe", type=cli.request_path, help="JSON layout request, or '-' for standard input")
-    parser.add_argument("--out", type=Path, help="Publish the verified map and receipt (default: preview in memory)")
+    destination = parser.add_mutually_exclusive_group()
+    destination.add_argument("--out", type=Path, help="Publish the verified map and receipt (default: preview in memory)")
+    destination.add_argument("--save-candidate", type=Path, help="Save an immutable candidate directory without publishing")
     parser.add_argument("--expect-pugc-sha256", metavar="HASH", help="Publish only the binary from this preview")
     parser.add_argument("--details", action="store_true", help="Show which recipe operation generated each obstacle")
     parser.add_argument("--meshes", type=Path, default=MESHES)
@@ -39,7 +41,7 @@ def compose(args):
                            "Use --expect-pugc-sha256 with a 64-digit hash and --out.",
                            "Pass the pugc_sha256 from a successful preview.", field="--expect-pugc-sha256")
     original = None
-    if getattr(args, "agent", False):
+    if getattr(args, "agent", False) or getattr(args, "save_candidate", None):
         from .recipe_diagnostics import read_authoring_request
 
         request, original, error = read_authoring_request("compose", args.project, args.recipe)
@@ -50,6 +52,14 @@ def compose(args):
             request = cli.read_request(args.recipe)
         except ValueError as exc:
             return cli.from_error(exc, path=args.recipe, code="invalid_recipe")
+    return compile_recipe(args, request, original=original)
+
+
+def compile_recipe(args, request, *, original=None, parent=None, compare=None):
+    """Internal shared compiler; the request is parsed, but has not been applied."""
+    expected = args.expect_pugc_sha256
+    saved = getattr(args, "save_candidate", None)
+    recipe = request.copy() if isinstance(request, dict) else request
     checks = []
     assemblies = {}
     if isinstance(request, dict):
@@ -60,14 +70,22 @@ def compose(args):
     revision, operations = parse_request(request, args.recipe)
     if original is None:
         original = read_revision(args.project, revision)
+    meshes, base_level = args.meshes, args.base_level
+    resources = None
+    if saved:
+        from .candidate import _resource_paths, resource_manifest
+
+        resources = resource_manifest(recipe, profile=args.profile, meshes=meshes, base_level=base_level)
+        frozen = _resource_paths(resources, {}, require=False)
+        meshes, base_level = frozen["meshes"], frozen["base_level"]
     try:
         profile = load_json(args.profile)
     except (OSError, ValueError) as exc:
         return cli.from_error(exc, path=args.profile, code="invalid_profile")
-    origins = {} if args.details else None
+    origins = {} if args.details or saved else None
     try:
         plan = prepare_edit(original, operations, request_path=args.recipe, profile=profile,
-                            allowed_ids=args.allowed_ids, meshes=args.meshes, base_level=args.base_level,
+                            allowed_ids=args.allowed_ids, meshes=meshes, base_level=base_level,
                             origins=origins, assemblies=assemblies)
     except BuildValidationError as exc:
         return cli.validation_response(exc.report, args.project, "invalid_project")
@@ -80,13 +98,19 @@ def compose(args):
     summary = {"base_sha256": revision, "instances": len(plan.project["instances"]),
                "changes": {kind: counts[kind] for kind in ("add", "update", "delete")}}
     result = None
+    built = None
+
+    def capture(binary, receipt):
+        nonlocal built
+        built = binary, receipt
 
     def check(raw, receipt):
         nonlocal result
         result = verify_decoded(raw, receipt, checks, profile=profile, allowed_ids=args.allowed_ids,
-                                map_path=args.out, checks_path=args.recipe, meshes=args.meshes,
-                                base_level=args.base_level, origins=origins,
-                                all_obstacles=bool(getattr(args, "full_report", None)))
+                                map_path=args.out, checks_path=parent.file("recipe.json") if parent else args.recipe,
+                                meshes=meshes,
+                                base_level=base_level, origins=origins,
+                                all_obstacles=bool(saved or getattr(args, "full_report", None)))
         actual = receipt["pugc_sha256"]
         if expected is not None and expected.lower() != actual:
             problem = cli.diagnostic("candidate_changed", "The staged PUGC differs from the expected preview.",
@@ -95,17 +119,37 @@ def compose(args):
                                      expected_sha256=expected.lower(), current_sha256=actual)
             result = cli.response(result["data"], diagnostics=[problem, *result["diagnostics"]],
                                   exit_code=cli.FAILED)
-        if result["exit_code"]:
+        if result["exit_code"] and (not saved or result["exit_code"] not in (cli.FINDINGS, cli.RESOURCE)):
             raise _ChecksFailed(result)
+        if compare is not None:
+            result["data"].update(compare(raw, receipt, result))
 
     try:
         with lock_outputs(paths) if paths else nullcontext():
             if paths:
                 require_no_transaction(paths[0])
-            _write_build(plan.project, plan.payload, paths, check=check)
+            _write_build(plan.project, plan.payload, paths, check=check, capture=capture if saved else None)
     except _ChecksFailed as exc:
         exc.result["data"].update(summary, publication="rejected")
         return exc.result
+    if saved:
+        from .candidate import _resource_paths, save_candidate
+
+        _resource_paths(resources, {}, require=False)
+        result["data"].update(summary, publication="rejected" if result["exit_code"] else "accepted")
+        binary, receipt = built
+        candidate = save_candidate(
+            saved, original=original, recipe=recipe, project=plan.project, binary=binary, receipt=receipt,
+            result=result, source_project=parent.manifest["source_project"] if parent else args.project,
+            resources=resources, allowed_ids=args.allowed_ids, origins=origins,
+            parent_sha256=parent.manifest["candidate_sha256"] if parent else None,
+            inputs=(args.project, args.recipe, args.profile, meshes, base_level, *_import_sources(plan.project),
+                    *((parent.directory,) if parent else ())),
+        )
+        result["data"].update(candidate_sha256=candidate.manifest["candidate_sha256"],
+                              parent_sha256=candidate.manifest["parent_sha256"])
+        result["artifacts"] = {"candidate": str(candidate.directory)}
+        return result
     result["data"].update(summary, publication="published" if paths else "preview")
     if paths:
         result["artifacts"] = {"pugc": str(paths[0]), "receipt": str(paths[1])}

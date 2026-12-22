@@ -46,11 +46,11 @@ def run(args):
 def _branches(node, definitions, discriminator):
     if "$ref" in node:
         yield from _branches(definitions[node["$ref"].split("/")[-1]], definitions, discriminator)
-    elif "oneOf" in node:
+    elif "const" in node.get("properties", {}).get(discriminator, {}):
+        yield node["properties"][discriminator]["const"], node
+    else:
         for branch in node["oneOf"]:
             yield from _branches(branch, definitions, discriminator)
-    else:
-        yield node["properties"][discriminator]["const"], node
 
 
 def _resolved(node, definitions):
