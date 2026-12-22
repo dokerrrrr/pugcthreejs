@@ -60,3 +60,48 @@ schema number or the game build. Get standalone schemas with `pugc schema scene-
 and `pugc schema scene-ir-patch`. No implicit migration. For a newer/different
 base, read a new scene and reconsider the addressed change. To undo, continue
 from the unmodified base. Multiple patches for one base do not silently stack.
+
+## Replay local corrections on another generated size (#38)
+
+Keep the **uncorrected** author outputs, the journal and the revised result in
+separate files. For example, capture the exact revisions printed by
+`pugc --json inspect gallery7.json` and `pugc --json inspect gallery11.json`.
+This journal applies +30 cm in world X to only the existing right post in bay 2:
+
+```json
+{"schema":"pugc-overrides/1","coordinate_space":"game-xyz-cm","origin_sha256":"<full SHA of gallery7.json>",
+ "operations":[{"id":"move-right","keys":["gallery/2/right"],"delta_cm":[30,0,0]}]}
+```
+
+```sh
+pugc --json scene-ir read gallery11.json --out scene11.json
+pugc --json scene-ir replay gallery7.json gallery11.json overrides.json \
+  --expect-target-sha256 FULL_TARGET_PROJECT_SHA --out patch11.json
+pugc --json scene-ir lower gallery11.json scene11.json patch11.json --out revised11.json
+```
+
+The target digest is an explicit choice of generated variant; the journal is
+pinned to its unmodified origin. To turn one correction off, add
+`--skip move-right` to **replay**; an empty patch lowers to the target's exact bytes.
+Both generated source files and any other variant stay untouched.
+
+Each entry has a unique `id`, a fixed nonempty list of semantic `keys`, and
+either `delta_cm:[x,y,z]` (world XYZ cm) or `yaw_delta_deg:17` (world +Z,
+composed with the complete existing quaternion). Never re-select a group
+by role on the new size: newly added keys are not members of the old group.
+Disjoint fields can be changed successively (rotate one bench, then shift
+all listed benches). Two corrections to the same field in the same target
+require an explicit dependency, e.g. `"after":["first-shift"]`; disabling a
+required predecessor is an error. Unknown extras and disabled names fail.
+
+Replay verifies model, assembly/zone/role, source reference and read-only flags.
+The field being edited must still match its original *uncorrected* value; other
+fields may change. Thus reusing an already shifted target cannot quietly apply
+the shift a second time. Missing/duplicated keys, changed fields or identity,
+stale target SHA and over-budget results do not replace prior output. A map
+re-imported without a receipt is not a stable generated family. This version
+does not perform rename matching or automatic rebase of externally modified
+fields: inspect those and write a new journal against the intended baseline.
+Limit: 10,000 operations and 50,000 explicit key visits per journal. A replay
+writes a reviewed ordinary IR patch, not a published map, and makes no
+statement about the client's collisions or appearance.
