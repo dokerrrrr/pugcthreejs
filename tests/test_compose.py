@@ -239,6 +239,50 @@ class ComposeTest(unittest.TestCase):
         self.assertEqual({row["spawnTransform"]["translation"]["z"] for row in read_game(self.output)["objects"]},
                          {75})
 
+    def test_support_observations_are_bounded_and_distinguish_final_geometry(self):
+        meshes = self.work / "parts.zip"
+        with ZipFile(meshes, "w") as archive:
+            archive.writestr("bp-mesh/12005.bin.gz", native_mesh((0, 0, -.75), (.5, 1, 2)))
+        self.array["support"] = "water"
+        self.check["expected_cm"][2] = 75
+        self.recipe["operations"].extend([
+            {"op": "update", "id": "post-0-0", "fields": {"at_cm": [500, 700, 85]}},
+            {"op": "delete", "id": "post-0-1"},
+            {"op": "place_relative", "id": "relative", "objectId": 12005, "anchor_id": "post-0-2",
+             "axis": "+Y", "gap_cm": 100, "support": "water", "assembly": "Frame"},
+            {"op": "place_relative", "id": "unsupported", "objectId": 12005, "anchor_id": "post-0-2",
+             "axis": "-Y", "gap_cm": 100, "assembly": "Frame"},
+        ])
+        full = self.cli("compose", self.project, "-", "--meshes", meshes, request=self.recipe)
+        rows = full["data"]["support_observations"]["rows"]
+        self.assertEqual(len(rows), 7)
+        self.assertEqual(rows[0]["at_cm"], [500, 700, 75])
+        self.assertEqual(rows[0]["final_state"], "changed_geometry")
+        self.assertEqual(rows[1]["final_state"], "deleted")
+        self.assertTrue(all(row["final_state"] == "same_geometry" for row in rows[2:]))
+        self.assertEqual(rows[-1]["operation"], "operations[3]")
+        self.assertTrue(all(row["surface"] == "water" and row["sampled_relief_cm"] == 0 for row in rows))
+        self.assertNotIn("unsupported", [row["id"] for row in rows])
+        report = self.work / "report.json"
+        agent = self.cli("--full-report", report, "compose", self.project, "-", "--meshes", meshes,
+                         request=self.recipe, agent=True)
+        compact = agent["data"]["support_observations"]
+        self.assertEqual(compact["steps_count"], 7)
+        self.assertEqual(compact["final_state_counts"], {"same_geometry": 5, "changed_geometry": 1, "deleted": 1})
+        self.assertEqual(len(compact["worst_current_samples"]), 3)
+        self.assertTrue(all(row["final_state"] == "same_geometry" for row in compact["worst_current_samples"]))
+        self.assertEqual(compact["first_historical_sample"]["id"], "post-0-0")
+        self.assertTrue(agent["data"]["truncated"])
+        self.assertEqual(json.loads(report.read_text())["response"]["data"]["support_observations"], full["data"]["support_observations"])
+        self.cli("compose", self.project, "-", "--meshes", meshes, "--out", self.output, request=self.recipe)
+        previous = self.pair()
+        self.check["expected_cm"][2] = 999
+        rejected = self.cli("compose", self.project, "-", "--meshes", meshes, "--out", self.output,
+                            request=self.recipe, code=2)
+        self.assertEqual(rejected["data"]["publication"], "rejected")
+        self.assertEqual(rejected["data"]["support_observations"]["rows"], rows)
+        self.assertEqual(self.pair(), previous)
+
     def test_import_corrects_one_record_and_protects_the_source(self):
         for name in ("wrong-tower.pugc", "wrong-tower.pugc.json"):
             shutil.copyfile(FIXTURES / name, self.work / name)

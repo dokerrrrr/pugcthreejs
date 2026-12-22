@@ -23,6 +23,8 @@ from .pugc_codec import (CONTAINER_VERSION, LAYOUT_VERSION, PugcError, convert_l
                          decode_raw, encode_raw, read_game, read_pugc_bytes)
 from .resources import CATALOG, MESHES, PROFILE, ROOT, TEMPLATE, TEXTURES
 from .source_ref import SOURCE_INDEX
+from .pair_identity import (add_expected_pair_argument, observed_identity, require_expected_pair,
+                            validate_expected_pair)
 from .ugc_storage import (PublicationError, atomic_write, atomic_writer, json_bytes, lock_outputs, output_paths,
                          publish_outputs, recover_outputs, require_no_transaction)
 from .ugc_validation import (HOUSE_SCALE_WARNING, ZONES, finite as _finite_number, game_header_diagnostics,
@@ -387,6 +389,13 @@ def _verify_receipt(receipt, raw, digest, origin_override):
 
 
 def raw_with_receipt(path, receipt_path=None, origin_x_cm=None, *, ignore_receipt=False):
+    raw, receipt, _ = read_saved_pair(path, receipt_path, origin_x_cm, ignore_receipt=ignore_receipt)
+    return raw, receipt
+
+
+def read_saved_pair(path, receipt_path=None, origin_x_cm=None, *, ignore_receipt=False, expected_pair=None):
+    """Read and validate the bytes actually consumed, never a second observation of the path."""
+    validate_expected_pair(expected_pair, ignores_receipt=ignore_receipt)
     path = Path(path)
     require_no_transaction(path)
     if ignore_receipt and receipt_path is not None:
@@ -403,12 +412,15 @@ def raw_with_receipt(path, receipt_path=None, origin_x_cm=None, *, ignore_receip
     sidecar = Path(receipt_path) if receipt_path is not None else _sidecar_path(path)
     if not ignore_receipt and (receipt_path is not None or sidecar.exists() or sidecar.is_symlink()):
         try:
-            receipt = load_json(sidecar)
+            receipt_bytes = sidecar.read_bytes()
+            receipt = json.loads(receipt_bytes.decode("utf8"))
             _verify_receipt(receipt, raw, digest, origin_x_cm)
         except ValueError as exc:
             raise ValueError(f"Receipt {sidecar}: {exc}") from exc
         require_no_transaction(path)
-        return raw, receipt
+        identity = observed_identity(digest, receipt_bytes)
+        require_expected_pair(expected_pair, identity, path=path)
+        return raw, receipt, identity
 
     entries = raw.get("objects")
     receipt = {"pugc_sha256": digest, "origin_x_cm": DEFAULT_ORIGIN_X_CM if origin_x_cm is None else origin_x_cm,
@@ -419,7 +431,9 @@ def raw_with_receipt(path, receipt_path=None, origin_x_cm=None, *, ignore_receip
     require_no_transaction(path)
     if not ignore_receipt and (sidecar.exists() or sidecar.is_symlink()):
         raise PublicationError(f"Companion JSON appeared while reading {path}; retry the read")
-    return raw, receipt
+    identity = observed_identity(digest, None)
+    require_expected_pair(expected_pair, identity, path=path)
+    return raw, receipt, identity
 
 
 def read_with_receipt(path, receipt_path=None, origin_x_cm=None):
@@ -502,6 +516,7 @@ def _parser(prog, machine):
     receipts = load.add_mutually_exclusive_group()
     receipts.add_argument("--receipt", type=Path, help="Use this companion JSON instead of the adjacent file")
     receipts.add_argument("--ignore-receipt", action="store_true", help="Import only the binary map")
+    add_expected_pair_argument(load)
     load.add_argument("--legacy-layout", action="store_true", help="Import into the Toolkit 1.0.1 authoring format")
     load.add_argument("--origin-x-cm", type=float, help="Use this origin when importing a map without its receipt")
     write = action("build", "project", "pugc")
@@ -941,8 +956,9 @@ def _run(args, parser, commands):
             adjacent = _sidecar_path(args.pugc)
             paths = output_paths((args.project,), inputs=(args.pugc, adjacent, args.receipt))
             with lock_outputs(paths):
-                raw, receipt = raw_with_receipt(args.pugc, args.receipt, args.origin_x_cm,
-                                                ignore_receipt=args.ignore_receipt)
+                raw, receipt, identity = read_saved_pair(args.pugc, args.receipt, args.origin_x_cm,
+                                                         ignore_receipt=args.ignore_receipt,
+                                                         expected_pair=args.expect_pair_sha256)
                 if args.legacy_layout:
                     if is_native(receipt):
                         raise ValueError("Use the game-space importer for a schema 2 receipt")
@@ -959,11 +975,14 @@ def _run(args, parser, commands):
         except (OSError, ValueError, LookupError, TypeError, OverflowError) as exc:
             if args.json:
                 return cli.from_error(exc, path=args.pugc, code="invalid_map")
+            if isinstance(exc, cli.CliError):
+                print(json.dumps(cli.from_error(exc)["diagnostics"], indent=2))
+                return exc.exit_code
             if not isinstance(exc, (OSError, ValueError)):
                 raise
             sub.error(str(exc))
         if args.json:
-            return cli.response({"pugc_sha256": receipt["pugc_sha256"], "instances": len(project["instances"]),
+            return cli.response({**identity, "instances": len(project["instances"]),
                                  "used_receipt": "schema" in receipt, "project_sha256": revision},
                                 artifacts={"project": paths[0]})
         return

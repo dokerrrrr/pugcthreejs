@@ -7,7 +7,8 @@ import json
 from . import cli_protocol as cli
 from .pugc_codec import PugcError
 from .resources import PROFILE
-from .ugc_project import check_project_output, load_json, raw_with_receipt
+from .pair_identity import add_expected_pair_argument
+from .ugc_project import check_project_output, load_json, read_saved_pair
 from .ugc_storage import PublicationError
 from .ugc_validation import validate
 
@@ -15,6 +16,7 @@ from .ugc_validation import validate
 def add_saved_map_options(parser):
     parser.add_argument("--profile", default=PROFILE)
     parser.add_argument("--receipt")
+    add_expected_pair_argument(parser)
     parser.add_argument("--strict-scale", action="store_true",
                         help="Enforce authoring scale limits when validating a saved map")
     parser.add_argument("--allowed-ids", nargs="*", type=int)
@@ -38,7 +40,9 @@ def run(args, parser):
         parser.error("Pass a PUGC or --project")
     if args.receipt and not args.pugc:
         parser.error("--receipt requires a PUGC")
-    digest = None
+    if args.expect_pair_sha256 is not None and not args.pugc:
+        parser.error("--expect-pair-sha256 requires a PUGC")
+    identity = {"pugc_sha256": None}
     machine = isinstance(parser, cli.MachineParser)
     try:
         profile = load_json(args.profile)
@@ -56,16 +60,19 @@ def run(args, parser):
         _, result = check_project_output(project, profile, args.allowed_ids)
     else:
         try:
-            data, receipt = raw_with_receipt(args.pugc, args.receipt)
+            data, receipt, identity = read_saved_pair(args.pugc, args.receipt,
+                                                      expected_pair=args.expect_pair_sha256)
         except (OSError, ValueError) as exc:
             if machine:
                 return cli.from_error(exc, path=args.pugc, code="invalid_map")
+            if isinstance(exc, cli.CliError):
+                print(json.dumps(cli.from_error(exc)["diagnostics"], indent=2))
+                return exc.exit_code
             if isinstance(exc, (PugcError, PublicationError)):
                 parser.error(str(exc))
             raise
-        digest = receipt["pugc_sha256"]
         result = saved_map_report(data, receipt, profile, args.allowed_ids, strict_scale=args.strict_scale)
-    result.update(filename=args.pugc or args.project, pugc_sha256=digest)
+    result.update(filename=args.pugc or args.project, **identity)
     if machine:
         return cli.validation_response(result, result["filename"], "invalid_project" if args.project else "invalid_map")
     print(json.dumps(result, ensure_ascii=False, indent=2))

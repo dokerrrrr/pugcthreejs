@@ -20,6 +20,8 @@ def add_arguments(parser):
     parser.add_argument("--only-translate", nargs=4, action="append", default=[],
                         metavar=("ID", "DX", "DY", "DZ"),
                         help="Require exactly this nonzero displacement in game cm and nothing else; repeat per ID")
+    parser.add_argument("--expect-before-pair-sha256", help="Require this exact original pair from release-status")
+    parser.add_argument("--expect-after-pair-sha256", help="Require this exact revised pair from release-status")
     parser.add_argument("--offset", type=int, default=0, help="Skip this many change rows")
     parser.add_argument("--limit", type=int, default=12, help="Number of change rows to show (1 to 100)")
 
@@ -80,13 +82,18 @@ def _orders(items):
     return result
 
 
-def _pair(path):
-    from .ugc_project import raw_with_receipt
-    raw, meta = raw_with_receipt(path)
+def _pair(path, expected, option):
+    from .ugc_project import read_saved_pair
+    try:
+        raw, meta, identity = read_saved_pair(path, expected_pair=expected)
+    except cli.CliError as exc:
+        if exc.diagnostic.get("field") == "--expect-pair-sha256":
+            exc.diagnostic["field"] = option
+        raise
     if "schema" not in meta:
         raise cli.CliError(cli.INVALID, "receipt_required", "A matching companion is required for placement IDs.",
                            "Put the original .pugc.json beside each map. Do not infer IDs by row.", path=path)
-    return raw, meta, {"pugc_sha256": meta["pugc_sha256"]}
+    return raw, meta, identity
 
 
 def _side(pair):
@@ -152,7 +159,9 @@ def run(args):
             raise cli.CliError(cli.USAGE, "invalid_paging", "Expected offset >= 0 and limit between 1 and 100.",
                                "Choose a valid --offset and --limit.")
         orders = _orders(args.only_translate)
-        result = compare(_pair(args.before), _pair(args.after), orders, args.offset, args.limit)
+        before = _pair(args.before, args.expect_before_pair_sha256, "--expect-before-pair-sha256")
+        after = _pair(args.after, args.expect_after_pair_sha256, "--expect-after-pair-sha256")
+        result = compare(before, after, orders, args.offset, args.limit)
         if result.get("order_passed") is False:
             diag = cli.diagnostic("edit_order_mismatch", "The complete saved change does not match the order.",
                                   "Review changed IDs, order, map fields and receipt fields; page more rows if needed.")

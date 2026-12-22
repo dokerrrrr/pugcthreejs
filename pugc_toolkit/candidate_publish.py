@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from . import cli_protocol as cli
 from .source_ref import is_sha256
+from .pair_identity import pair_digest
 from .ugc_storage import lock_outputs, publish_outputs, require_no_transaction
 
 
@@ -30,15 +31,19 @@ def pair_state(paths, *, staged_transaction=False):
     if not all(p.is_file() for p in paths):
         _fail("incomplete_pair", "One part of the destination pair is absent or not a file.",
               "Inspect the pair or recover an interrupted publication; do not replace it blindly.", path=binary)
-    b, r = _hash(binary), _hash(receipt)
+    b = _hash(binary)
+    receipt_bytes = receipt.read_bytes()
+    r = sha256(receipt_bytes).hexdigest()
     try:
-        meta = json.loads(receipt.read_bytes())
+        meta = json.loads(receipt_bytes)
     except (ValueError, UnicodeError):
         _fail("mixed_pair", "The existing receipt is not valid JSON.", "Restore the matching pair.", path=receipt)
     if not isinstance(meta, dict) or meta.get("pugc_sha256") != b:
         _fail("mixed_pair", "The existing receipt does not name the current map bytes.",
               "Restore the matching pair or choose another output.", path=receipt)
-    digest = sha256(("pugc-release-pair/1\0" + b + "\0" + r).encode("ascii")).hexdigest()
+    if not staged_transaction:
+        require_no_transaction(binary)
+    digest = pair_digest(b, r)
     return {"state": "observed", "pair_sha256": digest, "pugc_sha256": b, "receipt_sha256": r}
 
 

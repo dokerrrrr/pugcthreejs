@@ -9,7 +9,7 @@ from .game_space import HORIZONTAL_AXES, SPACE, TRANSFORM, placements_by_id
 from .joint_refs import digest_valid, oriented, selector_error, vector
 from .resources import MESHES, file_sha256, load_placement_geometry
 from .source_ref import is_sha256, source_ref
-from .ugc_project import load_json, raw_with_receipt, xyz
+from .ugc_project import load_json, read_saved_pair, xyz
 from .ugc_validation import finite
 from .validate_pugc import add_saved_map_options, saved_map_report
 
@@ -491,11 +491,14 @@ def _verify(args):
         profile = load_json(args.profile)
     except (OSError, ValueError) as exc:
         return cli.from_error(exc, path=args.profile, code="invalid_profile")
-    raw, receipt = raw_with_receipt(args.pugc, args.receipt)
-    return verify_decoded(raw, receipt, checks, profile=profile, allowed_ids=args.allowed_ids,
+    raw, receipt, identity = read_saved_pair(args.pugc, args.receipt,
+                                             expected_pair=args.expect_pair_sha256)
+    result = verify_decoded(raw, receipt, checks, profile=profile, allowed_ids=args.allowed_ids,
                           strict_scale=args.strict_scale, map_path=args.pugc, checks_path=args.checks,
                           meshes=args.meshes, base_level=args.base_level,
                           all_obstacles=bool(getattr(args, "full_report", None)))
+    result["data"].update(identity)
+    return result
 
 
 def run(args):

@@ -165,6 +165,23 @@ so the first ID below is `rail-0-0` and the last is `rail-1-9`.
 Each generated placement uses the supplied orientation and scale.
 With optional `support` set to `terrain` or `water`, the geometry
 engine sets each pivot's Z from the model's lowest vertices at that XY.
+When a compose recipe seats a placement through `seat`, a supported
+`array` or `place_relative`, the response includes
+`support_observations`: sampled minimum and maximum surface heights at
+the model's lowest-vertex XY samples, their difference
+(`sampled_relief_cm`), sample count and operation label. Because the
+placement is seated against the **highest** of the sampled points, a
+large relief means the lower samples have an equally large gap to that
+low-vertex plane, despite successful compilation. A single sample
+cannot demonstrate a flat footprint. Use the compact `--agent`
+summary to find the largest sampled relief; `--json` or
+`--full-report PATH` retains every observation. If a later operation
+moves, changes or deletes the instance, the observation is marked
+`changed_geometry` or `deleted` instead of `same_geometry`. These
+measurements are operation-time samples, not an independent final
+binary verification, exhaustive support/contact test, or an in-client
+collision claim. No automatic relief tolerance is enforced.
+
 A request can expand up to 10,000 placements across its arrays. Normal
 profile budgets apply to the finished map. Duplicate IDs report the
 conflicting placement and stop the batch.

@@ -158,6 +158,11 @@ def compile_recipe(args, request, *, original=None, parent=None, compare=None, a
         summary.update(included_assemblies=list(history)[:3], included_assemblies_count=len(history))
     if plan.selections:
         summary["selections"] = plan.selections
+    if plan.support_observations:
+        summary["support_observations"] = {
+            "scope": "operation-time lowest-vertex samples; not a final map check",
+            "rows": plan.support_observations,
+        }
     if palette_lock is not None:
         summary["palette"] = palette_lock.report()
     if origins:

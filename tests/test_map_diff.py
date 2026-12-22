@@ -86,6 +86,10 @@ class MapDiffTest(unittest.TestCase):
                 result = invoke(*mode,*args)["data"]
                 self.assertTrue(result["order_passed"])
                 self.assertEqual(result["placements"],dict(changed=1,unchanged=9,removed=0,added=0))
+            proper = result["before"]["pair_sha256"]
+            self.assertTrue(invoke("--agent",*args,"--expect-before-pair-sha256",proper)["data"]["order_passed"])
+            mismatch = invoke("--agent",*args,"--expect-after-pair-sha256",proper,status=5)["diagnostics"][0]
+            self.assertEqual((mismatch["code"],mismatch["field"]),("pair_revision_conflict","--expect-after-pair-sha256"))
             result = invoke("--agent","--full-report",source,*args,status=5)
             self.assertEqual(result["diagnostics"][0]["code"],"report_path_conflict")
             self.assertEqual(source.read_bytes(), saved)

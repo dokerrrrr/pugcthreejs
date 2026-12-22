@@ -1,5 +1,6 @@
 """Validate and apply a revision-bound list of instance edits."""
 from contextlib import nullcontext
+from copy import deepcopy
 from dataclasses import dataclass
 from hashlib import sha256
 from itertools import product
@@ -517,6 +518,7 @@ class PreparedEdit:
     changes: list
     measurements: list
     selections: list
+    support_observations: list
 
 
 def prepare_edit(original, operations, *, request_path, profile, allowed_ids=None,
@@ -533,6 +535,7 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
     before = {row["id"]: row for row in project["instances"]}
     after = before.copy()
     touched, measurements, selections = [], [], []
+    support_steps = []
     revision = sha256(original).hexdigest()
     track_origins = origins is not None or bool(assemblies)
     if origins is None:
@@ -564,6 +567,11 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
             key, measurement = _geometry_operation(op, after, geometry, label, request_path,
                                                    before.keys(), transform_field, origins)
             measurements.append(measurement)
+            if measurement["contact"] is not None:
+                # The sample was measured at this operation, not on the final binary.
+                # Preserve its geometry even if a later operation moves or replaces it.
+                support_steps.append((label, key, after[key]["objectId"],
+                                      deepcopy(after[key][TRANSFORM]), measurement["contact"]))
         else:
             key = _apply_operation(after, op, label, request_path, before.keys(), transform_field, origins)
         if track_origins:
@@ -586,7 +594,22 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
     payload, report = check_project_output(project, profile, allowed_ids)
     if not report["valid"]:
         raise BuildValidationError(report)
-    return PreparedEdit(project, payload, report, changes, measurements, selections)
+    observations = []
+    for label, key, object_id, transform, contact in support_steps:
+        final = after.get(key)
+        if final is None:
+            state = "deleted"
+        elif (final["objectId"], final[TRANSFORM]) == (object_id, transform):
+            state = "same_geometry"
+        else:
+            state = "changed_geometry"
+        observations.append({"operation": label, "id": key, "objectId": object_id,
+                             "at_cm": xyz(transform["translation"]), "surface": contact["surface"],
+                             "samples": contact["samples"],
+                             "min_height_cm": contact["min_height_cm"], "max_height_cm": contact["height_cm"],
+                             "sampled_relief_cm": contact["height_cm"] - contact["min_height_cm"],
+                             "bottom_offset_cm": contact["bottom_offset_cm"], "final_state": state})
+    return PreparedEdit(project, payload, report, changes, measurements, selections, observations)
 
 
 def edit_request(project_path, request, *, request_path=None, dry_run=False, profile=PROFILE, allowed_ids=None,

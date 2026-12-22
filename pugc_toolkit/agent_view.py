@@ -186,6 +186,9 @@ def project(result, command, *, full_report=None):
         summary = data
     else:
         summary, truncated = _short_data(data)
+    if "support_observations" in data:
+        summary["support_observations"] = _support_observations(data["support_observations"])
+        truncated = True
     diagnostics = _diagnostics(result["diagnostics"])
     if command in {"verify", "compose"} and "checks" in data:
         diagnostics = [{k: v for k, v in row.items() if v is not None and k not in {"path", "message"}
@@ -269,8 +272,25 @@ def _check(row):
     return summary
 
 
+def _support_observations(observations):
+    rows = observations["rows"]
+    # Rank the current placements first; historical samples must not conceal
+    # a large relief beneath a currently seated object.
+    current = [row for row in rows if row["final_state"] == "same_geometry"]
+    worst = sorted(current, key=lambda row: -row["sampled_relief_cm"])[:PAGE]
+    historical = next((row for row in rows if row["final_state"] != "same_geometry"), None)
+    fields = ("id", "operation", "sampled_relief_cm", "samples", "surface", "final_state")
+    summary = {"scope": observations["scope"], "steps_count": len(rows),
+               "single_sample_count": sum(row["samples"] == 1 for row in rows),
+               "final_state_counts": _counts(rows, "final_state"),
+               "worst_current_samples": [_select(row, fields) for row in worst]}
+    if historical is not None:
+        summary["first_historical_sample"] = _select(historical, fields)
+    return summary
+
+
 def _checks(data):
-    summary = _select(data, ("base_sha256", "pugc_sha256", "valid", "coverage", "instances", "changes", "publication",
+    summary = _select(data, ("base_sha256", "pugc_sha256", "receipt_sha256", "pair_sha256", "valid", "coverage", "instances", "changes", "publication",
                              "candidate_sha256", "parent_sha256", "included_assemblies", "included_assemblies_count",
                              "scatter", "scatter_groups"))
     truncated = (len(data.get("selections", ())) > PAGE
