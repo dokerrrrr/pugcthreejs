@@ -1,0 +1,552 @@
+{
+  "scope": "scripted text protocol, not model exposure or billing",
+  "billed_tokens": null,
+  "seen_tokens": null,
+  "tokenizer": "tiktoken 0.12.0 / o200k_base, UTF-8 compact no trailing newline",
+  "original": {
+    "explicit_add": 473,
+    "proposed": 250,
+    "python": 254
+  },
+  "cases": [
+    {
+      "n": 12,
+      "rows_sha256": "5c6993b9b9bdc6d88665e37f62f34fbc9e4cf2beebeefa7cea6bdf74f204eb52",
+      "arms": {
+        "table": {
+          "original_pair": [
+            "71b24f1a202345748b16fdca6447691936cf63509306b6039648d00808b2272a",
+            "eeac1aa1be417d48ac03b073b312794fcd4d8bdac6e652122d4b43ccd49f23f9"
+          ],
+          "updated_pair": [
+            "866488f978388abf9b1b81b95f7d8ed463ea91d4580289794300ee7347923b89",
+            "f9b9c0fe077d03bdf06b1dc8df6b8acb6a4beaa91f5a187ca0e4016296d15eac"
+          ],
+          "corrected_id": "p7",
+          "bad_row": {
+            "row": 6,
+            "column": "scale",
+            "code": "three_finite_numbers"
+          },
+          "native_negative": {
+            "code": "invalid_edit",
+            "field": "operations[6].fields.scale",
+            "instance_id": "p6",
+            "message": "Expected 3 finite numeric components."
+          },
+          "old_pair_preserved": true,
+          "scripted_text_tokens": {
+            "input": 364,
+            "malformed_row": 22,
+            "diagnostic": 16,
+            "corrected_row": 28,
+            "single_update": 74,
+            "native_cli_output": 3534
+          },
+          "teaching_text": "Use one add_rows object: defaults supplies assembly; columns names each field once; every row matches columns in order. IDs must be unique. Fix the indicated row/column; use ordinary update for a later single-ID edit.",
+          "teaching_cold_tokens": 45,
+          "total_warm": 4038,
+          "total_cold": 4083,
+          "cli": [
+            {
+              "args": [
+                "compose",
+                "base.json",
+                "request.json",
+                "--out",
+                "map.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 209,
+              "stderr_tokens": 0,
+              "output_bytes": 526
+            },
+            {
+              "args": [
+                "validate",
+                "map.pugc",
+                "--receipt",
+                "map.pugc.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 1293,
+              "stderr_tokens": 0,
+              "output_bytes": 3480
+            },
+            {
+              "args": [
+                "compose",
+                "base.json",
+                "request.json",
+                "--out",
+                "map.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 209,
+              "stderr_tokens": 0,
+              "output_bytes": 526
+            },
+            {
+              "args": [
+                "import",
+                "map.pugc",
+                "edited.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 155,
+              "stderr_tokens": 0,
+              "output_bytes": 361
+            },
+            {
+              "args": [
+                "compose",
+                "edited.json",
+                "update.json",
+                "--out",
+                "fixed.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 219,
+              "stderr_tokens": 0,
+              "output_bytes": 529
+            },
+            {
+              "args": [
+                "validate",
+                "fixed.pugc",
+                "--receipt",
+                "fixed.pugc.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 1295,
+              "stderr_tokens": 0,
+              "output_bytes": 3482
+            },
+            {
+              "args": [
+                "import",
+                "fixed.pugc",
+                "readback.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 154,
+              "stderr_tokens": 0,
+              "output_bytes": 363
+            }
+          ]
+        },
+        "python": {
+          "original_pair": [
+            "71b24f1a202345748b16fdca6447691936cf63509306b6039648d00808b2272a",
+            "eeac1aa1be417d48ac03b073b312794fcd4d8bdac6e652122d4b43ccd49f23f9"
+          ],
+          "updated_pair": [
+            "866488f978388abf9b1b81b95f7d8ed463ea91d4580289794300ee7347923b89",
+            "f9b9c0fe077d03bdf06b1dc8df6b8acb6a4beaa91f5a187ca0e4016296d15eac"
+          ],
+          "corrected_id": "p7",
+          "bad_row": {
+            "row": 6,
+            "column": "scale",
+            "code": "three_finite_numbers"
+          },
+          "native_negative": {
+            "code": "invalid_edit",
+            "field": "operations[6].fields.scale",
+            "instance_id": "p6",
+            "message": "Expected 3 finite numeric components."
+          },
+          "old_pair_preserved": true,
+          "scripted_text_tokens": {
+            "input": 330,
+            "malformed_row": 22,
+            "diagnostic": 16,
+            "corrected_row": 28,
+            "single_update": 74,
+            "native_cli_output": 3534
+          },
+          "teaching_text": "The prepared Python entry accepts rows [id,objectId,at_cm,yaw_deg,scale] with assembly Двор. Entries become ordinary add operations. Fix the indicated row/column; use ordinary update for a later single-ID edit.",
+          "teaching_cold_tokens": 48,
+          "total_warm": 4004,
+          "total_cold": 4052,
+          "cli": [
+            {
+              "args": [
+                "compose",
+                "base.json",
+                "request.json",
+                "--out",
+                "map.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 209,
+              "stderr_tokens": 0,
+              "output_bytes": 526
+            },
+            {
+              "args": [
+                "validate",
+                "map.pugc",
+                "--receipt",
+                "map.pugc.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 1293,
+              "stderr_tokens": 0,
+              "output_bytes": 3480
+            },
+            {
+              "args": [
+                "compose",
+                "base.json",
+                "request.json",
+                "--out",
+                "map.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 209,
+              "stderr_tokens": 0,
+              "output_bytes": 526
+            },
+            {
+              "args": [
+                "import",
+                "map.pugc",
+                "edited.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 155,
+              "stderr_tokens": 0,
+              "output_bytes": 361
+            },
+            {
+              "args": [
+                "compose",
+                "edited.json",
+                "update.json",
+                "--out",
+                "fixed.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 219,
+              "stderr_tokens": 0,
+              "output_bytes": 529
+            },
+            {
+              "args": [
+                "validate",
+                "fixed.pugc",
+                "--receipt",
+                "fixed.pugc.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 1295,
+              "stderr_tokens": 0,
+              "output_bytes": 3482
+            },
+            {
+              "args": [
+                "import",
+                "fixed.pugc",
+                "readback.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 154,
+              "stderr_tokens": 0,
+              "output_bytes": 363
+            }
+          ]
+        }
+      },
+      "base_sha256": "8884fbbfe981f9754f82ef3213c0091d6535088554bddd06515ff64d5c612a17",
+      "initial_pairs_equal": true,
+      "updated_pairs_equal": true,
+      "native_array_conflict": "nested-0",
+      "place_assembly": {
+        "verified_native_poses": 12,
+        "different_ids": 12,
+        "example": [
+          "p7",
+          "p7/part"
+        ],
+        "input_tokens": 933
+      },
+      "standalone_python_literal_tokens": 370,
+      "proposed_table_literal_tokens": 364,
+      "gain_percent_vs_prepared_python": {
+        "cold": -0.765,
+        "warm": -0.849
+      }
+    },
+    {
+      "n": 48,
+      "rows_sha256": "fa88c45ca29d146409bdf749507e199d5b3702370aa99b113538f354a9f3836e",
+      "arms": {
+        "table": {
+          "original_pair": [
+            "b1b97a741345b6358c41e277f39b5dd47afe6526dc9301e4c99b35b5a44f4ca0",
+            "f4aa49faad5ca8fa6ac0e751c4fa924f1c431b5e730123ccf1a0610f46394514"
+          ],
+          "updated_pair": [
+            "db84504f557bd8846e60eeb260c466104353cb98e6adb170bb6f4e4e3f01a1f7",
+            "4160faf9f6823da78c8f84ca08e76fba4748c7aa4eac8097d19237baf25a1b4f"
+          ],
+          "corrected_id": "p7",
+          "bad_row": {
+            "row": 24,
+            "column": "scale",
+            "code": "three_finite_numbers"
+          },
+          "native_negative": {
+            "code": "invalid_edit",
+            "field": "operations[24].fields.scale",
+            "instance_id": "p24",
+            "message": "Expected 3 finite numeric components."
+          },
+          "old_pair_preserved": true,
+          "scripted_text_tokens": {
+            "input": 1453,
+            "malformed_row": 23,
+            "diagnostic": 16,
+            "corrected_row": 31,
+            "single_update": 69,
+            "native_cli_output": 3557
+          },
+          "teaching_text": "Use one add_rows object: defaults supplies assembly; columns names each field once; every row matches columns in order. IDs must be unique. Fix the indicated row/column; use ordinary update for a later single-ID edit.",
+          "teaching_cold_tokens": 45,
+          "total_warm": 5149,
+          "total_cold": 5194,
+          "cli": [
+            {
+              "args": [
+                "compose",
+                "base.json",
+                "request.json",
+                "--out",
+                "map.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 214,
+              "stderr_tokens": 0,
+              "output_bytes": 526
+            },
+            {
+              "args": [
+                "validate",
+                "map.pugc",
+                "--receipt",
+                "map.pugc.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 1301,
+              "stderr_tokens": 0,
+              "output_bytes": 3483
+            },
+            {
+              "args": [
+                "compose",
+                "base.json",
+                "request.json",
+                "--out",
+                "map.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 214,
+              "stderr_tokens": 0,
+              "output_bytes": 526
+            },
+            {
+              "args": [
+                "import",
+                "map.pugc",
+                "edited.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 158,
+              "stderr_tokens": 0,
+              "output_bytes": 361
+            },
+            {
+              "args": [
+                "compose",
+                "edited.json",
+                "update.json",
+                "--out",
+                "fixed.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 217,
+              "stderr_tokens": 0,
+              "output_bytes": 529
+            },
+            {
+              "args": [
+                "validate",
+                "fixed.pugc",
+                "--receipt",
+                "fixed.pugc.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 1298,
+              "stderr_tokens": 0,
+              "output_bytes": 3485
+            },
+            {
+              "args": [
+                "import",
+                "fixed.pugc",
+                "readback.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 155,
+              "stderr_tokens": 0,
+              "output_bytes": 363
+            }
+          ]
+        },
+        "python": {
+          "original_pair": [
+            "b1b97a741345b6358c41e277f39b5dd47afe6526dc9301e4c99b35b5a44f4ca0",
+            "f4aa49faad5ca8fa6ac0e751c4fa924f1c431b5e730123ccf1a0610f46394514"
+          ],
+          "updated_pair": [
+            "db84504f557bd8846e60eeb260c466104353cb98e6adb170bb6f4e4e3f01a1f7",
+            "4160faf9f6823da78c8f84ca08e76fba4748c7aa4eac8097d19237baf25a1b4f"
+          ],
+          "corrected_id": "p7",
+          "bad_row": {
+            "row": 24,
+            "column": "scale",
+            "code": "three_finite_numbers"
+          },
+          "native_negative": {
+            "code": "invalid_edit",
+            "field": "operations[24].fields.scale",
+            "instance_id": "p24",
+            "message": "Expected 3 finite numeric components."
+          },
+          "old_pair_preserved": true,
+          "scripted_text_tokens": {
+            "input": 1419,
+            "malformed_row": 23,
+            "diagnostic": 16,
+            "corrected_row": 31,
+            "single_update": 69,
+            "native_cli_output": 3557
+          },
+          "teaching_text": "The prepared Python entry accepts rows [id,objectId,at_cm,yaw_deg,scale] with assembly Двор. Entries become ordinary add operations. Fix the indicated row/column; use ordinary update for a later single-ID edit.",
+          "teaching_cold_tokens": 48,
+          "total_warm": 5115,
+          "total_cold": 5163,
+          "cli": [
+            {
+              "args": [
+                "compose",
+                "base.json",
+                "request.json",
+                "--out",
+                "map.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 214,
+              "stderr_tokens": 0,
+              "output_bytes": 526
+            },
+            {
+              "args": [
+                "validate",
+                "map.pugc",
+                "--receipt",
+                "map.pugc.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 1301,
+              "stderr_tokens": 0,
+              "output_bytes": 3483
+            },
+            {
+              "args": [
+                "compose",
+                "base.json",
+                "request.json",
+                "--out",
+                "map.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 214,
+              "stderr_tokens": 0,
+              "output_bytes": 526
+            },
+            {
+              "args": [
+                "import",
+                "map.pugc",
+                "edited.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 158,
+              "stderr_tokens": 0,
+              "output_bytes": 361
+            },
+            {
+              "args": [
+                "compose",
+                "edited.json",
+                "update.json",
+                "--out",
+                "fixed.pugc"
+              ],
+              "exit": 0,
+              "stdout_tokens": 217,
+              "stderr_tokens": 0,
+              "output_bytes": 529
+            },
+            {
+              "args": [
+                "validate",
+                "fixed.pugc",
+                "--receipt",
+                "fixed.pugc.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 1298,
+              "stderr_tokens": 0,
+              "output_bytes": 3485
+            },
+            {
+              "args": [
+                "import",
+                "fixed.pugc",
+                "readback.json"
+              ],
+              "exit": 0,
+              "stdout_tokens": 155,
+              "stderr_tokens": 0,
+              "output_bytes": 363
+            }
+          ]
+        }
+      },
+      "base_sha256": "67ba456150b912432bb0782b414a7296507dd9112c5702f08855dc0002caa524",
+      "initial_pairs_equal": true,
+      "updated_pairs_equal": true,
+      "native_array_conflict": "nested-0",
+      "place_assembly": {
+        "verified_native_poses": 48,
+        "different_ids": 48,
+        "example": [
+          "p7",
+          "p7/part"
+        ],
+        "input_tokens": 3675
+      },
+      "standalone_python_literal_tokens": 1459,
+      "proposed_table_literal_tokens": 1453,
+      "gain_percent_vs_prepared_python": {
+        "cold": -0.6,
+        "warm": -0.665
+      }
+    }
+  ],
+  "threshold_15_both": false
+}
