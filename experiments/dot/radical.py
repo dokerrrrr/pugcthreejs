@@ -54,7 +54,7 @@ def constraint(side,j,meta):
     meta[side]=dict(examined=total,feasible=bound,selected=list(ys),objective=j['objective'],objective_value=score[0])
     return [[side+str(i),12088,x,sgn*y,Z,0,1,1,h] for i,(x,y,h) in enumerate(zip(xs,ys,hs))]+[[side+'b',16052,sx,sy,Z,angle,1,1,1]]
 def match(need):
-    rows=read(ROOT/'work/cycle/input.json')['rows']
+    rows=DATA0['rows']  # archived catalog query rows, also available in a clean clone
     f=[r[0] for r in rows if max(abs(a-b) for a,b in zip(r[2:],need))<=.01];chk(len(f)==1,'Нет уникального совпадения по размерам');return f[0]
 def vector(side,j,meta):
     ctrl=np.asarray(j['curve'],dtype=float);h=j['height'];seat=np.asarray(j['seat_line'],dtype=float)
