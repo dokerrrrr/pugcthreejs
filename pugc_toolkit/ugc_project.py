@@ -467,11 +467,15 @@ def _parser(prog, machine):
         parser.add_argument("--version", action="store_true", help="Show the tool version")
     else:
         parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    parser.add_argument("--json", action="store_true", help="Emit one versioned JSON response (place before the command)")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--json", action="store_true", help="Emit one versioned JSON response (place before the command)")
+    mode.add_argument("--agent", action="store_true", help="Emit compact UTF-8 JSON for agents (before the command)")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities", help="List versions, commands and optional executables")
     schemas = commands.add_parser("schema", help="Return a standalone game-space JSON Schema")
     schemas.add_argument("topic", choices=schema_cli.TOPICS)
+    schemas.add_argument("--op", help="Show only this compose or edit operation in agent mode")
+    schemas.add_argument("--check", help="Show only this verify check in agent mode")
     asset_packs.add_doctor_arguments(commands.add_parser("doctor", help="Inspect asset packs without downloading"))
     asset_packs.add_fetch_arguments(commands.add_parser("fetch-pack", help="Install a verified asset pack"))
     asset_bundle.add_arguments(commands.add_parser("fetch-assets", help="Collect meshes and textures by object ID"))
@@ -585,7 +589,8 @@ COMMAND_HELP = {
 
 def main(argv=None, *, prog=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
-    machine = arguments[:1] == ["--json"]
+    agent = arguments[:1] == ["--agent"]
+    machine = agent or arguments[:1] == ["--json"]
     parser, commands = _parser(prog, machine)
     if not machine:
         return _run(parser.parse_args(arguments), parser, commands)
@@ -598,6 +603,7 @@ def main(argv=None, *, prog=None):
             args = parser.parse_args(arguments)
             if args.version:
                 parser.error("Use --version without a command")
+            args.json = True
             result = _run(args, parser, commands)
     except cli.HelpRequested as exc:
         result = cli.response({"help": str(exc)})
@@ -611,6 +617,17 @@ def main(argv=None, *, prog=None):
             cli.diagnostic("internal_error", "The command encountered an unexpected error.",
                            "Review stderr and report the command and toolkit version.")
         ], exit_code=cli.FAILED)
+    if agent:
+        from .agent_view import compact_json, project
+        command = args.command if args is not None else None
+        try:
+            print(compact_json(project(result, command)))
+        except ValueError as exc:
+            result = cli.response(artifacts=result["artifacts"], diagnostics=[
+                cli.diagnostic("invalid_response_data", str(exc), "Check the input for non-finite numbers.")
+            ], exit_code=cli.INVALID)
+            print(compact_json(project(result, command)))
+        return result["exit_code"]
     try:
         cli.write_response(result, sys.stdout)
     except ValueError as exc:
@@ -655,6 +672,8 @@ def _run(args, parser, commands):
         print(json.dumps(result, indent=2))
         return 0
     if command == "schema":
+        if not args.agent and (args.op or args.check):
+            sub.error("--op and --check require --agent")
         return schema_cli.run(args)
     if command == "validate":
         return validate_pugc.run(args, sub)
