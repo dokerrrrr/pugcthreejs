@@ -1,0 +1,916 @@
+{
+  "schema": 1,
+  "allocation_sha256": "f56330ad2be3be84d037eeb3a55c8ebf45de31df0d3b150030a71016609a7296",
+  "runs": [
+    {
+      "run": "A1",
+      "arm": "main",
+      "case": "cove",
+      "exposure": "cold",
+      "status": "pass",
+      "native_rows": 31,
+      "billed_tokens": null,
+      "map_sha256": "91181ea3f52b9bfe8df8f3f0f05b9d63aab338e0b2f85fe563bed66b875fa580",
+      "cli_calls": 8,
+      "cli_output_bytes": 10399,
+      "tool_ms": 974.1,
+      "cli_nonzero": 0,
+      "raw_command_attempts": [
+        {
+          "argv": [
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 2979,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 90.2
+        },
+        {
+          "argv": [
+            "compose",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 849,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 77.24
+        },
+        {
+          "argv": [
+            "edit",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 763,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 337.69
+        },
+        {
+          "argv": [
+            "build",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 423,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 76.76
+        },
+        {
+          "argv": [
+            "validate",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 551,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 66.18
+        },
+        {
+          "argv": [
+            "inspect",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 1088,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 83.99
+        },
+        {
+          "argv": [
+            "--json",
+            "build",
+            "authored.json",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 299,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 125.67
+        },
+        {
+          "argv": [
+            "--json",
+            "validate",
+            "output.pugc",
+            "--receipt",
+            "output.pugc.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 3447,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 116.37
+        }
+      ]
+    },
+    {
+      "run": "A2",
+      "arm": "repeat",
+      "case": "lane",
+      "exposure": "returning",
+      "status": "pass",
+      "native_rows": 28,
+      "billed_tokens": null,
+      "map_sha256": "17e8a680670a1957672efd57017d25caf2afdda105eb266a35525fd8e65ade5e",
+      "cli_calls": 2,
+      "cli_output_bytes": 3746,
+      "tool_ms": 169.26,
+      "cli_nonzero": 0,
+      "raw_command_attempts": [
+        {
+          "argv": [
+            "--json",
+            "build",
+            "authored.json",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 299,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 90.62
+        },
+        {
+          "argv": [
+            "--json",
+            "validate",
+            "output.pugc",
+            "--receipt",
+            "output.pugc.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 3447,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 78.64
+        }
+      ]
+    },
+    {
+      "run": "B1",
+      "arm": "repeat",
+      "case": "cove",
+      "exposure": "cold",
+      "status": "pass",
+      "native_rows": 31,
+      "billed_tokens": null,
+      "map_sha256": "b74fb0d709e9809c15033dffc61ed30ff7c5a6c3aeb4b9c43d2a231f365c243c",
+      "cli_calls": 8,
+      "cli_output_bytes": 8098,
+      "tool_ms": 799.15,
+      "cli_nonzero": 1,
+      "raw_command_attempts": [
+        {
+          "argv": [
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 3613,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 73.29
+        },
+        {
+          "argv": [
+            "--agent",
+            "compose",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 1175,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 120.9
+        },
+        {
+          "argv": [
+            "edit",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 763,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 114.87
+        },
+        {
+          "argv": [
+            "build",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 423,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 94.14
+        },
+        {
+          "argv": [
+            "validate",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 551,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 77.48
+        },
+        {
+          "argv": [
+            "--agent",
+            "build",
+            "authored.json",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 642,
+          "stderr_bytes": 0,
+          "exit": 1,
+          "ms": 106.78
+        },
+        {
+          "argv": [
+            "--agent",
+            "build",
+            "authored.json",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 301,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 122.79
+        },
+        {
+          "argv": [
+            "--agent",
+            "validate",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 630,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 88.9
+        }
+      ]
+    },
+    {
+      "run": "B2",
+      "arm": "main",
+      "case": "lane",
+      "exposure": "returning",
+      "status": "pass",
+      "native_rows": 28,
+      "billed_tokens": null,
+      "map_sha256": "70f5d548a41cb6fbfbb7698937ab4f38450dc42ff1e4b0eabc39870bd88d0a63",
+      "cli_calls": 5,
+      "cli_output_bytes": 5082,
+      "tool_ms": 401.76,
+      "cli_nonzero": 1,
+      "raw_command_attempts": [
+        {
+          "argv": [
+            "--agent",
+            "build",
+            "authored.json",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 374,
+          "exit": 2,
+          "ms": 72.36
+        },
+        {
+          "argv": [
+            "--json",
+            "build",
+            "authored.json",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 299,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 85.89
+        },
+        {
+          "argv": [
+            "--json",
+            "validate",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 3447,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 80.22
+        },
+        {
+          "argv": [
+            "import",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 598,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 77.57
+        },
+        {
+          "argv": [
+            "--json",
+            "import",
+            "--receipt",
+            "output.pugc.json",
+            "output.pugc",
+            "reimported.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 364,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 85.72
+        }
+      ]
+    },
+    {
+      "run": "C1",
+      "arm": "main",
+      "case": "lane",
+      "exposure": "cold",
+      "status": "pass",
+      "native_rows": 28,
+      "billed_tokens": null,
+      "map_sha256": "ac4a53150e68aeeddb3787f7ea07f86e2e90df7c9a3ca3c5b2fcbc6e1731c5cf",
+      "cli_calls": 14,
+      "cli_output_bytes": 25241,
+      "tool_ms": 1179.9,
+      "cli_nonzero": 0,
+      "raw_command_attempts": [
+        {
+          "argv": [
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 2979,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 99.03
+        },
+        {
+          "argv": [
+            "compose",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 849,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 76.52
+        },
+        {
+          "argv": [
+            "edit",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 763,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 84.68
+        },
+        {
+          "argv": [
+            "build",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 423,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 77.2
+        },
+        {
+          "argv": [
+            "validate",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 551,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 74.3
+        },
+        {
+          "argv": [
+            "--json",
+            "capabilities"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 1070,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 102.05
+        },
+        {
+          "argv": [
+            "schema",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 250,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 89.47
+        },
+        {
+          "argv": [
+            "--json",
+            "schema",
+            "compose"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 8593,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 85.19
+        },
+        {
+          "argv": [
+            "--json",
+            "inspect",
+            "base.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 1379,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 68.02
+        },
+        {
+          "argv": [
+            "--json",
+            "compose",
+            "base.json",
+            "recipe.json",
+            "--out",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 530,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 95.93
+        },
+        {
+          "argv": [
+            "--json",
+            "validate",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 3447,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 81.55
+        },
+        {
+          "argv": [
+            "--json",
+            "validate",
+            "output.pugc",
+            "--receipt",
+            "output.pugc.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 3447,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 89.92
+        },
+        {
+          "argv": [
+            "import",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 598,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 74.08
+        },
+        {
+          "argv": [
+            "--json",
+            "import",
+            "output.pugc",
+            "verified.json",
+            "--receipt",
+            "output.pugc.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 362,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 81.96
+        }
+      ]
+    },
+    {
+      "run": "C2",
+      "arm": "repeat",
+      "case": "cove",
+      "exposure": "returning",
+      "status": "pass",
+      "native_rows": 31,
+      "billed_tokens": null,
+      "map_sha256": "b2384e5fe353ff234517c8897d0320331bbcb6aedeffedfd61d9aaba316f7988",
+      "cli_calls": 3,
+      "cli_output_bytes": 4339,
+      "tool_ms": 291.91,
+      "cli_nonzero": 0,
+      "raw_command_attempts": [
+        {
+          "argv": [
+            "--json",
+            "compose",
+            "base.json",
+            "recipe.json",
+            "--out",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 530,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 110.78
+        },
+        {
+          "argv": [
+            "--json",
+            "validate",
+            "output.pugc",
+            "--receipt",
+            "output.pugc.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 3447,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 97.08
+        },
+        {
+          "argv": [
+            "--json",
+            "import",
+            "output.pugc",
+            "verified.json",
+            "--receipt",
+            "output.pugc.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 362,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 84.05
+        }
+      ]
+    },
+    {
+      "run": "D1",
+      "arm": "repeat",
+      "case": "lane",
+      "exposure": "cold",
+      "status": "pass",
+      "native_rows": 28,
+      "billed_tokens": null,
+      "map_sha256": "ac4a53150e68aeeddb3787f7ea07f86e2e90df7c9a3ca3c5b2fcbc6e1731c5cf",
+      "cli_calls": 16,
+      "cli_output_bytes": 13571,
+      "tool_ms": 1991.32,
+      "cli_nonzero": 3,
+      "raw_command_attempts": [
+        {
+          "argv": [
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 3613,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 204.51
+        },
+        {
+          "argv": [
+            "compose",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 1042,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 72.37
+        },
+        {
+          "argv": [
+            "edit",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 763,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 91.13
+        },
+        {
+          "argv": [
+            "build",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 423,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 79.46
+        },
+        {
+          "argv": [
+            "validate",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 551,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 91.06
+        },
+        {
+          "argv": [
+            "--agent",
+            "capabilities"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 891,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 93.91
+        },
+        {
+          "argv": [
+            "--agent",
+            "compose",
+            "base.json",
+            "-"
+          ],
+          "stdin_bytes": 3,
+          "stdout_bytes": 582,
+          "stderr_bytes": 0,
+          "exit": 1,
+          "ms": 128.19
+        },
+        {
+          "argv": [
+            "schema",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 421,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 101.38
+        },
+        {
+          "argv": [
+            "--agent",
+            "schema",
+            "compose",
+            "--op",
+            "place_assembly"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 1260,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 89.81
+        },
+        {
+          "argv": [
+            "--agent",
+            "schema",
+            "compose",
+            "--op",
+            "motif"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 347,
+          "stderr_bytes": 0,
+          "exit": 64,
+          "ms": 140.59
+        },
+        {
+          "argv": [
+            "--agent",
+            "schema",
+            "compose",
+            "--op",
+            "repeat_motif"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 354,
+          "stderr_bytes": 0,
+          "exit": 64,
+          "ms": 86.69
+        },
+        {
+          "argv": [
+            "--agent",
+            "schema",
+            "compose",
+            "--op",
+            "repeat"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 1541,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 103.56
+        },
+        {
+          "argv": [
+            "--agent",
+            "inspect",
+            "base.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 640,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 99.86
+        },
+        {
+          "argv": [
+            "--agent",
+            "compose",
+            "base.json",
+            "recipe.json",
+            "--out",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 513,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 196.8
+        },
+        {
+          "argv": [
+            "--agent",
+            "validate",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 630,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 135.93
+        },
+        {
+          "argv": [
+            "import",
+            "output.pugc",
+            "independently-imported.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 276.07
+        }
+      ]
+    },
+    {
+      "run": "D2",
+      "arm": "main",
+      "case": "cove",
+      "exposure": "returning",
+      "status": "pass",
+      "native_rows": 31,
+      "billed_tokens": null,
+      "map_sha256": "b2384e5fe353ff234517c8897d0320331bbcb6aedeffedfd61d9aaba316f7988",
+      "cli_calls": 8,
+      "cli_output_bytes": 16551,
+      "tool_ms": 818.78,
+      "cli_nonzero": 1,
+      "raw_command_attempts": [
+        {
+          "argv": [
+            "--agent",
+            "inspect",
+            "base.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 374,
+          "exit": 2,
+          "ms": 120.29
+        },
+        {
+          "argv": [
+            "--json",
+            "inspect",
+            "base.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 1379,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 101.09
+        },
+        {
+          "argv": [
+            "compose",
+            "--help"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 849,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 63.89
+        },
+        {
+          "argv": [
+            "--json",
+            "schema",
+            "compose"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 8593,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 75.04
+        },
+        {
+          "argv": [
+            "--json",
+            "inspect",
+            "base.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 1379,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 102.23
+        },
+        {
+          "argv": [
+            "--json",
+            "compose",
+            "base.json",
+            "recipe.json",
+            "--out",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 530,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 82.55
+        },
+        {
+          "argv": [
+            "--json",
+            "validate",
+            "output.pugc"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 3447,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 91.35
+        },
+        {
+          "argv": [
+            "import",
+            "output.pugc",
+            "independently-imported.json"
+          ],
+          "stdin_bytes": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 0,
+          "exit": 0,
+          "ms": 182.34
+        }
+      ]
+    }
+  ],
+  "production_verdict": "indeterminate; no cross-domain, human-client, or billable cost conclusion"
+}
