@@ -1,0 +1,44 @@
+{
+  "archive": "../downloads/Reference-Remakes.zip",
+  "archive_sha256": "214c45a45dc2ef9c7de471d6439b71899244fcfcbf83174f6cbaba15d59798c6",
+  "size_bytes": 140089,
+  "rebuild_method": "Rebuilt the five pairs in separate clean directories from extracted packaged inputs, checked map, receipt and paired SHA-256, then ran recipe checks against each saved binary. Final ZIP build inputs and pair bytes are identical to the extracted replay inputs; later packaging only updated visual evidence.",
+  "replayed": {
+    "A": {
+      "map": "Meridian.pugc",
+      "pair_sha256": "3005243fe335a0478c150385bd104c5d258ec69922b7726afdfc797cac15b9ef",
+      "byte_identical": true,
+      "recipe_checks_passed": 11,
+      "pubg_client_verified": false
+    },
+    "A-site": {
+      "map": "Meridian-Site.pugc",
+      "pair_sha256": "aa7dafb5eb5958b042ecad2076254d38e4c5389270280ca2d14912a954ed3b59",
+      "byte_identical": true,
+      "recipe_checks_passed": 11,
+      "pubg_client_verified": false
+    },
+    "B": {
+      "map": "Floating-Planes.pugc",
+      "pair_sha256": "10dc81a3211f7517691b821aca62f9847779e192fe120f51adb8b7fbda87448b",
+      "byte_identical": true,
+      "recipe_checks_passed": 52,
+      "pubg_client_verified": false
+    },
+    "C-first": {
+      "map": "Saffron-Crescent.pugc",
+      "pair_sha256": "7ee68e4645a75fc6b91fd0581f68adc9a1acfe16daac8fe812ebc4ac8d3bfd11",
+      "byte_identical": true,
+      "recipe_checks_passed": 2,
+      "pubg_client_verified": false
+    },
+    "C": {
+      "map": "Saffron-Crescent.pugc",
+      "pair_sha256": "8842c74c874613aeb0ea31c0bb5e6dd722302c866e54d83c26d8ed899183237c",
+      "byte_identical": true,
+      "recipe_checks_passed": 2,
+      "pubg_client_verified": false
+    }
+  },
+  "zip_entries": 54
+}

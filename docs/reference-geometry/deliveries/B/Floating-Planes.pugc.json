@@ -1,0 +1,482 @@
+{
+  "schema": 2,
+  "pugc_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+  "instances": [
+    {
+      "id": "upper_plane-course-01-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-01-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-02-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-02-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-03-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-03-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-04-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-04-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-05-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-05-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-06-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-06-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-07-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-07-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-08-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_plane-course-08-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-01-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-01-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-02-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-02-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-03-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-03-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-04-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-04-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-05-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-05-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-06-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-06-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-07-1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "offset_lower_plane-course-07-2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "lower_tread_0",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "lower_tread_1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "lower_tread_2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "lower_tread_3",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_tread_0",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_tread_1",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_tread_2",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_tread_3",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "upper_tread_4",
+      "zone": "near",
+      "objectId": 12049,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "column_0_south",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "column_0_north",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "column_1_south",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "column_1_north",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "column_2_south",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "column_2_north",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "column_3_south",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "column_3_north",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "lower_post_0_south",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "lower_post_west_north",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "lower_post_1_south",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "lower_post_2_south",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_0_south",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_0_north",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_1_south",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_1_north",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_2_south",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_2_north",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_3_south",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_3_north",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_4_south",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_4_north",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_5_south",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_5_north",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_6_south",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "frame_6_north",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "east_return_0",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "east_return_1",
+      "zone": "near",
+      "objectId": 12039,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-soffit-1",
+      "zone": "near",
+      "objectId": 16201,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-top-1",
+      "zone": "near",
+      "objectId": 16201,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-soffit-2",
+      "zone": "near",
+      "objectId": 16201,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-top-2",
+      "zone": "near",
+      "objectId": 16201,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-fascia-south-1",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-fascia-south-2",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-fascia-north-1",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-fascia-north-2",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-fascia-west-1",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-fascia-west-2",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-fascia-east-1",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    },
+    {
+      "id": "roof-fascia-east-2",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "floating-planes"
+    }
+  ],
+  "coordinate_space": "game-xyz-cm",
+  "approved_road": {}
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 2,
+  "coordinate_space": "game-xyz-cm",
+  "game": {
+    "name": "Saffron Crescent",
+    "dataVersion": 3,
+    "buildVersion": "2611.1.2",
+    "editFileData": {
+      "createAccountId": "",
+      "createTime": 1797977911,
+      "lastModifierAccountId": "",
+      "lastModifiedTime": 1797977911,
+      "editPlayers": [],
+      "lastHostPlayerData": null
+    },
+    "creatorData": {
+      "name": "Saffron Crescent",
+      "description": "",
+      "mainTagId": "MainTag_None",
+      "subTagIds": [],
+      "versionMajor": 1,
+      "versionMinor": 0,
+      "ownerAccountId": "",
+      "ownerNickName": ""
+    },
+    "deviceEventList": [],
+    "userSelectableData": {
+      "modUserSelectPlayType": "NONE"
+    },
+    "roundRuleData": {},
+    "characterRuleData": {},
+    "gameRuleData": {}
+  },
+  "instances": []
+}

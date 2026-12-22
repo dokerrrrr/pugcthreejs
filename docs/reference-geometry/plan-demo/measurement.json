@@ -1,0 +1,34 @@
+{
+  "input": "gallery-plan.png",
+  "geometry_source": "original Trial A, rasterized orthographic view",
+  "A_B_ties": [
+    [
+      6.0,
+      381.0,
+      50190.0,
+      50663.0
+    ],
+    [
+      284.0,
+      381.0,
+      51190.0,
+      50663.0
+    ]
+  ],
+  "withheld_C_pixel": [
+    284,
+    194
+  ],
+  "withheld_C_game_xy_cm": [
+    51190.0,
+    51335.0
+  ],
+  "projected_C_xy_cm": [
+    51190.0,
+    51335.66187
+  ],
+  "error_cm": 0.661870000003546,
+  "cm_per_pixel": 3.597122302158273,
+  "heights_recovered": false,
+  "image_sha256": "1a75bbd5bd28ce80da25d6343beb0994059f3b81947b5e955c3f6d3619b0ff0c"
+}

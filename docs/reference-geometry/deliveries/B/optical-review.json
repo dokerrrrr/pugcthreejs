@@ -1,0 +1,151 @@
+{
+  "case": "B",
+  "review_stage": "Second optical evidence review of unchanged first native pair; independently inspected freeze copies",
+  "pair_sha256": "10dc81a3211f7517691b821aca62f9847779e192fe120f51adb8b7fbda87448b",
+  "map_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+  "independent_optical_status": "PASS",
+  "qualification": "Replacement evidence captures; historical images are not claimed to be pixel-identical and original objective first-pass geometry is not rewritten. Views are original author Chromium renders independently inspected, not independently generated.",
+  "optical_cues": [
+    {
+      "cue": "pale planes",
+      "status": "pass",
+      "evidence": "Pale continuous roof and two distinct elevated stone floors, with both flights visible in terrace-approach."
+    },
+    {
+      "cue": "slender bright/light structure with distinct frames",
+      "status": "pass",
+      "evidence": "Main posts remain clearly separated and lighter than pencil-thin darker framing in frame-rhythm. The underside and bay volume remain visibly open."
+    },
+    {
+      "cue": "unblocked bays and clean joints",
+      "status": "partial",
+      "evidence": "No opaque bulky substitution; terrace center joining strip and subtle roof/deck texture aliasing remain visible."
+    }
+  ],
+  "capture_views": {
+    "terrace-approach": {
+      "image": "terrace-approach.png",
+      "capture_report": "material-terrace-approach.json",
+      "cli_receipt": "render-terrace-approach.json",
+      "sha256": {
+        "terrace-approach.png": "5dacb479e7926b116301a260b1f953986c83ea6f03fe34c36cc52dcff5230a67",
+        "material-terrace-approach.json": "0a5c980383e162ec0f66d864dbf45d5c0ab612577c8ba7e0105896068d40ba0d",
+        "render-terrace-approach.json": "c23c4fe38d83d170d7d2dd7171ef9205d7b68b92c50d1284dd58f2f0c4e25172"
+      },
+      "map_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+      "render_fingerprint": "96b88f1baa21a72ccc87aaf901b296f240da4cb06124f669a0b78404299db0e0",
+      "resolution": [
+        1000,
+        630
+      ],
+      "island_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+      "camera_pose": {
+        "eye_cm": [
+          49150.0,
+          47510.0,
+          2730.0
+        ],
+        "target_cm": [
+          51050.0,
+          50650.0,
+          1282.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          80.0,
+          100000.0
+        ],
+        "fov_deg": 32.0
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 5,
+        "textured": 5,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 5
+        },
+        "by_issue": {}
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "diagnostics": [],
+      "initial_image_sha256": "c51551a43a589227c4816566d8375963ca2e7c305b315b7d164e58a49975b6a1",
+      "initial_report_sha256": "e19d66ab192b266983895cb65492f1763141332df590516ea51365b630b2d272"
+    },
+    "frame-rhythm": {
+      "image": "frame-rhythm.png",
+      "capture_report": "material-frame-rhythm.json",
+      "cli_receipt": "render-frame-rhythm.json",
+      "sha256": {
+        "frame-rhythm.png": "1c19ecef0218d812873a88cfb1048f472d77a66257997468935bcd4569b0ade3",
+        "material-frame-rhythm.json": "ee04e5bd809747338a8ed4b37a18062c83957b9a732bba401e29d1a37cc3444e",
+        "render-frame-rhythm.json": "a37edb7e22485ed3bb7a11d01ce58e00e3b12cc507d283da725ac99f8cb4afdd"
+      },
+      "map_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+      "render_fingerprint": "83aa3c4b13a3a365cba2420abce4cc64e9f4dfe183404140707625e058e31f0c",
+      "resolution": [
+        1000,
+        630
+      ],
+      "island_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+      "camera_pose": {
+        "eye_cm": [
+          53530.0,
+          53850.0,
+          1940.0
+        ],
+        "target_cm": [
+          51075.0,
+          50928.0,
+          1325.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          80.0,
+          100000.0
+        ],
+        "fov_deg": 28.0
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 5,
+        "textured": 5,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 5
+        },
+        "by_issue": {}
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "diagnostics": [],
+      "initial_image_sha256": "6f5ca827400d71ca7234e1f9fd585f8814ec0dfc7f8e358a7c8e683572622949",
+      "initial_report_sha256": "37032344ff8fab2615cf81ff8a789feb17c51eac431943af4e38c03cfdca9e63"
+    }
+  },
+  "historical_evidence_status": {
+    "initial_review_preserved": true,
+    "geometry_score_unchanged": true,
+    "checked_current_renders_for_initial_hashes": true,
+    "exact_historical_view_found": [
+      [
+        "accessible-eye",
+        "initial-high-approach.png"
+      ]
+    ],
+    "renamed_accessible_eye_capture_report_matches": true,
+    "replaced_primary_pngs_are_exact_historical_pixels": false
+  },
+  "in_situ": "Both frames use the pinned island and show the elevated structures and open bays. Not a collision, seating, traversal or PUBG client verification."
+}

@@ -1,0 +1,181 @@
+{
+  "case": "C",
+  "pass": "first",
+  "pair_sha256": "7ee68e4645a75fc6b91fd0581f68adc9a1acfe16daac8fe812ebc4ac8d3bfd11",
+  "geometric_status": "FAIL",
+  "independent_optical_status": "PASS",
+  "scope": "no-island Chromium textured stock views",
+  "primary_views": [
+    "open-crescent",
+    "outer-screen"
+  ],
+  "optical_cues": [
+    {
+      "cue": "pale deck vs warm screen",
+      "status": "pass",
+      "evidence": "Light gray masonry deck reads clearly apart from warm rust-brown screen; a muted but convincing stock alternative to the original amber."
+    },
+    {
+      "cue": "distinct cooler canopy",
+      "status": "pass",
+      "evidence": "Green partial canopy with dark supports has strong separation from the stock masonry and screen; stock corrugation and darker indentations differ from matte source."
+    },
+    {
+      "cue": "continuous curve, true apertures and coherent canopy",
+      "status": "partial",
+      "evidence": "Crescent outline and open core remain visually continuous, three apertures and under-canopy openness visible. Clearly visible segmentation on inner deck edge, narrow seams with occasional pinholes in screen, and corrugation distinguish it from reference smooth panels."
+    }
+  ],
+  "views": {
+    "open-crescent": {
+      "image_sha256": "d2de92ae2c8c6300162d3d9deaf49a3d4e6357eaea9d38b5264d004fcc79e341",
+      "capture_report_sha256": "da151f8cf598025af0722f19d2094cbaaec215ea1e3dad07de5185989407b37d",
+      "pugc_sha256": "abb0d3df4190d3e463fa8c3bbf0d61724df72160ed6bada04cdbfc03256070e7",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 4,
+        "textured": 4,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 4
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          49350.0,
+          52300.0,
+          2400.0
+        ],
+        "target_cm": [
+          51300.0,
+          50830.0,
+          1245.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1550.0
+      },
+      "resolution": [
+        1200,
+        870
+      ],
+      "island_sha256": null,
+      "diagnostics": []
+    },
+    "outer-screen": {
+      "image_sha256": "7db7a85b1542a1b7634559caa97c1e933298feb928e01f9310f10e5c9cd28c64",
+      "capture_report_sha256": "992573c9fece22f6aac9aadfdf47cc79503cf9d00c3d777f4288de9014a7d716",
+      "pugc_sha256": "abb0d3df4190d3e463fa8c3bbf0d61724df72160ed6bada04cdbfc03256070e7",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 4,
+        "textured": 4,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 4
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          52530.0,
+          48750.0,
+          2140.0
+        ],
+        "target_cm": [
+          51300.0,
+          50830.0,
+          1245.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1550.0
+      },
+      "resolution": [
+        1200,
+        870
+      ],
+      "island_sha256": null,
+      "diagnostics": []
+    },
+    "plan": {
+      "image_sha256": "f95375c64ca5048becc27ed5d2d276c806b913a133571838d80ad6181a8d7fbc",
+      "capture_report_sha256": "c32331a3d271a5e58a98e868aaf507a0c91981d0592d2ef677f90c8deaaf2b22",
+      "pugc_sha256": "abb0d3df4190d3e463fa8c3bbf0d61724df72160ed6bada04cdbfc03256070e7",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 4,
+        "textured": 4,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 4
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          51300.0,
+          50870.0,
+          4200.0
+        ],
+        "target_cm": [
+          51300.0,
+          50869.0,
+          1245.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1550.0
+      },
+      "resolution": [
+        1200,
+        870
+      ],
+      "island_sha256": null,
+      "diagnostics": []
+    }
+  },
+  "terrain_evidence": {
+    "base_level_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+    "min_z_cm": 1058.4765625,
+    "max_z_cm": 1064.84375,
+    "coverage": "complete",
+    "method": "clipped_terrain_triangles"
+  },
+  "in_situ": "Reviewed three no-island browser views only. Exact rectangle terrain bounds Z=1058.4766\u20131064.8438 cm at common base Z=1060; does not prove each pier seats, continuous collision, or player room. No PUBG PC client run.",
+  "combined_status": "Qualified high visual resemblance, but geometric requirement fails: canopy roof-surface probes all low by 22.66\u201323.53 cm. Both passes are required for unqualified high quality."
+}

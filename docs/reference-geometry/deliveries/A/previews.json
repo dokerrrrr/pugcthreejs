@@ -1,0 +1,188 @@
+{
+  "storage": "Lossless WebP. Dimensions and SHA-256 of decoded row-major RGBA match the source PNG.",
+  "nothing_rendered_in_game_client": true,
+  "frames": [
+    {
+      "file": "previews/front.webp",
+      "resolution": [
+        1240,
+        760
+      ],
+      "original_png_sha256": "a7dbdf48e8f6af83a115f3de7a163427b92c4a526ad6b453cdf3c51a32e1d45d",
+      "webp_sha256": "c3ffa59d914ef0c231da1f6d62a4443b652f53b2cb6ef39c1681f47965098be3",
+      "decoded_rgba_sha256": "3817d2881fe5fe1562f55d4f1f6abd59187204488910b82da35e0daded261b2f",
+      "decoded_rgba_identical": true,
+      "kind": "native textured Chromium preview",
+      "map_sha256": "b080e174964dc39815c003df2f40619852854f8ac7b38b204018e8d40375f5e2",
+      "capture_report_sha256": "c83e5ebbcfa4df40af4afedc004f9bf4f25b6b88f7ff470bef79b78f7e8e2f6c",
+      "matches_independent_optical_report_png": true,
+      "island_sha256": null,
+      "camera_pose": {
+        "eye_cm": [
+          52650.0,
+          48600.0,
+          2500.0
+        ],
+        "target_cm": [
+          51055.0,
+          51105.0,
+          1190.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1320.0
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 7,
+        "textured": 7,
+        "alpha_required": 1,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 7
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified"
+    },
+    {
+      "file": "previews/rear.webp",
+      "resolution": [
+        1240,
+        760
+      ],
+      "original_png_sha256": "25a631b0c7d1dd8053109a478cdb06d8409708d975f50763ac1ba370898bf1b2",
+      "webp_sha256": "e3df3b8daba196d4194ce2c1ac600d246abd09fae42b5c7ad666d7a5920fbfb1",
+      "decoded_rgba_sha256": "dcc8c00697da856ab1518f7bb35f90a75ff5c7b9c74df17e89b34b8fa81d7591",
+      "decoded_rgba_identical": true,
+      "kind": "native textured Chromium preview",
+      "map_sha256": "b080e174964dc39815c003df2f40619852854f8ac7b38b204018e8d40375f5e2",
+      "capture_report_sha256": "371da5b9a1483acb39d5f6801bd243a78bee495fa7aaac2ea10388f4f0e5212c",
+      "matches_independent_optical_report_png": true,
+      "island_sha256": null,
+      "camera_pose": {
+        "eye_cm": [
+          49200.0,
+          53550.0,
+          2180.0
+        ],
+        "target_cm": [
+          51055.0,
+          51105.0,
+          1190.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1320.0
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 7,
+        "textured": 7,
+        "alpha_required": 1,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 7
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified"
+    },
+    {
+      "file": "previews/site.webp",
+      "resolution": [
+        1240,
+        760
+      ],
+      "original_png_sha256": "79892208871a7dd31a4c14cdcddeb757c59466297e94f2b86948dcd4875591ea",
+      "webp_sha256": "3367185be56c8d09c2f77a46049e2a7d3c97bdebaf63f9eede08e8746a2dccdc",
+      "decoded_rgba_sha256": "eb34cc3194a3a044aaf9cc3b2ab9c5dc4b2b9387914940c258055dd50fb56c64",
+      "decoded_rgba_identical": true,
+      "kind": "native textured Chromium preview",
+      "map_sha256": "b080e174964dc39815c003df2f40619852854f8ac7b38b204018e8d40375f5e2",
+      "capture_report_sha256": "561671d1c79e76ffe4b0fefff291b94093a469bb2ed53e44ac69ac3a94f15fac",
+      "matches_independent_optical_report_png": true,
+      "island_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+      "camera_pose": {
+        "eye_cm": [
+          52650.0,
+          48600.0,
+          2500.0
+        ],
+        "target_cm": [
+          51055.0,
+          51105.0,
+          1190.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1320.0
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 7,
+        "textured": 7,
+        "alpha_required": 1,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 7
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified"
+    },
+    {
+      "file": "previews/neutral-reference.webp",
+      "resolution": [
+        1120,
+        760
+      ],
+      "original_png_sha256": "f278d2654831f4240fc1c39c113a4234d2fca88c9e82b2cb06023a9b9f28c4ef",
+      "webp_sha256": "a409588b78e3efd94f8d82ca603bd4875515fbc8d1b8ca885b5dbe6ca3709abd",
+      "decoded_rgba_sha256": "9438143278897b77e2db036e3f7c427d7db85d31ab9bef8cce1f0a95c24e04e4",
+      "decoded_rgba_identical": true,
+      "kind": "independent geometric panel; not a material look or a game screenshot",
+      "subject": "reference"
+    },
+    {
+      "file": "previews/neutral-native.webp",
+      "resolution": [
+        1120,
+        760
+      ],
+      "original_png_sha256": "a4724507e2c3e90943d861729937650de541bdcb695e0e7c74a07f4762c79874",
+      "webp_sha256": "469be5da5716ebdedeab7170c75692961da92631fbebe745d73e733ad62bd431",
+      "decoded_rgba_sha256": "331cfc2debbef0093f42e99043e01ca953988e826e5b7ac8c48197e8144ee1b4",
+      "decoded_rgba_identical": true,
+      "kind": "independent geometric panel; not a material look or a game screenshot",
+      "subject": "native"
+    }
+  ]
+}

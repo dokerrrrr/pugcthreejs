@@ -1,0 +1,240 @@
+{
+  "storage": "Lossless WebP. Dimensions and SHA-256 of decoded row-major RGBA match the source PNG.",
+  "nothing_rendered_in_game_client": true,
+  "frames": [
+    {
+      "file": "previews/open-crescent.webp",
+      "resolution": [
+        1200,
+        870
+      ],
+      "original_png_sha256": "83679beff0af80aada8b2803e99377f1ab8dd43d6529ad496dc313703b964a7d",
+      "webp_sha256": "8224ce592efa40ceaa9730907bc1cb8585ab5362f0ae3cfff2d0fbae05194c63",
+      "decoded_rgba_sha256": "3817eca7c798d434fcf94c3cd0bc002f703ae9e196a0e8e1e7d01dd4d89457f1",
+      "decoded_rgba_identical": true,
+      "kind": "native textured Chromium preview",
+      "map_sha256": "52fa4fbcdd56f5f233fb9a883fc48bdd7fdc496cc1593eb391423879ca21fbaf",
+      "capture_report_sha256": "d5d3bf8b283cc39523a16a505977f6c661b1d718289b5278a73f361962047009",
+      "matches_independent_optical_report_png": true,
+      "island_sha256": null,
+      "camera_pose": {
+        "eye_cm": [
+          49350.0,
+          52300.0,
+          2400.0
+        ],
+        "target_cm": [
+          51300.0,
+          50830.0,
+          1245.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1550.0
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 4,
+        "textured": 4,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 4
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified"
+    },
+    {
+      "file": "previews/outer-screen.webp",
+      "resolution": [
+        1200,
+        870
+      ],
+      "original_png_sha256": "c4de3bb76db53fdc95fce8441e0cd7fd8e6eecd646c3a777c6a32321248f3bcd",
+      "webp_sha256": "1526a327e0f6cc1b76700a6e40beb2ece9c71af3f79b18fd42ab6715a2c6a9cb",
+      "decoded_rgba_sha256": "dd7bbc2b1d6d68ff360b15f4e4df40fe27d603f19c2a2dfd29c904b3feda9c51",
+      "decoded_rgba_identical": true,
+      "kind": "native textured Chromium preview",
+      "map_sha256": "52fa4fbcdd56f5f233fb9a883fc48bdd7fdc496cc1593eb391423879ca21fbaf",
+      "capture_report_sha256": "ea1add195142ab8aa569f50392e8d2351c80f630d9e8d5ec7964eae2112e2cff",
+      "matches_independent_optical_report_png": true,
+      "island_sha256": null,
+      "camera_pose": {
+        "eye_cm": [
+          52530.0,
+          48750.0,
+          2140.0
+        ],
+        "target_cm": [
+          51300.0,
+          50830.0,
+          1245.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1550.0
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 4,
+        "textured": 4,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 4
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified"
+    },
+    {
+      "file": "previews/plan.webp",
+      "resolution": [
+        1200,
+        870
+      ],
+      "original_png_sha256": "3a414f0d73281c0277df974eca517fb42701b73e037beb40e79d9c4d33ca7f37",
+      "webp_sha256": "6d08cfef0e3278227742290717b5f9bd437023d90598de9063cc771efa480d91",
+      "decoded_rgba_sha256": "6f0b26105463d0bcb1fa62e5e06a51551180bc0877558b8917c8da1805d130d2",
+      "decoded_rgba_identical": true,
+      "kind": "native textured Chromium preview",
+      "map_sha256": "52fa4fbcdd56f5f233fb9a883fc48bdd7fdc496cc1593eb391423879ca21fbaf",
+      "capture_report_sha256": "c8fe8218a7095d9c295de01e569b890fd71a1b151200c8da2d409434bf7304fc",
+      "matches_independent_optical_report_png": true,
+      "island_sha256": null,
+      "camera_pose": {
+        "eye_cm": [
+          51300.0,
+          50870.0,
+          4200.0
+        ],
+        "target_cm": [
+          51300.0,
+          50869.0,
+          1245.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1550.0
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 4,
+        "textured": 4,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 4
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified"
+    },
+    {
+      "file": "previews/fixed-site.webp",
+      "resolution": [
+        1200,
+        870
+      ],
+      "original_png_sha256": "adcac0cd04219edd8be2a4be01ce12fc7f188bb7fad51417b3150b60acfa50d6",
+      "webp_sha256": "8a3158000f6903f2f98d394ac5047dbeeae6a67aa222ac0690bee690c9d7bc80",
+      "decoded_rgba_sha256": "f9ef6cf3be7270d8cf5d451f74140eceebc8783e2b4dd460e856010e7c929a14",
+      "decoded_rgba_identical": true,
+      "kind": "native textured Chromium preview",
+      "map_sha256": "52fa4fbcdd56f5f233fb9a883fc48bdd7fdc496cc1593eb391423879ca21fbaf",
+      "capture_report_sha256": "c03cb6d49ab1ba3e18a932659c708451cbeec827050f22f28179f253c3899d66",
+      "matches_independent_optical_report_png": true,
+      "island_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+      "camera_pose": {
+        "eye_cm": [
+          49540.0,
+          52780.0,
+          1850.0
+        ],
+        "target_cm": [
+          51300.0,
+          50830.0,
+          1245.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1400.0
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 4,
+        "textured": 4,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 4
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified"
+    },
+    {
+      "file": "previews/neutral-reference.webp",
+      "resolution": [
+        1120,
+        760
+      ],
+      "original_png_sha256": "3d1ee9c18aa34b4afe16b35dadd44386f71f3f1075e3aeec9cf56630ade9c52a",
+      "webp_sha256": "19a7a70fcf0fe26cba29f8cd432b5a51373c4215f6a392cd562396d9792c5d71",
+      "decoded_rgba_sha256": "fd62de6bd4637fc08c1a1cc92ca315c549b130583765521de1acaa3bc54ea17d",
+      "decoded_rgba_identical": true,
+      "kind": "independent geometric panel; not a material look or a game screenshot",
+      "subject": "reference"
+    },
+    {
+      "file": "previews/neutral-native.webp",
+      "resolution": [
+        1120,
+        760
+      ],
+      "original_png_sha256": "a034f50f877ebf3be7ec88d680b88236553bbaaf2beefb5355657870cdaea270",
+      "webp_sha256": "8061cb12dbd42b3dcf8d42b9a81ad9b7d41f3c58916a48f8e27919db189ee5c5",
+      "decoded_rgba_sha256": "c14f31aa607d65691094900e32105037fb6d419434a29bd2daf039fcd5291f39",
+      "decoded_rgba_identical": true,
+      "kind": "independent geometric panel; not a material look or a game screenshot",
+      "subject": "native"
+    }
+  ]
+}

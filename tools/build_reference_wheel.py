@@ -43,7 +43,13 @@ def main():
         dest = target / "downloads"
         dest.mkdir(exist_ok=True)
         shutil.copyfile(wheel, dest / wheel.name)
-        (dest / "SHA256SUMS").write_text(f"{h}  {wheel.name}\n")
+        sums = f"{h}  {wheel.name}\n"
+        remakes = dest / "Reference-Remakes.zip"
+        if remakes.is_file():
+            sums += (
+                f"{hashlib.sha256(remakes.read_bytes()).hexdigest()}  {remakes.name}\n"
+            )
+        (dest / "SHA256SUMS").write_text(sums)
         data = {
             "base_commit": BASE,
             "wheel": {

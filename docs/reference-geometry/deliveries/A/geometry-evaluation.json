@@ -1,0 +1,975 @@
+{
+  "case": "A",
+  "origin_cm": [
+    51000,
+    51000,
+    1060
+  ],
+  "native_coverage": {
+    "pugc_sha256": "b080e174964dc39815c003df2f40619852854f8ac7b38b204018e8d40375f5e2",
+    "receipt_sha256": "c45c9413973dd84566031c135c897d553299cce92d7e4e4d75f7f45201c61e19",
+    "pair_sha256": "3005243fe335a0478c150385bd104c5d258ec69922b7726afdfc797cac15b9ef",
+    "mesh_archive_sha256": "fd0354e746b0f51c0479f4e9629277fd3e3abd6f4f90cff87aaf30346138e7a2",
+    "placed_objects": 23,
+    "valid_meshed_objects": 23,
+    "issues": [],
+    "triangles": 2140
+  },
+  "budget_exceeded": false,
+  "effective_seal_sha256": "5052a09a33effd06c57b7840e77c1426c180fcc1e1522c7fa394264d8d974e69",
+  "client_status": "not_tested",
+  "material_status": "requires_textured_review",
+  "geometry": {
+    "geometric_pass": true,
+    "checks": {
+      "min_iou": true,
+      "mean_iou": true,
+      "min_depth_close": true,
+      "mean_depth_close": true,
+      "all_feature_groups": true,
+      "bounds_envelope": true
+    },
+    "views": [
+      {
+        "name": "court-front",
+        "reference_pixels": 54445,
+        "native_pixels": 54386,
+        "overlap_pixels": 54336,
+        "iou": 0.9970823011285439,
+        "depth_close": 0.9978099234393404,
+        "depth_median_cm": 0.1209733313987158,
+        "depth_p90_cm": 2.5984430278944473
+      },
+      {
+        "name": "rear-screen",
+        "reference_pixels": 48641,
+        "native_pixels": 48665,
+        "overlap_pixels": 48588,
+        "iou": 0.9973315817562297,
+        "depth_close": 0.9994443072363547,
+        "depth_median_cm": 0.10817154107989779,
+        "depth_p90_cm": 4.976568041156139
+      },
+      {
+        "name": "plan",
+        "reference_pixels": 63685,
+        "native_pixels": 63619,
+        "overlap_pixels": 63593,
+        "iou": 0.9981478865502033,
+        "depth_close": 0.9974053748054031,
+        "depth_median_cm": 0.019658194049981148,
+        "depth_p90_cm": 1.3388487755067502
+      },
+      {
+        "name": "low-arcade",
+        "reference_pixels": 30342,
+        "native_pixels": 30621,
+        "overlap_pixels": 30317,
+        "iou": 0.9892645043398812,
+        "depth_close": 1.0,
+        "depth_median_cm": 1.3036873018597532,
+        "depth_p90_cm": 1.3886233516009825
+      }
+    ],
+    "mean_iou": 0.9954565684437146,
+    "mean_depth_close": 0.9986649013702745,
+    "bounds_cm_local": [
+      [
+        -810.0,
+        -342.0,
+        -22.84226177113669
+      ],
+      [
+        987.8852217680615,
+        572.0690405894566,
+        416.01865273837507
+      ]
+    ],
+    "feature_groups": {
+      "wide_entry_clear": {
+        "minimum": 1,
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "clear",
+              [
+                -644,
+                -350,
+                55
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -644,
+                -350,
+                165
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -548,
+                -350,
+                55
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -548,
+                -350,
+                165
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "narrow_entry_clear": {
+        "minimum": 1,
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "clear",
+              [
+                -385,
+                -350,
+                55
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -385,
+                -350,
+                165
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -330,
+                -350,
+                55
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -330,
+                -350,
+                165
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "front_piers_and_lintel": {
+        "minimum": 0.8,
+        "passed": 5,
+        "total": 5,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "near",
+              [
+                -720,
+                -318,
+                120
+              ],
+              25
+            ],
+            "pass": true,
+            "measured": 1.3023694259102854
+          },
+          {
+            "probe": [
+              "near",
+              [
+                -462,
+                -318,
+                120
+              ],
+              25
+            ],
+            "pass": true,
+            "measured": 1.302369428704253
+          },
+          {
+            "probe": [
+              "near",
+              [
+                -247,
+                -318,
+                120
+              ],
+              25
+            ],
+            "pass": true,
+            "measured": 1.3023694277729305
+          },
+          {
+            "probe": [
+              "near",
+              [
+                -604,
+                -318,
+                271
+              ],
+              25
+            ],
+            "pass": true,
+            "measured": 1.3023695107865478
+          },
+          {
+            "probe": [
+              "near",
+              [
+                -354,
+                -318,
+                271
+              ],
+              25
+            ],
+            "pass": true,
+            "measured": 1.302369359761201
+          }
+        ]
+      },
+      "rear_slot_1_clear": {
+        "minimum": 1,
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "clear",
+              [
+                -646,
+                346,
+                174
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -646,
+                346,
+                202
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -596,
+                346,
+                174
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -596,
+                346,
+                202
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "rear_slot_2_clear": {
+        "minimum": 1,
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "clear",
+              [
+                -462,
+                346,
+                174
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -462,
+                346,
+                202
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -412,
+                346,
+                174
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -412,
+                346,
+                202
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "rear_slot_3_clear": {
+        "minimum": 1,
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "clear",
+              [
+                -265,
+                346,
+                174
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -265,
+                346,
+                202
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -215,
+                346,
+                174
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                -215,
+                346,
+                202
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              88
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "rear_dividers_sill": {
+        "minimum": 0.8,
+        "passed": 5,
+        "total": 5,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "near",
+              [
+                -526,
+                312,
+                187
+              ],
+              23
+            ],
+            "pass": true,
+            "measured": 2.001565008886371
+          },
+          {
+            "probe": [
+              "near",
+              [
+                -340,
+                312,
+                187
+              ],
+              23
+            ],
+            "pass": true,
+            "measured": 2.001564940611966
+          },
+          {
+            "probe": [
+              "near",
+              [
+                -625,
+                312,
+                127
+              ],
+              23
+            ],
+            "pass": true,
+            "measured": 2.0015629366878898
+          },
+          {
+            "probe": [
+              "near",
+              [
+                -440,
+                312,
+                249
+              ],
+              23
+            ],
+            "pass": true,
+            "measured": 2.00156407087934
+          },
+          {
+            "probe": [
+              "near",
+              [
+                -240,
+                312,
+                127
+              ],
+              23
+            ],
+            "pass": true,
+            "measured": 2.0015652970323004
+          }
+        ]
+      },
+      "stair_connection": {
+        "minimum": 1,
+        "passed": 3,
+        "total": 3,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "height",
+              [
+                137.6185155427715,
+                -29.53463501372276,
+                100
+              ],
+              18,
+              12
+            ],
+            "pass": true,
+            "measured": 17.968192600000066
+          },
+          {
+            "probe": [
+              "height",
+              [
+                172.9364192571286,
+                -10.755772502287126,
+                100
+              ],
+              36,
+              12
+            ],
+            "pass": true,
+            "measured": 35.93638519999989
+          },
+          {
+            "probe": [
+              "height",
+              [
+                208.25432297148566,
+                8.023090009148506,
+                100
+              ],
+              54,
+              12
+            ],
+            "pass": true,
+            "measured": 53.90139700000009
+          }
+        ]
+      },
+      "raised_oblique_terrace": {
+        "minimum": 1,
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "height",
+              [
+                381.8379010168187,
+                -135.25545490592168,
+                160
+              ],
+              72,
+              17
+            ],
+            "pass": true,
+            "measured": 71.9924041968577
+          },
+          {
+            "probe": [
+              "height",
+              [
+                186.5377308978881,
+                232.05074372339192,
+                160
+              ],
+              72,
+              17
+            ],
+            "pass": true,
+            "measured": 71.99219231053807
+          },
+          {
+            "probe": [
+              "height",
+              [
+                917.7870898821873,
+                149.71378370511405,
+                160
+              ],
+              72,
+              17
+            ],
+            "pass": true,
+            "measured": 71.9925527573936
+          },
+          {
+            "probe": [
+              "height",
+              [
+                722.4869197632568,
+                517.0199823344276,
+                160
+              ],
+              72,
+              17
+            ],
+            "pass": true,
+            "measured": 71.99204483561276
+          }
+        ]
+      },
+      "sloping_canopy_low": {
+        "minimum": 0.99,
+        "passed": 3,
+        "total": 3,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "height",
+              [
+                499.71344056874835,
+                -1.228005570565557,
+                470
+              ],
+              363.03425615294225,
+              15
+            ],
+            "pass": true,
+            "measured": 364.3731049287038
+          },
+          {
+            "probe": [
+              "height",
+              [
+                693.9619109977124,
+                102.05573824233042,
+                470
+              ],
+              363.03425615294225,
+              15
+            ],
+            "pass": true,
+            "measured": 364.3731049284713
+          },
+          {
+            "probe": [
+              "height",
+              [
+                866.136691605203,
+                193.60269298557915,
+                470
+              ],
+              363.03425615294225,
+              15
+            ],
+            "pass": true,
+            "measured": 364.37310492826566
+          }
+        ]
+      },
+      "sloping_canopy_high": {
+        "minimum": 0.99,
+        "passed": 3,
+        "total": 3,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "height",
+              [
+                363.56668736084004,
+                254.8267963585233,
+                470
+              ],
+              408.96574384705775,
+              15
+            ],
+            "pass": true,
+            "measured": 410.30459262275485
+          },
+          {
+            "probe": [
+              "height",
+              [
+                557.815157789804,
+                358.1105401714193,
+                470
+              ],
+              408.96574384705775,
+              15
+            ],
+            "pass": true,
+            "measured": 410.30459262252305
+          },
+          {
+            "probe": [
+              "height",
+              [
+                729.9899383972946,
+                449.657494914668,
+                470
+              ],
+              408.96574384705775,
+              15
+            ],
+            "pass": true,
+            "measured": 410.30459262231665
+          }
+        ]
+      },
+      "four_wing_posts": {
+        "minimum": 1,
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "near",
+              [
+                474.6334274713382,
+                -17.960995232719043,
+                202
+              ],
+              34
+            ],
+            "pass": true,
+            "measured": 16.99999460360629
+          },
+          {
+            "probe": [
+              "near",
+              [
+                335.6698448867145,
+                243.39149225352338,
+                202
+              ],
+              34
+            ],
+            "pass": true,
+            "measured": 16.99999462732868
+          },
+          {
+            "probe": [
+              "near",
+              [
+                871.9598442578554,
+                193.3012080209318,
+                202
+              ],
+              34
+            ],
+            "pass": true,
+            "measured": 16.999994000876395
+          },
+          {
+            "probe": [
+              "near",
+              [
+                732.9962616732316,
+                454.65369550717423,
+                202
+              ],
+              34
+            ],
+            "pass": true,
+            "measured": 16.99999524753705
+          }
+        ]
+      },
+      "wing_center_open": {
+        "minimum": 1,
+        "passed": 3,
+        "total": 3,
+        "pass": true,
+        "witnesses": [
+          {
+            "probe": [
+              "clear",
+              [
+                483.2819358712422,
+                29.6751601794969,
+                205
+              ],
+              [
+                0.882947592858927,
+                0.4694715627858908,
+                0
+              ],
+              390
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                431.6400639647942,
+                126.79939539397887,
+                205
+              ],
+              [
+                0.882947592858927,
+                0.4694715627858908,
+                0
+              ],
+              390
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "probe": [
+              "clear",
+              [
+                379.9981920583462,
+                223.92363060846083,
+                205
+              ],
+              [
+                0.882947592858927,
+                0.4694715627858908,
+                0
+              ],
+              390
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      }
+    }
+  },
+  "geometric_status": "complete",
+  "geometric_pass": true
+}
