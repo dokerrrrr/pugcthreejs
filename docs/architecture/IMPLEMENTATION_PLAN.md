@@ -1,5 +1,19 @@
 # План реализации авторинга PUBG UGC
 
+**[Tracking #43: общий результат и порядок приёмки](https://github.com/dokerrrrr/pugcthreejs/issues/43)**. Все девять новых задач созданы отдельно от прежних issues.
+
+| Пакет | Задача реализации |
+|---|---|
+| A | [#34: Доказательный корпус](https://github.com/dokerrrrr/pugcthreejs/issues/34) |
+| B | [#35: Стабильные ID и импорт](https://github.com/dokerrrrr/pugcthreejs/issues/35) |
+| C | [#36: Python → compose](https://github.com/dokerrrrr/pugcthreejs/issues/36) |
+| D | [#37: Нативный поиск и pivot](https://github.com/dokerrrrr/pugcthreejs/issues/37) |
+| E | [#38: Локальные исключения](https://github.com/dokerrrrr/pugcthreejs/issues/38) |
+| F | [#39: Капсулы, SQL и сетка](https://github.com/dokerrrrr/pugcthreejs/issues/39) |
+| G | [#40: Виды и пиксельная привязка](https://github.com/dokerrrrr/pugcthreejs/issues/40) |
+| H | [#41: Безопасный выпуск и PUBG PC](https://github.com/dokerrrrr/pugcthreejs/issues/41) |
+| I | [#42: Независимый повтор и масштаб](https://github.com/dokerrrrr/pugcthreejs/issues/42) |
+
 Статус: предлагаемая последовательность, не отчёт о внедрении. A–I — внутренние метки работ, не номера issues. [Принятые границы стека](TECHNOLOGY_STACK.md).
 
 ## Правила запуска и кратчайший MVP
