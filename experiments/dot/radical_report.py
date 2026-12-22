@@ -69,4 +69,31 @@ def run(images=True):
             records={json.dumps(r['camera_pose'],sort_keys=True) for r in frames if r['camera']==cam};assert len(records)==1
     dump(OUT/'summary.json',dict(subject='same native Sol 6.2 Medium, primary participant B',order=list(R.FS),forms=sums,stage_replays=len(rows),native_pairs_matched=ver,exemplar_pairs=a,frames=frames))
     print(json.dumps(sums));print(len(ver),'replayed pairs',len(frames),'equal-camera frames')
-if __name__=='__main__':run('--no-frames' not in sys.argv)
+def replay_public():
+    """Replay the committed author answers, never the model or historical work directory."""
+    import hashlib,zipfile
+    from pugc_toolkit.pick_index import _read_header
+    rows=[json.loads(v) for v in (OUT/'attempts.jsonl').read_text().splitlines()]
+    summary=read(OUT/'summary.json');matched=0;oldlab=R.LAB
+    with tempfile.TemporaryDirectory(dir=ROOT/'work') as t,zipfile.ZipFile(OUT/'native-pairs.zip') as zp,zipfile.ZipFile(OUT/'native-views.zip') as zv:
+        R.LAB=Path(t)
+        try:
+            R.archetypes(R.LAB/'motifs')
+            for key in ('arc','crease'):
+                for ext in ('.pugc','.pugc.json'):assert (R.LAB/'motifs'/key/('example'+ext)).read_bytes()==zp.read('exemplar_'+key+ext)
+            for r in rows:
+                f,c=r['form'],r['phase'];a=R.evaluate(f,c,r['answer'],R.LAB/f)
+                assert a['ok']==r['ok']
+                if not a['ok']:assert a['error']==r['error'];continue
+                assert a['evidence']['pair']==r['evidence']['pair']
+                for ext in ('.pugc','.pugc.json'):assert (R.LAB/f/(c+ext)).read_bytes()==zp.read(f+'_'+c+ext)
+                matched+=1
+            for rec in summary['frames']:
+                key=rec['form']+'-'+rec['camera']
+                with zv.open(key+'.pick') as h:head=_read_header(h)
+                assert hashlib.sha256(zv.read(key+'.png')).hexdigest()==rec['frame_sha256']==head['frame_sha256'] and head['pugc_sha256']==rec['pugc_sha256']
+        finally:R.LAB=oldlab
+    print(json.dumps(dict(original_submissions=len(rows),matched_intermediate_pairs=matched,matched_exemplar_pairs=2,signed_frames=len(summary['frames']))))
+if __name__=='__main__':
+    if '--replay' in sys.argv:replay_public()
+    else:run('--no-frames' not in sys.argv)
