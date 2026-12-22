@@ -1,0 +1,4150 @@
+{
+  "archive_sha256": "215bec24a495bddbafee73e7fac0d42ca20c837add35bc3d985612e76d2ef574",
+  "tiktoken": "0.12.0",
+  "counts": {
+    "selection": 5,
+    "submissions": 40,
+    "rejected": 0,
+    "cli_calls": 185,
+    "cli_stdout_utf8": 117794
+  },
+  "selection_physical": {
+    "utf8": 6840,
+    "o200k": 1990,
+    "cl100k": 2370
+  },
+  "controls": {
+    "metrics": {
+      "B": {
+        "raw": {
+          "utf8": 1262,
+          "o200k": 606,
+          "cl100k": 598
+        },
+        "normalized": {
+          "utf8": 1110,
+          "o200k": 454,
+          "cl100k": 446
+        },
+        "stages": {
+          "O": {
+            "utf8": 1050,
+            "o200k": 516,
+            "cl100k": 508
+          },
+          "L": {
+            "utf8": 53,
+            "o200k": 18,
+            "cl100k": 18
+          },
+          "W": {
+            "utf8": 159,
+            "o200k": 72,
+            "cl100k": 72
+          }
+        }
+      },
+      "P": {
+        "raw": {
+          "utf8": 444,
+          "o200k": 263,
+          "cl100k": 263
+        },
+        "normalized": {
+          "utf8": 444,
+          "o200k": 263,
+          "cl100k": 263
+        },
+        "stages": {
+          "O": {
+            "utf8": 377,
+            "o200k": 234,
+            "cl100k": 234
+          },
+          "L": {
+            "utf8": 17,
+            "o200k": 6,
+            "cl100k": 6
+          },
+          "W": {
+            "utf8": 50,
+            "o200k": 23,
+            "cl100k": 23
+          }
+        }
+      },
+      "Q": {
+        "raw": {
+          "utf8": 467,
+          "o200k": 256,
+          "cl100k": 256
+        },
+        "normalized": {
+          "utf8": 467,
+          "o200k": 256,
+          "cl100k": 256
+        },
+        "stages": {
+          "O": {
+            "utf8": 391,
+            "o200k": 230,
+            "cl100k": 230
+          },
+          "L": {
+            "utf8": 40,
+            "o200k": 13,
+            "cl100k": 13
+          },
+          "W": {
+            "utf8": 36,
+            "o200k": 13,
+            "cl100k": 13
+          }
+        }
+      },
+      "G": {
+        "raw": {
+          "utf8": 616,
+          "o200k": 352,
+          "cl100k": 350
+        },
+        "normalized": {
+          "utf8": 537,
+          "o200k": 281,
+          "cl100k": 279
+        },
+        "stages": {
+          "O": {
+            "utf8": 520,
+            "o200k": 317,
+            "cl100k": 316
+          },
+          "L": {
+            "utf8": 49,
+            "o200k": 18,
+            "cl100k": 17
+          },
+          "W": {
+            "utf8": 47,
+            "o200k": 17,
+            "cl100k": 17
+          }
+        }
+      },
+      "H": {
+        "raw": {
+          "utf8": 469,
+          "o200k": 259,
+          "cl100k": 259
+        },
+        "normalized": {
+          "utf8": 469,
+          "o200k": 259,
+          "cl100k": 259
+        },
+        "stages": {
+          "O": {
+            "utf8": 401,
+            "o200k": 234,
+            "cl100k": 234
+          },
+          "L": {
+            "utf8": 39,
+            "o200k": 13,
+            "cl100k": 13
+          },
+          "W": {
+            "utf8": 29,
+            "o200k": 12,
+            "cl100k": 12
+          }
+        }
+      }
+    },
+    "local_evidence": {
+      "cases": 30,
+      "accepted": 15,
+      "rejected": 15
+    }
+  },
+  "attempts": [
+    {
+      "who": "A",
+      "case": "X",
+      "form": "B",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 556,
+          "o200k": 203,
+          "cl100k": 197
+        },
+        "minified_wire": {
+          "utf8": 556,
+          "o200k": 203,
+          "cl100k": 197
+        },
+        "authored": {
+          "utf8": 556,
+          "o200k": 203,
+          "cl100k": 197
+        },
+        "authored_minified_wire": {
+          "utf8": 556,
+          "o200k": 203,
+          "cl100k": 197
+        }
+      },
+      "card": {
+        "utf8": 1393,
+        "o200k": 317,
+        "cl100k": 425
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 419,
+        "o200k": 104,
+        "cl100k": 128
+      },
+      "task_without_syntax": {
+        "utf8": 973,
+        "o200k": 213,
+        "cl100k": 297
+      },
+      "json_normalized": true,
+      "has_generator": false
+    },
+    {
+      "who": "B",
+      "case": "X",
+      "form": "P",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 260,
+          "o200k": 123,
+          "cl100k": 123
+        },
+        "minified_wire": {
+          "utf8": 260,
+          "o200k": 123,
+          "cl100k": 123
+        },
+        "authored": {
+          "utf8": 260,
+          "o200k": 123,
+          "cl100k": 123
+        },
+        "authored_minified_wire": {
+          "utf8": 260,
+          "o200k": 123,
+          "cl100k": 123
+        }
+      },
+      "card": {
+        "utf8": 1382,
+        "o200k": 306,
+        "cl100k": 423
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 408,
+        "o200k": 93,
+        "cl100k": 126
+      },
+      "task_without_syntax": {
+        "utf8": 973,
+        "o200k": 213,
+        "cl100k": 297
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "C",
+      "case": "X",
+      "form": "D",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 210,
+          "o200k": 103,
+          "cl100k": 103
+        },
+        "minified_wire": {
+          "utf8": 210,
+          "o200k": 103,
+          "cl100k": 103
+        },
+        "authored": {
+          "utf8": 210,
+          "o200k": 103,
+          "cl100k": 103
+        },
+        "authored_minified_wire": {
+          "utf8": 210,
+          "o200k": 103,
+          "cl100k": 103
+        }
+      },
+      "card": {
+        "utf8": 1272,
+        "o200k": 282,
+        "cl100k": 388
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 298,
+        "o200k": 68,
+        "cl100k": 90
+      },
+      "task_without_syntax": {
+        "utf8": 973,
+        "o200k": 213,
+        "cl100k": 297
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "D",
+      "case": "X",
+      "form": "H",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 114,
+          "o200k": 49,
+          "cl100k": 49
+        },
+        "minified_wire": {
+          "utf8": 114,
+          "o200k": 49,
+          "cl100k": 49
+        },
+        "authored": {
+          "utf8": 114,
+          "o200k": 49,
+          "cl100k": 49
+        },
+        "authored_minified_wire": {
+          "utf8": 114,
+          "o200k": 49,
+          "cl100k": 49
+        }
+      },
+      "card": {
+        "utf8": 1265,
+        "o200k": 275,
+        "cl100k": 380
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 291,
+        "o200k": 62,
+        "cl100k": 83
+      },
+      "task_without_syntax": {
+        "utf8": 973,
+        "o200k": 213,
+        "cl100k": 297
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "E",
+      "case": "X",
+      "form": "S",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 64,
+          "o200k": 18,
+          "cl100k": 24
+        },
+        "minified_wire": {
+          "utf8": 64,
+          "o200k": 18,
+          "cl100k": 24
+        },
+        "authored": {
+          "utf8": 64,
+          "o200k": 18,
+          "cl100k": 24
+        },
+        "authored_minified_wire": {
+          "utf8": 64,
+          "o200k": 18,
+          "cl100k": 24
+        }
+      },
+      "card": {
+        "utf8": 1195,
+        "o200k": 250,
+        "cl100k": 348
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 221,
+        "o200k": 37,
+        "cl100k": 51
+      },
+      "task_without_syntax": {
+        "utf8": 973,
+        "o200k": 213,
+        "cl100k": 297
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "A",
+      "case": "Y",
+      "form": "D",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 242,
+          "o200k": 107,
+          "cl100k": 107
+        },
+        "minified_wire": {
+          "utf8": 242,
+          "o200k": 107,
+          "cl100k": 107
+        },
+        "authored": {
+          "utf8": 242,
+          "o200k": 107,
+          "cl100k": 107
+        },
+        "authored_minified_wire": {
+          "utf8": 242,
+          "o200k": 107,
+          "cl100k": 107
+        }
+      },
+      "card": {
+        "utf8": 1257,
+        "o200k": 279,
+        "cl100k": 382
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 298,
+        "o200k": 68,
+        "cl100k": 90
+      },
+      "task_without_syntax": {
+        "utf8": 958,
+        "o200k": 210,
+        "cl100k": 291
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "B",
+      "case": "Y",
+      "form": "H",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 114,
+          "o200k": 49,
+          "cl100k": 49
+        },
+        "minified_wire": {
+          "utf8": 114,
+          "o200k": 49,
+          "cl100k": 49
+        },
+        "authored": {
+          "utf8": 114,
+          "o200k": 49,
+          "cl100k": 49
+        },
+        "authored_minified_wire": {
+          "utf8": 114,
+          "o200k": 49,
+          "cl100k": 49
+        }
+      },
+      "card": {
+        "utf8": 1250,
+        "o200k": 272,
+        "cl100k": 374
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 291,
+        "o200k": 62,
+        "cl100k": 83
+      },
+      "task_without_syntax": {
+        "utf8": 958,
+        "o200k": 210,
+        "cl100k": 291
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "C",
+      "case": "Y",
+      "form": "S",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 64,
+          "o200k": 21,
+          "cl100k": 26
+        },
+        "minified_wire": {
+          "utf8": 64,
+          "o200k": 21,
+          "cl100k": 26
+        },
+        "authored": {
+          "utf8": 64,
+          "o200k": 21,
+          "cl100k": 26
+        },
+        "authored_minified_wire": {
+          "utf8": 64,
+          "o200k": 21,
+          "cl100k": 26
+        }
+      },
+      "card": {
+        "utf8": 1180,
+        "o200k": 247,
+        "cl100k": 342
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 221,
+        "o200k": 37,
+        "cl100k": 51
+      },
+      "task_without_syntax": {
+        "utf8": 958,
+        "o200k": 210,
+        "cl100k": 291
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "D",
+      "case": "Y",
+      "form": "B",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 570,
+          "o200k": 217,
+          "cl100k": 211
+        },
+        "minified_wire": {
+          "utf8": 550,
+          "o200k": 207,
+          "cl100k": 201
+        },
+        "authored": {
+          "utf8": 570,
+          "o200k": 217,
+          "cl100k": 211
+        },
+        "authored_minified_wire": {
+          "utf8": 550,
+          "o200k": 207,
+          "cl100k": 201
+        }
+      },
+      "card": {
+        "utf8": 1378,
+        "o200k": 314,
+        "cl100k": 419
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 419,
+        "o200k": 104,
+        "cl100k": 128
+      },
+      "task_without_syntax": {
+        "utf8": 958,
+        "o200k": 210,
+        "cl100k": 291
+      },
+      "json_normalized": true,
+      "has_generator": false
+    },
+    {
+      "who": "E",
+      "case": "Y",
+      "form": "P",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 190,
+          "o200k": 85,
+          "cl100k": 85
+        },
+        "minified_wire": {
+          "utf8": 190,
+          "o200k": 85,
+          "cl100k": 85
+        },
+        "authored": {
+          "utf8": 190,
+          "o200k": 85,
+          "cl100k": 85
+        },
+        "authored_minified_wire": {
+          "utf8": 190,
+          "o200k": 85,
+          "cl100k": 85
+        }
+      },
+      "card": {
+        "utf8": 1367,
+        "o200k": 303,
+        "cl100k": 417
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 408,
+        "o200k": 93,
+        "cl100k": 126
+      },
+      "task_without_syntax": {
+        "utf8": 958,
+        "o200k": 210,
+        "cl100k": 291
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "A",
+      "case": "XE",
+      "form": "S",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 30,
+          "o200k": 8,
+          "cl100k": 11
+        },
+        "minified_wire": {
+          "utf8": 30,
+          "o200k": 8,
+          "cl100k": 11
+        },
+        "authored": {
+          "utf8": 30,
+          "o200k": 8,
+          "cl100k": 11
+        },
+        "authored_minified_wire": {
+          "utf8": 30,
+          "o200k": 8,
+          "cl100k": 11
+        }
+      },
+      "card": {
+        "utf8": 987,
+        "o200k": 212,
+        "cl100k": 287
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 256,
+        "o200k": 41,
+        "cl100k": 59
+      },
+      "task_without_syntax": {
+        "utf8": 730,
+        "o200k": 171,
+        "cl100k": 228
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "B",
+      "case": "XE",
+      "form": "B",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 75,
+          "o200k": 29,
+          "cl100k": 29
+        },
+        "minified_wire": {
+          "utf8": 75,
+          "o200k": 29,
+          "cl100k": 29
+        },
+        "authored": {
+          "utf8": 75,
+          "o200k": 29,
+          "cl100k": 29
+        },
+        "authored_minified_wire": {
+          "utf8": 75,
+          "o200k": 29,
+          "cl100k": 29
+        }
+      },
+      "card": {
+        "utf8": 1060,
+        "o200k": 275,
+        "cl100k": 339
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 193,
+        "o200k": 44,
+        "cl100k": 54
+      },
+      "task_without_syntax": {
+        "utf8": 866,
+        "o200k": 231,
+        "cl100k": 285
+      },
+      "json_normalized": true,
+      "has_generator": false
+    },
+    {
+      "who": "C",
+      "case": "XE",
+      "form": "P",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 25,
+          "o200k": 11,
+          "cl100k": 11
+        },
+        "minified_wire": {
+          "utf8": 25,
+          "o200k": 11,
+          "cl100k": 11
+        },
+        "authored": {
+          "utf8": 25,
+          "o200k": 11,
+          "cl100k": 11
+        },
+        "authored_minified_wire": {
+          "utf8": 25,
+          "o200k": 11,
+          "cl100k": 11
+        }
+      },
+      "card": {
+        "utf8": 987,
+        "o200k": 263,
+        "cl100k": 324
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 125,
+        "o200k": 30,
+        "cl100k": 37
+      },
+      "task_without_syntax": {
+        "utf8": 861,
+        "o200k": 233,
+        "cl100k": 287
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "D",
+      "case": "XE",
+      "form": "D",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 30,
+          "o200k": 15,
+          "cl100k": 15
+        },
+        "minified_wire": {
+          "utf8": 30,
+          "o200k": 15,
+          "cl100k": 15
+        },
+        "authored": {
+          "utf8": 30,
+          "o200k": 15,
+          "cl100k": 15
+        },
+        "authored_minified_wire": {
+          "utf8": 30,
+          "o200k": 15,
+          "cl100k": 15
+        }
+      },
+      "card": {
+        "utf8": 974,
+        "o200k": 261,
+        "cl100k": 323
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 122,
+        "o200k": 31,
+        "cl100k": 39
+      },
+      "task_without_syntax": {
+        "utf8": 851,
+        "o200k": 229,
+        "cl100k": 283
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "E",
+      "case": "XE",
+      "form": "H",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 46,
+          "o200k": 18,
+          "cl100k": 18
+        },
+        "minified_wire": {
+          "utf8": 46,
+          "o200k": 18,
+          "cl100k": 18
+        },
+        "authored": {
+          "utf8": 46,
+          "o200k": 18,
+          "cl100k": 18
+        },
+        "authored_minified_wire": {
+          "utf8": 46,
+          "o200k": 18,
+          "cl100k": 18
+        }
+      },
+      "card": {
+        "utf8": 1061,
+        "o200k": 297,
+        "cl100k": 358
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 207,
+        "o200k": 65,
+        "cl100k": 72
+      },
+      "task_without_syntax": {
+        "utf8": 853,
+        "o200k": 232,
+        "cl100k": 286
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "A",
+      "case": "YE",
+      "form": "P",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 25,
+          "o200k": 11,
+          "cl100k": 11
+        },
+        "minified_wire": {
+          "utf8": 25,
+          "o200k": 11,
+          "cl100k": 11
+        },
+        "authored": {
+          "utf8": 25,
+          "o200k": 11,
+          "cl100k": 11
+        },
+        "authored_minified_wire": {
+          "utf8": 25,
+          "o200k": 11,
+          "cl100k": 11
+        }
+      },
+      "card": {
+        "utf8": 979,
+        "o200k": 259,
+        "cl100k": 320
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 125,
+        "o200k": 30,
+        "cl100k": 37
+      },
+      "task_without_syntax": {
+        "utf8": 853,
+        "o200k": 229,
+        "cl100k": 283
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "B",
+      "case": "YE",
+      "form": "D",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 30,
+          "o200k": 15,
+          "cl100k": 15
+        },
+        "minified_wire": {
+          "utf8": 30,
+          "o200k": 15,
+          "cl100k": 15
+        },
+        "authored": {
+          "utf8": 30,
+          "o200k": 15,
+          "cl100k": 15
+        },
+        "authored_minified_wire": {
+          "utf8": 30,
+          "o200k": 15,
+          "cl100k": 15
+        }
+      },
+      "card": {
+        "utf8": 990,
+        "o200k": 263,
+        "cl100k": 325
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 122,
+        "o200k": 31,
+        "cl100k": 39
+      },
+      "task_without_syntax": {
+        "utf8": 867,
+        "o200k": 231,
+        "cl100k": 285
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "C",
+      "case": "YE",
+      "form": "H",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 47,
+          "o200k": 19,
+          "cl100k": 19
+        },
+        "minified_wire": {
+          "utf8": 47,
+          "o200k": 19,
+          "cl100k": 19
+        },
+        "authored": {
+          "utf8": 47,
+          "o200k": 19,
+          "cl100k": 19
+        },
+        "authored_minified_wire": {
+          "utf8": 47,
+          "o200k": 19,
+          "cl100k": 19
+        }
+      },
+      "card": {
+        "utf8": 1061,
+        "o200k": 297,
+        "cl100k": 358
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 207,
+        "o200k": 65,
+        "cl100k": 72
+      },
+      "task_without_syntax": {
+        "utf8": 853,
+        "o200k": 232,
+        "cl100k": 286
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "D",
+      "case": "YE",
+      "form": "S",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 30,
+          "o200k": 10,
+          "cl100k": 12
+        },
+        "minified_wire": {
+          "utf8": 30,
+          "o200k": 10,
+          "cl100k": 12
+        },
+        "authored": {
+          "utf8": 30,
+          "o200k": 10,
+          "cl100k": 12
+        },
+        "authored_minified_wire": {
+          "utf8": 30,
+          "o200k": 10,
+          "cl100k": 12
+        }
+      },
+      "card": {
+        "utf8": 987,
+        "o200k": 212,
+        "cl100k": 287
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 256,
+        "o200k": 41,
+        "cl100k": 59
+      },
+      "task_without_syntax": {
+        "utf8": 730,
+        "o200k": 171,
+        "cl100k": 228
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "E",
+      "case": "YE",
+      "form": "B",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 75,
+          "o200k": 29,
+          "cl100k": 29
+        },
+        "minified_wire": {
+          "utf8": 75,
+          "o200k": 29,
+          "cl100k": 29
+        },
+        "authored": {
+          "utf8": 75,
+          "o200k": 29,
+          "cl100k": 29
+        },
+        "authored_minified_wire": {
+          "utf8": 75,
+          "o200k": 29,
+          "cl100k": 29
+        }
+      },
+      "card": {
+        "utf8": 1057,
+        "o200k": 277,
+        "cl100k": 341
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 193,
+        "o200k": 44,
+        "cl100k": 54
+      },
+      "task_without_syntax": {
+        "utf8": 863,
+        "o200k": 233,
+        "cl100k": 287
+      },
+      "json_normalized": true,
+      "has_generator": false
+    },
+    {
+      "who": "A",
+      "case": "O",
+      "form": "B",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 1371,
+          "o200k": 550,
+          "cl100k": 539
+        },
+        "minified_wire": {
+          "utf8": 1337,
+          "o200k": 529,
+          "cl100k": 518
+        },
+        "authored": {
+          "utf8": 1371,
+          "o200k": 550,
+          "cl100k": 539
+        },
+        "authored_minified_wire": {
+          "utf8": 1337,
+          "o200k": 529,
+          "cl100k": 518
+        }
+      },
+      "card": {
+        "utf8": 2762,
+        "o200k": 539,
+        "cl100k": 760
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 543,
+        "o200k": 109,
+        "cl100k": 131
+      },
+      "task_without_syntax": {
+        "utf8": 2218,
+        "o200k": 430,
+        "cl100k": 629
+      },
+      "json_normalized": true,
+      "has_generator": false
+    },
+    {
+      "who": "B",
+      "case": "O",
+      "form": "P",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 639,
+          "o200k": 301,
+          "cl100k": 301
+        },
+        "minified_wire": {
+          "utf8": 639,
+          "o200k": 301,
+          "cl100k": 301
+        },
+        "authored": {
+          "utf8": 639,
+          "o200k": 301,
+          "cl100k": 301
+        },
+        "authored_minified_wire": {
+          "utf8": 639,
+          "o200k": 301,
+          "cl100k": 301
+        }
+      },
+      "card": {
+        "utf8": 2627,
+        "o200k": 525,
+        "cl100k": 745
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 408,
+        "o200k": 95,
+        "cl100k": 116
+      },
+      "task_without_syntax": {
+        "utf8": 2218,
+        "o200k": 430,
+        "cl100k": 629
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "C",
+      "case": "O",
+      "form": "Q",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 676,
+          "o200k": 301,
+          "cl100k": 301
+        },
+        "minified_wire": {
+          "utf8": 676,
+          "o200k": 301,
+          "cl100k": 301
+        },
+        "authored": {
+          "utf8": 676,
+          "o200k": 301,
+          "cl100k": 301
+        },
+        "authored_minified_wire": {
+          "utf8": 676,
+          "o200k": 301,
+          "cl100k": 301
+        }
+      },
+      "card": {
+        "utf8": 2548,
+        "o200k": 523,
+        "cl100k": 728
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 329,
+        "o200k": 93,
+        "cl100k": 99
+      },
+      "task_without_syntax": {
+        "utf8": 2218,
+        "o200k": 430,
+        "cl100k": 629
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "D",
+      "case": "O",
+      "form": "G",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 978,
+          "o200k": 495,
+          "cl100k": 495
+        },
+        "minified_wire": {
+          "utf8": 750,
+          "o200k": 365,
+          "cl100k": 365
+        },
+        "authored": {
+          "utf8": 978,
+          "o200k": 495,
+          "cl100k": 495
+        },
+        "authored_minified_wire": {
+          "utf8": 750,
+          "o200k": 365,
+          "cl100k": 365
+        }
+      },
+      "card": {
+        "utf8": 2833,
+        "o200k": 592,
+        "cl100k": 823
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 614,
+        "o200k": 162,
+        "cl100k": 194
+      },
+      "task_without_syntax": {
+        "utf8": 2218,
+        "o200k": 430,
+        "cl100k": 629
+      },
+      "json_normalized": true,
+      "has_generator": false
+    },
+    {
+      "who": "E",
+      "case": "O",
+      "form": "H",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 604,
+          "o200k": 252,
+          "cl100k": 252
+        },
+        "minified_wire": {
+          "utf8": 604,
+          "o200k": 252,
+          "cl100k": 252
+        },
+        "authored": {
+          "utf8": 604,
+          "o200k": 252,
+          "cl100k": 252
+        },
+        "authored_minified_wire": {
+          "utf8": 604,
+          "o200k": 252,
+          "cl100k": 252
+        }
+      },
+      "card": {
+        "utf8": 2722,
+        "o200k": 552,
+        "cl100k": 780
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 503,
+        "o200k": 122,
+        "cl100k": 151
+      },
+      "task_without_syntax": {
+        "utf8": 2218,
+        "o200k": 430,
+        "cl100k": 629
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "A",
+      "case": "L",
+      "form": "H",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 40,
+          "o200k": 13,
+          "cl100k": 13
+        },
+        "minified_wire": {
+          "utf8": 40,
+          "o200k": 13,
+          "cl100k": 13
+        },
+        "authored": {
+          "utf8": 40,
+          "o200k": 13,
+          "cl100k": 13
+        },
+        "authored_minified_wire": {
+          "utf8": 40,
+          "o200k": 13,
+          "cl100k": 13
+        }
+      },
+      "card": {
+        "utf8": 490,
+        "o200k": 124,
+        "cl100k": 149
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 178,
+        "o200k": 53,
+        "cl100k": 59
+      },
+      "task_without_syntax": {
+        "utf8": 311,
+        "o200k": 71,
+        "cl100k": 90
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "B",
+      "case": "L",
+      "form": "B",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 54,
+          "o200k": 18,
+          "cl100k": 18
+        },
+        "minified_wire": {
+          "utf8": 54,
+          "o200k": 18,
+          "cl100k": 18
+        },
+        "authored": {
+          "utf8": 54,
+          "o200k": 18,
+          "cl100k": 18
+        },
+        "authored_minified_wire": {
+          "utf8": 54,
+          "o200k": 18,
+          "cl100k": 18
+        }
+      },
+      "card": {
+        "utf8": 541,
+        "o200k": 133,
+        "cl100k": 163
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 229,
+        "o200k": 62,
+        "cl100k": 73
+      },
+      "task_without_syntax": {
+        "utf8": 311,
+        "o200k": 71,
+        "cl100k": 90
+      },
+      "json_normalized": true,
+      "has_generator": false
+    },
+    {
+      "who": "C",
+      "case": "L",
+      "form": "P",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 18,
+          "o200k": 6,
+          "cl100k": 6
+        },
+        "minified_wire": {
+          "utf8": 18,
+          "o200k": 6,
+          "cl100k": 6
+        },
+        "authored": {
+          "utf8": 18,
+          "o200k": 6,
+          "cl100k": 6
+        },
+        "authored_minified_wire": {
+          "utf8": 18,
+          "o200k": 6,
+          "cl100k": 6
+        }
+      },
+      "card": {
+        "utf8": 512,
+        "o200k": 121,
+        "cl100k": 148
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 199,
+        "o200k": 50,
+        "cl100k": 58
+      },
+      "task_without_syntax": {
+        "utf8": 312,
+        "o200k": 71,
+        "cl100k": 90
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "D",
+      "case": "L",
+      "form": "Q",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 47,
+          "o200k": 15,
+          "cl100k": 15
+        },
+        "minified_wire": {
+          "utf8": 47,
+          "o200k": 15,
+          "cl100k": 15
+        },
+        "authored": {
+          "utf8": 47,
+          "o200k": 15,
+          "cl100k": 15
+        },
+        "authored_minified_wire": {
+          "utf8": 47,
+          "o200k": 15,
+          "cl100k": 15
+        }
+      },
+      "card": {
+        "utf8": 434,
+        "o200k": 100,
+        "cl100k": 125
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 122,
+        "o200k": 29,
+        "cl100k": 35
+      },
+      "task_without_syntax": {
+        "utf8": 311,
+        "o200k": 71,
+        "cl100k": 90
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "E",
+      "case": "L",
+      "form": "G",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 50,
+          "o200k": 18,
+          "cl100k": 17
+        },
+        "minified_wire": {
+          "utf8": 50,
+          "o200k": 18,
+          "cl100k": 17
+        },
+        "authored": {
+          "utf8": 50,
+          "o200k": 18,
+          "cl100k": 17
+        },
+        "authored_minified_wire": {
+          "utf8": 50,
+          "o200k": 18,
+          "cl100k": 17
+        }
+      },
+      "card": {
+        "utf8": 514,
+        "o200k": 120,
+        "cl100k": 150
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 202,
+        "o200k": 49,
+        "cl100k": 60
+      },
+      "task_without_syntax": {
+        "utf8": 311,
+        "o200k": 71,
+        "cl100k": 90
+      },
+      "json_normalized": true,
+      "has_generator": false
+    },
+    {
+      "who": "A",
+      "case": "W",
+      "form": "H",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 35,
+          "o200k": 16,
+          "cl100k": 16
+        },
+        "minified_wire": {
+          "utf8": 35,
+          "o200k": 16,
+          "cl100k": 16
+        },
+        "authored": {
+          "utf8": 35,
+          "o200k": 16,
+          "cl100k": 16
+        },
+        "authored_minified_wire": {
+          "utf8": 35,
+          "o200k": 16,
+          "cl100k": 16
+        }
+      },
+      "card": {
+        "utf8": 657,
+        "o200k": 192,
+        "cl100k": 228
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 178,
+        "o200k": 53,
+        "cl100k": 59
+      },
+      "task_without_syntax": {
+        "utf8": 478,
+        "o200k": 139,
+        "cl100k": 169
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "B",
+      "case": "W",
+      "form": "B",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 146,
+          "o200k": 55,
+          "cl100k": 55
+        },
+        "minified_wire": {
+          "utf8": 146,
+          "o200k": 55,
+          "cl100k": 55
+        },
+        "authored": {
+          "utf8": 146,
+          "o200k": 55,
+          "cl100k": 55
+        },
+        "authored_minified_wire": {
+          "utf8": 146,
+          "o200k": 55,
+          "cl100k": 55
+        }
+      },
+      "card": {
+        "utf8": 649,
+        "o200k": 173,
+        "cl100k": 214
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 229,
+        "o200k": 62,
+        "cl100k": 73
+      },
+      "task_without_syntax": {
+        "utf8": 419,
+        "o200k": 111,
+        "cl100k": 141
+      },
+      "json_normalized": true,
+      "has_generator": false
+    },
+    {
+      "who": "C",
+      "case": "W",
+      "form": "P",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 100,
+          "o200k": 39,
+          "cl100k": 39
+        },
+        "minified_wire": {
+          "utf8": 100,
+          "o200k": 39,
+          "cl100k": 39
+        },
+        "authored": {
+          "utf8": 100,
+          "o200k": 39,
+          "cl100k": 39
+        },
+        "authored_minified_wire": {
+          "utf8": 100,
+          "o200k": 39,
+          "cl100k": 39
+        }
+      },
+      "card": {
+        "utf8": 676,
+        "o200k": 189,
+        "cl100k": 227
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 199,
+        "o200k": 50,
+        "cl100k": 58
+      },
+      "task_without_syntax": {
+        "utf8": 476,
+        "o200k": 139,
+        "cl100k": 169
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "D",
+      "case": "W",
+      "form": "Q",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 43,
+          "o200k": 16,
+          "cl100k": 16
+        },
+        "minified_wire": {
+          "utf8": 43,
+          "o200k": 16,
+          "cl100k": 16
+        },
+        "authored": {
+          "utf8": 43,
+          "o200k": 16,
+          "cl100k": 16
+        },
+        "authored_minified_wire": {
+          "utf8": 43,
+          "o200k": 16,
+          "cl100k": 16
+        }
+      },
+      "card": {
+        "utf8": 540,
+        "o200k": 140,
+        "cl100k": 176
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 122,
+        "o200k": 29,
+        "cl100k": 35
+      },
+      "task_without_syntax": {
+        "utf8": 417,
+        "o200k": 111,
+        "cl100k": 141
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "E",
+      "case": "W",
+      "form": "G",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 48,
+          "o200k": 17,
+          "cl100k": 17
+        },
+        "minified_wire": {
+          "utf8": 48,
+          "o200k": 17,
+          "cl100k": 17
+        },
+        "authored": {
+          "utf8": 48,
+          "o200k": 17,
+          "cl100k": 17
+        },
+        "authored_minified_wire": {
+          "utf8": 48,
+          "o200k": 17,
+          "cl100k": 17
+        }
+      },
+      "card": {
+        "utf8": 680,
+        "o200k": 188,
+        "cl100k": 229
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 202,
+        "o200k": 49,
+        "cl100k": 60
+      },
+      "task_without_syntax": {
+        "utf8": 477,
+        "o200k": 139,
+        "cl100k": 169
+      },
+      "json_normalized": true,
+      "has_generator": false
+    },
+    {
+      "who": "A",
+      "case": "T",
+      "form": "Q",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 488,
+          "o200k": 206,
+          "cl100k": 206
+        },
+        "minified_wire": {
+          "utf8": 488,
+          "o200k": 206,
+          "cl100k": 206
+        },
+        "authored": {
+          "utf8": 488,
+          "o200k": 206,
+          "cl100k": 206
+        },
+        "authored_minified_wire": {
+          "utf8": 488,
+          "o200k": 206,
+          "cl100k": 206
+        }
+      },
+      "card": {
+        "utf8": 2353,
+        "o200k": 522,
+        "cl100k": 699
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 329,
+        "o200k": 93,
+        "cl100k": 99
+      },
+      "task_without_syntax": {
+        "utf8": 2023,
+        "o200k": 429,
+        "cl100k": 600
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "B",
+      "case": "T",
+      "form": "G",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 1858,
+          "o200k": 915,
+          "cl100k": 915
+        },
+        "minified_wire": {
+          "utf8": 1726,
+          "o200k": 865,
+          "cl100k": 865
+        },
+        "authored": {
+          "utf8": 1858,
+          "o200k": 915,
+          "cl100k": 915
+        },
+        "authored_minified_wire": {
+          "utf8": 1726,
+          "o200k": 865,
+          "cl100k": 865
+        }
+      },
+      "card": {
+        "utf8": 2638,
+        "o200k": 591,
+        "cl100k": 794
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 614,
+        "o200k": 162,
+        "cl100k": 194
+      },
+      "task_without_syntax": {
+        "utf8": 2023,
+        "o200k": 429,
+        "cl100k": 600
+      },
+      "json_normalized": true,
+      "has_generator": false
+    },
+    {
+      "who": "C",
+      "case": "T",
+      "form": "H",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 386,
+          "o200k": 172,
+          "cl100k": 172
+        },
+        "minified_wire": {
+          "utf8": 386,
+          "o200k": 172,
+          "cl100k": 172
+        },
+        "authored": {
+          "utf8": 386,
+          "o200k": 172,
+          "cl100k": 172
+        },
+        "authored_minified_wire": {
+          "utf8": 386,
+          "o200k": 172,
+          "cl100k": 172
+        }
+      },
+      "card": {
+        "utf8": 2527,
+        "o200k": 551,
+        "cl100k": 751
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 503,
+        "o200k": 122,
+        "cl100k": 151
+      },
+      "task_without_syntax": {
+        "utf8": 2023,
+        "o200k": 429,
+        "cl100k": 600
+      },
+      "json_normalized": false,
+      "has_generator": false
+    },
+    {
+      "who": "D",
+      "case": "T",
+      "form": "B",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 2256,
+          "o200k": 957,
+          "cl100k": 933
+        },
+        "minified_wire": {
+          "utf8": 2256,
+          "o200k": 957,
+          "cl100k": 933
+        },
+        "authored": {
+          "utf8": 941,
+          "o200k": 359,
+          "cl100k": 355
+        },
+        "authored_minified_wire": {
+          "utf8": 941,
+          "o200k": 359,
+          "cl100k": 355
+        }
+      },
+      "card": {
+        "utf8": 2567,
+        "o200k": 538,
+        "cl100k": 731
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 543,
+        "o200k": 109,
+        "cl100k": 131
+      },
+      "task_without_syntax": {
+        "utf8": 2023,
+        "o200k": 429,
+        "cl100k": 600
+      },
+      "json_normalized": true,
+      "has_generator": true
+    },
+    {
+      "who": "E",
+      "case": "T",
+      "form": "P",
+      "attempt": 1,
+      "ok": true,
+      "output": {
+        "archived_wire": {
+          "utf8": 322,
+          "o200k": 167,
+          "cl100k": 167
+        },
+        "minified_wire": {
+          "utf8": 322,
+          "o200k": 167,
+          "cl100k": 167
+        },
+        "authored": {
+          "utf8": 322,
+          "o200k": 167,
+          "cl100k": 167
+        },
+        "authored_minified_wire": {
+          "utf8": 322,
+          "o200k": 167,
+          "cl100k": 167
+        }
+      },
+      "card": {
+        "utf8": 2432,
+        "o200k": 524,
+        "cl100k": 716
+      },
+      "feedback": {
+        "utf8": 15,
+        "o200k": 4,
+        "cl100k": 5
+      },
+      "syntax_standalone": {
+        "utf8": 408,
+        "o200k": 95,
+        "cl100k": 116
+      },
+      "task_without_syntax": {
+        "utf8": 2023,
+        "o200k": 429,
+        "cl100k": 600
+      },
+      "json_normalized": false,
+      "has_generator": false
+    }
+  ],
+  "totals": {
+    "square": {
+      "B": {
+        "input": {
+          "cold": {
+            "utf8": 7602,
+            "o200k": 1969,
+            "cl100k": 2462
+          },
+          "once": {
+            "utf8": 6988,
+            "o200k": 1821,
+            "cl100k": 2280
+          },
+          "learned": {
+            "utf8": 6374,
+            "o200k": 1673,
+            "cl100k": 2098
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 614,
+          "o200k": 148,
+          "cl100k": 182
+        },
+        "visible_syntax_repeated": {
+          "utf8": 614,
+          "o200k": 148,
+          "cl100k": 182
+        },
+        "distinct_syntax_blocks": 2,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 1298,
+              "o200k": 488,
+              "cl100k": 476
+            },
+            "cold": {
+              "utf8": 8960,
+              "o200k": 2473,
+              "cl100k": 2958
+            },
+            "once": {
+              "utf8": 8346,
+              "o200k": 2325,
+              "cl100k": 2776
+            },
+            "learned": {
+              "utf8": 7732,
+              "o200k": 2177,
+              "cl100k": 2594
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 1278,
+              "o200k": 478,
+              "cl100k": 466
+            },
+            "cold": {
+              "utf8": 8940,
+              "o200k": 2463,
+              "cl100k": 2948
+            },
+            "once": {
+              "utf8": 8326,
+              "o200k": 2315,
+              "cl100k": 2766
+            },
+            "learned": {
+              "utf8": 7712,
+              "o200k": 2167,
+              "cl100k": 2584
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 1298,
+              "o200k": 488,
+              "cl100k": 476
+            },
+            "cold": {
+              "utf8": 8960,
+              "o200k": 2473,
+              "cl100k": 2958
+            },
+            "once": {
+              "utf8": 8346,
+              "o200k": 2325,
+              "cl100k": 2776
+            },
+            "learned": {
+              "utf8": 7732,
+              "o200k": 2177,
+              "cl100k": 2594
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 1278,
+              "o200k": 478,
+              "cl100k": 466
+            },
+            "cold": {
+              "utf8": 8940,
+              "o200k": 2463,
+              "cl100k": 2948
+            },
+            "once": {
+              "utf8": 8326,
+              "o200k": 2315,
+              "cl100k": 2766
+            },
+            "learned": {
+              "utf8": 7712,
+              "o200k": 2167,
+              "cl100k": 2584
+            }
+          }
+        },
+        "submitted": 4,
+        "chains": 2,
+        "verified": 2,
+        "attributions": 2,
+        "cli_calls": 20,
+        "cli_stdout_utf8": 13286
+      },
+      "P": {
+        "input": {
+          "cold": {
+            "utf8": 7429,
+            "o200k": 1917,
+            "cl100k": 2422
+          },
+          "once": {
+            "utf8": 6894,
+            "o200k": 1794,
+            "cl100k": 2259
+          },
+          "learned": {
+            "utf8": 6359,
+            "o200k": 1671,
+            "cl100k": 2096
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 535,
+          "o200k": 123,
+          "cl100k": 163
+        },
+        "visible_syntax_repeated": {
+          "utf8": 535,
+          "o200k": 123,
+          "cl100k": 163
+        },
+        "distinct_syntax_blocks": 2,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 522,
+              "o200k": 240,
+              "cl100k": 240
+            },
+            "cold": {
+              "utf8": 8011,
+              "o200k": 2173,
+              "cl100k": 2682
+            },
+            "once": {
+              "utf8": 7476,
+              "o200k": 2050,
+              "cl100k": 2519
+            },
+            "learned": {
+              "utf8": 6941,
+              "o200k": 1927,
+              "cl100k": 2356
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 522,
+              "o200k": 240,
+              "cl100k": 240
+            },
+            "cold": {
+              "utf8": 8011,
+              "o200k": 2173,
+              "cl100k": 2682
+            },
+            "once": {
+              "utf8": 7476,
+              "o200k": 2050,
+              "cl100k": 2519
+            },
+            "learned": {
+              "utf8": 6941,
+              "o200k": 1927,
+              "cl100k": 2356
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 522,
+              "o200k": 240,
+              "cl100k": 240
+            },
+            "cold": {
+              "utf8": 8011,
+              "o200k": 2173,
+              "cl100k": 2682
+            },
+            "once": {
+              "utf8": 7476,
+              "o200k": 2050,
+              "cl100k": 2519
+            },
+            "learned": {
+              "utf8": 6941,
+              "o200k": 1927,
+              "cl100k": 2356
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 522,
+              "o200k": 240,
+              "cl100k": 240
+            },
+            "cold": {
+              "utf8": 8011,
+              "o200k": 2173,
+              "cl100k": 2682
+            },
+            "once": {
+              "utf8": 7476,
+              "o200k": 2050,
+              "cl100k": 2519
+            },
+            "learned": {
+              "utf8": 6941,
+              "o200k": 1927,
+              "cl100k": 2356
+            }
+          }
+        },
+        "submitted": 4,
+        "chains": 2,
+        "verified": 2,
+        "attributions": 2,
+        "cli_calls": 20,
+        "cli_stdout_utf8": 13286
+      },
+      "D": {
+        "input": {
+          "cold": {
+            "utf8": 7207,
+            "o200k": 1871,
+            "cl100k": 2356
+          },
+          "once": {
+            "utf8": 6785,
+            "o200k": 1770,
+            "cl100k": 2225
+          },
+          "learned": {
+            "utf8": 6363,
+            "o200k": 1669,
+            "cl100k": 2094
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 422,
+          "o200k": 101,
+          "cl100k": 131
+        },
+        "visible_syntax_repeated": {
+          "utf8": 422,
+          "o200k": 101,
+          "cl100k": 131
+        },
+        "distinct_syntax_blocks": 2,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 534,
+              "o200k": 250,
+              "cl100k": 250
+            },
+            "cold": {
+              "utf8": 7801,
+              "o200k": 2137,
+              "cl100k": 2626
+            },
+            "once": {
+              "utf8": 7379,
+              "o200k": 2036,
+              "cl100k": 2495
+            },
+            "learned": {
+              "utf8": 6957,
+              "o200k": 1935,
+              "cl100k": 2364
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 534,
+              "o200k": 250,
+              "cl100k": 250
+            },
+            "cold": {
+              "utf8": 7801,
+              "o200k": 2137,
+              "cl100k": 2626
+            },
+            "once": {
+              "utf8": 7379,
+              "o200k": 2036,
+              "cl100k": 2495
+            },
+            "learned": {
+              "utf8": 6957,
+              "o200k": 1935,
+              "cl100k": 2364
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 534,
+              "o200k": 250,
+              "cl100k": 250
+            },
+            "cold": {
+              "utf8": 7801,
+              "o200k": 2137,
+              "cl100k": 2626
+            },
+            "once": {
+              "utf8": 7379,
+              "o200k": 2036,
+              "cl100k": 2495
+            },
+            "learned": {
+              "utf8": 6957,
+              "o200k": 1935,
+              "cl100k": 2364
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 534,
+              "o200k": 250,
+              "cl100k": 250
+            },
+            "cold": {
+              "utf8": 7801,
+              "o200k": 2137,
+              "cl100k": 2626
+            },
+            "once": {
+              "utf8": 7379,
+              "o200k": 2036,
+              "cl100k": 2495
+            },
+            "learned": {
+              "utf8": 6957,
+              "o200k": 1935,
+              "cl100k": 2364
+            }
+          }
+        },
+        "submitted": 4,
+        "chains": 2,
+        "verified": 2,
+        "attributions": 2,
+        "cli_calls": 20,
+        "cli_stdout_utf8": 13286
+      },
+      "H": {
+        "input": {
+          "cold": {
+            "utf8": 7351,
+            "o200k": 1927,
+            "cl100k": 2408
+          },
+          "once": {
+            "utf8": 6851,
+            "o200k": 1800,
+            "cl100k": 2253
+          },
+          "learned": {
+            "utf8": 6351,
+            "o200k": 1673,
+            "cl100k": 2098
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 500,
+          "o200k": 127,
+          "cl100k": 155
+        },
+        "visible_syntax_repeated": {
+          "utf8": 500,
+          "o200k": 127,
+          "cl100k": 155
+        },
+        "distinct_syntax_blocks": 2,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 343,
+              "o200k": 145,
+              "cl100k": 145
+            },
+            "cold": {
+              "utf8": 7754,
+              "o200k": 2088,
+              "cl100k": 2573
+            },
+            "once": {
+              "utf8": 7254,
+              "o200k": 1961,
+              "cl100k": 2418
+            },
+            "learned": {
+              "utf8": 6754,
+              "o200k": 1834,
+              "cl100k": 2263
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 343,
+              "o200k": 145,
+              "cl100k": 145
+            },
+            "cold": {
+              "utf8": 7754,
+              "o200k": 2088,
+              "cl100k": 2573
+            },
+            "once": {
+              "utf8": 7254,
+              "o200k": 1961,
+              "cl100k": 2418
+            },
+            "learned": {
+              "utf8": 6754,
+              "o200k": 1834,
+              "cl100k": 2263
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 343,
+              "o200k": 145,
+              "cl100k": 145
+            },
+            "cold": {
+              "utf8": 7754,
+              "o200k": 2088,
+              "cl100k": 2573
+            },
+            "once": {
+              "utf8": 7254,
+              "o200k": 1961,
+              "cl100k": 2418
+            },
+            "learned": {
+              "utf8": 6754,
+              "o200k": 1834,
+              "cl100k": 2263
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 343,
+              "o200k": 145,
+              "cl100k": 145
+            },
+            "cold": {
+              "utf8": 7754,
+              "o200k": 2088,
+              "cl100k": 2573
+            },
+            "once": {
+              "utf8": 7254,
+              "o200k": 1961,
+              "cl100k": 2418
+            },
+            "learned": {
+              "utf8": 6754,
+              "o200k": 1834,
+              "cl100k": 2263
+            }
+          }
+        },
+        "submitted": 4,
+        "chains": 2,
+        "verified": 2,
+        "attributions": 2,
+        "cli_calls": 20,
+        "cli_stdout_utf8": 13310
+      },
+      "S": {
+        "input": {
+          "cold": {
+            "utf8": 7063,
+            "o200k": 1707,
+            "cl100k": 2202
+          },
+          "once": {
+            "utf8": 6584,
+            "o200k": 1629,
+            "cl100k": 2092
+          },
+          "learned": {
+            "utf8": 6105,
+            "o200k": 1551,
+            "cl100k": 1982
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 479,
+          "o200k": 78,
+          "cl100k": 110
+        },
+        "visible_syntax_repeated": {
+          "utf8": 479,
+          "o200k": 78,
+          "cl100k": 110
+        },
+        "distinct_syntax_blocks": 2,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 210,
+              "o200k": 67,
+              "cl100k": 83
+            },
+            "cold": {
+              "utf8": 7333,
+              "o200k": 1790,
+              "cl100k": 2305
+            },
+            "once": {
+              "utf8": 6854,
+              "o200k": 1712,
+              "cl100k": 2195
+            },
+            "learned": {
+              "utf8": 6375,
+              "o200k": 1634,
+              "cl100k": 2085
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 210,
+              "o200k": 67,
+              "cl100k": 83
+            },
+            "cold": {
+              "utf8": 7333,
+              "o200k": 1790,
+              "cl100k": 2305
+            },
+            "once": {
+              "utf8": 6854,
+              "o200k": 1712,
+              "cl100k": 2195
+            },
+            "learned": {
+              "utf8": 6375,
+              "o200k": 1634,
+              "cl100k": 2085
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 210,
+              "o200k": 67,
+              "cl100k": 83
+            },
+            "cold": {
+              "utf8": 7333,
+              "o200k": 1790,
+              "cl100k": 2305
+            },
+            "once": {
+              "utf8": 6854,
+              "o200k": 1712,
+              "cl100k": 2195
+            },
+            "learned": {
+              "utf8": 6375,
+              "o200k": 1634,
+              "cl100k": 2085
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 210,
+              "o200k": 67,
+              "cl100k": 83
+            },
+            "cold": {
+              "utf8": 7333,
+              "o200k": 1790,
+              "cl100k": 2305
+            },
+            "once": {
+              "utf8": 6854,
+              "o200k": 1712,
+              "cl100k": 2195
+            },
+            "learned": {
+              "utf8": 6375,
+              "o200k": 1634,
+              "cl100k": 2085
+            }
+          }
+        },
+        "submitted": 4,
+        "chains": 2,
+        "verified": 2,
+        "attributions": 2,
+        "cli_calls": 20,
+        "cli_stdout_utf8": 13286
+      }
+    },
+    "garden": {
+      "B": {
+        "input": {
+          "cold": {
+            "utf8": 3952,
+            "o200k": 845,
+            "cl100k": 1137
+          },
+          "once": {
+            "utf8": 3722,
+            "o200k": 783,
+            "cl100k": 1064
+          },
+          "learned": {
+            "utf8": 2948,
+            "o200k": 612,
+            "cl100k": 860
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 774,
+          "o200k": 171,
+          "cl100k": 204
+        },
+        "visible_syntax_repeated": {
+          "utf8": 230,
+          "o200k": 62,
+          "cl100k": 73
+        },
+        "distinct_syntax_blocks": 2,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 1571,
+              "o200k": 623,
+              "cl100k": 612
+            },
+            "cold": {
+              "utf8": 5568,
+              "o200k": 1480,
+              "cl100k": 1764
+            },
+            "once": {
+              "utf8": 5338,
+              "o200k": 1418,
+              "cl100k": 1691
+            },
+            "learned": {
+              "utf8": 4564,
+              "o200k": 1247,
+              "cl100k": 1487
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 1537,
+              "o200k": 602,
+              "cl100k": 591
+            },
+            "cold": {
+              "utf8": 5534,
+              "o200k": 1459,
+              "cl100k": 1743
+            },
+            "once": {
+              "utf8": 5304,
+              "o200k": 1397,
+              "cl100k": 1670
+            },
+            "learned": {
+              "utf8": 4530,
+              "o200k": 1226,
+              "cl100k": 1466
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 1571,
+              "o200k": 623,
+              "cl100k": 612
+            },
+            "cold": {
+              "utf8": 5568,
+              "o200k": 1480,
+              "cl100k": 1764
+            },
+            "once": {
+              "utf8": 5338,
+              "o200k": 1418,
+              "cl100k": 1691
+            },
+            "learned": {
+              "utf8": 4564,
+              "o200k": 1247,
+              "cl100k": 1487
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 1537,
+              "o200k": 602,
+              "cl100k": 591
+            },
+            "cold": {
+              "utf8": 5534,
+              "o200k": 1459,
+              "cl100k": 1743
+            },
+            "once": {
+              "utf8": 5304,
+              "o200k": 1397,
+              "cl100k": 1670
+            },
+            "learned": {
+              "utf8": 4530,
+              "o200k": 1226,
+              "cl100k": 1466
+            }
+          }
+        },
+        "submitted": 3,
+        "chains": 1,
+        "verified": 1,
+        "attributions": 0,
+        "cli_calls": 11,
+        "cli_stdout_utf8": 6458
+      },
+      "P": {
+        "input": {
+          "cold": {
+            "utf8": 3815,
+            "o200k": 835,
+            "cl100k": 1120
+          },
+          "once": {
+            "utf8": 3615,
+            "o200k": 785,
+            "cl100k": 1062
+          },
+          "learned": {
+            "utf8": 3006,
+            "o200k": 640,
+            "cl100k": 888
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 609,
+          "o200k": 145,
+          "cl100k": 174
+        },
+        "visible_syntax_repeated": {
+          "utf8": 200,
+          "o200k": 50,
+          "cl100k": 58
+        },
+        "distinct_syntax_blocks": 2,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 757,
+              "o200k": 346,
+              "cl100k": 346
+            },
+            "cold": {
+              "utf8": 4617,
+              "o200k": 1193,
+              "cl100k": 1481
+            },
+            "once": {
+              "utf8": 4417,
+              "o200k": 1143,
+              "cl100k": 1423
+            },
+            "learned": {
+              "utf8": 3808,
+              "o200k": 998,
+              "cl100k": 1249
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 757,
+              "o200k": 346,
+              "cl100k": 346
+            },
+            "cold": {
+              "utf8": 4617,
+              "o200k": 1193,
+              "cl100k": 1481
+            },
+            "once": {
+              "utf8": 4417,
+              "o200k": 1143,
+              "cl100k": 1423
+            },
+            "learned": {
+              "utf8": 3808,
+              "o200k": 998,
+              "cl100k": 1249
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 757,
+              "o200k": 346,
+              "cl100k": 346
+            },
+            "cold": {
+              "utf8": 4617,
+              "o200k": 1193,
+              "cl100k": 1481
+            },
+            "once": {
+              "utf8": 4417,
+              "o200k": 1143,
+              "cl100k": 1423
+            },
+            "learned": {
+              "utf8": 3808,
+              "o200k": 998,
+              "cl100k": 1249
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 757,
+              "o200k": 346,
+              "cl100k": 346
+            },
+            "cold": {
+              "utf8": 4617,
+              "o200k": 1193,
+              "cl100k": 1481
+            },
+            "once": {
+              "utf8": 4417,
+              "o200k": 1143,
+              "cl100k": 1423
+            },
+            "learned": {
+              "utf8": 3808,
+              "o200k": 998,
+              "cl100k": 1249
+            }
+          }
+        },
+        "submitted": 3,
+        "chains": 1,
+        "verified": 1,
+        "attributions": 0,
+        "cli_calls": 11,
+        "cli_stdout_utf8": 6458
+      },
+      "Q": {
+        "input": {
+          "cold": {
+            "utf8": 3522,
+            "o200k": 763,
+            "cl100k": 1029
+          },
+          "once": {
+            "utf8": 3399,
+            "o200k": 734,
+            "cl100k": 994
+          },
+          "learned": {
+            "utf8": 2946,
+            "o200k": 612,
+            "cl100k": 860
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 453,
+          "o200k": 122,
+          "cl100k": 134
+        },
+        "visible_syntax_repeated": {
+          "utf8": 123,
+          "o200k": 29,
+          "cl100k": 35
+        },
+        "distinct_syntax_blocks": 2,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 766,
+              "o200k": 332,
+              "cl100k": 332
+            },
+            "cold": {
+              "utf8": 4333,
+              "o200k": 1107,
+              "cl100k": 1376
+            },
+            "once": {
+              "utf8": 4210,
+              "o200k": 1078,
+              "cl100k": 1341
+            },
+            "learned": {
+              "utf8": 3757,
+              "o200k": 956,
+              "cl100k": 1207
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 766,
+              "o200k": 332,
+              "cl100k": 332
+            },
+            "cold": {
+              "utf8": 4333,
+              "o200k": 1107,
+              "cl100k": 1376
+            },
+            "once": {
+              "utf8": 4210,
+              "o200k": 1078,
+              "cl100k": 1341
+            },
+            "learned": {
+              "utf8": 3757,
+              "o200k": 956,
+              "cl100k": 1207
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 766,
+              "o200k": 332,
+              "cl100k": 332
+            },
+            "cold": {
+              "utf8": 4333,
+              "o200k": 1107,
+              "cl100k": 1376
+            },
+            "once": {
+              "utf8": 4210,
+              "o200k": 1078,
+              "cl100k": 1341
+            },
+            "learned": {
+              "utf8": 3757,
+              "o200k": 956,
+              "cl100k": 1207
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 766,
+              "o200k": 332,
+              "cl100k": 332
+            },
+            "cold": {
+              "utf8": 4333,
+              "o200k": 1107,
+              "cl100k": 1376
+            },
+            "once": {
+              "utf8": 4210,
+              "o200k": 1078,
+              "cl100k": 1341
+            },
+            "learned": {
+              "utf8": 3757,
+              "o200k": 956,
+              "cl100k": 1207
+            }
+          }
+        },
+        "submitted": 3,
+        "chains": 1,
+        "verified": 1,
+        "attributions": 0,
+        "cli_calls": 11,
+        "cli_stdout_utf8": 6458
+      },
+      "G": {
+        "input": {
+          "cold": {
+            "utf8": 4027,
+            "o200k": 900,
+            "cl100k": 1202
+          },
+          "once": {
+            "utf8": 3824,
+            "o200k": 851,
+            "cl100k": 1142
+          },
+          "learned": {
+            "utf8": 3006,
+            "o200k": 640,
+            "cl100k": 888
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 818,
+          "o200k": 211,
+          "cl100k": 254
+        },
+        "visible_syntax_repeated": {
+          "utf8": 203,
+          "o200k": 49,
+          "cl100k": 60
+        },
+        "distinct_syntax_blocks": 2,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 1076,
+              "o200k": 530,
+              "cl100k": 529
+            },
+            "cold": {
+              "utf8": 5148,
+              "o200k": 1442,
+              "cl100k": 1746
+            },
+            "once": {
+              "utf8": 4945,
+              "o200k": 1393,
+              "cl100k": 1686
+            },
+            "learned": {
+              "utf8": 4127,
+              "o200k": 1182,
+              "cl100k": 1432
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 848,
+              "o200k": 400,
+              "cl100k": 399
+            },
+            "cold": {
+              "utf8": 4920,
+              "o200k": 1312,
+              "cl100k": 1616
+            },
+            "once": {
+              "utf8": 4717,
+              "o200k": 1263,
+              "cl100k": 1556
+            },
+            "learned": {
+              "utf8": 3899,
+              "o200k": 1052,
+              "cl100k": 1302
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 1076,
+              "o200k": 530,
+              "cl100k": 529
+            },
+            "cold": {
+              "utf8": 5148,
+              "o200k": 1442,
+              "cl100k": 1746
+            },
+            "once": {
+              "utf8": 4945,
+              "o200k": 1393,
+              "cl100k": 1686
+            },
+            "learned": {
+              "utf8": 4127,
+              "o200k": 1182,
+              "cl100k": 1432
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 848,
+              "o200k": 400,
+              "cl100k": 399
+            },
+            "cold": {
+              "utf8": 4920,
+              "o200k": 1312,
+              "cl100k": 1616
+            },
+            "once": {
+              "utf8": 4717,
+              "o200k": 1263,
+              "cl100k": 1556
+            },
+            "learned": {
+              "utf8": 3899,
+              "o200k": 1052,
+              "cl100k": 1302
+            }
+          }
+        },
+        "submitted": 3,
+        "chains": 1,
+        "verified": 1,
+        "attributions": 0,
+        "cli_calls": 11,
+        "cli_stdout_utf8": 6458
+      },
+      "H": {
+        "input": {
+          "cold": {
+            "utf8": 3869,
+            "o200k": 868,
+            "cl100k": 1157
+          },
+          "once": {
+            "utf8": 3690,
+            "o200k": 815,
+            "cl100k": 1098
+          },
+          "learned": {
+            "utf8": 3007,
+            "o200k": 640,
+            "cl100k": 888
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 683,
+          "o200k": 175,
+          "cl100k": 210
+        },
+        "visible_syntax_repeated": {
+          "utf8": 179,
+          "o200k": 53,
+          "cl100k": 59
+        },
+        "distinct_syntax_blocks": 2,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 679,
+              "o200k": 281,
+              "cl100k": 281
+            },
+            "cold": {
+              "utf8": 4593,
+              "o200k": 1161,
+              "cl100k": 1453
+            },
+            "once": {
+              "utf8": 4414,
+              "o200k": 1108,
+              "cl100k": 1394
+            },
+            "learned": {
+              "utf8": 3731,
+              "o200k": 933,
+              "cl100k": 1184
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 679,
+              "o200k": 281,
+              "cl100k": 281
+            },
+            "cold": {
+              "utf8": 4593,
+              "o200k": 1161,
+              "cl100k": 1453
+            },
+            "once": {
+              "utf8": 4414,
+              "o200k": 1108,
+              "cl100k": 1394
+            },
+            "learned": {
+              "utf8": 3731,
+              "o200k": 933,
+              "cl100k": 1184
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 679,
+              "o200k": 281,
+              "cl100k": 281
+            },
+            "cold": {
+              "utf8": 4593,
+              "o200k": 1161,
+              "cl100k": 1453
+            },
+            "once": {
+              "utf8": 4414,
+              "o200k": 1108,
+              "cl100k": 1394
+            },
+            "learned": {
+              "utf8": 3731,
+              "o200k": 933,
+              "cl100k": 1184
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 679,
+              "o200k": 281,
+              "cl100k": 281
+            },
+            "cold": {
+              "utf8": 4593,
+              "o200k": 1161,
+              "cl100k": 1453
+            },
+            "once": {
+              "utf8": 4414,
+              "o200k": 1108,
+              "cl100k": 1394
+            },
+            "learned": {
+              "utf8": 3731,
+              "o200k": 933,
+              "cl100k": 1184
+            }
+          }
+        },
+        "submitted": 3,
+        "chains": 1,
+        "verified": 1,
+        "attributions": 0,
+        "cli_calls": 11,
+        "cli_stdout_utf8": 6458
+      }
+    },
+    "gallery": {
+      "Q": {
+        "input": {
+          "cold": {
+            "utf8": 2353,
+            "o200k": 522,
+            "cl100k": 699
+          },
+          "once": {
+            "utf8": 2353,
+            "o200k": 522,
+            "cl100k": 699
+          },
+          "learned": {
+            "utf8": 2023,
+            "o200k": 429,
+            "cl100k": 600
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 330,
+          "o200k": 93,
+          "cl100k": 99
+        },
+        "visible_syntax_repeated": {
+          "utf8": 0,
+          "o200k": 0,
+          "cl100k": 0
+        },
+        "distinct_syntax_blocks": 1,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 488,
+              "o200k": 206,
+              "cl100k": 206
+            },
+            "cold": {
+              "utf8": 2856,
+              "o200k": 732,
+              "cl100k": 910
+            },
+            "once": {
+              "utf8": 2856,
+              "o200k": 732,
+              "cl100k": 910
+            },
+            "learned": {
+              "utf8": 2526,
+              "o200k": 639,
+              "cl100k": 811
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 488,
+              "o200k": 206,
+              "cl100k": 206
+            },
+            "cold": {
+              "utf8": 2856,
+              "o200k": 732,
+              "cl100k": 910
+            },
+            "once": {
+              "utf8": 2856,
+              "o200k": 732,
+              "cl100k": 910
+            },
+            "learned": {
+              "utf8": 2526,
+              "o200k": 639,
+              "cl100k": 811
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 488,
+              "o200k": 206,
+              "cl100k": 206
+            },
+            "cold": {
+              "utf8": 2856,
+              "o200k": 732,
+              "cl100k": 910
+            },
+            "once": {
+              "utf8": 2856,
+              "o200k": 732,
+              "cl100k": 910
+            },
+            "learned": {
+              "utf8": 2526,
+              "o200k": 639,
+              "cl100k": 811
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 488,
+              "o200k": 206,
+              "cl100k": 206
+            },
+            "cold": {
+              "utf8": 2856,
+              "o200k": 732,
+              "cl100k": 910
+            },
+            "once": {
+              "utf8": 2856,
+              "o200k": 732,
+              "cl100k": 910
+            },
+            "learned": {
+              "utf8": 2526,
+              "o200k": 639,
+              "cl100k": 811
+            }
+          }
+        },
+        "submitted": 1,
+        "chains": 1,
+        "verified": 1,
+        "attributions": 0,
+        "cli_calls": 6,
+        "cli_stdout_utf8": 3810
+      },
+      "G": {
+        "input": {
+          "cold": {
+            "utf8": 2638,
+            "o200k": 591,
+            "cl100k": 794
+          },
+          "once": {
+            "utf8": 2638,
+            "o200k": 591,
+            "cl100k": 794
+          },
+          "learned": {
+            "utf8": 2023,
+            "o200k": 429,
+            "cl100k": 600
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 615,
+          "o200k": 162,
+          "cl100k": 194
+        },
+        "visible_syntax_repeated": {
+          "utf8": 0,
+          "o200k": 0,
+          "cl100k": 0
+        },
+        "distinct_syntax_blocks": 1,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 1858,
+              "o200k": 915,
+              "cl100k": 915
+            },
+            "cold": {
+              "utf8": 4511,
+              "o200k": 1510,
+              "cl100k": 1714
+            },
+            "once": {
+              "utf8": 4511,
+              "o200k": 1510,
+              "cl100k": 1714
+            },
+            "learned": {
+              "utf8": 3896,
+              "o200k": 1348,
+              "cl100k": 1520
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 1726,
+              "o200k": 865,
+              "cl100k": 865
+            },
+            "cold": {
+              "utf8": 4379,
+              "o200k": 1460,
+              "cl100k": 1664
+            },
+            "once": {
+              "utf8": 4379,
+              "o200k": 1460,
+              "cl100k": 1664
+            },
+            "learned": {
+              "utf8": 3764,
+              "o200k": 1298,
+              "cl100k": 1470
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 1858,
+              "o200k": 915,
+              "cl100k": 915
+            },
+            "cold": {
+              "utf8": 4511,
+              "o200k": 1510,
+              "cl100k": 1714
+            },
+            "once": {
+              "utf8": 4511,
+              "o200k": 1510,
+              "cl100k": 1714
+            },
+            "learned": {
+              "utf8": 3896,
+              "o200k": 1348,
+              "cl100k": 1520
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 1726,
+              "o200k": 865,
+              "cl100k": 865
+            },
+            "cold": {
+              "utf8": 4379,
+              "o200k": 1460,
+              "cl100k": 1664
+            },
+            "once": {
+              "utf8": 4379,
+              "o200k": 1460,
+              "cl100k": 1664
+            },
+            "learned": {
+              "utf8": 3764,
+              "o200k": 1298,
+              "cl100k": 1470
+            }
+          }
+        },
+        "submitted": 1,
+        "chains": 1,
+        "verified": 1,
+        "attributions": 0,
+        "cli_calls": 6,
+        "cli_stdout_utf8": 3810
+      },
+      "H": {
+        "input": {
+          "cold": {
+            "utf8": 2527,
+            "o200k": 551,
+            "cl100k": 751
+          },
+          "once": {
+            "utf8": 2527,
+            "o200k": 551,
+            "cl100k": 751
+          },
+          "learned": {
+            "utf8": 2023,
+            "o200k": 429,
+            "cl100k": 600
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 504,
+          "o200k": 122,
+          "cl100k": 151
+        },
+        "visible_syntax_repeated": {
+          "utf8": 0,
+          "o200k": 0,
+          "cl100k": 0
+        },
+        "distinct_syntax_blocks": 1,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 386,
+              "o200k": 172,
+              "cl100k": 172
+            },
+            "cold": {
+              "utf8": 2928,
+              "o200k": 727,
+              "cl100k": 928
+            },
+            "once": {
+              "utf8": 2928,
+              "o200k": 727,
+              "cl100k": 928
+            },
+            "learned": {
+              "utf8": 2424,
+              "o200k": 605,
+              "cl100k": 777
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 386,
+              "o200k": 172,
+              "cl100k": 172
+            },
+            "cold": {
+              "utf8": 2928,
+              "o200k": 727,
+              "cl100k": 928
+            },
+            "once": {
+              "utf8": 2928,
+              "o200k": 727,
+              "cl100k": 928
+            },
+            "learned": {
+              "utf8": 2424,
+              "o200k": 605,
+              "cl100k": 777
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 386,
+              "o200k": 172,
+              "cl100k": 172
+            },
+            "cold": {
+              "utf8": 2928,
+              "o200k": 727,
+              "cl100k": 928
+            },
+            "once": {
+              "utf8": 2928,
+              "o200k": 727,
+              "cl100k": 928
+            },
+            "learned": {
+              "utf8": 2424,
+              "o200k": 605,
+              "cl100k": 777
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 386,
+              "o200k": 172,
+              "cl100k": 172
+            },
+            "cold": {
+              "utf8": 2928,
+              "o200k": 727,
+              "cl100k": 928
+            },
+            "once": {
+              "utf8": 2928,
+              "o200k": 727,
+              "cl100k": 928
+            },
+            "learned": {
+              "utf8": 2424,
+              "o200k": 605,
+              "cl100k": 777
+            }
+          }
+        },
+        "submitted": 1,
+        "chains": 1,
+        "verified": 1,
+        "attributions": 0,
+        "cli_calls": 6,
+        "cli_stdout_utf8": 3810
+      },
+      "B": {
+        "input": {
+          "cold": {
+            "utf8": 2567,
+            "o200k": 538,
+            "cl100k": 731
+          },
+          "once": {
+            "utf8": 2567,
+            "o200k": 538,
+            "cl100k": 731
+          },
+          "learned": {
+            "utf8": 2023,
+            "o200k": 429,
+            "cl100k": 600
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 544,
+          "o200k": 109,
+          "cl100k": 131
+        },
+        "visible_syntax_repeated": {
+          "utf8": 0,
+          "o200k": 0,
+          "cl100k": 0
+        },
+        "distinct_syntax_blocks": 1,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 2256,
+              "o200k": 957,
+              "cl100k": 933
+            },
+            "cold": {
+              "utf8": 4838,
+              "o200k": 1499,
+              "cl100k": 1669
+            },
+            "once": {
+              "utf8": 4838,
+              "o200k": 1499,
+              "cl100k": 1669
+            },
+            "learned": {
+              "utf8": 4294,
+              "o200k": 1390,
+              "cl100k": 1538
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 2256,
+              "o200k": 957,
+              "cl100k": 933
+            },
+            "cold": {
+              "utf8": 4838,
+              "o200k": 1499,
+              "cl100k": 1669
+            },
+            "once": {
+              "utf8": 4838,
+              "o200k": 1499,
+              "cl100k": 1669
+            },
+            "learned": {
+              "utf8": 4294,
+              "o200k": 1390,
+              "cl100k": 1538
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 941,
+              "o200k": 359,
+              "cl100k": 355
+            },
+            "cold": {
+              "utf8": 3523,
+              "o200k": 901,
+              "cl100k": 1091
+            },
+            "once": {
+              "utf8": 3523,
+              "o200k": 901,
+              "cl100k": 1091
+            },
+            "learned": {
+              "utf8": 2979,
+              "o200k": 792,
+              "cl100k": 960
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 941,
+              "o200k": 359,
+              "cl100k": 355
+            },
+            "cold": {
+              "utf8": 3523,
+              "o200k": 901,
+              "cl100k": 1091
+            },
+            "once": {
+              "utf8": 3523,
+              "o200k": 901,
+              "cl100k": 1091
+            },
+            "learned": {
+              "utf8": 2979,
+              "o200k": 792,
+              "cl100k": 960
+            }
+          }
+        },
+        "submitted": 1,
+        "chains": 1,
+        "verified": 1,
+        "attributions": 0,
+        "cli_calls": 6,
+        "cli_stdout_utf8": 3810
+      },
+      "P": {
+        "input": {
+          "cold": {
+            "utf8": 2432,
+            "o200k": 524,
+            "cl100k": 716
+          },
+          "once": {
+            "utf8": 2432,
+            "o200k": 524,
+            "cl100k": 716
+          },
+          "learned": {
+            "utf8": 2023,
+            "o200k": 429,
+            "cl100k": 600
+          }
+        },
+        "visible_syntax_once": {
+          "utf8": 409,
+          "o200k": 95,
+          "cl100k": 116
+        },
+        "visible_syntax_repeated": {
+          "utf8": 0,
+          "o200k": 0,
+          "cl100k": 0
+        },
+        "distinct_syntax_blocks": 1,
+        "modes": {
+          "archived_wire": {
+            "output": {
+              "utf8": 322,
+              "o200k": 167,
+              "cl100k": 167
+            },
+            "cold": {
+              "utf8": 2769,
+              "o200k": 695,
+              "cl100k": 888
+            },
+            "once": {
+              "utf8": 2769,
+              "o200k": 695,
+              "cl100k": 888
+            },
+            "learned": {
+              "utf8": 2360,
+              "o200k": 600,
+              "cl100k": 772
+            }
+          },
+          "minified_wire": {
+            "output": {
+              "utf8": 322,
+              "o200k": 167,
+              "cl100k": 167
+            },
+            "cold": {
+              "utf8": 2769,
+              "o200k": 695,
+              "cl100k": 888
+            },
+            "once": {
+              "utf8": 2769,
+              "o200k": 695,
+              "cl100k": 888
+            },
+            "learned": {
+              "utf8": 2360,
+              "o200k": 600,
+              "cl100k": 772
+            }
+          },
+          "authored": {
+            "output": {
+              "utf8": 322,
+              "o200k": 167,
+              "cl100k": 167
+            },
+            "cold": {
+              "utf8": 2769,
+              "o200k": 695,
+              "cl100k": 888
+            },
+            "once": {
+              "utf8": 2769,
+              "o200k": 695,
+              "cl100k": 888
+            },
+            "learned": {
+              "utf8": 2360,
+              "o200k": 600,
+              "cl100k": 772
+            }
+          },
+          "authored_minified_wire": {
+            "output": {
+              "utf8": 322,
+              "o200k": 167,
+              "cl100k": 167
+            },
+            "cold": {
+              "utf8": 2769,
+              "o200k": 695,
+              "cl100k": 888
+            },
+            "once": {
+              "utf8": 2769,
+              "o200k": 695,
+              "cl100k": 888
+            },
+            "learned": {
+              "utf8": 2360,
+              "o200k": 600,
+              "cl100k": 772
+            }
+          }
+        },
+        "submitted": 1,
+        "chains": 1,
+        "verified": 1,
+        "attributions": 0,
+        "cli_calls": 6,
+        "cli_stdout_utf8": 3810
+      }
+    }
+  },
+  "gallery_authored_B_minus_P": {
+    "output": {
+      "utf8": 619,
+      "o200k": 192,
+      "cl100k": 188
+    },
+    "cold": {
+      "utf8": 754,
+      "o200k": 206,
+      "cl100k": 203
+    },
+    "learned": {
+      "utf8": 619,
+      "o200k": 192,
+      "cl100k": 188
+    }
+  },
+  "replay_D_T": {
+    "source_sha256": "d93e7b2bcf0390923d202c94041700aa5966138c030163abdccfc9699350b319",
+    "archived_sha256": "6b440e62819d78dcbde4c5a34b11e49dd5b128fedaf7ea3836e52b3291965135",
+    "replay_sha256": "6b440e62819d78dcbde4c5a34b11e49dd5b128fedaf7ea3836e52b3291965135",
+    "byte_equal": true,
+    "local_submission_checked": true,
+    "source": {
+      "utf8": 941,
+      "o200k": 359,
+      "cl100k": 355
+    },
+    "generated": {
+      "utf8": 2256,
+      "o200k": 957,
+      "cl100k": 933
+    },
+    "stdout_only_doc_excerpt": {
+      "utf8": 4052,
+      "o200k": 1097,
+      "cl100k": 1091
+    },
+    "json_blocks": 2
+  }
+}
