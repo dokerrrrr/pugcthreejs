@@ -298,10 +298,26 @@ measurements; the independent clean-context model trial from #18 remains open.
 python -m unittest discover -s tests -p 'test_extension_contracts.py' -v
 ```
 
-The tests supply the schema documents from #24 commit `2c182bf` and #22
-commit `03aa68f` to the preflight in memory. If those objects are not in the
-local Git store, set `PUGC_JOINT_SCHEMA` and `PUGC_PALETTE_SCHEMA` to the
-corresponding original schema JSON files; baseline-only cases run regardless.
+The default suite uses test-only fragments in `tests/fixtures/extension_contracts/`,
+with all transitive references for the exercised rules. No sibling Git history,
+network, or special environment variables are required in shallow CI. The
+fragments omit verification checks and unrelated operation alternatives.
+
+To additionally run against the full published schemas and verify each fragment
+and its pinned Git blob, pass the original files byte-for-byte:
+
+```sh
+schema=docs/schemas/game-space-v2.schema.json
+git show 2c182bf2e77b6cdcc52aaabe0c6ccb70e671849e:"$schema" > /tmp/pugc-joint-schema.json
+git show 03aa68f7289f1dfe3e8fd2a3fe69d4deb67d8a81:"$schema" > /tmp/pugc-palette-schema.json
+PUGC_JOINT_SCHEMA=/tmp/pugc-joint-schema.json PUGC_PALETTE_SCHEMA=/tmp/pugc-palette-schema.json \
+  python -m unittest discover -s tests -p 'test_extension_contracts.py' -v
+```
+
+The source Git blob IDs are `1d4734af066fd0b74c27fbfd340cc24592764804` (#24)
+and `d16b23c91ce60e3f663602d1bcf99255d8432134` (#22). If the sibling commits
+are unavailable locally, those variables may instead point to exact copies
+of the complete original files.
 
 Verified without loading geometry: exact attachments to previously placed
 IDs (including array/assembly IDs); the two ordered span targets; subsequent

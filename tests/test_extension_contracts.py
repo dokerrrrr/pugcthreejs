@@ -1,9 +1,9 @@
 """Read-only checks against released sibling schemas; no feature executable is imported."""
 from copy import deepcopy
+from hashlib import sha1
 import json
 import os
 from pathlib import Path
-import subprocess
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
@@ -12,27 +12,69 @@ from unittest.mock import patch
 from pugc_toolkit import agent_report, agent_view, cli_protocol as cli, schema_cli
 from pugc_toolkit.recipe_diagnostics import _Preflight, diagnose
 
-ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "extension_contracts"
 SIBLINGS = {
-    "joint": ("2c182bf2e77b6cdcc52aaabe0c6ccb70e671849e", "PUGC_JOINT_SCHEMA"),
-    "palette": ("03aa68f7289f1dfe3e8fd2a3fe69d4deb67d8a81", "PUGC_PALETTE_SCHEMA"),
+    "joint": ("PUGC_JOINT_SCHEMA", ("compose", "edit"), {"attachOp", "spanOp", "array", "update", "delete"}),
+    "palette": ("PUGC_PALETTE_SCHEMA", ("compose", "paletteBrief"), {"add", "update"}),
 }
 REVISION = "a" * 64
 FIELDS = {"objectId": 12005, "assembly": "Gallery"}
 
 
+def references(value):
+    if isinstance(value, dict):
+        if "$ref" in value:
+            prefix, name = value["$ref"].rsplit("/", 1)
+            assert prefix == "#/$defs", value["$ref"]
+            yield name
+        for child in value.values():
+            yield from references(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from references(child)
+
+
+def extract(name, source):
+    """Keep the published rules verbatim except for excluded check/operation branches."""
+    _, roots, retained_ops = SIBLINGS[name]
+    defs = source["$defs"]
+    result = {}
+    pending = list(roots)
+    while pending:
+        key = pending.pop()
+        if key in result:
+            continue
+        rule = deepcopy(defs[key])
+        if key == "compose":
+            del rule["properties"]["checks"]
+        if key == "operation":
+            rule["oneOf"] = [
+                branch for branch in rule["oneOf"]
+                if branch.get("$ref", "").removeprefix("#/$defs/") in retained_ops
+                or branch.get("properties", {}).get("op", {}).get("const") in retained_ops
+            ]
+        result[key] = rule
+        pending.extend(references(rule))
+    return {"$schema": source["$schema"], "$defs": result}
+
+
 def published(name):
-    revision, path_var = SIBLINGS[name]
+    fixture = json.loads((FIXTURES / f"{name}.json").read_bytes())
+    schema = fixture["schema"]
+    # No Git history or network is needed: default tests always have valid rules
+    # from both commits. With an original full document, verify provenance and
+    # run the same behavior checks against all the upstream rules instead.
+    path_var, _, _ = SIBLINGS[name]
     if supplied := os.getenv(path_var):
-        return json.loads(Path(supplied).read_bytes())
-    try:
-        result = subprocess.run(["git", "-C", str(ROOT), "show", f"{revision}:docs/schemas/game-space-v2.schema.json"],
-                                capture_output=True, timeout=10)
-    except FileNotFoundError:
-        result = None
-    if result is None or result.returncode != 0:
-        raise unittest.SkipTest(f"Supply {path_var} for published {name} schema integration.")
-    return json.loads(result.stdout)
+        raw = Path(supplied).read_bytes()
+        blob = sha1(f"blob {len(raw)}\0".encode() + raw, usedforsecurity=False).hexdigest()
+        if blob != fixture["source"]["blob"]:
+            raise AssertionError(f"{path_var} is not the pinned original Git blob: {blob}")
+        source = json.loads(raw)
+        if extract(name, source) != schema:
+            raise AssertionError(f"{name} fixture differs from its published schema fragment")
+        return source
+    return schema
 
 
 def provider(schema):
