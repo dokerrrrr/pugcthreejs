@@ -1,5 +1,5 @@
 """Preflight and methodological counterfactual. Never writes a participant ledger."""
-import json,tempfile
+import json,tempfile,sys
 from pathlib import Path
 from gateway import ROOT
 from fixtures import read,dump
