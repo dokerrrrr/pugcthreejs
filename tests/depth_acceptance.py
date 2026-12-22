@@ -6,17 +6,20 @@ from math import cos, dist, radians, sin
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
 
 import numpy as np
 from PIL import Image
 
-from examples.clear_volume.demo import box_triangles, write_meshes, write_request
-from examples.pixel_pick.demo import fixture, POSE, SIZE
 from pugc_toolkit.camera_motion import camera_record
 from pugc_toolkit.game_space import game_to_view, view_to_game
 from pugc_toolkit.pugc_codec import read_game
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples"))
+from clear_volume.demo import box_triangles, write_meshes, write_request
+from pixel_pick.demo import fixture, POSE, SIZE
 from pick_acceptance import write_mask_fixture
 
 FRAME = (192, 108)
