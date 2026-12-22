@@ -53,6 +53,30 @@ using its current fields, and refresh the recipe's `base_sha256` with
 describe native game-space projects. With `--json`, the schema is in
 `data`. The wheel includes the contracts. [Runnable layout example](../README.md#make-a-layout-from-one-request)
 
+### Repair a recipe in one pass
+
+`pugc --agent compose BASE.json RECIPE.json` and
+`pugc --agent edit BASE.json EDITS.json --dry-run` gather independent
+authoring errors before opening geometry or creating a candidate. There
+is no extra validation command on success. `--json` and human output keep
+their existing behavior.
+
+Diagnostics carry an RFC 6901 `pointer` to the authored JSON field.
+`path` is still the request filename (null for stdin); syntax errors include
+one-based `line` and `column`. For example, an unknown field at
+`/operations/1/fields/yaw_deq` suggests `yaw_deg` with `unit: "deg"`.
+Suggestions never change the input. A `dependent` diagnostic carries
+`depends_on`, the source pointer to repair first. Bad structure exits 1;
+a stale, correctly formed `base_sha256` exits 5 before any dependent work.
+
+Agent requests are limited to 4 MiB UTF-8 and 64 nested levels. Duplicate
+JSON keys are rejected; the agent checks up to 10,000 authoring operations,
+assembly parts and checks per collection. Arrays and assembly copies
+share the existing 10,000-placement expansion cap, checked before expansion.
+Keep the full list with `pugc --agent --full-report diagnostic.json compose BASE.json RECIPE.json`,
+then page it with `pugc --agent report diagnostic.json --field diagnostics --offset 3`.
+The report is written only if requested, including on a structure error.
+
 ## Assemble from parts
 
 `search` accepts a purpose, dimensions in meters, a tolerance, a maximum

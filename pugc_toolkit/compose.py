@@ -38,10 +38,18 @@ def compose(args):
         raise cli.CliError(cli.USAGE, "invalid_arguments",
                            "Use --expect-pugc-sha256 with a 64-digit hash and --out.",
                            "Pass the pugc_sha256 from a successful preview.", field="--expect-pugc-sha256")
-    try:
-        request = cli.read_request(args.recipe)
-    except ValueError as exc:
-        return cli.from_error(exc, path=args.recipe, code="invalid_recipe")
+    original = None
+    if getattr(args, "agent", False):
+        from .recipe_diagnostics import read_authoring_request
+
+        request, original, error = read_authoring_request("compose", args.project, args.recipe)
+        if error is not None:
+            return error
+    else:
+        try:
+            request = cli.read_request(args.recipe)
+        except ValueError as exc:
+            return cli.from_error(exc, path=args.recipe, code="invalid_recipe")
     checks = []
     assemblies = {}
     if isinstance(request, dict):
@@ -50,7 +58,8 @@ def compose(args):
         if "assemblies" in request:
             assemblies = parse_assemblies(request.pop("assemblies"), args.recipe)
     revision, operations = parse_request(request, args.recipe)
-    original = read_revision(args.project, revision)
+    if original is None:
+        original = read_revision(args.project, revision)
     try:
         profile = load_json(args.profile)
     except (OSError, ValueError) as exc:

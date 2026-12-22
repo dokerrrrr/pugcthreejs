@@ -387,11 +387,11 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
 
 
 def edit_request(project_path, request, *, request_path=None, dry_run=False, profile=PROFILE, allowed_ids=None,
-                 geometry=None, meshes=None, base_level=None):
+                 geometry=None, meshes=None, base_level=None, _original=None):
     revision, operations = parse_request(request, request_path)
     (path,) = output_paths((project_path,), inputs=(request_path, profile, meshes, base_level))
     with nullcontext() if dry_run else lock_outputs((path,)):
-        original = read_revision(path, revision)
+        original = _original if dry_run and _original is not None else read_revision(path, revision)
         try:
             plan = prepare_edit(original, operations, request_path=request_path, profile=load_json(profile),
                                 allowed_ids=allowed_ids, geometry=geometry, meshes=meshes, base_level=base_level)
@@ -415,8 +415,17 @@ def edit_request(project_path, request, *, request_path=None, dry_run=False, pro
 
 def run(args):
     try:
-        result = edit(args.project, args.request, dry_run=args.dry_run, profile=args.profile,
-                      allowed_ids=args.allowed_ids, meshes=args.meshes, base_level=args.base_level)
+        if getattr(args, "agent", False) and args.dry_run:
+            from .recipe_diagnostics import read_authoring_request
+
+            request, original, result = read_authoring_request("edit", args.project, args.request)
+            if result is None:
+                result = edit_request(args.project, request, request_path=args.request, dry_run=True,
+                                      profile=args.profile, allowed_ids=args.allowed_ids, meshes=args.meshes,
+                                      base_level=args.base_level, _original=original)
+        else:
+            result = edit(args.project, args.request, dry_run=args.dry_run, profile=args.profile,
+                          allowed_ids=args.allowed_ids, meshes=args.meshes, base_level=args.base_level)
     except cli.INPUT_ERRORS as exc:
         result = cli.from_error(exc, path=args.project, code="invalid_edit")
         if result["exit_code"] == cli.RESOURCE:
