@@ -243,3 +243,17 @@ in its `assets/` directory, replacing the Git LFS pointers.
 
 [Compare independently resumable scene variants](docs/EXPLORE.md), with a
 headless shoreline fixture and optional fixed-camera comparison overview.
+
+For a foreign map without a receipt, start a separate authoring copy:
+
+```sh
+pugc --json import foreign.pugc work/base.json --ignore-receipt
+pugc --agent inspect work/base.json --list --limit 10
+pugc --agent compose work/base.json common.json --save-candidate work/common
+pugc --agent explore work/common variants.json --dir work/options
+```
+
+Use the imported IDs and new revision in `common.json`. In
+`variants.json`, set `"auto_camera":true` for one measured camera across the
+variants; add `--render --chromium "$CHROMIUM"` to render that comparison.
+Only the branch you copy is available to resume at the destination.

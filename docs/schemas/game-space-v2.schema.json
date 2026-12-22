@@ -160,6 +160,8 @@
     },
     "explore": {
       "type": "object", "required": ["schema", "variants"], "additionalProperties": false,
+      "not": {"required": ["auto_camera", "cameras"],
+              "properties": {"auto_camera": {"const": true}, "cameras": {"minItems": 1}}},
       "properties": {
         "schema": {"const": 1},
         "variants": {"type": "array", "minItems": 2, "maxItems": 6, "items": {
@@ -169,6 +171,7 @@
             "intent": {"type": "string", "minLength": 1, "maxLength": 100}
           }
         }},
+        "auto_camera": {"type": "boolean", "default": false},
         "cameras": {"type": "array", "maxItems": 3, "items": {"oneOf": [
           {"type": "string", "minLength": 1, "maxLength": 1000},
           {"type": "object", "required": ["id", "pose"], "additionalProperties": false,

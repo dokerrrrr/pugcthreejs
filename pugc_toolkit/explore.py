@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 
 from . import cli_protocol as cli
-from .candidate import candidate_resources, load_candidate
+from .candidate import candidate_resources, load_candidate, save_candidate
 from .candidate_revision import _revise
 from .recipe_diagnostics import _read
 from .resources import file_sha256
@@ -31,6 +31,8 @@ def add_arguments(commands):
     p.add_argument("--expect-candidate-sha256")
     p.add_argument("--render", action="store_true", help="Use fixed authored cameras to render comparisons")
     p.add_argument("--chromium", type=Path, help="Local executable for rendering")
+    p.add_argument("--camera-meshes", type=Path,
+                   help="Local framing/render ZIP when the parent did not need a native mesh archive")
     for arg in ("--meshes", "--profile", "--base-level"):
         p.add_argument(arg, type=Path, help="Byte-identical local frozen resource override")
 
@@ -80,7 +82,7 @@ def _spec(path, render):
     data, errors = _read(path)
     if errors:
         return None, cli.response(diagnostics=errors, exit_code=cli.INVALID)
-    if (not isinstance(data, dict) or data.keys() - {"schema", "variants", "cameras", "size", "protect"}
+    if (not isinstance(data, dict) or data.keys() - {"schema", "variants", "cameras", "size", "protect", "auto_camera"}
             or type(data.get("schema")) is not int or data["schema"] != 1):
         _invalid(path, "schema", "Expected schema 1 with variants, optional fixed cameras, size and protect.")
     options, cameras = data.get("variants"), data.get("cameras", [])
@@ -89,8 +91,12 @@ def _spec(path, render):
     size, ids, shots, seen = data.get("size", [640, 360]), set(), [], set()
     if not isinstance(size, list) or len(size) != 2 or any(type(n) is not int or not 64 <= n <= 1024 for n in size):
         _invalid(path, "size", "Expected two pixel dimensions in 64–1024.")
-    if (not isinstance(cameras, list) or len(cameras) > MAX_CAMERAS or render and not cameras):
-        _invalid(path, "cameras", f"Use up to {MAX_CAMERAS} fixed cameras; --render requires at least one.")
+    auto = data.get("auto_camera", False)
+    if type(auto) is not bool:
+        _invalid(path, "auto_camera", "Expected a boolean.")
+    if (not isinstance(cameras, list) or len(cameras) > MAX_CAMERAS
+            or auto and cameras or render and not cameras and not auto):
+        _invalid(path, "cameras", f"Use up to {MAX_CAMERAS} fixed cameras or set auto_camera, not both.")
     for i, item in enumerate(cameras):
         field = f"cameras[{i}]"
         if isinstance(item, str):
@@ -125,7 +131,7 @@ def _spec(path, render):
         if not isinstance(intent, str) or not intent.strip() or len(intent) > 100:
             _invalid(path, field + ".intent", "Give a nonempty intent of up to 100 characters.")
         variants.append({**item, "patch": _file(path, item["patch"], field + ".patch")})
-    return (variants, shots, size, protect), None
+    return (variants, shots, size, protect, auto), None
 
 
 def _subprocess(args, timeout=100):
@@ -137,7 +143,7 @@ def _subprocess(args, timeout=100):
     return data
 
 
-def _render(item, shots, size, folder, resources, chromium):
+def _render(item, shots, size, folder, resources, chromium, *, camera_mesh_sha=None):
     records = []
     for shot in shots:
         key = shot["id"]
@@ -155,8 +161,9 @@ def _render(item, shots, size, folder, resources, chromium):
         started = perf_counter()
         try:
             frozen = item.manifest["resources"]
-            if frozen["meshes"] is None or frozen["meshes"]["sha256"] is None:
-                raise ValueError("No used mesh archive was pinned by the common candidate.")
+            expected_mesh = frozen["meshes"]["sha256"] if frozen["meshes"] is not None else camera_mesh_sha
+            if expected_mesh is None:
+                raise ValueError("No mesh archive was pinned for this comparison.")
             if frozen["base_level"] is not None and frozen["base_level"]["sha256"] is None:
                 raise ValueError("The common candidate's island resource is unavailable.")
             reply = _subprocess(command)
@@ -164,7 +171,7 @@ def _render(item, shots, size, folder, resources, chromium):
             okay = (not reply["exit_code"] and frame.is_file() and index.is_file()
                     and data.get("pugc_sha256") == item.manifest["pugc_sha256"]
                     and data.get("resolution") == size and data.get("camera_pose") == shot["pose"]
-                    and data.get("mesh_sha256") == frozen["meshes"]["sha256"]
+                    and data.get("mesh_sha256") == expected_mesh
                     and data.get("island_sha256") == (frozen["base_level"]["sha256"] if frozen["base_level"] else None)
                     and data.get("geometry_coverage") == "complete")
             evidence = {"camera": key, "status": "complete" if okay else "unavailable", "response": reply}
@@ -230,11 +237,25 @@ def _report(branch, reply, profile):
                        for r in budget if r["count"]}, "candidate_report": f"{branch.name}/report.json"}
 
 
+def _save_framed(source, dest, shots, framing):
+    """Seal a measured context into a new candidate, without recompiling or editing the draft."""
+    m = source.manifest
+    data = {**source.context, "cameras": shots,
+            "framing": {k: framing[k] for k in ("method", "coverage", "bounds_cm", "mesh_sha256")}}
+    return save_candidate(
+        dest, original=source.read("base.json"), recipe=source.recipe, project=json.loads(source.read("project.json")),
+        binary=source.read("map.pugc"), receipt=source.read("map.pugc.json"), result=source.report,
+        source_project=m["source_project"], resources=m["resources"], allowed_ids=m["allowed_ids"],
+        origins=m["origins"], context=data, parent_sha256=m["parent_sha256"], inputs=(source.directory,))
+
+
 def explore(args):
     prepared, failure = _spec(args.variants, args.render)
     if failure:
         return failure
-    variants, shots, size, protect = prepared
+    variants, shots, size, protect, auto = prepared
+    if args.camera_meshes is not None and not auto:
+        _invalid(args.variants, "--camera-meshes", "This resource override is for auto_camera only.")
     parent = load_candidate(args.candidate)
     if args.expect_candidate_sha256 is not None and args.expect_candidate_sha256 != parent.manifest["candidate_sha256"]:
         raise cli.CliError(cli.FAILED, "candidate_changed", "The shared parent is not the selected candidate.",
@@ -245,11 +266,14 @@ def explore(args):
         _invalid(args.variants, "protect", f"The shared candidate lacks protected IDs: {sorted(unknown)}.")
     resources = candidate_resources(parent, meshes=args.meshes, base_level=args.base_level, profile=args.profile,
                                     require=False)
+    if args.camera_meshes is not None and parent.manifest["resources"]["meshes"] is not None:
+        _invalid(args.variants, "--camera-meshes", "Use --meshes to relocate the native archive already pinned by the parent.")
     profile = json.loads(resources["profile"].read_bytes())
     output = args.dir
     if output.exists() or output.is_symlink():
         _invalid(output, "--dir", "Output directory must not exist.")
-    output, = output_paths((output,), inputs=(parent.directory, args.variants, *(x["patch"] for x in variants)))
+    output, = output_paths((output,), inputs=(parent.directory, args.variants, args.camera_meshes,
+                                              *(x["patch"] for x in variants)))
     if output.is_relative_to(parent.directory):
         _invalid(output, "--dir", "Do not write inside the immutable parent.")
     rows, started = [], perf_counter()
@@ -261,10 +285,16 @@ def explore(args):
             stage.mkdir()
             evidence_root = stage / "evidence"
             evidence_root.mkdir()
+            compiles = Path(temp) / "drafts" if auto else stage
+            if auto:
+                compiles.mkdir()
+            compiled = {}
+            framing = None
+            render_resources = resources
             for option in variants:
                 key, patch = option["id"], option["patch"]
                 option_start = perf_counter()
-                branch, evidence = stage / key, evidence_root / key
+                branch, evidence = compiles / key, evidence_root / key
                 evidence.mkdir()
                 context = {"schema": 1, "variant": key, "intent": option["intent"], "cameras": shots,
                            "size": size, "protect": combined}
@@ -278,17 +308,38 @@ def explore(args):
                        "state": "invalid", "compile_s": round(perf_counter() - option_start, 3)}
                 if branch.is_dir():
                     row.update(_report(branch, reply, profile))
-                    row["frames"] = (_render(load_candidate(branch), shots, size, evidence, resources, args.chromium)
-                                     if args.render else [])
+                    compiled[key] = load_candidate(branch)
                 else:
                     (evidence / "compile.json").write_bytes(json_bytes(reply))
                     row["candidate_report"] = f"evidence/{key}/compile.json"
-                row["visual_status"] = ("not_checked" if not args.render or not row.get("frames")
-                                        else "complete" if all(f["status"] == "complete" for f in row["frames"])
-                                        else "partial")
                 rows.append(row)
-            overview_status = "not_requested"
-            if args.render:
+            if auto:
+                from .explore_camera import union_camera
+
+                frozen = parent.manifest["resources"]["meshes"]
+                meshes = args.camera_meshes or resources["meshes"]
+                framing, shots = union_camera(compiled, meshes, size,
+                                              expected_sha=frozen["sha256"] if frozen is not None else None)
+                render_resources = {**resources, "meshes": meshes}
+                for row in rows:
+                    key = row["id"]
+                    if key in compiled:
+                        item = _save_framed(compiled[key], stage / key, shots, framing)
+                        compiled[key] = item
+                        row["candidate_sha256"] = item.manifest["candidate_sha256"]
+                        row["framing"] = framing["variants"][key]
+            for row in rows:
+                key = row["id"]
+                if args.render and shots and key in compiled:
+                    row["frames"] = _render(compiled[key], shots, size, evidence_root / key, render_resources,
+                                            args.chromium, camera_mesh_sha=(framing or {}).get("mesh_sha256"))
+                frames = row.get("frames", [])
+                row["visual_status"] = ("not_checked" if not args.render else "unavailable" if not frames
+                                        else "complete" if all(f["status"] == "complete" for f in frames)
+                                        else "partial" if any(f["status"] == "complete" for f in frames)
+                                        else "unavailable")
+            overview_status = "not_requested" if not args.render else "unavailable: no shared pose"
+            if args.render and shots:
                 try:
                     _sheet(stage, rows, shots, size)
                     overview_status = "written"
@@ -297,7 +348,7 @@ def explore(args):
             table = {"schema": 1, "parent_sha256": parent.manifest["candidate_sha256"], "cameras": shots,
                      "size": size, "render_mode": "geometry/presentation" if args.render else None,
                      "protect": combined, "winner": None, "client_status": "unverified",
-                     "overview_status": overview_status,
+                     "overview_status": overview_status, "framing": framing,
                      "elapsed_s": round(perf_counter() - started, 3), "variants": rows}
             (stage / "comparison.json").write_bytes(json_bytes(table))
             if output.exists() or output.is_symlink():
@@ -311,6 +362,7 @@ def explore(args):
         artifacts["overview"] = output / "overview.png"
     return cli.response({"parent_sha256": parent.manifest["candidate_sha256"], "accepted": count,
                          "attempted": len(rows), "winner": None, "variants": brief,
+                         **({"framing_coverage": framing["coverage"]} if auto else {}),
                          "next": "Choose an accepted or diagnostic variant explicitly, then resume it."},
                         artifacts=artifacts, exit_code=(0 if count else cli.RESOURCE
                         if any(r["exit_code"] == cli.RESOURCE for r in rows) else cli.FINDINGS

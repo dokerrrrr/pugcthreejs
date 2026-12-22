@@ -15,7 +15,8 @@ Each patch uses the ordinary `revise` format: guarded replacements or
 appended operations, and optionally `only` for strict editing scope. The
 same parent, resource hashes and mandatory checks are inherited separately
 by every branch. The variants file's directory anchors patch and camera paths.
-Use one to three explicit shared poses for rendering; cameras can also be
+Use one to three explicit shared poses for rendering, or set
+`"auto_camera":true` instead of `cameras`. Explicit cameras can also be
 inline `{"id":"entry","pose":{...}}` objects. Eye/target, FOV or orthographic
 height, roll and clip planes are shared; so are resolution and the renderer's
 presentation style. There is no per-variant camera or light optimization.
@@ -47,6 +48,31 @@ pick is one observation, not a full visibility threshold. Without a renderer,
 scene coverage, or frozen mesh archive, the visual result is unavailable or
 not checked. Native statuses still stand. This pass uses untextured render
 geometry, not client collision, load, or material acceptance.
+
+## One automatic camera for the comparison
+
+With `"auto_camera":true`, first build the decoded variants (including
+diagnostic candidates that still have a native pair). Inspect actual
+transformed mesh vertices, not pivot coordinates or catalog size estimates.
+Fit **one** orthographic isometric pose to their union in game centimetres.
+Every render uses that fixed pose; each published variant directory seals the
+same numeric pose in `context.json`. No branch gets individual zoom.
+
+By default the scan uses the common candidate's pinned native mesh ZIP. If
+that candidate had no native mesh dependency, pass an explicit local
+`--camera-meshes FILE` for this check and render only. Its hash is recorded
+separately from native publication resources. With `--render` the same hash
+must appear in the rendering receipt. Neither this flag nor a camera can
+upgrade the required checks used for publication.
+
+`comparison.json` reports `framing.coverage` and per-variant real bounds,
+including IDs whose geometry could not be measured. A partial union uses
+only actual visible-geometry samples and is not proof that unseen geometry
+fits. If no usable geometry is measured, no pose or overview is invented;
+valid native candidates still survive and requested visual evidence is
+reported as unavailable. The island is context, not an object that expands
+the union. Without `--render` an automatic pose can be computed but no
+visual claim is made.
 
 ## Resume on another folder or computer
 
@@ -102,8 +128,7 @@ separates setup, command wall time, native outcome and client status.
 `fixture-traces.json` retains the exact text used to measure command
 stdin/stdout; image reading, model reasoning and setup are not model usage.
 
-Automatic union-bounds cameras, rendered material comparisons, the visual
-coverage threshold work, cross-agent creative evaluation, and PUBG PC
+Rendered material comparisons, the visual coverage threshold work, cross-agent creative evaluation, and PUBG PC
 acceptance are outside this fixture. The scope of the release base does not
 imply that later role palette, relative selectors, support or roofing checks
 are integrated.
