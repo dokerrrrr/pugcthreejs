@@ -164,13 +164,34 @@
       "properties": {
         "schema": {"const": 1}, "base_sha256": {"$ref": "#/$defs/hash", "description": "Use data.project_sha256 from init, import or inspect."},
         "operations": {"type": "array", "items": {"oneOf": [
-          {"$ref": "#/$defs/operation"}, {"$ref": "#/$defs/placeAssembly"}, {"$ref": "#/$defs/repeatAssembly"}
+          {"$ref": "#/$defs/operation"}, {"$ref": "#/$defs/placeAssembly"}, {"$ref": "#/$defs/repeatAssembly"}, {"$ref": "#/$defs/scatterAssembly"}
         ]}},
         "assemblies": {
           "type": "object", "propertyNames": {"$ref": "#/$defs/name"},
           "additionalProperties": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/assemblyPart"}}
         },
         "checks": {"$ref": "#/$defs/checks"}
+      }
+    },
+    "scatterXY": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "scatterAssembly": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "id", "assembly", "polygon_cm", "count", "seed", "min_distance_cm", "support"],
+      "not": {"required": ["yaw_deg", "yaw_range_deg"]},
+      "properties": {
+        "op": {"const": "scatter"}, "id": {"$ref": "#/$defs/name"},
+        "assembly": {"$ref": "#/$defs/name"},
+        "polygon_cm": {"type": "array", "minItems": 3, "maxItems": 129, "items": {"$ref": "#/$defs/scatterXY"}},
+        "count": {"type": "integer", "minimum": 1, "maximum": 128},
+        "seed": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+        "min_distance_cm": {"type": "number", "minimum": 0, "maximum": 1000000},
+        "support": {"$ref": "#/$defs/support"},
+        "exclude": {"type": "array", "maxItems": 64, "items": {
+          "type": "object", "additionalProperties": false, "required": ["bounds_cm"],
+          "properties": {"bounds_cm": {"$ref": "#/$defs/quad"}}
+        }},
+        "max_attempts": {"type": "integer", "minimum": 1, "maximum": 4096, "default": 4096},
+        "yaw_deg": {"type": "number"}, "yaw_range_deg": {"$ref": "#/$defs/scatterXY"}
       }
     },
     "assemblyPart": {

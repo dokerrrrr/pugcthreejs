@@ -8,6 +8,7 @@ import re
 from . import cli_protocol as cli
 from .batch_edit import parse_assemblies, parse_request, prepare_edit, read_revision
 from .resources import MESHES, PROFILE
+from .scatter_layout import ScatterExhausted
 from .ugc_project import BuildValidationError, _import_sources, _map_outputs, _write_build, load_json
 from .ugc_storage import lock_outputs, require_no_transaction
 from .verify_map import parse_checks, verify_decoded
@@ -89,6 +90,8 @@ def compile_recipe(args, request, *, original=None, parent=None, compare=None):
                             origins=origins, assemblies=assemblies)
     except BuildValidationError as exc:
         return cli.validation_response(exc.report, args.project, "invalid_project")
+    except ScatterExhausted as exc:
+        return cli.response({"scatter": exc.summary}, diagnostics=[exc.diagnostic], exit_code=exc.exit_code)
 
     paths = None
     if args.out is not None:
@@ -97,6 +100,20 @@ def compile_recipe(args, request, *, original=None, parent=None, compare=None):
     counts = Counter(change["change"] for change in plan.changes)
     summary = {"base_sha256": revision, "instances": len(plan.project["instances"]),
                "changes": {kind: counts[kind] for kind in ("add", "update", "delete")}}
+    if origins:
+        scattered = {}
+        for key, row in origins.items():
+            if "scatter_seed" in row:
+                group = scattered.setdefault(row["operation"], {"algorithm": row["algorithm"], "seed": row["scatter_seed"],
+                                                                 "slots": set(), "examples": []})
+                group["slots"].add(row["slot"])
+                if len(group["examples"]) < 3:
+                    group["examples"].append(key)
+        if scattered:
+            summary["scatter"] = [{"operation": op, "algorithm": group["algorithm"], "seed": group["seed"],
+                                   "copies": len(group["slots"]), "examples": group["examples"]}
+                                  for op, group in list(scattered.items())[:3]]
+            summary["scatter_groups"] = len(scattered)
     result = None
     built = None
 

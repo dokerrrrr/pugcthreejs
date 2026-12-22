@@ -134,7 +134,24 @@ def _repeat_ops(prefix, stations, assemblies, profile_part, label):
             yield path, op, {**origin, "slot": index, "variant": variant, "part_id": part, **coordinate}
 
 
-def _expand_operations(operations, path, transform_field, assemblies):
+def _scatter_ops(op, stations, parts, label):
+    from .scatter_layout import ALGORITHM
+
+    name = op["assembly"]
+    for slot, point, yaw, attempt in stations:
+        copy = {"id": f"{op['id']}-{slot}", "at_cm": point, "yaw_deg": yaw}
+        for path, placement, origin in _assembly_operations(copy, parts, label):
+            yield path, placement, {**origin, "slot": slot, "variant": name, "algorithm": ALGORITHM,
+                                    "scatter_seed": op["seed"], "attempt": attempt, "copy_at_cm": point,
+                                    "copy_yaw_deg": yaw, "part_id": placement["id"].rsplit("/", 1)[1]}
+
+
+def _expand_operations(operations, path, transform_field, assemblies, *, profile=None, allowed_ids=None,
+                       meshes=None, base_level=None, geometry=None):
+    from .scatter_layout import MAX_REQUEST_TRIALS, trial_budget
+
+    if trial_budget(operations) > MAX_REQUEST_TRIALS:
+        _invalid(path, "operations", f"Reserve at most {MAX_REQUEST_TRIALS} scatter trials per request.")
     generated = slots = 0
     for index, op in enumerate(operations):
         label = f"operations[{index}]"
@@ -159,6 +176,23 @@ def _expand_operations(operations, path, transform_field, assemblies):
             generated += sum(len(assemblies[variant]) for _, variant, *_ in stations)
             expanded = _repeat_ops(op["id"], stations, assemblies, profile_part, label)
             limit_field = label
+        elif kind == "scatter" and assemblies is not None:
+            from .scatter_layout import plan, spec
+
+            if transform_field != TRANSFORM:
+                _invalid(path, label, "Migrate the project to game space before scattering an assembly.")
+            try:
+                spec(op, assemblies)
+            except ValueError as exc:
+                _invalid(path, label, str(exc))
+            requested = op["count"] * len(assemblies[op["assembly"]])
+            if generated + requested > MAX_GENERATED_PLACEMENTS:
+                _invalid(path, label, f"One request can generate up to {MAX_GENERATED_PLACEMENTS} placements.")
+            generated += requested
+            if geometry is None:
+                geometry = load_placement_geometry(meshes, base_level)
+            stations = plan(op, assemblies, geometry, profile, allowed_ids, path=path, label=label)
+            expanded, limit_field = _scatter_ops(op, stations, assemblies[op["assembly"]], label), label
         elif kind == "place_assembly" and assemblies is not None:
             if transform_field != TRANSFORM:
                 _invalid(path, label, "Migrate the project to game space before placing an assembly.")
@@ -380,7 +414,9 @@ def prepare_edit(original, operations, *, request_path, profile, allowed_ids=Non
     track_origins = origins is not None or bool(assemblies)
     if origins is None:
         origins = {}
-    for label, op, origin in _expand_operations(operations, request_path, transform_field, assemblies):
+    for label, op, origin in _expand_operations(
+            operations, request_path, transform_field, assemblies, profile=profile, allowed_ids=allowed_ids,
+            meshes=meshes, base_level=base_level, geometry=geometry):
         if isinstance(op, dict) and op.get("op") in ("place_relative", "seat"):
             if geometry is None:
                 geometry = load_placement_geometry(meshes, base_level)

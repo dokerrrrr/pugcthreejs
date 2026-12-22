@@ -153,7 +153,7 @@ def resource_manifest(recipe, *, profile, meshes, base_level):
     if any(op["op"] == "transform_set" and "selection_file" in op for op in operations):
         _fail("external_selection_not_frozen", "A candidate cannot reference an external selection file.",
               status=cli.INVALID, action="Use an inline native selector with an exact expected count.")
-    needs_meshes = (any(op["op"] in {"seat", "place_relative"} or
+    needs_meshes = (any(op["op"] in {"seat", "place_relative", "scatter"} or
                        (op["op"] == "array" and "support" in op) or
                        (op["op"] == "transform_set" and op.get("select", {}).get("by") == "mesh")
                        for op in operations)

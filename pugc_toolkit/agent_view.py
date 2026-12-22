@@ -261,7 +261,7 @@ def _check(row):
 
 def _checks(data):
     summary = _select(data, ("base_sha256", "pugc_sha256", "valid", "coverage", "instances", "changes", "publication",
-                             "candidate_sha256", "parent_sha256"))
+                             "candidate_sha256", "parent_sha256", "scatter", "scatter_groups"))
     checks = data["checks"]
     if not checks:
         return {**summary, "checks": []}, False

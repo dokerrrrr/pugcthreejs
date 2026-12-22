@@ -582,3 +582,12 @@ must be new. Without a saved report, a read-only query can be inspected via
 maps, receipts, projects and frames, inspect the artifacts that already exist.
 Some commands with open-ended external inputs or generated output trees
 (e.g. `blender`, `compare`, `fetch-pack`) do not support `--full-report`.
+
+### Irregular static copies
+
+`scatter` uses the existing named `assemblies` in an ordinary compose
+recipe. Set an explicit XY polygon, slot count, seed, minimum center
+distance, support, and optional exclusion boxes. In the
+[complete example](SCATTER.md), twelve static assemblies avoid a 300 cm
+corridor, seat rigidly on verified terrain, and keep stable
+`grove-SLOT/PART` placement IDs.

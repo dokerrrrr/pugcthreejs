@@ -393,6 +393,10 @@ class _Preflight:
                      "Expected an operation array.", expected=f"0–{MAX_ROWS} operations")
             operations = []
 
+        from .scatter_layout import MAX_REQUEST_TRIALS, trial_budget
+
+        if trial_budget(operations) > MAX_REQUEST_TRIALS:
+            self.add(("operations",), "request_limit", f"Reserve at most {MAX_REQUEST_TRIALS} scatter trials per request.")
         rules = self.operation_rules()
         valid_ops, broken, broken_arrays, broken_copies = [], {}, {}, {}
         generated = slots = 0
@@ -432,9 +436,22 @@ class _Preflight:
                             repeats[loc] = rows
                         except ValueError as exc:
                             self.add(loc, "invalid_value", str(exc))
+                elif kind == "scatter":
+                    from .scatter_layout import spec
+
+                    name = op["assembly"]
+                    if name in bad_assemblies:
+                        self.add((*loc, "assembly"), "dependent", "Fix the assembly definition first.",
+                                 depends_on=pointer(("assemblies", name)))
+                    else:
+                        try:
+                            spec(op, assemblies)
+                            generated += op["count"] * len(assemblies[name])
+                        except ValueError as exc:
+                            self.add(loc, "invalid_value", str(exc))
                 elif kind == "array":
                     generated += prod(axis["count"] for axis in op["axes"])
-                if generated > MAX_GENERATED_PLACEMENTS and kind in {"array", "place_assembly", "repeat"}:
+                if generated > MAX_GENERATED_PLACEMENTS and kind in {"array", "place_assembly", "repeat", "scatter"}:
                     self.add((*loc, "axes" if kind == "array" else "assembly"), "request_limit",
                              f"Generate at most {MAX_GENERATED_PLACEMENTS} placements total.")
                     # Charge the diagnostic to the operation crossing the cap. Never enumerate
@@ -449,7 +466,7 @@ class _Preflight:
                     broken_arrays.setdefault(key, loc)
                 elif kind == "place_assembly":
                     broken_copies.setdefault(key, loc)
-                elif kind == "repeat":
+                elif kind in {"repeat", "scatter"}:
                     broken_repeats.setdefault(key, loc)
 
         self.row = {}
@@ -496,7 +513,7 @@ class _Preflight:
         if generated <= MAX_GENERATED_PLACEMENTS:
             for loc, op in valid_ops:
                 kind, key = op["op"], op.get("id")
-                if kind not in {"add", "update", "delete", "array", "seat", "place_relative", "place_assembly", "repeat"}:
+                if kind not in {"add", "update", "delete", "array", "seat", "place_relative", "place_assembly", "repeat", "scatter"}:
                     # Selector-based transforms do not change the set of placement IDs.
                     continue
                 self.row = {"instance_id": key}
@@ -511,6 +528,9 @@ class _Preflight:
                 if kind == "repeat":
                     ids = (f"{key}-{i}/{part['id']}" for i, variant, *_ in repeats[loc]
                            for part in assemblies[variant])
+                elif kind == "scatter":
+                    ids = (f"{key}-{slot}/{part['id']}" for slot in range(op["count"])
+                           for part in assemblies[op["assembly"]])
                 elif kind == "place_assembly":
                     ids = (f"{key}/{part['id']}" for part in assemblies[op["assembly"]])
                 elif kind == "array":
