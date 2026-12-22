@@ -286,7 +286,7 @@ def _preview(data):
     fields = ("pugc_sha256", "project_sha256", "mesh_sha256", "material_sha256", "island_sha256",
               "renderer_sha256", "render_profile_sha256", "render_fingerprint", "camera", "resolution",
               "frame_sha256", "index_sha256", "camera_sha256", "geometry_coverage", "material_coverage",
-              "alpha_cutouts", "coverage", "coverage_complete", "published", "status")
+              "alpha_cutouts", "depth_recorded", "coverage", "coverage_complete", "published", "status")
     summary = _select(data, fields)
     for key, value in data.items():
         if key.startswith(("missing", "unavailable", "unresolved", "material_")) and isinstance(value, (list, dict)):

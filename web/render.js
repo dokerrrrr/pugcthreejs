@@ -29,7 +29,7 @@ function frameCapture(width, height) {
   return capture;
 }
 
-window.pugcRender = async ({ url, camera, preset = 'iso', ids, island, width, height, png = false, pick = false, profile }) => {
+window.pugcRender = async ({ url, camera, preset = 'iso', ids, island, width, height, png = false, pick = false, pickDepth = false, profile }) => {
   const started = performance.now();
   if (url !== active) {
     await viewer.setManifest(await readJson(url), { fit: false });
@@ -77,7 +77,14 @@ window.pugcRender = async ({ url, camera, preset = 'iso', ids, island, width, he
   const data = staging.toDataURL('image/png');
   if (!data.startsWith('data:image/png;base64,')) throw new Error('PNG encoding failed');
   const result = { stats: { ...stats, first_frame_ms }, png: data.split(',', 2)[1] };
-  if (pick) result.pick = await captureIds(viewer, width, height, pixels);
+  if (pick) {
+    const { ids: idPlane, depth, camera: depthCamera } = await captureIds(viewer, width, height, pixels, pickDepth);
+    result.pick = idPlane;
+    if (pickDepth) {
+      result.pickDepth = depth;
+      result.pickDepthCamera = depthCamera;
+    }
+  }
   return result;
 };
 window.pugcClose = () => {

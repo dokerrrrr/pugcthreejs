@@ -617,3 +617,55 @@ PNG/index pairs for each panel and `sheet.panels.json`. Use
 --pixel X Y` for a panel click. Captions and margins yield background;
 area measurements belong on the original panel. Mask, crop, and contact
 sheet outputs have no world-coordinate/depth payload.
+
+## Reconstruct an XYZ point and recheck support
+
+Depth is opt-in, on the original unedited PNG only:
+
+```sh
+pugc --agent preview map.pugc --camera-file entry.json --size 640 360   --out entry.png --pick-index entry.pick --pick-depth
+pugc --agent pick entry.pick --frame entry.png --pixel 320 280 --point --out point.json
+```
+
+The two attachments of a single WebGL pick draw record a surface ID and
+32-bit window depth from the same fragment. The original cutout and depth
+tests decide which fragment writes both. Depth index schema 2 binds both
+compressed planes to the original PNG and records the actual renderer
+projection/view matrices, near/far planes, and per-placement local transforms.
+Without `--pick-depth` the index remains schema 1 and contains no depth.
+The base wheel reads both offline; older indexes still support ordinary ID picks.
+
+The returned `point_cm` is the selected pixel's center reconstructed in
+game XYZ (Z up); `local_point_cm` is relative to the selected model's native
+pivot, with its captured rotation and scale undone. Source references
+still mean the original record, not the surface position. Background has
+no point; water can have an XYZ but is not a support candidate. Normals
+are not inferred. Unknown geometry, missing depth and uncertified cutouts
+when `--require-alpha` is supplied are explicit refusals.
+
+The numerical `error_estimate_cm` is sensitive to depth precision and the
+clip range. It includes a conservative allowance for the validation renderer;
+it is not a universal mesh error guarantee. Use a near/far range that fits the
+scene; the default `--max-error-cm 1` rejects a point whose estimate is too
+large instead of publishing a point file. A `--point` query may also pin the
+map, exact camera, or profile using the existing `pick` constraints.
+
+To seat an explicit static prop on that same observed terrain or static mesh,
+supply the original matching mesh ZIP and the current authoring project:
+
+```sh
+pugc --agent place imported.json bench-new 16052 --assembly Gallery   --point-file point.json --point-anchor bottom-center --meshes parts.zip --dry-run
+pugc --agent place imported.json bench-new 16052 --assembly Gallery   --point-file point.json --point-anchor bottom-center --meshes parts.zip
+```
+
+The new model's rotated/scaled AABB bottom center is the specified anchor.
+Its XY is transferred, then a 7×7 grid over the low-vertex footprint samples
+the same source mesh or terrain for elevation. A missing sample, wrong
+surface, different mesh archive or relief beyond 1 cm stops the placement
+without writing. The diagnostic shows sampled support, not clearance, route
+access or in-game collision. Run the corresponding checks on the written map
+before use. The operation checks the original artifacts and rejects a changed
+scene before applying; it never treats an old pixel as a point on a new map.
+`--point-map` can locate the unchanged captured binary after moving files.
+A separately chosen absolute XYZ is possible through the existing `--at-cm`
+interface; it is not implied by any stale point reference.

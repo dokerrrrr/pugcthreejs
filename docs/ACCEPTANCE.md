@@ -323,3 +323,56 @@ identical-color captures with different instance tables. The recorded pixels
 are renderer observations, not game physics or human sightline/composition
 scores. The separate #27 B/B2 case and human blind walks were not rerun in
 this fixture; automatic release/draft gating is outside this command.
+
+### Issue #32: registered XYZ, then sampled support
+
+Use the installed render and base-only wheels. For the gallery run, generate
+the B and B2 binaries and their receipts using the control recipe in
+[#27](https://github.com/dokerrrrr/pugcthreejs/issues/27). The acceptance script
+copies those files before use and captures a single fixed entry camera per map.
+
+```sh
+PUGCTHREEJS_ASSET_DIR=/local/assets python tests/depth_acceptance.py   --pugc /render-venv/bin/pugc --base-pugc /base-venv/bin/pugc   --chromium /local/chrome-headless-shell --island /local/assets/mod_main_level.glb   --gallery-dir /local/gallery --gallery-meshes /local/assets/ugc_meshes_all.zip   --baseline-pugc /id-only-venv/bin/pugc --out depth-results.json
+python -m unittest discover -s tests -p 'test_pick_*.py'
+```
+
+Measured in local headless Chromium 151 with an installed wheel. The rotated
+synthetic deck has a known Z plane and a non-unit model scale. Independent
+analytic ray/plane intersections gave maximum observed XYZ residuals of
+**0.36935 cm perspective**, **0.09565 cm orthographic**, and **0.10995 cm** at
+a camera-to-target distance of **1,998.906 cm**. Reprojecting returned points
+hit the original pixel centers. The suite also checks the alpha cutout and
+the surface behind it, missing geometry, background, the last in-bounds
+pixel, invalid and truncated depth, and refusal with a weak near/far range.
+
+| Fixed gallery pixel | ID | X cm | Y cm | Z cm |
+| --- | --- | ---: | ---: | ---: |
+| B [320,280] | pier | 57,979.5465 | 51,000.7679 | 123.0148 |
+| B [470,280] | pier | 57,979.5156 | 51,231.1143 | 123.0215 |
+| B2 [470,280] | bench | 57,878.3691 | 51,198.6253 | 145.0889 |
+
+The installed ID-only baseline returned the same pier record at the first
+two pixels and no XYZ. An independent `area` on the confirmed pier reported
+**123.0554661 cm** across 64/64 samples. Separate, unmerged #23 and #32 source
+entry points agreed on that rectangle, revision, coverage and heights.
+The B point reference was refused in B2 before writing. On terrain the
+observed depth height differed from the native terrain query by **0.00297 cm**
+at one dry control point. The anchored prop was written once and
+`verify footprint_support` passed on the resulting binary. Water returned
+an observation but was refused as support. An oversized sampled footprint
+was also refused, leaving the source project unchanged.
+
+| Transport measurement | ID-only | Depth-enabled |
+| --- | ---: | ---: |
+| Synthetic 192 × 108 index | 1,196 B | 8,152 B |
+| Synthetic PNG | 1,275 B | 1,275 B, identical decoded pixels |
+| Gallery B 640 × 360 index | 6,656 B | 44,031 B |
+| Gallery B PNG | 101,858 B | 101,858 B |
+| Synthetic pick reply, o200k_base | 108 tokens, no XYZ | 219 tokens, including saved reference |
+
+The sampled synthetic run measured about 0.10 s for the point command,
+0.24 s for placement, and 0.38 s/267 tokens for the `area` query already
+given an XY. One gallery render took 1.95 s without depth and 2.10 s with it.
+These are single-run wall times and CLI token counts, not a broad speed claim,
+image token conversion, or a controlled model/manual search comparison.
+No game client or triangle-normal orientation was tested.

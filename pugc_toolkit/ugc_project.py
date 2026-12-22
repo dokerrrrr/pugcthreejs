@@ -520,6 +520,12 @@ def _parser(prog, machine):
     position.add_argument("--at", type=float, nargs=3, help="Centimetres for schema 2; authoring metres for schema 1")
     position.add_argument("--at-m", type=float, nargs=3, dest="at_m", metavar=("X", "Y", "Z"),
                           help="Legacy authoring coordinates in metres")
+    position.add_argument("--point-file", type=Path, help="Replay a confirmed surface pick in this unchanged native scene")
+    add.add_argument("--point-anchor", choices=("bottom-center",), help="Explicit new model anchor for a surface point")
+    add.add_argument("--point-map", type=Path, help="Current location of the unchanged map that was captured")
+    add.add_argument("--meshes", type=Path, help="Exact mesh ZIP used for the point capture")
+    add.add_argument("--base-level", type=Path, help="Exact island GLB used for a terrain pick")
+    add.add_argument("--dry-run", action="store_true", help="Check a point placement without writing the project")
     add.add_argument("--yaw-deg", "--yaw", type=float, default=0, help="Rotation about Z in degrees")
     add.add_argument("--scale", type=float, nargs=3, default=(1, 1, 1), metavar=("X", "Y", "Z"),
                      help="Scale factors")
@@ -990,6 +996,18 @@ def _run(args, parser, commands):
         from .inspect_project import read_project
 
         project, revision = read_project(args.project)
+        if args.point_file:
+            from .point_placement import place_on_point
+
+            if args.point_anchor != "bottom-center" or not is_native(project):
+                sub.error("--point-file requires game space and an explicit --point-anchor bottom-center.")
+            result = place_on_point(args, project, revision)
+            if args.json:
+                return result
+            print(json.dumps(result["diagnostics"] if result["exit_code"] else result["data"], ensure_ascii=False, indent=2))
+            return result["exit_code"]
+        if args.point_anchor or args.point_map or args.meshes or args.base_level or args.dry_run:
+            sub.error("--point-anchor, --point-map, --meshes, --base-level and --dry-run require --point-file.")
         if is_native(project):
             if args.at_m is not None:
                 sub.error("Game-space projects require --at-cm")

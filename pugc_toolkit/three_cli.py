@@ -42,6 +42,7 @@ def add_commands(commands):
     preview.add_argument("--reference", type=Path)
     preview.add_argument("--view", choices=("top", "side", "iso", "approach"), help="Preset view (default iso)")
     preview.add_argument("--pick-index", type=Path, help="Write a pixel index paired with the PNG for pugc pick")
+    preview.add_argument("--pick-depth", action="store_true", help="Register a depth plane and the exact camera in the pick index")
     preview.add_argument("--report", type=Path, help="Write complete camera and material evidence as JSON")
     preview.add_argument("--contact-sheet", type=Path, help="Write a PNG sheet plus the original indexed panel frames")
     preview.add_argument("--annotated", type=Path, help="Write a separate PNG copy labeled with visible IDs")
@@ -239,8 +240,8 @@ def preview(args, scene, project, origin, island):
                                           instance_id=review["cropped"][0]))
     render_options = dict(camera=camera, resolution=(width, height), preset=preset,
                           ids=ids, island=args.frame != "objects")
-    if args.annotated and not args.pick_index:
-        raise ValueError("--annotated requires the original --pick-index.")
+    if (args.annotated or args.pick_depth) and not args.pick_index:
+        raise ValueError("--annotated and --pick-depth require the original --pick-index.")
     mask_scene, mask_record = None, None
     if args.mask_id is not None or args.mask_out:
         from dataclasses import replace
@@ -290,9 +291,16 @@ def preview(args, scene, project, origin, island):
         url = urls[0]
         if "pick_index" in artifacts:
             png, metrics, pixels = render.capture(
-                url, output, pick=coverage["geometry_coverage"] == "complete", **render_options)
+                url, output, pick=coverage["geometry_coverage"] == "complete", pick_depth=args.pick_depth,
+                **render_options)
+            depth = None
+            if args.pick_depth and pixels is not None:
+                depth = {"plane": pixels["depth"], "camera": pixels["camera"]}
+                pixels = pixels["ids"]
+                observation["captured_map"] = str(args.pugc.absolute())
             capture_hashes = publish_frame(output, artifacts["pick_index"], png=png, pixels=pixels,
-                                          resolution=(width, height), manifest=scene.manifest, observation=observation)
+                                          resolution=(width, height), manifest=scene.manifest, observation=observation,
+                                          depth=depth)
         else:
             metrics = render.frame(url, output, **render_options)
         if mask_scene:
@@ -315,6 +323,8 @@ def preview(args, scene, project, origin, island):
             "camera_review": review, "render": metrics}
     if capture_hashes:
         data.update(capture_hashes, camera_sha256=observation["camera_sha256"])
+    if args.pick_depth:
+        data["depth_recorded"] = depth is not None
     if mask_scene:
         data["target_mask"] = {"id": args.mask_id, "record_index": mask_record[0], **mask_hashes}
     if args.zoom:

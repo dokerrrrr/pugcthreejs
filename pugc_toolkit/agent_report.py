@@ -18,7 +18,7 @@ PATH_ARGS = {
     "project", "pugc", "template", "version_from", "receipt", "raw_json", "output", "request",
     "recipe", "checks", "out", "profile", "meshes", "textures", "bindings", "obj", "thumbnail",
     "base_level", "map", "source_ref", "reference", "camera_file", "render_profile", "pick_index",
-    "report", "contact_sheet", "chromium", "frame", "index", "source_ref_out", "annotated", "zoom_out", "mask_out", "mask_frame", "mask_index",
+    "report", "contact_sheet", "chromium", "frame", "index", "source_ref_out", "point_file", "point_map", "annotated", "zoom_out", "mask_out", "mask_frame", "mask_index",
 }
 
 

@@ -87,14 +87,14 @@ class Renderer:
         atomic_write(output, png)
         return stats
 
-    def capture(self, url, output, *, resolution, camera, preset, ids, island, pick=False):
+    def capture(self, url, output, *, resolution, camera, preset, ids, island, pick=False, pick_depth=False):
         from playwright.sync_api import Error
 
         width, height = resolution
         try:
             frame = self.page.evaluate("request => window.pugcRender(request)", {
                 "url": url, "camera": camera, "preset": preset, "width": width, "height": height,
-                "ids": ids, "island": island, "png": True, "pick": pick,
+                "ids": ids, "island": island, "png": True, "pick": pick, "pickDepth": bool(pick and pick_depth),
                 "profile": self.profile,
             })
             png = b64decode(frame["png"], validate=True)
@@ -106,6 +106,11 @@ class Renderer:
             pixels = b64decode(frame["pick"], validate=True) if pick else None
             if pick and not pixels:
                 raise ValueError("Browser did not return a pixel index")
+            if pick and pick_depth:
+                depth = b64decode(frame["pickDepth"], validate=True)
+                if not depth or not isinstance(frame.get("pickDepthCamera"), dict):
+                    raise ValueError("Browser did not return registered depth and camera evidence")
+                pixels = {"ids": pixels, "depth": depth, "camera": frame["pickDepthCamera"]}
         except (Error, KeyError, TypeError, ValueError) as exc:
             raise cli.CliError(cli.RESOURCE, "render_failed", str(exc),
                                "Check Chromium WebGL and the scene resources.", path=output) from exc
