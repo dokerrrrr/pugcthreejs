@@ -76,7 +76,8 @@ def compose(args):
         nonlocal result
         result = verify_decoded(raw, receipt, checks, profile=profile, allowed_ids=args.allowed_ids,
                                 map_path=args.out, checks_path=args.recipe, meshes=args.meshes,
-                                base_level=args.base_level, origins=origins)
+                                base_level=args.base_level, origins=origins,
+                                all_obstacles=bool(getattr(args, "full_report", None)))
         actual = receipt["pugc_sha256"]
         if expected is not None and expected.lower() != actual:
             problem = cli.diagnostic("candidate_changed", "The staged PUGC differs from the expected preview.",

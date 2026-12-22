@@ -189,7 +189,7 @@ def _check(check, placements, get_geometry, meshes, path, index):
     return {**row, **result, "status": "fail"}, problem
 
 
-def _check_volume(check, placements, load_mesh, meshes, path, index, origins):
+def _check_volume(check, placements, load_mesh, meshes, path, index, origins, *, all_obstacles=False):
     tolerance = check.get("tolerance_cm", 0)
     lower, upper = _volume_bounds(check, tolerance)
     count, obstacles, missing = 0, [], []
@@ -210,7 +210,7 @@ def _check_volume(check, placements, load_mesh, meshes, path, index, origins):
             missing.append({**identity, "code": error})
         if reason is not None:
             count += 1
-            if len(obstacles) < 10:
+            if all_obstacles or len(obstacles) < 10:
                 obstacle = {**identity, "reason": reason, "source_ref": item["source_ref"]}
                 if key in origins:
                     obstacle["origin"] = origins[key]
@@ -270,7 +270,7 @@ def _check_support(check, placements, static, get_geometry, path, index):
 
 
 def verify_decoded(raw, receipt, checks, *, profile, allowed_ids, strict_scale=False, map_path,
-                   checks_path, meshes, base_level, origins=None):
+                   checks_path, meshes, base_level, origins=None, all_obstacles=False):
     report = saved_map_report(raw, receipt, profile, allowed_ids, strict_scale=strict_scale)
     data = {"pugc_sha256": receipt["pugc_sha256"], "valid": report["valid"], "checks": []}
     validation = cli.validation_response(report, map_path, "invalid_map", data=data)
@@ -305,7 +305,7 @@ def verify_decoded(raw, receipt, checks, *, profile, allowed_ids, strict_scale=F
             if unknown := set(check.get("exclude_ids", [])) - placements.keys():
                 _invalid(checks_path, f"checks[{index}].exclude_ids", f"Unknown placements: {sorted(unknown)}.")
             row, problems = _check_volume(check, static_placements(), load_volume_mesh, meshes,
-                                          checks_path, index, origins or {})
+                                          checks_path, index, origins or {}, all_obstacles=all_obstacles)
             data["checks"].append(row)
             diagnostics.extend(problems)
             continue
@@ -332,7 +332,8 @@ def _verify(args):
     raw, receipt = raw_with_receipt(args.pugc, args.receipt)
     return verify_decoded(raw, receipt, checks, profile=profile, allowed_ids=args.allowed_ids,
                           strict_scale=args.strict_scale, map_path=args.pugc, checks_path=args.checks,
-                          meshes=args.meshes, base_level=args.base_level)
+                          meshes=args.meshes, base_level=args.base_level,
+                          all_obstacles=bool(getattr(args, "full_report", None)))
 
 
 def run(args):

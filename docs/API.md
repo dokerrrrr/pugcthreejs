@@ -502,3 +502,59 @@ returned in `artifacts.video`.
 ```
 
 [JSON Schema for projects, receipts, batch edits, verification requests, and responses](schemas/game-space-v2.schema.json)
+
+## Compact agent CLI (agent/1)
+
+Put `--agent` **before** the command. It emits one compact UTF-8 JSON
+envelope with `schema: 1` and `data.view: "agent/1"`. Outcome and exit
+codes match `--json` for the same operation; `--json` remains the full
+interface. A report-path or publication failure is itself an error. Use
+`pugc --agent capabilities` to get a first command, units, local resource
+presence and separately identified untested capabilities. It does not launch
+Chromium. Discover one operation or check without loading the whole schema:
+
+```sh
+pugc --agent schema compose --op array
+pugc --agent schema compose --op place_assembly
+pugc --agent schema verify --check walkable_route
+pugc --agent search wall --limit 8
+pugc --agent inspect col.json --list --limit 20
+```
+
+For each search/inspect row, copy `shared` and add the values named by
+`columns` in the same order. `missing`, when present, is an array of
+zero-based `[row,column]` positions to leave **absent**. A `null` value
+without an entry in `missing` remains `null`; neither zero nor an ID's type
+changes. Search uses `total`; inspect uses `matches`. Both set
+`next_offset` to null on the last page. `approx_cm` contains whole-centimetre
+catalog estimates, not exact placement geometry. An inspected transform is
+game-space `at_cm`, `rotation_xyzw`, and `scale`; values are not rounded.
+For the full selection card, use `pugc --json asset ID` with the same
+profile/ZIP options; for the full placement use
+`pugc --json inspect PROJECT --id ID`.
+
+Request details **before** a command that might mutate files. The report records
+the current command's raw response and exit code, including refused requests and
+unavailable resources. A legacy `clear_volume` response shows at most ten
+obstacles; a newly recorded full agent report includes all known obstacles.
+Unknown geometry remains separate from observed obstacles. Reports are local,
+saved atomically, and reject collisions with inputs and command artifacts.
+
+```sh
+pugc --agent --full-report walk.json verify col.pugc checks.json --meshes route-meshes.zip
+pugc --agent report walk.json --check walk --offset 0 --limit 3
+pugc --agent report walk.json --check walk --field samples --offset 126 --limit 3
+pugc --agent report volume.json --check gate --field obstacles --offset 11 --limit 1 --source-ref-out obstacle.json
+pugc --agent inspect imported.json --source-ref obstacle.json
+```
+
+`report` performs no verification or edits, and an opened page returns
+its own status plus `original_exit_code`, `returned`, `recorded`, `total`
+and `next_offset`. `--field` is a slash-separated path relative to the
+selected check or the full response (e.g. `data/changes`, `data/results`,
+`diagnostics`). Exported `source_ref` values are exact; the destination
+must be new. Without a saved report, a read-only query can be inspected via
+`--json`; do not reapply a change just to obtain its output. For existing
+maps, receipts, projects and frames, inspect the artifacts that already exist.
+Some commands with open-ended external inputs or generated output trees
+(e.g. `blender`, `compare`, `fetch-pack`) do not support `--full-report`.

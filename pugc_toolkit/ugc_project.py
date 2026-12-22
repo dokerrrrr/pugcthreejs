@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 from copy import deepcopy
 import hashlib
 from importlib.util import find_spec
@@ -459,7 +460,7 @@ def export_obj(geometry, output):
 
 def _parser(prog, machine):
     from . import asset_bundle, asset_packs, batch_edit, blender_cli, inspect_project, measurement_cli, three_cli, validate_pugc
-    from . import compose, pick_index, schema_cli, verify_map
+    from . import agent_report, compose, pick_index, schema_cli, verify_map
 
     parser_type = cli.MachineParser if machine else argparse.ArgumentParser
     parser = parser_type(prog=prog, description=__doc__, allow_abbrev=False)
@@ -470,8 +471,10 @@ def _parser(prog, machine):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--json", action="store_true", help="Emit one versioned JSON response (place before the command)")
     mode.add_argument("--agent", action="store_true", help="Emit compact UTF-8 JSON for agents (before the command)")
+    parser.add_argument("--full-report", type=Path, help="Save the complete agent response atomically (before the command)")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities", help="List versions, commands and optional executables")
+    agent_report.add_arguments(commands.add_parser("report", help="Page recorded --agent full report details"))
     schemas = commands.add_parser("schema", help="Return a standalone game-space JSON Schema")
     schemas.add_argument("topic", choices=schema_cli.TOPICS)
     schemas.add_argument("--op", help="Show only this compose or edit operation in agent mode")
@@ -593,40 +596,66 @@ def main(argv=None, *, prog=None):
     machine = agent or arguments[:1] == ["--json"]
     parser, commands = _parser(prog, machine)
     if not machine:
-        return _run(parser.parse_args(arguments), parser, commands)
+        args = parser.parse_args(arguments)
+        if args.full_report or args.agent:
+            parser.error("Place --agent first and --full-report before the command.")
+        return _run(args, parser, commands)
+
+    from . import agent_report
 
     args = None
-    try:
-        if arguments[1:] == ["--version"]:
-            result = cli.response({"version": __version__})
-        else:
-            args = parser.parse_args(arguments)
-            if args.version:
-                parser.error("Use --version without a command")
-            args.json = True
-            result = _run(args, parser, commands)
-    except cli.HelpRequested as exc:
-        result = cli.response({"help": str(exc)})
-    except cli.INPUT_ERRORS as exc:
-        path = None if args is None else (
-            getattr(args, "project", None) or getattr(args, "pugc", None) or getattr(args, "template", None))
-        result = cli.from_error(exc, path=path)
-    except Exception:
-        traceback.print_exc(file=sys.stderr)
-        result = cli.response(diagnostics=[
-            cli.diagnostic("internal_error", "The command encountered an unexpected error.",
-                           "Review stderr and report the command and toolkit version.")
-        ], exit_code=cli.FAILED)
+    saved = None
+    with ExitStack() as report_lock:
+        pending = None
+        try:
+            if arguments[1:] == ["--version"]:
+                result = cli.response({"version": __version__})
+            else:
+                args = parser.parse_args(arguments)
+                if args.version:
+                    parser.error("Use --version without a command")
+                args.json = True
+                if args.full_report:
+                    if not agent:
+                        parser.error("--full-report requires --agent.")
+                    destination, protected = agent_report.target(args)
+                    report_lock.enter_context(lock_outputs((destination,)))
+                    pending = (destination, protected)
+                result = _run(args, parser, commands)
+        except cli.HelpRequested as exc:
+            result = cli.response({"help": str(exc)})
+        except cli.INPUT_ERRORS as exc:
+            path = None if args is None else (
+                getattr(args, "project", None) or getattr(args, "pugc", None) or getattr(args, "template", None))
+            result = cli.from_error(exc, path=path)
+        except Exception:
+            traceback.print_exc(file=sys.stderr)
+            result = cli.response(diagnostics=[
+                cli.diagnostic("internal_error", "The command encountered an unexpected error.",
+                               "Review stderr and report the command and toolkit version.")
+            ], exit_code=cli.FAILED)
+        if pending:
+            destination, protected = pending
+            try:
+                agent_report.save(destination, args, result, protected)
+            except (ValueError, OSError) as exc:
+                problem = cli.diagnostic("report_failed", str(exc), "Use a separate writable report path.",
+                                         path=destination, field="--full-report")
+                result = cli.response(result["data"], diagnostics=[*result["diagnostics"], problem],
+                                      artifacts=result["artifacts"], exit_code=result["exit_code"] or cli.FAILED)
+            else:
+                saved = destination
+                result = {**result, "artifacts": {**result["artifacts"], "full_report": str(saved)}}
     if agent:
         from .agent_view import compact_json, project
         command = args.command if args is not None else None
         try:
-            print(compact_json(project(result, command)))
+            sys.stdout.buffer.write((compact_json(project(result, command, full_report=saved)) + "\n").encode("utf-8"))
         except ValueError as exc:
             result = cli.response(artifacts=result["artifacts"], diagnostics=[
                 cli.diagnostic("invalid_response_data", str(exc), "Check the input for non-finite numbers.")
             ], exit_code=cli.INVALID)
-            print(compact_json(project(result, command)))
+            sys.stdout.buffer.write((compact_json(project(result, command)) + "\n").encode("utf-8"))
         return result["exit_code"]
     try:
         cli.write_response(result, sys.stdout)
@@ -655,7 +684,7 @@ def _run(args, parser, commands):
 
         result = {
             "version": __version__, "response_schema": cli.SCHEMA_VERSION, "project_schema": PROJECT_SCHEMA, "coordinate_space": SPACE,
-            "pugc_version": CONTAINER_VERSION, "commands": list(commands),
+            "pugc_version": CONTAINER_VERSION, "commands": [name for name in commands if args.agent or name != "report"],
             "blender_operations": list(blender_cli.OPERATIONS),
             "available": {**{name: shutil.which(name) is not None for name in ("openssl", "blender", "ffmpeg")},
                           "numpy": find_spec("numpy") is not None,
@@ -671,6 +700,12 @@ def _run(args, parser, commands):
             return cli.response(result)
         print(json.dumps(result, indent=2))
         return 0
+    if command == "report":
+        from . import agent_report
+
+        if not args.agent:
+            sub.error("report requires --agent")
+        return agent_report.run(args)
     if command == "schema":
         if not args.agent and (args.op or args.check):
             sub.error("--op and --check require --agent")

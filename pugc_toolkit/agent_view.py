@@ -1,7 +1,5 @@
 """Compact, versioned projections of the CLI's machine responses."""
 import json
-from importlib.util import find_spec
-from pathlib import Path
 
 from . import cli_protocol as cli
 
@@ -39,7 +37,7 @@ def _select(data, fields):
 
 
 def _candidate(item):
-    row = _select(item, (*SEARCH_FIELDS, "profile_id", "profile_revision", "match_type",
+    row = _select(item, (*SEARCH_FIELDS, "profile_id", "profile_revision", "match_type", "geometry_indexed",
                          "fitted_dimensions_cm", "local_scale", "pivot_cm", "rotation_xyzw"))
     row.setdefault("name", item.get("first_mesh_name"))
     if item.get("dimensions_m") is not None:
@@ -103,21 +101,21 @@ def capabilities(data):
 
 def _diagnostics(rows):
     if len(rows) <= PAGE and all(len(compact_json(row)) <= 500 for row in rows):
-        if not any(row.get("pointer") for row in rows):
+        if not any("pointer" in row for row in rows):
             return rows
     grouped = {}
     for row in rows:
-        key = row.get("code"), row.get("severity")
-        if row.get("pointer"):
+        key = row.get("code"), row.get("severity"), row.get("check_id")
+        if "pointer" in row:
             key += (row["pointer"],)
         if key in grouped:
             grouped[key]["count"] = grouped[key].get("count", 1) + 1
         else:
             grouped[key] = _select(row, ("code", "severity", "pointer", "suggest", "unit", "field",
                                          "instance_id", "object_id", "check_id", "action", "expected_sha256",
-                                         "current_sha256", "line", "column"))
+                                         "current_sha256", "line", "column", "depends_on"))
             grouped[key] = {k: v for k, v in grouped[key].items() if v is not None}
-            if row.get("pointer"):
+            if "pointer" in row:
                 grouped[key].pop("field", None)
                 grouped[key].pop("action", None)
                 if "suggest" not in row:
@@ -158,11 +156,20 @@ def project(result, command, *, full_report=None):
         truncated = True
     elif command == "capabilities" and "available" in data:
         summary = capabilities(data)
+    elif command in {"verify", "compose"} and "checks" in data:
+        summary, truncated = _checks(data)
+    elif command == "edit" and "changes" in data:
+        summary, truncated = _edit(data)
+    elif command == "preview" and "pugc_sha256" in data:
+        summary, truncated = _preview(data), True
     elif command in {"schema", "report"} or "help" in data:
         summary = data
     else:
         summary, truncated = _short_data(data)
     diagnostics = _diagnostics(result["diagnostics"])
+    if command in {"verify", "compose"} and "checks" in data:
+        diagnostics = [{k: v for k, v in row.items() if v is not None and k not in {"path", "message"}
+                        } if row.get("check_id") is not None else row for row in diagnostics]
     diagnostics_shortened = diagnostics != result["diagnostics"]
     if truncated or diagnostics_shortened:
         summary = {**summary, "truncated": True}
@@ -173,8 +180,109 @@ def project(result, command, *, full_report=None):
                 summary["details"] = "pugc --json asset ID"
             elif command == "inspect":
                 summary["details"] = "pugc --json inspect PROJECT --id ID"
-            elif command not in {"compose", "edit", "preview", "build", "place", "group", "rotate"}:
+            elif command in {"verify", "validate", "asset", "area", "terrain", "terrain-area", "measure-gap",
+                             "pick", "capabilities", "schema", "doctor"}:
                 summary["details"] = "Use --json or --full-report PATH on a read-only invocation."
-            elif not diagnostics_shortened:
+            else:
                 summary["details"] = "For future invocations use --full-report PATH; inspect saved artifacts now."
     return {**result, "data": {"view": VIEW, **summary}, "diagnostics": diagnostics}
+
+
+def route_ranges(samples, issues):
+    """Join only consecutive stations with the same leg, reason and blocker."""
+    def station(row):
+        return (row["leg"], row["distance_cm"], tuple(row["at_cm"]))
+
+    failures = {}
+    for issue in issues:
+        failures.setdefault(station(issue), []).append(issue)
+    active, ranges = {}, []
+    for sample in samples:
+        current = {}
+        point = station(sample)
+        for issue in failures.get(point, ()):
+            blocker = issue.get("obstacle")
+            identity = sample["leg"], issue["reason"], compact_json(blocker)
+            span = active.get(identity)
+            if span is None:
+                span = {"leg": sample["leg"], "reason": issue["reason"],
+                        "distance_cm": [sample["distance_cm"], sample["distance_cm"]], "count": 0,
+                        "first_at_cm": sample["at_cm"]}
+                if blocker is not None:
+                    span["obstacle"] = blocker
+                ranges.append(span)
+            span["distance_cm"][1] = sample["distance_cm"]
+            span["count"] += 1
+            current[identity] = span
+        active = current
+    return ranges
+
+
+def _counts(values, key):
+    counts = {}
+    for row in values:
+        value = row.get(key, "unknown")
+        counts[value] = counts.get(value, 0) + 1
+    return counts
+
+
+def _check(row):
+    summary = _select(row, ("id", "type", "status", "coverage", "client_collision", "geometry_source", "fits"))
+    if "samples" in row:
+        summary.update(samples_count=len(row["samples"]), issues_count=len(row.get("issues", ())))
+        if row["type"] == "walkable_route":
+            ranges = route_ranges(row["samples"], row["issues"])
+            if ranges:
+                summary.update(ranges=ranges[:PAGE], ranges_count=len(ranges))
+        elif row.get("issues"):
+            summary["first_issue"] = row["issues"][0]
+    else:
+        summary.update(_select(row, ("ids", "expected_cm", "tolerance_cm", "position_cm", "bounds_cm", "gap_cm")))
+    if "obstacle_count" in row:
+        summary["obstacles_count"] = row["obstacle_count"]
+        if row["obstacles"]:
+            summary["first_obstacle"] = row["obstacles"][0]
+    for key in ("missing_geometry", "uncovered_xy_cm"):
+        if row.get(key):
+            summary[f"{key}_count"] = len(row[key])
+            summary[f"first_{key}"] = row[key][0]
+    return summary
+
+
+def _checks(data):
+    summary = _select(data, ("base_sha256", "pugc_sha256", "valid", "coverage", "instances", "changes", "publication"))
+    checks = data["checks"]
+    if not checks:
+        return {**summary, "checks": []}, False
+    summary["checks_count"] = len(checks)
+    summary["check_status"] = _counts(checks, "status")
+    # A late failure stays visible, even when hundreds of prior checks passed.
+    problems = [check for check in checks if check["status"] != "pass"]
+    candidates = problems or checks
+    first_by_status = {status: next(row for row in candidates if row["status"] == status)
+                       for status in dict.fromkeys(row["status"] for row in candidates)}
+    page = [*first_by_status.values(), *(row for row in candidates if row is not first_by_status[row["status"]])]
+    summary["checks"] = [_check(row) for row in page[:PAGE]]
+    return summary, True
+
+
+def _edit(data):
+    changes = data["changes"]
+    summary = _select(data, ("edit_status", "base_sha256", "result_sha256", "coverage"))
+    summary.update(changes_count=len(changes), change_types=_counts(changes, "change"),
+                   changes=changes[:PAGE])
+    if "measurements" in data:
+        summary["measurements_count"] = len(data["measurements"])
+        summary["measurements"] = data["measurements"][:1]
+    return summary, len(changes) > PAGE or len(data.get("measurements", ())) > 1
+
+
+def _preview(data):
+    fields = ("pugc_sha256", "project_sha256", "mesh_sha256", "material_sha256", "island_sha256",
+              "renderer_sha256", "render_profile_sha256", "render_fingerprint", "camera", "resolution",
+              "coverage", "coverage_complete", "published", "status")
+    summary = _select(data, fields)
+    for key, value in data.items():
+        if key.startswith(("missing", "unavailable", "unresolved", "material_")) and isinstance(value, (list, dict)):
+            summary[f"{key}_count"] = len(value)
+    return summary

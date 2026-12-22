@@ -256,3 +256,38 @@ python -B tests/three_acceptance.py --work /path/to/results \
 
 GitHub Actions runs unit tests, builds the packages, and checks Chromium
 and WebGL.
+
+### Issue #19: compact agent transport
+
+Run with separately installed wheels and the verified island and local mesh ZIP.
+The benchmark constructs the colonnade once, copies identical map and receipt
+bytes into separate directories, measures all stdout including the final
+newline with `tiktoken==0.12.0` / `o200k_base`, and reads first/last/first
+pages from the saved report without performing verification again.
+
+```sh
+python tests/benchmark_agent_view.py \
+  --pugc /candidate-venv/bin/pugc --baseline /baseline-venv/bin/pugc \
+  --meshes /assets/ugc_meshes_all.zip --island /assets/mod_main_level.glb \
+  --out agent-transport.json
+python -m unittest discover -s tests -p test_machine_cli.py -v
+```
+
+| Probe | Baseline feb73a5 | Agent view | Target |
+| --- | ---: | ---: | ---: |
+| 8 walls (legacy already used `--compact`) | 2,382 | 340 | ≤600 |
+| 20 posts with Cyrillic assembly and role | 3,803 | 627 | ≤800 |
+| 98 m walk, including full-report publication | 19,063 | 258 | ≤500 |
+| Array schema | 2,626 | 343 | ≤450 |
+| Capabilities from a fresh directory | 330 | 248 | ≤500 |
+
+Hash and path token lengths can vary slightly between runs. The route has 197
+stations and a contiguous, 129-station `no_support` finding from 3,400 cm to
+9,800 cm; 3-row disclosures took 248 tokens each. A next dry-run edit used
+75 request tokens in either mode, plus 154 baseline or 153 compact response
+tokens. The focused array example succeeded once its advertised revision
+placeholder was replaced. Regression tests additionally check all 12 recorded
+volume obstacles (legacy still returns ten), exact source-ref inspection,
+a failure after 100 passing checks, status parity, non-writing path collisions,
+and Cyrillic. These are deterministic CLI checks, not model-usage or success-rate
+measurements; the independent clean-context model trial from #18 remains open.
