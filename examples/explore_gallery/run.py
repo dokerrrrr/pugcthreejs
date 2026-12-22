@@ -27,7 +27,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def fixture(out, meshes, island, chromium):
+def fixture(out, meshes, island, chromium, executable=None):
     authored, new = out / "authoring", out / "new-session"
     authored.mkdir(parents=True)
     new.mkdir()
@@ -35,11 +35,17 @@ def fixture(out, meshes, island, chromium):
     traces = {}
 
     def pugc(cwd, *args, body=None, code=0, agent=False, label=None):
-        command = [sys.executable, "-B", "-m", "pugc_toolkit", "--agent" if agent else "--json", *map(str, args)]
+        prefix = [str(executable)] if executable is not None else [sys.executable, "-B", "-m", "pugc_toolkit"]
+        command = [*prefix, "--agent" if agent else "--json", *map(str, args)]
+        env = dict(os.environ)
+        if executable is not None:
+            env.pop("PYTHONPATH", None)  # Exercise the installed wheel, not this checkout.
+        else:
+            env["PYTHONPATH"] = str(ROOT)
         source = json.dumps(body, ensure_ascii=False) if body is not None else None
         t = perf_counter()
         result = subprocess.run(command, input=source, capture_output=True, text=True, encoding="utf-8", cwd=cwd,
-                                env={**os.environ, "PYTHONPATH": str(ROOT)}, timeout=420)
+                                env=env, timeout=420)
         data = json.loads(result.stdout)
         if result.returncode != code or data["exit_code"] != code:
             raise RuntimeError((args, result.returncode, data.get("diagnostics"), result.stderr[-300:]))
@@ -241,8 +247,9 @@ if __name__ == "__main__":
     parser.add_argument("--meshes", type=Path, required=True)
     parser.add_argument("--base-level", type=Path, required=True)
     parser.add_argument("--chromium", type=Path)
+    parser.add_argument("--pugc", type=Path, help="Use this installed CLI instead of importing the source checkout")
     args = parser.parse_args()
     if args.work.exists():
         parser.error("--work must not exist")
     print(json.dumps(fixture(args.work.resolve(), args.meshes.resolve(), args.base_level.resolve(),
-                             args.chromium.resolve() if args.chromium else None), indent=2))
+                             args.chromium.resolve() if args.chromium else None, args.pugc.resolve(strict=True) if args.pugc else None), indent=2))

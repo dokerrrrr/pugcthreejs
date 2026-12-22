@@ -1,0 +1,246 @@
+{
+  "schema": "pugc-static-authoring-integration-evidence/1",
+  "wheel_source_commit": "5352147131bf35d9770b64ed6f4d4d99f6c33956",
+  "unchanged_baseline": "feb73a573a252ffefa1b386964ec3141d5f21356",
+  "input_pull_requests": 28,
+  "unique_input_paths": 150,
+  "text_collision_paths": 15,
+  "release": "1.1.0+staticreview.2",
+  "wheel": {
+    "name": "pubg_ugc_toolkit-1.1.0+staticreview.2-py3-none-any.whl",
+    "bytes": 845358,
+    "sha256": "e76538d7121a44838559b4728dc774c358dbf767ee1a8a8f43eb8c12bfa112a6",
+    "reproducible_build_environment": {
+      "SOURCE_DATE_EPOCH": 1797974127,
+      "python": "3.12.16",
+      "build": "1.6.1",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0"
+    },
+    "byte_identical_corrected_source_rebuild": true,
+    "packaged_runtime_files_individually_equal_to_checkout": 102
+  },
+  "local_regression": {
+    "cases": 250,
+    "passed": 245,
+    "skipped": 5,
+    "failures": 0,
+    "seconds": 301.617,
+    "skipped_optional_reasons": [
+      "Set UGC_TEST_SOURCE_NPZ to the extracted gate scene",
+      "Set UGC_TEST_JS_CODEC to the pinned upstream browser codec",
+      "Set UGC_TEST_SOURCE_NPZ and UGC_TEST_MESHES for comparison",
+      "Set UGC_TEST_JS_CODEC to the pinned upstream browser codec",
+      "Set UGC_TEST_JS_CODEC to the pinned upstream browser codec"
+    ],
+    "clean_venv_pip_check": "pass",
+    "npm_bundle_check": "pass",
+    "rc1_failure_fixed": "Synthetic missing-textures fixture inherited the real PUGCTHREEJS_ASSET_DIR. Both fixture asset variables are now isolated; no app code changed for this failure."
+  },
+  "new_scene": {
+    "independent_author_model": "Sol 6.2 Medium",
+    "handoff_recipient_model": "Luna 6 Medium",
+    "blind_render_reader_model": "Terra 6.1 Low",
+    "records": 10,
+    "site_center_xy_cm": [
+      51200,
+      50590
+    ],
+    "site_height_range_cm": 3.6328125,
+    "walkway_length_cm": 1300,
+    "walkway_width_cm": 180,
+    "configured_clear_height_cm": 200,
+    "independent_ground_samples": 689,
+    "planned_objects": {
+      "bench": 6,
+      "planter": 4
+    },
+    "maps": {
+      "before": {
+        "sha256": "c17cee6d7d7bef2bf6ac26ba01ecd3fd883f536bac4414fae2743ce2e40fd21e",
+        "receipt_sha256": "53ca6e9b7e46272c4293eb336d86b5b69e872385817635131a572948e77ed1f9",
+        "native_checks": 12
+      },
+      "bench-edit": {
+        "sha256": "be68b061db634042b5672cb5306c5107db04d5e0b30f1fdd67d1ac292c868d76",
+        "receipt_sha256": "72a993cb935e12a58516c94d81bab78969c6170d66a893f2f255bccaa6fb3568",
+        "changed_id": "bench-n-2",
+        "index": 5,
+        "dx_cm": 100,
+        "other_records_identical": 9,
+        "native_checks": 12
+      },
+      "handoff-edit": {
+        "sha256": "29cc675c3be9019ec7e6244128918a9c7ea189c19a5eaee009a9039abbebfbd9",
+        "receipt_sha256": "8fedc1a0fc01ec3ffa81024c3d3837c00e8e0d9ba0a36369f285f966683dbe70",
+        "changed_id": "planter-s-0",
+        "index": 6,
+        "dx_cm": -60,
+        "other_records_identical": 9,
+        "native_checks": 12
+      }
+    },
+    "native_checks_each": 12,
+    "stale_handoff_project_sha256_unchanged": "2dd6ce6a07dbcc1917ddbf6603a7a368a6b74b3535964f2ec437e6085478ac9d",
+    "wrong_position_on_valid_map_exit": 2,
+    "map_pairs_replayed_byte_for_byte": 3,
+    "all_official_chromium_views_comparable": true,
+    "guarded_pick": {
+      "pixel": [
+        790,
+        475
+      ],
+      "record_index": 5,
+      "source_pugc_sha256": "c17cee6d7d7bef2bf6ac26ba01ecd3fd883f536bac4414fae2743ce2e40fd21e",
+      "received_instance_id": "bench-n-2"
+    },
+    "model_plan_measurement": {
+      "bench_dx_px": 71,
+      "planter_bbox_before_px": [
+        352,
+        145,
+        386,
+        182
+      ],
+      "planter_bbox_after_px": [
+        313,
+        145,
+        344,
+        182
+      ]
+    },
+    "raw_frame_and_index_hashes_chrome_for_testing_151_0_7922_34": {
+      "before": {
+        "plan": {
+          "png_sha256": "5445ff9e322d3b3aef79601922867d47a41cda964762de8548cab3a2c24864cf",
+          "pick_sha256": "9196cb3f1ae345addeefadc41d00adf52038bda3edce71f960187ef2c28eeb26",
+          "geometry": "complete",
+          "materials": "complete"
+        },
+        "axon": {
+          "png_sha256": "def0dabaec57465a1370ad8bc0ca2163d402e72f13ccbe54a9284936278a4482",
+          "pick_sha256": "f6b6ae8e570f7e179561507f99240dee3806439fd62a5789115755981539cef8",
+          "geometry": "complete",
+          "materials": "complete"
+        },
+        "eye": {
+          "png_sha256": "dec1dbfc5358a678973bd4b0a56346f9c9027c79aaac10b477117fbe0d756bbf",
+          "pick_sha256": "45adbee46a4df06995bac7a22143da03a0ad7b214e5065889a501c4a7886baa0",
+          "geometry": "complete",
+          "materials": "complete"
+        }
+      },
+      "bench-edit": {
+        "plan": {
+          "png_sha256": "773d93cbf4e0d4d0fdeb812d89bf6290097bfc226d69c1463e6886f83e504588",
+          "pick_sha256": "30647afc72bbd4c4b75f0940805695ce7e87b51dedad67ffa51a8aa81c50d9bb",
+          "geometry": "complete",
+          "materials": "complete"
+        },
+        "axon": {
+          "png_sha256": "338320118d633d6979d077cdbaba899297f6c0d910a2b557cde81f24757bc02f",
+          "pick_sha256": "404bfdb8b627484b0d718f6547ae795757b8d878dfbb45ef4b2d905a9fd96eb4",
+          "geometry": "complete",
+          "materials": "complete"
+        },
+        "eye": {
+          "png_sha256": "7d9655be3f53a4f2c46f984c63fc13a439f4fbc776f8c3f903dcd4a0b0ca2791",
+          "pick_sha256": "e54e064679a7831b574d44981ecedc7446d8d42e00a662cde6734182a51618e4",
+          "geometry": "complete",
+          "materials": "complete"
+        }
+      },
+      "handoff-edit": {
+        "plan": {
+          "png_sha256": "e8c1dee142c8e4750fd40add62046877409bf8d62f36d3a33242c9600d2cbd2e",
+          "pick_sha256": "8697ebb69d92500d1f79ba353e3d9a663d41bd227ae046832f05fc406f7f6640",
+          "geometry": "complete",
+          "materials": "complete"
+        },
+        "axon": {
+          "png_sha256": "f878b2ea0202f8ceb149833a4d7fd03394a1c83fa807a706aeab7999b8ea2a34",
+          "pick_sha256": "9ae8db84c6d0676e952c25f117a059d1f525343f8ab598e690cd7ada4dda8dc2",
+          "geometry": "complete",
+          "materials": "complete"
+        },
+        "eye": {
+          "png_sha256": "f8d4565cbe58f8cd3b720108626e9db027c80badf290e3ce14d1255649d01afb",
+          "pick_sha256": "c45b170f84467b1e0c9a8f2098b966c17d5afb5ba40a6b26c2f6eec275737ba9",
+          "geometry": "complete",
+          "materials": "complete"
+        }
+      }
+    },
+    "raw_frame_hashes_independent_chromium_158_0_8127_0": {
+      "before": {
+        "plan": "01340d1938aa8dd7ab1a756dda5530cf40018e46883597ac6cdd1108feef2d9e",
+        "axon": "43c7fec5ced2dcf60f0675267c10caa9a31e4997e3d729c544157c652baf838b",
+        "eye": "5f08f6cbd7c402854072a9b46ed288638af39f1286dbcf1d5897fc46c5cda6ff"
+      },
+      "bench-edit": {
+        "plan": "2b72306808f5e1d1275f6cbc087df4e3abebcb58c30363bfc0d8cae2b11de647",
+        "axon": "212d28ae09750b89870c7e03f536ce9205b727db87db76bc644be57ba7e2657a",
+        "eye": "b38c9d361c3b5f09f00b982e9a0268eee0a01dfe81318ac8305139cfcb975e89"
+      },
+      "handoff-edit": {
+        "plan": "f847c359043b79d0a55f9dad08120a4633bd69b767a2628008295cf3520b5594",
+        "axon": "3dab1aff9128bb5a3d6b51ec597846d7d3873637cac7f692294196566f89fbe4",
+        "eye": "6b86e8f5395edc9a4a020b1590c22056c65d219c7cf4a2b8905e6075ea308367"
+      }
+    },
+    "same_renderer_author_repetitions_bitwise_equal_frames": 6,
+    "browser_versions_are_not_expected_to_be_pixel_identical": true,
+    "preview_overview": {
+      "bytes": 55496,
+      "sha256": "501d6e3ec1a9283c762430faff036b63811f6c92e1009c5268786958d27a9bf3"
+    }
+  },
+  "separate_gallery_replay": {
+    "native_disposition": "recompiled_and_checked",
+    "client_status": "awaiting_pubg_pc",
+    "released_sha256": "fc0f8f5cc3789e07ce8b9fd0dbacce99f883abe417c70c9b45fdd20a783f1a02",
+    "only_changed": "bench.spawnTransform.translation.y",
+    "bench_y_before_cm": 51120,
+    "bench_y_after_cm": 51195,
+    "reverse_recovered_both_bytes": true,
+    "b2_bound_frames": 2,
+    "variant_counts": [
+      [
+        "A",
+        "accepted",
+        26
+      ],
+      [
+        "B",
+        "accepted",
+        30
+      ],
+      [
+        "C",
+        "accepted",
+        27
+      ],
+      [
+        "D",
+        "rejected",
+        27
+      ]
+    ],
+    "selected_by": "explicit choice in fixture, not a model ranking"
+  },
+  "historical_compatibility": {
+    "status": "verified",
+    "revision": "393b4e7f8cb553cc362ac121915b057a2cf30c72",
+    "archive_pairs": 55,
+    "rebuilt_pairs": 55,
+    "recomposed_from_recorded_recipes": 30,
+    "paired_frames": 15,
+    "upstream_lfs_verified": 3
+  },
+  "scope": {
+    "real_pubg_pc_client": "not_run",
+    "client_collision": "unverified",
+    "human_rating": "not_run",
+    "provider_billing_or_general_60_percent_saving": "not_measured"
+  }
+}

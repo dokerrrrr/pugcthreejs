@@ -1,0 +1,78 @@
+{
+  "schema": 2,
+  "pugc_sha256": "be68b061db634042b5672cb5306c5107db04d5e0b30f1fdd67d1ac292c868d76",
+  "instances": [
+    {
+      "id": "bench-s-0",
+      "zone": "near",
+      "objectId": 16052,
+      "assembly": "Quiet Island Walk",
+      "role": "bench"
+    },
+    {
+      "id": "bench-s-1",
+      "zone": "near",
+      "objectId": 16052,
+      "assembly": "Quiet Island Walk",
+      "role": "bench"
+    },
+    {
+      "id": "bench-s-2",
+      "zone": "near",
+      "objectId": 16052,
+      "assembly": "Quiet Island Walk",
+      "role": "bench"
+    },
+    {
+      "id": "bench-n-0",
+      "zone": "near",
+      "objectId": 16052,
+      "assembly": "Quiet Island Walk",
+      "role": "bench"
+    },
+    {
+      "id": "bench-n-1",
+      "zone": "near",
+      "objectId": 16052,
+      "assembly": "Quiet Island Walk",
+      "role": "bench"
+    },
+    {
+      "id": "bench-n-2",
+      "zone": "near",
+      "objectId": 16052,
+      "assembly": "Quiet Island Walk",
+      "role": "bench"
+    },
+    {
+      "id": "planter-s-0",
+      "zone": "near",
+      "objectId": 16145,
+      "assembly": "Quiet Island Walk",
+      "role": "planter"
+    },
+    {
+      "id": "planter-s-1",
+      "zone": "near",
+      "objectId": 16145,
+      "assembly": "Quiet Island Walk",
+      "role": "planter"
+    },
+    {
+      "id": "planter-n-0",
+      "zone": "near",
+      "objectId": 16145,
+      "assembly": "Quiet Island Walk",
+      "role": "planter"
+    },
+    {
+      "id": "planter-n-1",
+      "zone": "near",
+      "objectId": 16145,
+      "assembly": "Quiet Island Walk",
+      "role": "planter"
+    }
+  ],
+  "coordinate_space": "game-xyz-cm",
+  "approved_road": {}
+}

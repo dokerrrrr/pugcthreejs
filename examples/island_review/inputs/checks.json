@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "id": "dry-lane",
+      "type": "walkable_route",
+      "points_cm": [
+        [
+          50550.0,
+          50590.0,
+          1064.0625
+        ],
+        [
+          51850.0,
+          50590.0,
+          1064.0625
+        ]
+      ],
+      "terrain": true,
+      "width_cm": 180,
+      "height_cm": 200,
+      "max_step_cm": 12,
+      "step_cm": 25,
+      "support_band_cm": 20,
+      "max_slope_deg": 10
+    },
+    {
+      "id": "open-lane",
+      "type": "clear_volume",
+      "min_cm": [
+        50550.0,
+        50500.0,
+        1061.796875
+      ],
+      "max_cm": [
+        51850.0,
+        50680.0,
+        1264.84375
+      ],
+      "tolerance_cm": 0
+    },
+    {
+      "id": "position-bench-s-0",
+      "type": "position",
+      "instance": "bench-s-0",
+      "expected_cm": [
+        50800.0,
+        50370.0,
+        1064.8437653
+      ],
+      "tolerance_cm": 0.005
+    },
+    {
+      "id": "position-bench-s-1",
+      "type": "position",
+      "instance": "bench-s-1",
+      "expected_cm": [
+        51200.0,
+        50370.0,
+        1064.0625153
+      ],
+      "tolerance_cm": 0.005
+    },
+    {
+      "id": "position-bench-s-2",
+      "type": "position",
+      "instance": "bench-s-2",
+      "expected_cm": [
+        51600.0,
+        50370.0,
+        1063.756502446094
+      ],
+      "tolerance_cm": 0.005
+    },
+    {
+      "id": "position-bench-n-0",
+      "type": "position",
+      "instance": "bench-n-0",
+      "expected_cm": [
+        50800.0,
+        50810.0,
+        1064.5298026765627
+      ],
+      "tolerance_cm": 0.005
+    },
+    {
+      "id": "position-bench-n-1",
+      "type": "position",
+      "instance": "bench-n-1",
+      "expected_cm": [
+        51200.0,
+        50810.0,
+        1064.0625153
+      ],
+      "tolerance_cm": 0.005
+    },
+    {
+      "id": "position-bench-n-2",
+      "type": "position",
+      "instance": "bench-n-2",
+      "expected_cm": [
+        51600.0,
+        50810.0,
+        1063.0978659234374
+      ],
+      "tolerance_cm": 0.005
+    },
+    {
+      "id": "position-planter-s-0",
+      "type": "position",
+      "instance": "planter-s-0",
+      "expected_cm": [
+        51000.0,
+        50370.0,
+        1063.6341876609376
+      ],
+      "tolerance_cm": 0.005
+    },
+    {
+      "id": "position-planter-s-1",
+      "type": "position",
+      "instance": "planter-s-1",
+      "expected_cm": [
+        51400.0,
+        50370.0,
+        1063.6312099
+      ],
+      "tolerance_cm": 0.005
+    },
+    {
+      "id": "position-planter-n-0",
+      "type": "position",
+      "instance": "planter-n-0",
+      "expected_cm": [
+        51000.0,
+        50810.0,
+        1063.6312099
+      ],
+      "tolerance_cm": 0.005
+    },
+    {
+      "id": "position-planter-n-1",
+      "type": "position",
+      "instance": "planter-n-1",
+      "expected_cm": [
+        51400.0,
+        50810.0,
+        1062.8529376609376
+      ],
+      "tolerance_cm": 0.005
+    }
+  ]
+}

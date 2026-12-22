@@ -22,6 +22,17 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install '.[geometry]' 'jsonschema>=4.20,<5'
       - run: python -B -m unittest discover -s tests -v
+      - name: Check integrated distribution and real source-reference handoff
+        if: github.event_name == 'pull_request' && github.head_ref == 'integration/static-authoring-review'
+        run: |
+          python tools/check_static_review_dist.py
+          P="$RUNNER_TEMP/review-hand-off"
+          mkdir "$P"
+          R=examples/island_review/reference
+          pugc --json pick "$R/before-plan.pick" --frame "$R/before-plan.png" --map "$R/before.pugc" --pixel 790 475 --source-ref-out "$P/ref.json"
+          pugc --json import "$R/before.pugc" "$P/project.json"
+          pugc --agent inspect "$P/project.json" --source-ref "$P/ref.json" > "$P/inspect.json"
+          python -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["exit_code"]==0 and "bench-n-2" in json.dumps(d["data"])' "$P/inspect.json"
       - run: |
           python -m venv "$RUNNER_TEMP/base"
           "$RUNNER_TEMP/base/bin/pip" install .
