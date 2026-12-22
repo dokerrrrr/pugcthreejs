@@ -46,7 +46,7 @@ def add(row):
 def full(row):
     chk(isinstance(row,(tuple,list)) and 5<=len(row)<=9,'Строка должна иметь 5…9 полей')
     return list(row)+[0,1,1,1][len(row)-5:]
-def lower(fmt,src,start,case):
+def lower(fmt,src,start,case,normal_python=False):
     """Small trusted-author lab dialects. Not a production code sandbox."""
     if fmt=='B':
         j=json.loads(src)
@@ -75,6 +75,7 @@ def lower(fmt,src,start,case):
             if isinstance(n,ast.Name):chk(not n.id.startswith('_'),'Недопустимое имя')
         env=dict(__builtins__={},Z=Z,range=range,enumerate=enumerate,zip=zip,len=len,min=min,max=max,abs=abs,round=round,
                  sin=math.sin,cos=math.cos,pi=math.pi,radians=math.radians)
+        if normal_python:env['str']=str
         if fmt=='P':env.update(a=place,rows=deepcopy(start),rotate=lambda k,v:Sel(id=k).one().rotate(v),move=lambda k,dx,dy:Sel(id=k).one().move(dx,dy))
         else:env.update(part=place,post=lambda id,x,y,sz=1,yaw=0:place(id,12088,x,y,Z,yaw,1,1,sz),bench=lambda id,x,y,yaw=0:place(id,16052,x,y,Z,yaw),select=Sel)
         exec(compile(tree,'<garden>','exec'),env,env)

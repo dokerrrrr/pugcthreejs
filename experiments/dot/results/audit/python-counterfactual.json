@@ -1,0 +1,1 @@
+{"untouched_first_source":true,"outcome":true,"same_map_and_sidecar":true,"pair":["3e53c50e4b92a6dd7d6e6cf935eddd9f0750ffafa5ac09f72993c46aebbf4972","00d73b8c46287c75cdc3495b73c33b4962fd4fdc67a31b39da29a8e3c7319633"],"original_rejection":"name 'str' is not defined","change":"enable str only","interpretation":"harness restriction, not geometry failure"}
