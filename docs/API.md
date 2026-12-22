@@ -582,3 +582,5 @@ must be new. Without a saved report, a read-only query can be inspected via
 maps, receipts, projects and frames, inspect the artifacts that already exist.
 Some commands with open-ended external inputs or generated output trees
 (e.g. `blender`, `compare`, `fetch-pack`) do not support `--full-report`.
+
+Static ring/path assembly layouts and independent route export: [Repeat guide](REPEAT.md).

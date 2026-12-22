@@ -395,7 +395,9 @@ class _Preflight:
 
         rules = self.operation_rules()
         valid_ops, broken, broken_arrays, broken_copies = [], {}, {}, {}
-        generated = 0
+        generated = slots = 0
+        repeats = {}
+        broken_repeats = {}
         for index, op in enumerate(operations):
             loc = ("operations", index)
             kind, key = (op.get("op"), op.get("id")) if isinstance(op, dict) else (None, None)
@@ -413,9 +415,26 @@ class _Preflight:
                         self.add((*loc, "assembly"), "unknown_assembly", "No assembly with that name.")
                     else:
                         generated += len(assemblies[name])
+                elif kind == "repeat":
+                    from .repeat_layout import plan
+                    relevant = [op["assembly"], *op.get("variants", [])]
+                    bad = next((name for name in relevant if name in bad_assemblies), None)
+                    if bad is not None:
+                        self.add((*loc, "assembly"), "dependent", "Fix the assembly definition first.",
+                                 depends_on=pointer(("assemblies", bad)))
+                    else:
+                        try:
+                            names = {name: {part["id"] for part in parts} for name, parts in assemblies.items()
+                                     if name not in bad_assemblies}
+                            n, rows, _ = plan(op, names, budget=MAX_GENERATED_PLACEMENTS - slots)
+                            slots += n
+                            generated += sum(len(assemblies[variant]) for _, variant, *_ in rows)
+                            repeats[loc] = rows
+                        except ValueError as exc:
+                            self.add(loc, "invalid_value", str(exc))
                 elif kind == "array":
                     generated += prod(axis["count"] for axis in op["axes"])
-                if generated > MAX_GENERATED_PLACEMENTS and kind in {"array", "place_assembly"}:
+                if generated > MAX_GENERATED_PLACEMENTS and kind in {"array", "place_assembly", "repeat"}:
                     self.add((*loc, "axes" if kind == "array" else "assembly"), "request_limit",
                              f"Generate at most {MAX_GENERATED_PLACEMENTS} placements total.")
                     # Charge the diagnostic to the operation crossing the cap. Never enumerate
@@ -430,6 +449,8 @@ class _Preflight:
                     broken_arrays.setdefault(key, loc)
                 elif kind == "place_assembly":
                     broken_copies.setdefault(key, loc)
+                elif kind == "repeat":
+                    broken_repeats.setdefault(key, loc)
 
         self.row = {}
         self.kind = None
@@ -444,6 +465,10 @@ class _Preflight:
             if key in broken:
                 return broken[key]
             parent, slash, _part = key.rpartition("/")
+            if slash:
+                prefix, sep, suffix = parent.rpartition("-")
+                if sep and suffix.isascii() and suffix.isdigit() and prefix in broken_repeats:
+                    return broken_repeats[prefix]
             if slash and parent in broken_copies:
                 return broken_copies[parent]
             # Arrays accept at most three axes and generate zero-based suffixes.
@@ -471,7 +496,7 @@ class _Preflight:
         if generated <= MAX_GENERATED_PLACEMENTS:
             for loc, op in valid_ops:
                 kind, key = op["op"], op.get("id")
-                if kind not in {"add", "update", "delete", "array", "seat", "place_relative", "place_assembly"}:
+                if kind not in {"add", "update", "delete", "array", "seat", "place_relative", "place_assembly", "repeat"}:
                     # Selector-based transforms do not change the set of placement IDs.
                     continue
                 self.row = {"instance_id": key}
@@ -483,7 +508,10 @@ class _Preflight:
                                                               report_missing=True):
                     broken.setdefault(key, loc)
                     continue
-                if kind == "place_assembly":
+                if kind == "repeat":
+                    ids = (f"{key}-{i}/{part['id']}" for i, variant, *_ in repeats[loc]
+                           for part in assemblies[variant])
+                elif kind == "place_assembly":
                     ids = (f"{key}/{part['id']}" for part in assemblies[op["assembly"]])
                 elif kind == "array":
                     ids = ("-".join((key, *map(str, indices)))

@@ -540,6 +540,8 @@ def _parser(prog, machine):
     batch_edit.add_arguments(commands.add_parser("edit", help="Validate and apply a batch of edits by instance ID"))
     compose.add_arguments(commands.add_parser("compose", help="Preview or publish a layout after checking its built map"))
     candidate_revision.add_arguments(commands)
+    from . import repeat_route
+    repeat_route.arguments(commands.add_parser("repeat-route", help="Export a path axis for independent route verification"))
     inspect_project.add_arguments(commands.add_parser("inspect", help="Summarize a project and query placements"))
     search = action("search")
     query = search.add_mutually_exclusive_group(required=True)
@@ -703,6 +705,9 @@ def _run(args, parser, commands):
             return cli.response(result)
         print(json.dumps(result, indent=2))
         return 0
+    if command == "repeat-route":
+        from . import repeat_route
+        return repeat_route.run(args)
     if command == "report":
         from . import agent_report
 
