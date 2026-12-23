@@ -71,6 +71,10 @@ def add_arguments(p):
     eco.add_argument("--out",type=Path,required=True)
     from .pair_identity import add_expected_pair_argument
     add_expected_pair_argument(eco)
+    gate=actions.add_parser("sector-review",help="Compare two exact saved sector drafts from actual playable ground in all directions; never trade lost walls for better floors.")
+    for field in ("reference","survey","plan","baseline","candidate"):gate.add_argument(field,type=Path)
+    gate.add_argument("--baseline-pair",required=True);gate.add_argument("--candidate-pair",required=True)
+    gate.add_argument("--meshes",type=Path,default=MESHES);gate.add_argument("--out",type=Path,required=True)
     planner=actions.add_parser("sector-plan",help="Carve a fair sector cap from a measured full-map reference and playable survey.")
     planner.add_argument("reference",type=Path)
     planner.add_argument("survey",type=Path)
@@ -279,6 +283,10 @@ def run(args, sub):
                     json.loads(args.overrides.read_text(encoding="utf8")) if args.overrides else None)
             atomic_write(dest,refscene.encoded(full))
             artifacts={action:dest}
+        elif action=="sector-review":
+            from .sector_gate import run as compare_drafts
+            data=compare_drafts(args);artifacts={action:args.out}
+            if data["decision"]!="no_material_regression_observed":code=cli.INVALID
         elif action=="sector-audit":
             from .sector_audit import run as audit
             data=audit(args)

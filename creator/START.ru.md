@@ -14,7 +14,19 @@
 
 Для новой или импортируемой карты создайте пустой каталог `work`. Для `remake.py start` наоборот: передайте **ещё не существующий** каталог, чтобы не затереть чужую работу. После неудачного запуска выберите новое имя или осмотрите оставленный неполный каталог.
 
-**Если CLI ещё не установлен:** скачайте [готовый wheel](../docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.4-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.3.0+sector.4-py3-none-any.whl[render,sector]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно. `PUGCTHREEJS_ASSET_DIR` должен указывать на разрешённые физические файлы `ugc_meshes_all.zip`, `PUGC_Textures_Ready.zip`, `mod_main_level.glb`; wheel их не содержит. [Каталог штатных пакетов в репозитории](https://github.com/dokerrrrr/pugcthreejs/tree/main/assets) использует Git LFS: нужны сами архивы, а не текстовые указатели. На Linux/macOS: `export PUGCTHREEJS_ASSET_DIR=/путь/к/пакетам`; PowerShell: `$env:PUGCTHREEJS_ASSET_DIR='C:\Maps\packs'`. Проверка: `pugc --json doctor --all --offline`.
+**Если CLI ещё не установлен:** скачайте [готовый wheel](../docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.7-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.3.0+sector.7-py3-none-any.whl[render,sector]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно. `PUGCTHREEJS_ASSET_DIR` должен указывать на разрешённые физические файлы `ugc_meshes_all.zip`, `PUGC_Textures_Ready.zip`, `mod_main_level.glb`; wheel их не содержит. [Каталог штатных пакетов в репозитории](https://github.com/dokerrrrr/pugcthreejs/tree/main/assets) использует Git LFS: нужны сами архивы, а не текстовые указатели. На Linux/macOS: `export PUGCTHREEJS_ASSET_DIR=/путь/к/пакетам`; PowerShell: `$env:PUGCTHREEJS_ASSET_DIR='C:\Maps\packs'`. Проверка: `pugc --json doctor --all --offline`.
+
+## Как не принять карту, которая стала хуже
+
+Сохраните стартовый черновик и рецепт отдельно. Если сделали подробный вариант и затем свои правки, не перезаписывайте ни одну пару. Сравните правки с подробным стартом **на тех же игровых позициях, до выбора версии**:
+
+```sh
+pugc --agent release-status trial.pugc
+pugc --agent release-status edited.pugc
+pugc --agent reference sector-review detail.ref.json.gz survey.json reviewed.plan.json trial.pugc edited.pugc --baseline-pair HASH_ИЗ_ПЕРВОЙ_КОМАНДЫ --candidate-pair HASH_ИЗ_ВТОРОЙ --out comparison.json
+```
+
+Команда проверяет обе **реальные сохранённые пары** и автоматически выбирает позиции на измеренном игровом полу. Она отдельно проверяет верхний и нижний обзор с каждой позиции, все четыре направления, опору, ближние/дальние стены, открытое пространство и видимые укрытия. Проёмы, скрытые торцы и заслонённые поверхности не штрафуются просто за то, что отличаются от исходника. Отдельная ошибочная стена не обменивается на сотню улучшенных точек пола. Смотрите `failures`, `uncertain_or_diagnostic_regressions` и координаты новых ошибок. При `keep_baseline` вернитесь к старту и исправьте **локальную причину**; при `manual_review_do_not_promote` источника недостаточно либо спорное ухудшение обнаружено на известных частях. Если исправить не удалось, честно выпустите безопасный исходный вариант и покажите его ограничения; не выдавайте отвергнутый за лучший. Если сравнение не нашло ухудшения, это ещё не доказывает идеал. Проверьте свои видимые ориентиры, высоту головы на маршрутах, материалы на фото и несколько видов из самой сохранённой пары. Отдельно оговорите недоказанную физику клиента.
 
 ## Уровень целиком, но испытание одного сектора
 

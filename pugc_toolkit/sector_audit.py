@@ -142,7 +142,7 @@ def _unknown(ref, frame, declared):
         if not isinstance(item, dict):
             continue
         status = item.get("geometry_status")
-        if status in {"exact", "exact_mesh", "measured_mesh", "resolved_exact_mesh", "supplied_mesh"}:
+        if status in {"exact", "exact_mesh", "measured_mesh", "resolved_exact_mesh", "supplied_mesh", "packed_render_mesh"}:
             continue
         poses += 1
         counts[status or "status_unreported"] += 1
