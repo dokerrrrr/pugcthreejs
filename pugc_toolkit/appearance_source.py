@@ -22,6 +22,7 @@ from .appearance_source_resources import Resources, SurfaceResourceError, digest
 
 SCHEMA = "pugc.reference-appearance/1"
 MAX_SURFACE_TRIANGLES = 250_000
+_MAX_VBSP_SURFACE_TRIANGLES = 400_000
 _GEOMETRY_ONLY = {
     ".stl": "STL has no standard base texture or material; vendor-specific facet colors are not interpreted.",
     ".dae": "COLLADA bindings are reported as labels; effect graphs and UVs have not been interpreted.",
@@ -86,7 +87,8 @@ def load_surface_scene(source, *, bundle_root=None, texture_files=None, obj_colo
     include source texture transforms. Triangles with unsupported/missing color
     return None, not a fabricated flat color. IBSP46/BSP29 may pair authored
     base UVs with explicit local PNG/JPEG diffuse proxies keyed by shader or
-    miptex name, not recovered game shader behavior. The remaining formats
+    miptex name, not recovered game shader behavior. Source VBSP21 uses the same
+    explicit proxy policy with authored texinfo. The remaining formats
     retain geometry/material labels with unknown or unsupported appearance.
     """
     path = Path(source)
@@ -100,8 +102,10 @@ def load_surface_scene(source, *, bundle_root=None, texture_files=None, obj_colo
     resources = Resources(bundle_root, texture_files)
     level = ext in (".map", ".vmf", ".bsp")
     level_bytes = reflevel._MAX_BSP_BYTES if ext == ".bsp" else reflevel._MAX_MAP_BYTES
-    raw = refmesh._file(path, level_bytes) if level else refmesh._file(path)
-    source_digest = digest(raw)
+    seek_bsp = ext == ".bsp" and reflevel.is_vbsp(path)
+    tri_limit = _MAX_VBSP_SURFACE_TRIANGLES if seek_bsp else MAX_SURFACE_TRIANGLES
+    raw = None if seek_bsp else (refmesh._file(path, level_bytes) if level else refmesh._file(path))
+    source_digest = None if seek_bsp else digest(raw)  # refscene streams the full file for identity
     adapter, material_data = None, None
     notes = set()
     materials = {}
@@ -155,8 +159,8 @@ def load_surface_scene(source, *, bundle_root=None, texture_files=None, obj_colo
 
     def hook(part, role, v, f, raw_indices):
         nonlocal unknown_alpha, corner_color_triangles, diffuse_proxy_triangles
-        if len(tris) + len(f) > MAX_SURFACE_TRIANGLES:
-            raise ValueError(f"Reference appearance exceeds {MAX_SURFACE_TRIANGLES:,} triangles; export a smaller region.")
+        if len(tris) + len(f) > tri_limit:
+            raise ValueError(f"Reference appearance exceeds {tri_limit:,} triangles; export a smaller region.")
         if ext in (".glb", ".gltf"):
             corners = part["_gltf_corners"]
             material, uvs, colors = material_data.attrs(part, material_data.material(part["_gltf_material"]))
@@ -205,7 +209,7 @@ def load_surface_scene(source, *, bundle_root=None, texture_files=None, obj_colo
         row = {"name": part["name"], "material_id": material.id, "coverage": _coverage(role_stats)}
         if ext == ".bsp":
             source = part["_level_surface"]
-            row["source_projection"] = {k: source[k] for k in ("mode", "kind", "texinfo_index") if k in source}
+            row["source_projection"] = {k: source[k] for k in ("mode", "kind", "texinfo_index", "surface_flags") if k in source}
         by_role[role] = row
 
     geometry = refscene.build(path, units_cm=units_cm, up_axis=up_axis,

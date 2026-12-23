@@ -7,6 +7,7 @@ from itertools import combinations
 import math
 from pathlib import Path
 import re
+import stat
 import struct
 
 _MAX_MAP_BYTES = 32 * 1024 * 1024
@@ -24,48 +25,91 @@ _TOKEN = re.compile(
 _FLOAT = re.compile(r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?')
 
 
-def read_level(path: Path, *, _raw: bytes | None = None, _surfaces: bool = False) -> dict:
-    """Read an uncompressed .map, .vmf or .bsp without resolving external files.
+def is_vbsp(path: Path) -> bool:
+    """Identify the bounded Source adapter without loading the whole BSP."""
+    path = Path(path)
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise ValueError("BSP source must be a regular file")
+    with path.open("rb") as stream:
+        return stream.read(4) == b"VBSP"
 
-    Geometry uses original coordinates and material labels; the result describes
-    Z-up, but neither promises a physical unit size nor applies a transform.
+
+def read_level(path: Path, *, _raw: bytes | None = None, _surfaces: bool = False,
+               model_files=None, packed_models=None) -> dict:
+    """Read static editor/compiled geometry in original coordinates.
+
+    Source 1 VBSP21 uses the nominal architectural 2.54 cm/HU convention.
+    Other adapters declare no physical unit. Source model_files is an explicit
+    label->local MDL header or model-local Z-up HU OBJ/STL mapping; no game
+    installation or archive outside the given source BSP is searched. Named
+    packed_models explicitly select original static render geometry in the BSP.
     """
     path = Path(path)
     suffix = path.suffix.lower()
     if suffix not in {".map", ".vmf", ".bsp"}:
         raise ValueError("level format must be .map, .vmf or .bsp")
+    if model_files is not None:
+        from .refvbsp import validate_model_files
+        model_files = validate_model_files(model_files)
+        if model_files and suffix not in {".vmf", ".bsp"}:
+            raise ValueError("explicit Source model files are only supported for VMF/VBSP21")
+    if packed_models:
+        from .refvbsp import validate_packed_model_names
+        packed_models = validate_packed_model_names(packed_models)
+        if suffix != ".bsp":
+            raise ValueError("packed model selection is only supported for Source 1 VBSP21")
+        if set(model_files or {}).intersection(packed_models):
+            raise ValueError("cannot supply an explicit local file and select the same packed model")
     limit = _MAX_BSP_BYTES if suffix == ".bsp" else _MAX_MAP_BYTES
-    if _raw is None:
-        with path.open("rb") as stream:
-            data = stream.read(limit + 1)
-    else:
-        data = _raw
-    if len(data) > limit:
-        raise ValueError(f"{suffix} file exceeds the {limit // (1024 * 1024)} MiB limit")
     result = _Geometry(surfaces=_surfaces)
-    if suffix == ".bsp":
-        _read_bsp(data, result)
-    else:
-        # Hammer and older MAP editors can emit Windows-1252 instead of UTF-8.
-        try:
-            source = data.decode("utf-8-sig")
-        except UnicodeDecodeError:
-            source = data.decode("cp1252", errors="replace")
-            result.warnings.append("Level text decoded as Windows-1252, not UTF-8.")
-        if "\x00" in source:
-            raise ValueError("unexpected NUL in text level")
-        if suffix == ".map":
-            _read_map(_Tokens(source), result)
+    level_evidence, units = None, None
+    data = _raw
+    if (suffix == ".bsp" and
+            (data[:4] == b"VBSP" if data is not None else is_vbsp(path))):
+        from .refvbsp import HU_CM, read_vbsp, stream_size
+        if data is None:
+            with path.open("rb") as stream:
+                level_evidence = read_vbsp(stream, stream_size(stream), result, model_files, packed_models)
         else:
-            _read_vmf(_Tokens(source), result)
-        result.warnings.append(
-            "Editor solids are raw brush shells: overlapping and tool-material faces "
-            "are kept; UVs and compiled visibility are not reconstructed."
-        )
+            from io import BytesIO
+            level_evidence = read_vbsp(BytesIO(data), len(data), result, model_files, packed_models)
+        units = HU_CM
+    else:
+        if packed_models:
+            raise ValueError("packed model selection is only supported for Source 1 VBSP21")
+        if data is None:
+            with path.open("rb") as stream:
+                data = stream.read(limit + 1)
+        if len(data) > limit:
+            raise ValueError(f"{suffix} file exceeds the {limit // (1024 * 1024)} MiB limit")
+        if suffix == ".bsp":
+            if model_files:
+                raise ValueError("explicit Source model files are only supported for VMF/VBSP21")
+            _read_bsp(data, result)
+        else:
+            # Hammer and older MAP editors can emit Windows-1252 instead of UTF-8.
+            try:
+                source = data.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                source = data.decode("cp1252", errors="replace")
+                result.warnings.append("Level text decoded as Windows-1252, not UTF-8.")
+            if "\x00" in source:
+                raise ValueError("unexpected NUL in text level")
+            if suffix == ".map":
+                _read_map(_Tokens(source), result)
+            else:
+                level_evidence = _read_vmf(_Tokens(source), result, model_files)
+            result.warnings.append(
+                "Editor solids are raw brush shells: overlapping and tool-material faces "
+                "are kept; UVs and compiled visibility are not reconstructed."
+            )
     if not result.parts:
         details = f" ({'; '.join(result.warnings)})" if result.warnings else ""
         raise ValueError(f"level contains no supported static faces{details}")
-    return {"parts": result.parts, "units_cm": None, "up_axis": "Z", "warnings": result.warnings}
+    answer = {"parts": result.parts, "units_cm": units, "up_axis": "Z", "warnings": result.warnings}
+    if level_evidence is not None:
+        answer["level_evidence"] = level_evidence
+    return answer
 
 
 class _Geometry:
@@ -284,7 +328,7 @@ def _vmf_brush(geometry, name, solid):
     return displaced
 
 
-def _read_vmf(src, geometry):
+def _read_vmf(src, geometry, model_files=None):
     nodes = _vmf_kv(src)
     if src.kind is not None:
         src.fail("unexpected closing brace")
@@ -311,13 +355,31 @@ def _read_vmf(src, geometry):
         raise ValueError("VMF must contain one world block")
     if omitted_count or hidden:
         geometry.warnings.append(
-            f"VMF omitted {omitted_count} non-world entity block(s) and "
+            f"VMF omitted brush geometry from {omitted_count} non-world entity block(s) and omitted "
             f"{hidden} hidden block(s)."
         )
     if displaced:
         geometry.warnings.append(
             f"VMF kept flat base planes for {displaced} displacement(s), not the relief."
         )
+    from .refvbsp import _entity_props, bind_models
+    props, prop_omissions = _entity_props([block for key, block in nodes if key == "entity" and isinstance(block, list)])
+    stats = bind_models(geometry, props, model_files)
+    if props:
+        geometry.warnings.append(
+            f"VMF recorded {len(props)} prop_static transform(s); without explicit model evidence, a transform is not geometry."
+        )
+    omissions = {key: value for key, value in {
+        "non_world_entity_blocks_not_imported_as_brushes": omitted_count,
+        "hidden_blocks": hidden, "flat_displacement_base_planes": displaced,
+        **prop_omissions,
+    }.items() if value}
+    return {
+        "format": "source1_vmf", "static_props": props,
+        "nominal_units": "Hammer source coordinates; caller must supply measured units",
+        "counts": {"static_prop_placements": len(props), "static_prop_geometry": stats},
+        "omissions": omissions,
+    }
 
 
 def _sub(a, b):
@@ -446,7 +508,7 @@ def _read_bsp(data, geometry):
     elif data[:4] == b"IBSP" and len(data) >= 8 and struct.unpack_from("<i", data, 4)[0] == 46:
         _idtech3(_Bsp(data, 8, 17), geometry)
     else:
-        raise ValueError("unsupported BSP magic/version (supported: Quake 29 and IBSP 46)")
+        raise ValueError("unsupported BSP magic/version (supported: Quake 29, IBSP 46 and Source 1 VBSP 21)")
     geometry.warnings.append(
         "Compiled BSP import is world draw geometry only: submodels, entities, collision "
         "brushes, embedded/external textures, shaders and lighting are not reconstructed."

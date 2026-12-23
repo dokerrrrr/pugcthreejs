@@ -17,6 +17,13 @@ def add_arguments(p):
         type=Path,
         help="Explicit OBJ MTL for diffuse RGB hints; never resolves texture files.",
     )
+    imp.add_argument("--model",nargs=2,action="append",default=[],metavar=("SOURCE_LABEL","LOCAL_FILE"),
+        help="Explicit model-local Z-up Source-unit OBJ/STL geometry or MDL bounds for an external VMF/VBSP placement; repeat as needed.")
+    imp.add_argument(
+        "--packed-model", metavar="SOURCE_MDL_LABEL", action="append", default=[],
+        help=("Opt in to actual packed static render triangles of the exact models/...mdl label (VBSP21 only; "
+              "repeat up to 12). Uses compiled placements; private reference only, not a collision mesh or PUGC asset."),
+    )
     imp.add_argument("source", type=Path)
     imp.add_argument("--out", type=Path, required=True)
     imp.add_argument(
@@ -46,6 +53,22 @@ def add_arguments(p):
         action="store_true",
         help="Do not split each material group into edge-connected islands.",
     )
+    from .sector_survey_args import add_arguments as add_sector_survey
+    add_sector_survey(actions.add_parser("sector-survey",help="Measure the full playable survey from a local NAV or explicit navigable mesh surfaces."))
+    planner=actions.add_parser("sector-plan",help="Carve a fair sector cap from a measured full-map reference and playable survey.")
+    planner.add_argument("reference",type=Path)
+    planner.add_argument("survey",type=Path)
+    planner.add_argument("--budget",type=int,default=3000)
+    planner.add_argument("--reserve",type=int,default=90)
+    planner.add_argument("--out",type=Path,required=True)
+    build=actions.add_parser("sector-recipe",help="Convert a budgeted sector proposal to a pivot-correct native compose recipe.")
+    build.add_argument("plan",type=Path)
+    build.add_argument("base",type=Path)
+    build.add_argument("--meshes",type=Path,default=MESHES)
+    build.add_argument("--overrides",type=Path)
+    build.add_argument("--out",type=Path,required=True)
+    from .sector_audit_args import add_arguments as add_sector_audit
+    add_sector_audit(actions.add_parser("sector-audit",help="Audit actual saved native surfaces, covers, walls and open spaces inside a sector."))
     show = actions.add_parser(
         "show",
         help="Page measured parts; inspect true oriented sizes, bounds relationships and materials.",
@@ -178,7 +201,9 @@ def run(args, sub):
     code = 0
     try:
         if action == "import":
-            protected = (args.source, args.mtl)
+            model_files=dict(args.model)
+            if len(model_files)!=len(args.model): raise ValueError("Duplicate model label.")
+            protected = (args.source, args.mtl, *map(Path,model_files.values()))
             if args.out.exists():
                 # Do not clobber source buffers, textures, game maps, LFS packs or other user files.
                 try:
@@ -198,11 +223,38 @@ def run(args, sub):
                 yaw_deg=args.yaw_deg,
                 mirror_x=args.mirror_x,
                 split=not args.keep_groups,
-                material_file=args.mtl,
+                material_file=args.mtl,model_files=model_files,
+                packed_models=args.packed_model,
             )
             refscene.write_ref(ref, args.out, inputs=protected)
             data = refscene.summary(ref)
+            if args.packed_model:
+                data["packed_model_selection"] = ref["level_evidence"]["packed_model_selection"]
             artifacts = {"reference": args.out}
+        elif action=="sector-survey":
+            from .sector_survey import run as make_survey
+            data=make_survey(args);artifacts={"sector-survey":args.out}
+        elif action in ("sector-plan","sector-recipe"):
+            if args.out.suffix.lower()!=".json" or args.out.exists():
+                raise ValueError("Choose a new .json output; existing files are never replaced.")
+            if action=="sector-plan":
+                from .sector_plan import plan
+                (dest,)=output_paths([args.out],inputs=[args.reference,args.survey])
+                full=plan(refscene.read_ref(args.reference),json.loads(args.survey.read_text(encoding="utf8")),budget=args.budget,reserve=args.reserve)
+                data={k:v for k,v in full.items() if k!="items"}
+            else:
+                from .sector_recipe import recipe
+                (dest,)=output_paths([args.out],inputs=[args.plan,args.base,args.meshes,args.overrides])
+                full,data=recipe(json.loads(args.plan.read_text(encoding="utf8")),args.base,args.meshes,
+                    json.loads(args.overrides.read_text(encoding="utf8")) if args.overrides else None)
+            atomic_write(dest,refscene.encoded(full))
+            artifacts={action:dest}
+        elif action=="sector-audit":
+            from .sector_audit import run as audit
+            data=audit(args)
+            if data.get("passed") is False:code=cli.INVALID
+            if args.out:artifacts["report"]=args.out
+            if args.sheet:artifacts["sheet"]=args.sheet
         elif action == "image":
             from .refviews import image_guide
 
@@ -347,7 +399,7 @@ def run(args, sub):
                 cli.RESOURCE,
                 "reference_dependencies_missing",
                 str(exc),
-                "Install pubg-ugc-toolkit[geometry].",
+                "Install pubg-ugc-toolkit[sector] for sector planning, or [geometry] for reference measurements.",
             )
         )
     if args.json:

@@ -210,6 +210,8 @@ def build(
     mirror_x=False,
     split=True,
     material_file=None,
+    model_files=None,
+    packed_models=None,
     _adapter_data=None,
     _source_digest=None,
     _surface_hook=None,
@@ -222,7 +224,7 @@ def build(
         raise ValueError(
             "Unsupported reference extension. Use an advertised adapter; pictures use reference image."
         )
-    if path.stat().st_size > MAX_IR_BYTES:
+    if path.stat().st_size > MAX_IR_BYTES and ext != ".bsp":
         raise ValueError(
             "Reference exceeds the 256 MiB per-file import limit; export a region first."
         )
@@ -230,7 +232,13 @@ def build(
         from .reflevel import read_level as reader
     else:
         from .refmesh import read_mesh as reader
-    data = reader(path) if _adapter_data is None else _adapter_data
+    if model_files and ext not in (".vmf",".bsp"):
+        raise ValueError("Explicit Source model evidence files are for VMF and supported VBSP only.")
+    if packed_models and (ext != ".bsp" or _adapter_data is not None):
+        raise ValueError("Packed model selection requires a direct Source 1 VBSP21 input.")
+    data = (_adapter_data if _adapter_data is not None else
+            reader(path, model_files=model_files, packed_models=packed_models)
+            if model_files or packed_models else reader(path))
     dependencies = []
     if material_file is not None:
         if ext != ".obj":
@@ -383,6 +391,9 @@ def build(
         "warnings": warnings,
         "parts": rows,
     }
+    if data.get("level_evidence"):
+        result["level_evidence"] = data["level_evidence"]
+        result["level_evidence_sha256"] = hashlib.sha256(encoded(data["level_evidence"])).hexdigest()
     result["geometry_sha256"] = hashlib.sha256(encoded(rows)).hexdigest()
     return result
 
@@ -414,6 +425,9 @@ def read_ref(path):
         raise ValueError(
             "Reference part content changed; re-import the correct source."
         )
+    if ("level_evidence" in ref or "level_evidence_sha256" in ref) and (
+        "level_evidence" not in ref or hashlib.sha256(encoded(ref["level_evidence"])).hexdigest()!=ref.get("level_evidence_sha256")):
+        raise ValueError("Reference level evidence changed; repeat reference import.")
     return ref
 
 
@@ -431,6 +445,9 @@ def summary(ref):
             "warnings",
         )
     } | {
+        **({"level_coverage": ref["level_evidence"].get("counts",{}),
+            "level_evidence": "ref.level_evidence retains instance status, source-space transforms and measured/unknown dependencies"}
+            if "level_evidence" in ref else {}),
         "part_count": len(parts),
         "triangles": sum(len(p["faces"]) for p in parts),
         "material_count": len(mats),

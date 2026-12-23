@@ -52,6 +52,13 @@ class LevelAppearance:
             hints["source_contents_flags"] = source["contents_flags"]
             hints["source_uv"] = "IBSP46 drawVert base ST (not lightmap ST)"
             controls = [name for mask, name in _Q3_CONTROL if flags & mask]
+        elif mode == "vbsp21":
+            dims = source.get("texture_dimensions")
+            hints["declared_texdata_size"] = dims
+            hints["source_reflectivity_rgb_metadata_not_albedo"] = source.get("source_reflectivity_rgb")
+            hints["source_uv"] = ("Source 1 texinfo projected in the brush model basis / declared texdata dimensions; "
+                                  "displacement UVs use the undeformed Source grid")
+            controls = []
         else:
             flags = source["texture_flags"]
             hints["source_texture_flags"] = flags
@@ -63,14 +70,18 @@ class LevelAppearance:
             if controls:
                 hints["source_control_flags"] = controls
                 raise SurfaceResourceError("unsupported", "bsp_special_or_control_surface")
-            if mode == "quake29" and dims is None:
-                raise SurfaceResourceError("unknown", "bsp29_miptex_dimensions_unavailable")
+            if source.get("kind") in {"explicit_prop_mesh", "packed_prop_mesh"}:
+                raise SurfaceResourceError("unknown", "source_prop_mesh_surface_unavailable")
+            if mode in {"quake29", "vbsp21"} and dims is None:
+                raise SurfaceResourceError("unknown", "bsp_texinfo_dimensions_unavailable" if mode == "vbsp21"
+                                           else "bsp29_miptex_dimensions_unavailable")
             raw, origin, name = self.resources.local(label, self.path.parent, kind="image", cap=MAX_IMAGE_BYTES,
                                                      explicit_only=True)
             image = self.resources.decode(raw, origin, name, allowed_formats={"PNG", "JPEG"})
             if dims is not None and (image.rgba.shape[1], image.rgba.shape[0]) != dims:
                 hints["mapped_image_size"] = (image.rgba.shape[1], image.rgba.shape[0])
-                raise SurfaceResourceError("unsupported", "bsp29_miptex_image_size_mismatch")
+                raise SurfaceResourceError("unsupported", "vbsp21_texdata_image_size_mismatch" if mode == "vbsp21"
+                                           else "bsp29_miptex_image_size_mismatch")
             texture = SurfaceTexture(image.rgba, image.sha256, image.origin, image.name)
             hints["texture_provenance"] = "explicit_user_diffuse_proxy"
             # Treat this supplied image as a two-sided diagnostic overlay. The

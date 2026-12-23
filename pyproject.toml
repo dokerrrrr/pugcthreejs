@@ -18,6 +18,7 @@ geometry = ["numpy>=1.24", "trimesh==4.12.2", "Pillow>=10"]
 render = ["pubg-ugc-toolkit[geometry]", "playwright==1.62.0"]
 scatter = ["pubg-ugc-toolkit[geometry]", "shapely>=2,<3"]
 benchmark = ["pubg-ugc-toolkit[render]", "tiktoken==0.12.0"]
+sector = ["pubg-ugc-toolkit[geometry]", "scipy>=1.11,<2", "shapely>=2,<3"]
 research = ["numpy>=1.24", "scipy>=1.11", "shapely>=2.0"]
 
 [tool.setuptools]
