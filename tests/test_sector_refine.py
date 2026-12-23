@@ -18,7 +18,7 @@ class Refine(unittest.TestCase):
                 f=Path(t)/("two."+ext);f.write_bytes(fn());r=refscene.build(f,units_cm=1,up_axis="Z",split=False)
                 base=plan(r,s,budget=28,reserve=3);after=refine(base,r,s,max_eyes=8)
                 self.assertEqual(base['map_allocation'],after['map_allocation']); self.assertEqual(base['global_selection_sha256'],after['global_selection_sha256'])
-                self.assertEqual(len(after['items']),base['sector_cap']);self.assertGreater(after['refinement']['available'][0],0)
+                self.assertGreater(len(after['items']),0);self.assertEqual(len(after['items'])+after['refinement']['unused_sector_slots_no_positive_gain'],base['sector_cap']);self.assertGreater(after['refinement']['available'][0],0)
                 self.assertEqual(after['refinement']['covered_by_proposal'][0],after['refinement']['available'][0])
                 self.assertEqual(after['refinement']['measured_local_native_ids_sha256'],refine(base,r,s,max_eyes=8)['refinement']['measured_local_native_ids_sha256'])
                 if ext=="obj":

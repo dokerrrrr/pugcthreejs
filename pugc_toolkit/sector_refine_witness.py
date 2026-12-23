@@ -119,8 +119,7 @@ def select(rows,protected,pt,N,kind,frequency,cap):
         j=int(eligible[np.argmax(scores[eligible])])
         if scores[j]<=1e-12:break
         chosen[j]=True;take(j)
-    for j in range(len(rows)):
-        if int(chosen.sum())>=cap:break
-        if not chosen[j]:chosen[j]=True
+    # A cap is not a quota to fill: no scenery or duplicate panel is reinstated
+    # only to spend the last slot after all its measured beneficiaries are covered.
     counts=lambda mask:[int(np.sum((kind==k)&mask)) for k in range(3)]
-    return np.flatnonzero(chosen),{"witness_categories":["known_walkable_support","near_body_walls","other_visible_depth"],"available":counts(np.ones(len(pt),bool)),"covered_by_proposal":counts(~left),"protected_records":already,"candidate_rows":len(rows),"limits":"Training observations on an idealized stock envelope; not a test of saved stock meshes or client collision."}
+    return np.flatnonzero(chosen),{"witness_categories":["known_walkable_support","near_body_walls","other_visible_depth"],"available":counts(np.ones(len(pt),bool)),"covered_by_proposal":counts(~left),"protected_records":already,"candidate_rows":len(rows),"unused_sector_slots_no_positive_gain":cap-int(chosen.sum()),"limits":"Training observations on an idealized stock envelope; not a test of saved stock meshes or client collision."}

@@ -30,7 +30,7 @@ def refine(base,detail,survey,*,core=None,max_eyes=48):
     options,ng=proxy_sheets(tri,N,sizes,owner,names,mats,roi)
     relief,bad_relief=relief_sheets(tri,N,sizes,owner,names,mats,roi);options.extend(relief)
     rows=[dict(r) for r in base["items"]]
-    if len(rows)!=cap or len({r["id"] for r in rows})!=len(rows):raise ValueError("Incomplete or duplicate base placements.")
+    if not 0<len(rows)<=cap or len({r["id"] for r in rows})!=len(rows):raise ValueError("Incomplete or duplicate base placements.")
     existing={signature(r) for r in rows}
     for r in options:
         k=signature(r)
@@ -48,4 +48,4 @@ def refine(base,detail,survey,*,core=None,max_eyes=48):
     cuts=[r["id"] for r in base["items"] if r["id"] not in {c["id"] for c in chosen}]
     report.update({"parent_plan_selection_sha256":base["global_selection_sha256"],"detail_geometry_sha256":detail["geometry_sha256"],"source_triangles_examined":len(tri),"source_plane_clusters":ng,"omitted_optional_relief_components_due_to_topology":bad_relief,"sampled_play_eyes":eye_count,"interior_replacements":len(cuts),"unchanged_shared_ids":locked_seam,"released_original_ids":cuts,"measured_local_native_ids_sha256":sha256(("\n".join(sorted(r["id"] for r in chosen))+"\n").encode()).hexdigest(),
     "meaning":"Original world programme determines the cap and original seam IDs. This local interior edit is not a reallocation of other sectors; its own selected-ID hash is separate."})
-    return {**base,"items":chosen,"sector_roles":dict(Counter(r["role"] for r in chosen)),"refinement":report,"notes":[*base["notes"],"Refinement samples actual visible geometry from within the measured play space, not the examiner's cameras. A wall shell covers only its measured projection. Recheck the saved .pugc."]}
+    return {**base,"items":chosen,"sector_roles":dict(Counter(r["role"] for r in chosen)),"refinement":report,"notes":[*base["notes"],"Refinement samples actual visible geometry from within the measured play space, not the examiner's cameras. A wall shell covers only its measured projection. Empty slots are not padded with zero-observation scenery. Recheck the saved .pugc."]}

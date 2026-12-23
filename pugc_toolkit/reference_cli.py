@@ -63,6 +63,14 @@ def add_arguments(p):
     add_sector_survey(actions.add_parser("sector-survey",help="Measure the full playable survey from a local NAV or explicit navigable mesh surfaces."))
     from .sector_refine_args import add_parser as add_refinement
     add_refinement(actions)
+    eco=actions.add_parser("sector-economy",help="Coalesce straight walls without closing an exposed opening. Optional paired closed-solid certificates allow hidden extensions.")
+    for field in ("plan","reference","survey","draft"):eco.add_argument(field,type=Path)
+    eco.add_argument("--base",required=True,type=Path,help="Same empty base used to compose this exact, unmodified automatic draft.")
+    eco.add_argument("--meshes",type=Path,default=MESHES)
+    eco.add_argument("--opaque-materials",type=Path,help="Optional evidence for both source material IDs and retained target stock IDs known to be opaque.")
+    eco.add_argument("--out",type=Path,required=True)
+    from .pair_identity import add_expected_pair_argument
+    add_expected_pair_argument(eco)
     planner=actions.add_parser("sector-plan",help="Carve a fair sector cap from a measured full-map reference and playable survey.")
     planner.add_argument("reference",type=Path)
     planner.add_argument("survey",type=Path)
@@ -246,6 +254,9 @@ def run(args, sub):
         elif action=="sector-survey":
             from .sector_survey import run as make_survey
             data=make_survey(args);artifacts={"sector-survey":args.out}
+        elif action=="sector-economy":
+            from .sector_economy import run as economize
+            data=economize(args);artifacts={action:args.out}
         elif action=="sector-refine":
             from .sector_refine import refine
             if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
