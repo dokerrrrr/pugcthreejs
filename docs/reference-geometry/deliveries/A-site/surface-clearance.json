@@ -1,0 +1,17 @@
+{
+  "samples": 11008,
+  "all_positive": true,
+  "min_clearance_cm": 0.6149003999998968,
+  "min_at_xy_cm": [
+    50279.84375,
+    50721.604651162794
+  ],
+  "max_clearance_cm": 2.137507975775634,
+  "max_at_xy_cm": [
+    51186.09375,
+    51331.09302325582
+  ],
+  "decode_recheck_exact_displacement_on_23_records": true,
+  "no_game_metadata_changes": true,
+  "frozen_before_hashes_unchanged": true
+}

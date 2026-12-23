@@ -1,0 +1,296 @@
+{
+  "schema": "pugc.appearance.browser/1",
+  "method": "actual Chromium/WebGL2 / Three.js; reference on left, native on right",
+  "state": "observed",
+  "pair_sha256": "c685fa4978da9fba63e3f7bfb705673616f3d5900d83020187d85c89bdb8fd4d",
+  "pugc_sha256": "3124752eb6f804d845c18ac20d121f9d5971b5314c95f35d445d23484a62ef8f",
+  "receipt_sha256": "028a4f22841802538ef5d6f1ec6717016087068307c40f90be8f6d007bc404a2",
+  "reference_geometry_sha256": "7f523032177d0b10ff602e4e1aca682d88ccca4e015c718d3b859824a290e985",
+  "reference_appearance_sha256": "b05ee3bd4baf2be390e3b4a208c702d30f65d30678587de69cb9b86fb282ad9a",
+  "native_mesh_sha256": "fd0354e746b0f51c0479f4e9629277fd3e3abd6f4f90cff87aaf30346138e7a2",
+  "native_textures_sha256": "9e282ec3eb9ac9d4935430d7c0b00c7990dce10dd232bf002e89a2736088a196",
+  "renderer_bundle_sha256": "015fc3f7fb805c07f68fd092060d1d527116ffc70072921bf8e5bb2cab7b0271",
+  "chromium_version": "158.0.8127.0",
+  "reference_coverage": {
+    "triangle_status": {
+      "textured": 300
+    },
+    "unknown_visualization": "magenta checker; never numerical evidence",
+    "shading": "Shared standard roughness .85, metallic 0, diffuse base color and supported mask. No scene-specific PBR/normal/emissive, no per-vertex colors/BLEND; double-sided."
+  },
+  "native_materials": {
+    "material_counts": {
+      "slots": 10,
+      "textured": 10,
+      "alpha_required": 1,
+      "alpha_mask_missing": 0,
+      "by_binding": {
+        "source_alias": 10
+      },
+      "by_issue": {}
+    },
+    "bindings": {
+      "used": 0,
+      "unused": 0,
+      "shadowed": 0,
+      "unmatched": []
+    },
+    "source_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+    "material_sha256": "3798d084d2c8447bebd82f3483b812e446250b7626f5ce26d9c8ccfa93aa03d2"
+  },
+  "native_material_diagnostics": [],
+  "missing_native_geometry": [],
+  "budget": [
+    {
+      "key": "total",
+      "label": "Total",
+      "match": "all",
+      "count": 110,
+      "weight": 110,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 110,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": null,
+      "available_after_road_and_shoulder": null,
+      "complete": true
+    },
+    {
+      "key": "prop",
+      "label": "Props",
+      "objectType": "Prop",
+      "limit": 3000,
+      "count": 110,
+      "weight": 110,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 110,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 2890,
+      "available_after_road_and_shoulder": 3000,
+      "complete": true
+    },
+    {
+      "key": "device",
+      "label": "Devices",
+      "objectType": "Device",
+      "limit": 1100,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 1100,
+      "available_after_road_and_shoulder": 1100,
+      "complete": true
+    },
+    {
+      "key": "LargeHouse",
+      "label": "Large House",
+      "subCategory": "LargeHouse",
+      "limit": 1,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 1,
+      "available_after_road_and_shoulder": 1,
+      "complete": true
+    },
+    {
+      "key": "MediumHouse",
+      "label": "Medium House",
+      "subCategory": "MediumHouse",
+      "limit": 5,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 5,
+      "available_after_road_and_shoulder": 5,
+      "complete": true
+    },
+    {
+      "key": "SmallHouse",
+      "label": "Small House",
+      "subCategory": "SmallHouse",
+      "limit": 40,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 40,
+      "available_after_road_and_shoulder": 40,
+      "complete": true
+    },
+    {
+      "key": "vehicle-spawn-device",
+      "label": "Vehicle Spawn Device",
+      "objectId": 25,
+      "limit": 25,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 25,
+      "available_after_road_and_shoulder": 25,
+      "complete": true
+    },
+    {
+      "key": "light-device",
+      "label": "Light Device",
+      "objectId": 33,
+      "limit": 100,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 100,
+      "available_after_road_and_shoulder": 100,
+      "complete": true
+    },
+    {
+      "key": "smoke-device",
+      "label": "Smoke Device",
+      "objectId": 36,
+      "limit": 30,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 30,
+      "available_after_road_and_shoulder": 30,
+      "complete": true
+    }
+  ],
+  "lighting": {
+    "style": "material-check"
+  },
+  "light_sha256": "4d245d0eb93e2ed675ef8b1b1ad980636a4170b96a58cb0bc0cb3a56c8f8c65c",
+  "cameras_sha256": "3c75bb0c2312b2048979c42278a36b6e379e6bf59b998c2ae60c55807c2600f8",
+  "size": [
+    690,
+    460
+  ],
+  "environment_island_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+  "views": [
+    {
+      "name": "courtyard-overview",
+      "camera": {
+        "eye_cm": [
+          53026.93417539637,
+          47176.13164920726,
+          3596.3767527411655
+        ],
+        "target_cm": [
+          51050,
+          51130,
+          1260
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          10,
+          8500
+        ],
+        "ortho_height_cm": 2000.0
+      },
+      "camera_sha256": "da7a2b7ba23476fa2f57402dc509bab043e7ec8797a7c7d0c922a4f14e4cb945",
+      "reference": {
+        "file": "courtyard-overview-reference.png",
+        "sha256": "d95a9805094a400f9ddb94f108e3a598143d1f9d8957639b86a6f9bc58185b69"
+      },
+      "native": {
+        "file": "courtyard-overview-native.png",
+        "sha256": "3eccdd91dec2557de0c121fb82db3ccecaa2b6bcd6536deba0396e1176b11561"
+      },
+      "pair": {
+        "file": "courtyard-overview-pair.png",
+        "sha256": "f04ce83f364b656c5d81b3d7e5bf25b1389b074cd311675276ab21dcf89fa6b0"
+      }
+    },
+    {
+      "name": "rear-overview",
+      "camera": {
+        "eye_cm": [
+          48487.18980430939,
+          54820.446681794485,
+          3453.7655275111647
+        ],
+        "target_cm": [
+          51050,
+          51130,
+          1260
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          10,
+          8500
+        ],
+        "ortho_height_cm": 2000.0
+      },
+      "camera_sha256": "f777d78e083de4b772b430c85c6447ce463f2f908ea48d74d930f5bfaaf7094b",
+      "reference": {
+        "file": "rear-overview-reference.png",
+        "sha256": "7621f2fc7e5f9dd7a32599719878fa0e616456a0f78e327abf0766c4c234405f"
+      },
+      "native": {
+        "file": "rear-overview-native.png",
+        "sha256": "6ba2942cbb2b6117111d2b5de71d51e366dd8e81dc68375dee615f9d5b222eb1"
+      },
+      "pair": {
+        "file": "rear-overview-pair.png",
+        "sha256": "a3863487a2e23bb75b6291e865c4d503269b4b46e5dc480aff7aa2ddffe50243"
+      }
+    }
+  ],
+  "interpretation": "Screens are for optical review, not a shader/physics/client reproduction or a single quality score. Neutral on unknown native slots and magenta reference unknowns are not matches. Geometry, camera coverage and missing materials must be inspected separately."
+}

@@ -1,0 +1,308 @@
+{
+  "regime": "mechanical static instances, static prop weight 1; not an author or player task",
+  "percentile": "nearest rank; small n p95 is often the maximum",
+  "repeats": 5,
+  "model_cost": null,
+  "human_evaluation": "not_run",
+  "pubg_client": "not_run",
+  "conditions": [
+    {
+      "placements": 1000,
+      "internal_project_bytes": 207613,
+      "native_expected": true,
+      "internal_runs": [
+        {
+          "ms": 121.79,
+          "peak_kib": 22316,
+          "stdout_bytes": 340,
+          "exit": 0,
+          "snapshot_bytes": 447403
+        },
+        {
+          "ms": 110.39,
+          "peak_kib": 22316,
+          "stdout_bytes": 340,
+          "exit": 0,
+          "snapshot_bytes": 447403
+        },
+        {
+          "ms": 109.1,
+          "peak_kib": 22312,
+          "stdout_bytes": 340,
+          "exit": 0,
+          "snapshot_bytes": 447403
+        },
+        {
+          "ms": 120.32,
+          "peak_kib": 22316,
+          "stdout_bytes": 340,
+          "exit": 0,
+          "snapshot_bytes": 447403
+        },
+        {
+          "ms": 165.03,
+          "peak_kib": 22316,
+          "stdout_bytes": 340,
+          "exit": 0,
+          "snapshot_bytes": 447403
+        }
+      ],
+      "native_runs": [
+        {
+          "ms": 152.73,
+          "peak_kib": 21120,
+          "stdout_bytes": 277,
+          "exit": 0,
+          "verify_ms": 105.86,
+          "map_bytes": 3941,
+          "map_sha256": "235be0fd0c0d8de5d896bc7236ccf1ba44d79d49da00031811af425dab2fcdb6"
+        },
+        {
+          "ms": 128.52,
+          "peak_kib": 21116,
+          "stdout_bytes": 277,
+          "exit": 0,
+          "verify_ms": 105.69,
+          "map_bytes": 3941,
+          "map_sha256": "235be0fd0c0d8de5d896bc7236ccf1ba44d79d49da00031811af425dab2fcdb6"
+        },
+        {
+          "ms": 141.3,
+          "peak_kib": 21112,
+          "stdout_bytes": 277,
+          "exit": 0,
+          "verify_ms": 266.01,
+          "map_bytes": 3941,
+          "map_sha256": "235be0fd0c0d8de5d896bc7236ccf1ba44d79d49da00031811af425dab2fcdb6"
+        },
+        {
+          "ms": 133.22,
+          "peak_kib": 21120,
+          "stdout_bytes": 277,
+          "exit": 0,
+          "verify_ms": 110.39,
+          "map_bytes": 3941,
+          "map_sha256": "235be0fd0c0d8de5d896bc7236ccf1ba44d79d49da00031811af425dab2fcdb6"
+        },
+        {
+          "ms": 122.07,
+          "peak_kib": 21116,
+          "stdout_bytes": 277,
+          "exit": 0,
+          "verify_ms": 106.48,
+          "map_bytes": 3941,
+          "map_sha256": "235be0fd0c0d8de5d896bc7236ccf1ba44d79d49da00031811af425dab2fcdb6"
+        }
+      ],
+      "internal_summary": {
+        "ms_p50": 120.32,
+        "ms_p95": 165.03,
+        "peak_kib_p50": 22316,
+        "peak_kib_p95": 22316
+      },
+      "native_summary": {
+        "ms_p50": 133.22,
+        "ms_p95": 152.73,
+        "peak_kib_p50": 21116,
+        "peak_kib_p95": 21120
+      }
+    },
+    {
+      "placements": 3000,
+      "internal_project_bytes": 621613,
+      "native_expected": true,
+      "internal_runs": [
+        {
+          "ms": 174.11,
+          "peak_kib": 33224,
+          "stdout_bytes": 340,
+          "exit": 0,
+          "snapshot_bytes": 1341403
+        },
+        {
+          "ms": 226.46,
+          "peak_kib": 33232,
+          "stdout_bytes": 340,
+          "exit": 0,
+          "snapshot_bytes": 1341403
+        },
+        {
+          "ms": 174.35,
+          "peak_kib": 33228,
+          "stdout_bytes": 340,
+          "exit": 0,
+          "snapshot_bytes": 1341403
+        },
+        {
+          "ms": 162.61,
+          "peak_kib": 33220,
+          "stdout_bytes": 340,
+          "exit": 0,
+          "snapshot_bytes": 1341403
+        },
+        {
+          "ms": 165.29,
+          "peak_kib": 33228,
+          "stdout_bytes": 340,
+          "exit": 0,
+          "snapshot_bytes": 1341403
+        }
+      ],
+      "native_runs": [
+        {
+          "ms": 249.81,
+          "peak_kib": 29340,
+          "stdout_bytes": 277,
+          "exit": 0,
+          "verify_ms": 185.13,
+          "map_bytes": 10597,
+          "map_sha256": "86f4c57161bdf027afbc52763648944b6672152fe127cabc5ecd24126235ad13"
+        },
+        {
+          "ms": 285.67,
+          "peak_kib": 29356,
+          "stdout_bytes": 277,
+          "exit": 0,
+          "verify_ms": 175.28,
+          "map_bytes": 10597,
+          "map_sha256": "86f4c57161bdf027afbc52763648944b6672152fe127cabc5ecd24126235ad13"
+        },
+        {
+          "ms": 268.92,
+          "peak_kib": 29356,
+          "stdout_bytes": 277,
+          "exit": 0,
+          "verify_ms": 224.57,
+          "map_bytes": 10597,
+          "map_sha256": "86f4c57161bdf027afbc52763648944b6672152fe127cabc5ecd24126235ad13"
+        },
+        {
+          "ms": 176.92,
+          "peak_kib": 29352,
+          "stdout_bytes": 277,
+          "exit": 0,
+          "verify_ms": 181.47,
+          "map_bytes": 10597,
+          "map_sha256": "86f4c57161bdf027afbc52763648944b6672152fe127cabc5ecd24126235ad13"
+        },
+        {
+          "ms": 288.98,
+          "peak_kib": 29340,
+          "stdout_bytes": 277,
+          "exit": 0,
+          "verify_ms": 182.55,
+          "map_bytes": 10597,
+          "map_sha256": "86f4c57161bdf027afbc52763648944b6672152fe127cabc5ecd24126235ad13"
+        }
+      ],
+      "internal_summary": {
+        "ms_p50": 174.11,
+        "ms_p95": 226.46,
+        "peak_kib_p50": 33228,
+        "peak_kib_p95": 33232
+      },
+      "native_summary": {
+        "ms_p50": 268.92,
+        "ms_p95": 288.98,
+        "peak_kib_p50": 29352,
+        "peak_kib_p95": 29356
+      }
+    },
+    {
+      "placements": 10000,
+      "internal_project_bytes": 2070613,
+      "native_expected": false,
+      "internal_runs": [
+        {
+          "ms": 515.15,
+          "peak_kib": 69928,
+          "stdout_bytes": 342,
+          "exit": 0,
+          "snapshot_bytes": 4470403
+        },
+        {
+          "ms": 484.04,
+          "peak_kib": 70084,
+          "stdout_bytes": 342,
+          "exit": 0,
+          "snapshot_bytes": 4470403
+        },
+        {
+          "ms": 472.64,
+          "peak_kib": 70084,
+          "stdout_bytes": 342,
+          "exit": 0,
+          "snapshot_bytes": 4470403
+        },
+        {
+          "ms": 614.49,
+          "peak_kib": 70168,
+          "stdout_bytes": 342,
+          "exit": 0,
+          "snapshot_bytes": 4470403
+        },
+        {
+          "ms": 416.82,
+          "peak_kib": 70084,
+          "stdout_bytes": 342,
+          "exit": 0,
+          "snapshot_bytes": 4470403
+        }
+      ],
+      "native_runs": [
+        {
+          "ms": 334.82,
+          "peak_kib": 44320,
+          "stdout_bytes": 3677,
+          "exit": 1,
+          "wrote_map": false,
+          "reason": "Props: 10000/3000 placement weight"
+        },
+        {
+          "ms": 370.51,
+          "peak_kib": 55360,
+          "stdout_bytes": 3677,
+          "exit": 1,
+          "wrote_map": false,
+          "reason": "Props: 10000/3000 placement weight"
+        },
+        {
+          "ms": 341.93,
+          "peak_kib": 55408,
+          "stdout_bytes": 3677,
+          "exit": 1,
+          "wrote_map": false,
+          "reason": "Props: 10000/3000 placement weight"
+        },
+        {
+          "ms": 450.14,
+          "peak_kib": 55408,
+          "stdout_bytes": 3677,
+          "exit": 1,
+          "wrote_map": false,
+          "reason": "Props: 10000/3000 placement weight"
+        },
+        {
+          "ms": 367.7,
+          "peak_kib": 55452,
+          "stdout_bytes": 3677,
+          "exit": 1,
+          "wrote_map": false,
+          "reason": "Props: 10000/3000 placement weight"
+        }
+      ],
+      "internal_summary": {
+        "ms_p50": 484.04,
+        "ms_p95": 614.49,
+        "peak_kib_p50": 70084,
+        "peak_kib_p95": 70168
+      },
+      "native_summary": {
+        "ms_p50": 367.7,
+        "ms_p95": 450.14,
+        "peak_kib_p50": 55408,
+        "peak_kib_p95": 55452
+      }
+    }
+  ]
+}

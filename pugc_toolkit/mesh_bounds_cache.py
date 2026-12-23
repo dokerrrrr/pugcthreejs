@@ -51,8 +51,8 @@ def _publish(path, archive, digest, pending):
         return
 
 
-def mesh_summaries(library, object_ids):
-    if not object_ids:
+def mesh_summaries(library, object_ids, *, with_digest=False):
+    if not object_ids and not with_digest:
         return {}
     with library.archive_snapshot() as digest:
         path = _cache_path(digest, library.coordinate_basis)
@@ -69,4 +69,4 @@ def mesh_summaries(library, object_ids):
             result[object_id] = summary
     if pending:
         _publish(path, library.zip_path, digest, pending)
-    return result
+    return (result, digest) if with_digest else result

@@ -5,6 +5,8 @@ description: Create, edit, and verify static PUBG UGC maps with the pugc CLI. Us
 
 # Build and check a map
 
+[Creator card](../../../creator/START.ru.md): choose new map, saved map, external 3D or screenshot. For a textured model, the portable `creator/remake.py` stores the coordinate settings and uses the installed wheel.
+
 1. Start with `pugc init` or `pugc import`. Inspect the site with
    `pugc --json area` and read `data.project_sha256` with
    `pugc --json inspect`. Use game XYZ centimeters for placements.
@@ -55,3 +57,9 @@ batch fields and the [map rules](../../../AGENTS.md) for placement
 constraints. Run the [gate example](../../../examples/clear_volume/demo.py)
 or the [pixel example](../../../examples/pixel_pick/demo.py) to
 reproduce these workflows on small meshes.
+
+For alternatives, start with a sealed candidate and run `pugc --agent
+explore CANDIDATE variants.json --dir OPTIONS`. Keep cameras shared and
+choose explicitly. Resume the selected directory, inspect placement IDs, and
+guard the patch with `only`; do not release a rejected alternative. See
+`docs/EXPLORE.md` for transfer and publication.

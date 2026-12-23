@@ -2,6 +2,8 @@
 
 **Explicit requests required:** Do not add gameplay devices or configure map settings unless the user explicitly requests that specific action. A general request to create, edit, or improve a map does not authorize either action. Preserve existing devices and map settings unless the user explicitly asks to change them.
 
+**Map author, not toolkit developer?** Start with [the short creator card](creator/START.ru.md). A textured remake can use the portable `creator/remake.py` with the installed wheel. Keep developer reviews and past solved challenges out of a new author’s prompt.
+
 - Use `pugc init` for a new map and `pugc import` for an existing map.
   Use game XYZ in centimeters, with Z up, and the model's native pivot.
   A positive `yaw_deg` rotates +X toward +Y.
@@ -34,3 +36,17 @@
   with keyframes in game centimeters.
 
 [Examples and setup](README.md) · [Scene manifest](docs/SCENE.md)
+
+For named alternatives, seal a common candidate, declare identical cameras
+and run `pugc --agent explore … --dir …`. Choose a branch explicitly; use
+`resume` and inspect the target before a guarded `revise`. A rejected branch
+can be revised but cannot be published. See [the variant workflow](docs/EXPLORE.md).
+
+For a foreign map without a sidecar, use `pugc import MAP.pugc BASE.json
+--ignore-receipt` and inspect the generated IDs. For one automatic shared
+view, set `"auto_camera":true` in the explore spec and verify its reported
+framing coverage before treating the comparison as complete.
+
+For a remake from external geometry, use [the reference workflow](docs/reference-geometry/README.ru.md): import measured, separate game-space reference triangles; check source units/orientation and actual site elevation; inspect openings and sections before fitting native static Props. The saved PUGC may contain only native records. Check multiple fixed views, negative spaces, stock materials, the island and the companion; do not infer client playability.
+
+For a textured remake, follow [the appearance workflow](docs/appearance/README.ru.md). Inspect actual source materials and UV, compare native finishes and their physical scale separately from geometry, then check the entire saved pair in multiple fixed views including the island. Report missing texture evidence and tradeoffs; do not inject source assets or use one color score as proof.

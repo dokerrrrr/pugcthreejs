@@ -1,0 +1,490 @@
+{
+  "schema": "pugc-appearance-stock-control/1",
+  "map_basename": "Floating-Planes.pugc",
+  "native_inputs": {
+    "pugc_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+    "receipt_sha256": "93e550ba6117f930a1c03b7e7e634d46ba6880de2fcc271653ec96ad40dc8124",
+    "pair_sha256": "10dc81a3211f7517691b821aca62f9847779e192fe120f51adb8b7fbda87448b",
+    "mesh_sha256": "fd0354e746b0f51c0479f4e9629277fd3e3abd6f4f90cff87aaf30346138e7a2",
+    "texture_sha256": "9e282ec3eb9ac9d4935430d7c0b00c7990dce10dd232bf002e89a2736088a196",
+    "native_object_ids": [
+      12005,
+      12039,
+      12049,
+      16201
+    ],
+    "placements": 79
+  },
+  "native_triangles_per_arm": 5058,
+  "reference_roundtrip_triangles_per_arm": 5036,
+  "faces_collapsing_at_glb_and_reference_game_cm_precision": 22,
+  "omitted_faces_original_area_cm2": 0.0009652857033335129,
+  "all_original_native_faces_area_cm2": 19415086.123036392,
+  "same_evaluator_glb_position_uv_buffer_sha256": "0521ecfb98aef3f52096eb66f9571cd00fa21dd80013adac46d1a2243cf289f0",
+  "same_imported_game_triangles_and_uv_sha256": "57453254cf464e052e6e3d278d9a4e922cd8ad0c0a223e867c0958a823977da7",
+  "same_frozen_preview_camera_sha256": "162eb3d2c3c3b76c59f43c4e7a409dcebdc35a5c3dc65d910b4c0e0822100fc8",
+  "north_basis_and_clip_match_public_editor_camera": true,
+  "entry_point": "pugc --json appearance compare",
+  "reference_negative": "90 degree rotation of evaluator-only decoded stock atlases; exact pixel permutation, no native map or material override",
+  "distribution": "Rebuild GLBs locally; no temporary GLBs/raw native textures delivered.",
+  "check_thresholds_scope": "positive/negative control checks, not universal reconstruction criteria",
+  "arms": {
+    "exact": {
+      "source_appearance_sha256": "f3592f1a22484acfb138e806555fa2edbf6b5c2d159a40154e910caa8338029a",
+      "materials": [
+        {
+          "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_CementFence_02_Proxy",
+          "native_binding": "source_alias",
+          "stock_texture_sha256": "c9dd4fde9f7570d69ee2c466cf527a838b05da5e9904fd1b6eb12badf7be51f7",
+          "arm_image_decoded_rgba_sha256": "5ed303f78b7461979583a885daf4907061e68f99756bae32ba2fff41e97774be",
+          "arm_rgba_mean": [
+            150.55852508544922,
+            141.71725845336914,
+            129.2401580810547,
+            255.0
+          ]
+        },
+        {
+          "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_ConcreteWall02_KTH_Proxy",
+          "native_binding": "source_alias",
+          "stock_texture_sha256": "aed6080e1129a1469837e2a41c8961789e5d0fb48abcc6f6f52692460c493aab",
+          "arm_image_decoded_rgba_sha256": "f9abce153c60bbfe80916923c2bb2c7b0a0d04ee5073e328e855b3324db97030",
+          "arm_rgba_mean": [
+            169.1006441116333,
+            161.56384563446045,
+            152.50421810150146,
+            255.0
+          ]
+        },
+        {
+          "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_City_Residential_03_trimStone_Proxy",
+          "native_binding": "source_alias",
+          "stock_texture_sha256": "4cefa05ee9eaee1feefbf6f75ee3f8241309f36d23c9d58767eb0546f4225086",
+          "arm_image_decoded_rgba_sha256": "c7a1647d058b1e1571d59ec2be1185430f45d934df67a7b9423a4527055e3a81",
+          "arm_rgba_mean": [
+            111.20290565490723,
+            117.6247205734253,
+            117.22194957733154,
+            255.0
+          ]
+        },
+        {
+          "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_EVCarFactory_InteriorTrim_01_Proxy",
+          "native_binding": "source_alias",
+          "stock_texture_sha256": "ce294782cd3f49a1fe2a52c450d00af063634f4eb2a29df1cebf71f05e300168",
+          "arm_image_decoded_rgba_sha256": "bad6a5449aadc63ef8d1145ef6f8a12c1dcc0eead4ccc443ee17537d65d9d7ed",
+          "arm_rgba_mean": [
+            145.36626720428467,
+            147.28956699371338,
+            144.68630504608154,
+            255.0
+          ]
+        },
+        {
+          "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_RaceTrack_Billboard_01_Proxy",
+          "native_binding": "source_alias",
+          "stock_texture_sha256": "58a4e4dfce3ff27c7c0d23dd379bd983d9a2bb721c7fe89d7d6d37cd076a1291",
+          "arm_image_decoded_rgba_sha256": "69c7ce90377235abca7791fd70f8f5756c51cb9e72443b22a96f12c85fe0f831",
+          "arm_rgba_mean": [
+            120.07408905029297,
+            105.44015121459961,
+            104.1253719329834,
+            255.0
+          ]
+        }
+      ],
+      "summary": {
+        "views_total": 4,
+        "views_with_numeric_base_color": 4,
+        "fully_framed_views": 4,
+        "views_meeting_reported_support_rule": 4,
+        "matched_pixel_observations": 154564,
+        "front_union_pixel_observations": 154570,
+        "matched_fraction_of_front_candidate_union": 0.999961182635699,
+        "overall_similarity_score": null
+      },
+      "views": {
+        "overview": {
+          "reference_framing_unclipped": true,
+          "native_framing_unclipped": true,
+          "mesh_iou": 1.0,
+          "depth_median_cm": 2.090151650691041e-05,
+          "support_px": 24899,
+          "support_fraction": 0.9999598393574297,
+          "oklab_mean_distance": 2.6230807032826722e-08,
+          "within_surface_pixel_scale": {
+            "cell_px": 1,
+            "cell_width_cm": 8.37381164025111,
+            "sample_count": 20971,
+            "status": "observed_both",
+            "reference_gradient_rms": 0.004904006292048136,
+            "native_gradient_rms": 0.004904007827282153,
+            "gradient_rms_difference": 4.797634926290617e-08,
+            "aligned_signed_gradient_cosine": 0.9999999999521946,
+            "reference_gradient_axis": {
+              "angle_deg_screen_x_to_down": 80.31639394031313,
+              "anisotropy": 0.6187540393704688
+            },
+            "native_gradient_axis": {
+              "angle_deg_screen_x_to_down": 80.31641479157592,
+              "anisotropy": 0.6187538837618884
+            },
+            "dominant_axis_difference_deg": 2.0851262789278735e-05
+          },
+          "reference_albedo_rgba_sha256": "d300ff251f9ae1132706d5acaf72abc1a631182e7d8feb49e02ff9d549a84cdd",
+          "native_albedo_rgba_sha256": "3573ed45dd3b9b9f9fb4620158103c471db6940474970dce74ccdd995238152d",
+          "support_rgba_sha256": "756a604d7c9c5cb7625ed5d0c3e30636e39411c385a0abf270f469bc343ac405"
+        },
+        "reverse": {
+          "reference_framing_unclipped": true,
+          "native_framing_unclipped": true,
+          "mesh_iou": 1.0,
+          "depth_median_cm": 1.3658108855452156e-05,
+          "support_px": 35127,
+          "support_fraction": 0.9999146029035013,
+          "oklab_mean_distance": 3.267495693175842e-08,
+          "within_surface_pixel_scale": {
+            "cell_px": 1,
+            "cell_width_cm": 8.103404313908648,
+            "sample_count": 29594,
+            "status": "observed_both",
+            "reference_gradient_rms": 0.005770926051883194,
+            "native_gradient_rms": 0.0057709258914232595,
+            "gradient_rms_difference": 5.4519048657816165e-08,
+            "aligned_signed_gradient_cosine": 0.9999999999553756,
+            "reference_gradient_axis": {
+              "angle_deg_screen_x_to_down": 75.41368261211436,
+              "anisotropy": 0.5720099911004153
+            },
+            "native_gradient_axis": {
+              "angle_deg_screen_x_to_down": 75.41367820819069,
+              "anisotropy": 0.5720100452817486
+            },
+            "dominant_axis_difference_deg": 4.403923668405696e-06
+          },
+          "reference_albedo_rgba_sha256": "d7fe8b6288412ef2d911e84bd65dd38afd45a855784f3518b237c86e49af5ed3",
+          "native_albedo_rgba_sha256": "17990e32fb0d1f9a6f86ee9c381cc39f2504b6f57a5eaf0fb0b6c9d389ee9bcd",
+          "support_rgba_sha256": "e1160c9cab852805d4310004bf4b2dabe636e69e692a581e12d0c7b2c6bb1acd"
+        },
+        "plan": {
+          "reference_framing_unclipped": true,
+          "native_framing_unclipped": true,
+          "mesh_iou": 1.0,
+          "depth_median_cm": 9.122773462877376e-06,
+          "support_px": 70750,
+          "support_fraction": 1.0,
+          "oklab_mean_distance": 3.346668360859068e-08,
+          "within_surface_pixel_scale": {
+            "cell_px": 1,
+            "cell_width_cm": 6.879044795127386,
+            "sample_count": 66469,
+            "status": "observed_both",
+            "reference_gradient_rms": 0.004085719121059011,
+            "native_gradient_rms": 0.004085719347479332,
+            "gradient_rms_difference": 5.713539678675559e-08,
+            "aligned_signed_gradient_cosine": 0.9999999999022232,
+            "reference_gradient_axis": {
+              "angle_deg_screen_x_to_down": 7.701494466977008,
+              "anisotropy": 0.38635591807932196
+            },
+            "native_gradient_axis": {
+              "angle_deg_screen_x_to_down": 7.701497855838997,
+              "anisotropy": 0.3863558249735834
+            },
+            "dominant_axis_difference_deg": 3.3888619839217426e-06
+          },
+          "reference_albedo_rgba_sha256": "6dab67b908ced13a8e47be88c2eb9f15a144cfd496d66336b92ca87918c76e40",
+          "native_albedo_rgba_sha256": "47fef122808a9347b256778b00e10538bed90989e66a137264e3a319b0354764",
+          "support_rgba_sha256": "5c83ea9bf4d977ffeba7b654bb35f0d7aa38f77274601765afab7e525a677cba"
+        },
+        "street": {
+          "reference_framing_unclipped": true,
+          "native_framing_unclipped": true,
+          "mesh_iou": 1.0,
+          "depth_median_cm": 1.5053920378704788e-05,
+          "support_px": 23788,
+          "support_fraction": 0.9999159310634721,
+          "oklab_mean_distance": 3.223037103229972e-08,
+          "within_surface_pixel_scale": {
+            "cell_px": 1,
+            "cell_width_cm": 7.855817240475547,
+            "sample_count": 17209,
+            "status": "observed_both",
+            "reference_gradient_rms": 0.0053190434978110405,
+            "native_gradient_rms": 0.0053190396660557126,
+            "gradient_rms_difference": 5.408280452572373e-08,
+            "aligned_signed_gradient_cosine": 0.9999999999485677,
+            "reference_gradient_axis": {
+              "angle_deg_screen_x_to_down": 92.43748874652226,
+              "anisotropy": 0.4996348391007435
+            },
+            "native_gradient_axis": {
+              "angle_deg_screen_x_to_down": 92.43750669125997,
+              "anisotropy": 0.499634217024689
+            },
+            "dominant_axis_difference_deg": 1.7944737706443448e-05
+          },
+          "reference_albedo_rgba_sha256": "4f679cf6138efb62e476ae9f5807ced9efaa63be7e443141e0b277ab8024235c",
+          "native_albedo_rgba_sha256": "c59f1dc26065b78548e2dd3eb1c957bf3e7d977d95c6b9126bb678eebb565edc",
+          "support_rgba_sha256": "0f330533afc38fb654b5a92e3b608650c3f6e0a69dff4ec2474d0304cd1f860d"
+        }
+      }
+    },
+    "rotated-90-deg": {
+      "source_appearance_sha256": "0f2e2eef69f788943ce70dc96fe4a3588f2042ce5d7a051d26d8fe3783ba52a7",
+      "materials": [
+        {
+          "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_CementFence_02_Proxy",
+          "native_binding": "source_alias",
+          "stock_texture_sha256": "c9dd4fde9f7570d69ee2c466cf527a838b05da5e9904fd1b6eb12badf7be51f7",
+          "arm_image_decoded_rgba_sha256": "d97e9e16bea5b51d25efb4834c0630e0a5bc6ed42932073cefa842efed01a4d8",
+          "arm_rgba_mean": [
+            150.55852508544922,
+            141.71725845336914,
+            129.2401580810547,
+            255.0
+          ]
+        },
+        {
+          "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_ConcreteWall02_KTH_Proxy",
+          "native_binding": "source_alias",
+          "stock_texture_sha256": "aed6080e1129a1469837e2a41c8961789e5d0fb48abcc6f6f52692460c493aab",
+          "arm_image_decoded_rgba_sha256": "d23c2432b72aefd930e786480050eabefaad849223d49ed6d7f5776b6be7b470",
+          "arm_rgba_mean": [
+            169.1006441116333,
+            161.56384563446045,
+            152.50421810150146,
+            255.0
+          ]
+        },
+        {
+          "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_City_Residential_03_trimStone_Proxy",
+          "native_binding": "source_alias",
+          "stock_texture_sha256": "4cefa05ee9eaee1feefbf6f75ee3f8241309f36d23c9d58767eb0546f4225086",
+          "arm_image_decoded_rgba_sha256": "65cd2dbe47464716e7f2457d3766e69307a4a03108a5686c4889214184f30286",
+          "arm_rgba_mean": [
+            111.20290565490723,
+            117.6247205734253,
+            117.22194957733154,
+            255.0
+          ]
+        },
+        {
+          "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_EVCarFactory_InteriorTrim_01_Proxy",
+          "native_binding": "source_alias",
+          "stock_texture_sha256": "ce294782cd3f49a1fe2a52c450d00af063634f4eb2a29df1cebf71f05e300168",
+          "arm_image_decoded_rgba_sha256": "7c6464c95aca8e794699adb2b40cc521181b6c9cd054d70f196362a7d96ff3be",
+          "arm_rgba_mean": [
+            145.36626720428467,
+            147.28956699371338,
+            144.68630504608154,
+            255.0
+          ]
+        },
+        {
+          "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_RaceTrack_Billboard_01_Proxy",
+          "native_binding": "source_alias",
+          "stock_texture_sha256": "58a4e4dfce3ff27c7c0d23dd379bd983d9a2bb721c7fe89d7d6d37cd076a1291",
+          "arm_image_decoded_rgba_sha256": "727f25629ff0c216970b44d09747c35997ddff53570e0f85df3780f3cc8e1ae5",
+          "arm_rgba_mean": [
+            120.07408905029297,
+            105.44015121459961,
+            104.1253719329834,
+            255.0
+          ]
+        }
+      ],
+      "summary": {
+        "views_total": 4,
+        "views_with_numeric_base_color": 4,
+        "fully_framed_views": 4,
+        "views_meeting_reported_support_rule": 4,
+        "matched_pixel_observations": 154564,
+        "front_union_pixel_observations": 154570,
+        "matched_fraction_of_front_candidate_union": 0.999961182635699,
+        "overall_similarity_score": null
+      },
+      "views": {
+        "overview": {
+          "reference_framing_unclipped": true,
+          "native_framing_unclipped": true,
+          "mesh_iou": 1.0,
+          "depth_median_cm": 2.090151650691041e-05,
+          "support_px": 24899,
+          "support_fraction": 0.9999598393574297,
+          "oklab_mean_distance": 0.07115524979843758,
+          "within_surface_pixel_scale": {
+            "cell_px": 1,
+            "cell_width_cm": 8.37381164025111,
+            "sample_count": 20971,
+            "status": "observed_both",
+            "reference_gradient_rms": 0.012820854291142327,
+            "native_gradient_rms": 0.004904007827282153,
+            "gradient_rms_difference": 0.014092431042570193,
+            "aligned_signed_gradient_cosine": -0.08090056917256987,
+            "reference_gradient_axis": {
+              "angle_deg_screen_x_to_down": 65.29928420160107,
+              "anisotropy": 0.8321134927795046
+            },
+            "native_gradient_axis": {
+              "angle_deg_screen_x_to_down": 80.31641479157592,
+              "anisotropy": 0.6187538837618884
+            },
+            "dominant_axis_difference_deg": 15.017130589974855
+          },
+          "reference_albedo_rgba_sha256": "a0fdffa0c7c2af31f1c61fb2e7465be2b981f88bccd9e21946ccfb086eadf02f",
+          "native_albedo_rgba_sha256": "3573ed45dd3b9b9f9fb4620158103c471db6940474970dce74ccdd995238152d",
+          "support_rgba_sha256": "756a604d7c9c5cb7625ed5d0c3e30636e39411c385a0abf270f469bc343ac405"
+        },
+        "reverse": {
+          "reference_framing_unclipped": true,
+          "native_framing_unclipped": true,
+          "mesh_iou": 1.0,
+          "depth_median_cm": 1.3658108855452156e-05,
+          "support_px": 35127,
+          "support_fraction": 0.9999146029035013,
+          "oklab_mean_distance": 0.06547962439351057,
+          "within_surface_pixel_scale": {
+            "cell_px": 1,
+            "cell_width_cm": 8.103404313908648,
+            "sample_count": 29594,
+            "status": "observed_both",
+            "reference_gradient_rms": 0.012622415459725205,
+            "native_gradient_rms": 0.0057709258914232595,
+            "gradient_rms_difference": 0.014431615929925779,
+            "aligned_signed_gradient_cosine": -0.10737185091415458,
+            "reference_gradient_axis": {
+              "angle_deg_screen_x_to_down": 71.34785559398368,
+              "anisotropy": 0.7974689070118502
+            },
+            "native_gradient_axis": {
+              "angle_deg_screen_x_to_down": 75.41367820819069,
+              "anisotropy": 0.5720100452817486
+            },
+            "dominant_axis_difference_deg": 4.065822614207008
+          },
+          "reference_albedo_rgba_sha256": "7e1dfd5eae85452f20673a3f530a7d7f83a882e3a3f439890639f6dd0bc1e75f",
+          "native_albedo_rgba_sha256": "17990e32fb0d1f9a6f86ee9c381cc39f2504b6f57a5eaf0fb0b6c9d389ee9bcd",
+          "support_rgba_sha256": "e1160c9cab852805d4310004bf4b2dabe636e69e692a581e12d0c7b2c6bb1acd"
+        },
+        "plan": {
+          "reference_framing_unclipped": true,
+          "native_framing_unclipped": true,
+          "mesh_iou": 1.0,
+          "depth_median_cm": 9.122773462877376e-06,
+          "support_px": 70750,
+          "support_fraction": 1.0,
+          "oklab_mean_distance": 0.08314652798674202,
+          "within_surface_pixel_scale": {
+            "cell_px": 1,
+            "cell_width_cm": 6.879044795127386,
+            "sample_count": 66469,
+            "status": "observed_both",
+            "reference_gradient_rms": 0.009590354456086088,
+            "native_gradient_rms": 0.004085719347479332,
+            "gradient_rms_difference": 0.010676202639846269,
+            "aligned_signed_gradient_cosine": -0.06780024842048944,
+            "reference_gradient_axis": {
+              "angle_deg_screen_x_to_down": 3.1359382669701334,
+              "anisotropy": 0.7039619198185645
+            },
+            "native_gradient_axis": {
+              "angle_deg_screen_x_to_down": 7.701497855838997,
+              "anisotropy": 0.3863558249735834
+            },
+            "dominant_axis_difference_deg": 4.565559588868865
+          },
+          "reference_albedo_rgba_sha256": "22ab1deb89daeb722fe40165daaa6cea5ec9176fc728470dadf24340fc749e1e",
+          "native_albedo_rgba_sha256": "47fef122808a9347b256778b00e10538bed90989e66a137264e3a319b0354764",
+          "support_rgba_sha256": "5c83ea9bf4d977ffeba7b654bb35f0d7aa38f77274601765afab7e525a677cba"
+        },
+        "street": {
+          "reference_framing_unclipped": true,
+          "native_framing_unclipped": true,
+          "mesh_iou": 1.0,
+          "depth_median_cm": 1.5053920378704788e-05,
+          "support_px": 23788,
+          "support_fraction": 0.9999159310634721,
+          "oklab_mean_distance": 0.05330563493222098,
+          "within_surface_pixel_scale": {
+            "cell_px": 1,
+            "cell_width_cm": 7.855817240475547,
+            "sample_count": 17209,
+            "status": "observed_both",
+            "reference_gradient_rms": 0.009477151646668687,
+            "native_gradient_rms": 0.0053190396660557126,
+            "gradient_rms_difference": 0.01114263396308587,
+            "aligned_signed_gradient_cosine": -0.06000579127438388,
+            "reference_gradient_axis": {
+              "angle_deg_screen_x_to_down": 109.03605963999645,
+              "anisotropy": 0.5029306864683332
+            },
+            "native_gradient_axis": {
+              "angle_deg_screen_x_to_down": 92.43750669125997,
+              "anisotropy": 0.499634217024689
+            },
+            "dominant_axis_difference_deg": 16.598552948736483
+          },
+          "reference_albedo_rgba_sha256": "27c93eaba17d23d0d2b200d120d467e31ef7c4699514116e0b8d27782b717793",
+          "native_albedo_rgba_sha256": "c59f1dc26065b78548e2dd3eb1c957bf3e7d977d95c6b9126bb678eebb565edc",
+          "support_rgba_sha256": "0f330533afc38fb654b5a92e3b608650c3f6e0a69dff4ec2474d0304cd1f860d"
+        }
+      }
+    }
+  },
+  "direct_stock_arrays": {
+    "name": "overview",
+    "full_native_triangle_count": 5058,
+    "same_position_and_uv_array_objects": true,
+    "reference_exact_oklab_mean": 0.0,
+    "reference_rotated_oklab_mean": 0.07115525041909,
+    "matching_albedo_rgba_sha256": "3573ed45dd3b9b9f9fb4620158103c471db6940474970dce74ccdd995238152d",
+    "exact_reference_equals_native_pixels": true,
+    "same_comparison_support_pixels": true,
+    "exact_and_rotated_support_px": [
+      24899,
+      24899
+    ]
+  },
+  "checks": {
+    "overview": {
+      "same_support_pixels": true,
+      "same_native_pixels": true,
+      "near_identical_positive_oklab_below_0_0001": true,
+      "rotated_atlas_error_at_least_0_003": true,
+      "positive_gradient_cosine_above_0_99": true,
+      "negative_gradient_cosine_below_0_95": true
+    },
+    "reverse": {
+      "same_support_pixels": true,
+      "same_native_pixels": true,
+      "near_identical_positive_oklab_below_0_0001": true,
+      "rotated_atlas_error_at_least_0_003": true,
+      "positive_gradient_cosine_above_0_99": true,
+      "negative_gradient_cosine_below_0_95": true
+    },
+    "plan": {
+      "same_support_pixels": true,
+      "same_native_pixels": true,
+      "near_identical_positive_oklab_below_0_0001": true,
+      "rotated_atlas_error_at_least_0_003": true,
+      "positive_gradient_cosine_above_0_99": true,
+      "negative_gradient_cosine_below_0_95": true
+    },
+    "street": {
+      "same_support_pixels": true,
+      "same_native_pixels": true,
+      "near_identical_positive_oklab_below_0_0001": true,
+      "rotated_atlas_error_at_least_0_003": true,
+      "positive_gradient_cosine_above_0_99": true,
+      "negative_gradient_cosine_below_0_95": true
+    },
+    "direct-stock-arrays": {
+      "exact_color_distance_zero": true,
+      "altered_oklab_distance_above_0_003": true,
+      "exact_reference_equals_native_pixels": true,
+      "same_comparison_support_pixels": true
+    }
+  },
+  "pass": true
+}

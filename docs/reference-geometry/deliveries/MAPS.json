@@ -1,0 +1,59 @@
+{
+  "maps": {
+    "A": {
+      "label_ru": "Первая замороженная версия A",
+      "map": "Meridian.pugc",
+      "sidecar": "Meridian.pugc.json",
+      "placed_objects": 23,
+      "map_sha256": "b080e174964dc39815c003df2f40619852854f8ac7b38b204018e8d40375f5e2",
+      "sidecar_sha256": "c45c9413973dd84566031c135c897d553299cce92d7e4e4d75f7f45201c61e19",
+      "pair_sha256": "3005243fe335a0478c150385bd104c5d258ec69922b7726afdfc797cac15b9ef",
+      "pubg_client_status": "unverified",
+      "recipe_checks": 11
+    },
+    "A-site": {
+      "label_ru": "Отдельная посадка A на остров",
+      "map": "Meridian-Site.pugc",
+      "sidecar": "Meridian-Site.pugc.json",
+      "placed_objects": 23,
+      "map_sha256": "d514fef8e7cbdbdbb844999346a61b40593bde6b79e9716ba51a53e725ab90e6",
+      "sidecar_sha256": "6509ea74a2ba680513a6c5fec853b607157ee0ba1137178249ac2df2f1e5fd12",
+      "pair_sha256": "aa7dafb5eb5958b042ecad2076254d38e4c5389270280ca2d14912a954ed3b59",
+      "pubg_client_status": "unverified",
+      "recipe_checks": 11
+    },
+    "B": {
+      "label_ru": "Первая замороженная версия B",
+      "map": "Floating-Planes.pugc",
+      "sidecar": "Floating-Planes.pugc.json",
+      "placed_objects": 79,
+      "map_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+      "sidecar_sha256": "93e550ba6117f930a1c03b7e7e634d46ba6880de2fcc271653ec96ad40dc8124",
+      "pair_sha256": "10dc81a3211f7517691b821aca62f9847779e192fe120f51adb8b7fbda87448b",
+      "pubg_client_status": "unverified",
+      "recipe_checks": 52
+    },
+    "C-first": {
+      "label_ru": "Первая версия C; геометрический тест не пройден",
+      "map": "Saffron-Crescent.pugc",
+      "sidecar": "Saffron-Crescent.pugc.json",
+      "placed_objects": 101,
+      "map_sha256": "abb0d3df4190d3e463fa8c3bbf0d61724df72160ed6bada04cdbfc03256070e7",
+      "sidecar_sha256": "d89c35df994159113f2e2d91b4ac6e9f2c3a7992ca48268a9af06ca5bc22313b",
+      "pair_sha256": "7ee68e4645a75fc6b91fd0581f68adc9a1acfe16daac8fe812ebc4ac8d3bfd11",
+      "pubg_client_status": "unverified",
+      "recipe_checks": 2
+    },
+    "C": {
+      "label_ru": "Исправленная версия C после проверки",
+      "map": "Saffron-Crescent.pugc",
+      "sidecar": "Saffron-Crescent.pugc.json",
+      "placed_objects": 112,
+      "map_sha256": "52fa4fbcdd56f5f233fb9a883fc48bdd7fdc496cc1593eb391423879ca21fbaf",
+      "sidecar_sha256": "bbc86b7962207a2ae4783a194805a75ab37c6373b9bca6a6164e557b5fdb04fc",
+      "pair_sha256": "8842c74c874613aeb0ea31c0bb5e6dd722302c866e54d83c26d8ed899183237c",
+      "pubg_client_status": "unverified",
+      "recipe_checks": 2
+    }
+  }
+}

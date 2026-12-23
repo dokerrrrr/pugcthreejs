@@ -63,10 +63,13 @@ class ComposeTest(unittest.TestCase):
                       "expected_cm": [300, 1000, 15], "tolerance_cm": 0}
         self.recipe = {"schema": 1, "base_sha256": revision, "operations": [self.array], "checks": [self.check]}
 
-    def cli(self, *args, request=None, code=0, base=False):
-        proc = subprocess.run([sys.executable, *(["-S"] if base else []), "-B", "-m", "pugc_toolkit", "--json",
+    def cli(self, *args, request=None, code=0, base=False, agent=False):
+        entry = os.getenv("PUGC_TEST_ENTRY")
+        launch = [entry] if entry and not base else [sys.executable, *(["-S"] if base else []), "-B", "-m", "pugc_toolkit"]
+        env = os.environ.copy() if entry and not base else {**os.environ, "PYTHONPATH": str(ROOT)}
+        proc = subprocess.run([*launch, "--agent" if agent else "--json",
                                *map(str, args)], input=json.dumps(request), text=True, capture_output=True,
-                              cwd=self.work, env={**os.environ, "PYTHONPATH": str(ROOT)}, timeout=30)
+                              cwd=self.work, env=env, timeout=30)
         self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
         result = json.loads(proc.stdout)
         self.assertEqual(result["exit_code"], code)
@@ -78,6 +81,81 @@ class ComposeTest(unittest.TestCase):
 
     def pair(self):
         return self.output.read_bytes(), self.output.with_suffix(".pugc.json").read_bytes()
+
+    def test_transform_set_matches_fifty_updates_and_preserves_neighbor_records(self):
+        self.array["fields"].update(at_cm=[50000, 51000, 1200], assembly="Colonnade")
+        self.array["axes"] = [{"count": 2, "step_cm": [0, 600, 0]}, {"count": 50, "step_cm": [200, 0, 0]}]
+        self.recipe.pop("checks")
+        self.compile(publish=True)
+        original = read_game(self.output)
+        imported = self.cli("import", self.output, "col.json")["data"]["project_sha256"]
+        op = {"op": "transform_set", "select": {"assembly": "Colonnade", "bounds_cm": [
+            49000, 51500, 0, 61000, 51700, 3000], "by": "pivot"}, "expect_count": 50, "translate_cm": [0, 100, 0]}
+        request = {"schema": 1, "base_sha256": imported, "operations": [op]}
+        result = self.cli("compose", "col.json", "-", "--out", "selected.pugc", request=request)
+        self.assertEqual(result["data"]["changes"]["update"], 50)
+        explicit = [{"op": "update", "id": f"post-1-{i}", "fields": {"at_cm": [50000 + 200 * i, 51700, 1200]}}
+                    for i in range(50)]
+        self.cli("compose", "col.json", "-", "--out", "explicit.pugc", request={**request, "operations": explicit})
+        for suffix in (".pugc", ".pugc.json"):
+            self.assertEqual((self.work / ("selected" + suffix)).read_bytes(),
+                             (self.work / ("explicit" + suffix)).read_bytes())
+        updated = read_game(self.work / "selected.pugc")
+        self.assertEqual(updated["objects"][:50], original["objects"][:50])
+        self.assertEqual(updated["objects"][-1][TRANSFORM]["translation"], {"x": 59800, "y": 51700, "z": 1200})
+        retained = [(self.work / name).read_bytes() for name in ("selected.pugc", "selected.pugc.json")]
+        for count in (49, 51):
+            denied = self.cli("compose", "col.json", "-", "--out", "selected.pugc", code=1,
+                              request={**request, "operations": [{**op, "expect_count": count}]})
+            self.assertEqual(denied["diagnostics"][0]["actual_count"], 50)
+        miss = {**op, "select": {"assembly": "nonexistent"}}
+        self.assertEqual(self.cli("compose", "col.json", "-", "--out", "selected.pugc", code=1,
+                         request={**request, "operations": [miss]})["diagnostics"][0]["actual_count"], 0)
+        self.assertEqual(retained, [(self.work / name).read_bytes() for name in ("selected.pugc", "selected.pugc.json")])
+
+    def test_bare_import_two_requests_choose_row_and_reject_stale_snapshot(self):
+        self.array["fields"].update(at_cm=[50000, 51000, 1200])
+        self.array["axes"] = [{"count": 2, "step_cm": [0, 600, 0]}, {"count": 50, "step_cm": [200, 0, 0]}]
+        self.recipe.pop("checks")
+        self.compile(publish=True)
+        shutil.copyfile(self.output, self.work / "bare.pugc")
+        self.cli("import", "bare.pugc", "bare.json", agent=True)
+        view = self.cli("inspect", "bare.json", "--summary", agent=True)["data"]
+        self.assertEqual([(row["count"], row["cross_cm"], row["step_cm"]) for row in view["rows"]],
+                         [(50, 51000, 200), (50, 51600, 200)])
+        self.assertIn("viewpoint", view["direction_note"])
+        query = ("inspect", "bare.json", "--summary", "--row", view["rows"][1]["row"], "--expect-project-sha256",
+                 view["project_sha256"], "--save-selection", "far.json")
+        self.cli(*query, agent=True)
+        snap = json.loads((self.work / "far.json").read_text())
+        self.assertEqual([row["source_ref"]["record_index"] for row in snap["state"]], list(range(50, 100)))
+        request = {"schema": 1, "base_sha256": view["project_sha256"], "operations": [
+            {"op": "transform_set", "selection_file": "far.json", "expect_count": 50, "translate_cm": [0, 100, 0]}]}
+        self.cli("edit", "bare.json", "-", "--dry-run", request=request, agent=True)
+        self.assertEqual(self.cli("inspect", "bare.json", "--summary", "--id", "missing-id", agent=True)["data"]["matches"], 0)
+        changed = {"op": "update", "id": snap["ids"][0], "fields": {"at_cm": [50010, 51600, 1200]}}
+        rejected = self.cli("edit", "bare.json", "-", request={**request, "operations": [changed, *request["operations"]]},
+                            agent=True, code=5)
+        self.assertEqual(rejected["diagnostics"][0]["code"], "selection_changed")
+        original = json.loads((self.work / "bare.json").read_text())
+        self.cli("edit", "bare.json", "-", request=request, agent=True)
+        after = json.loads((self.work / "bare.json").read_text())
+        self.assertEqual(after["instances"][:50], original["instances"][:50])
+        for row in after["instances"][50:]:
+            self.assertEqual((row[TRANSFORM]["translation"]["y"], row[TRANSFORM]["translation"]["z"]), (51700, 1200))
+        fresh = self.cli("inspect", "bare.json", "--summary", agent=True)["data"]["project_sha256"]
+        self.assertEqual(self.cli("edit", "bare.json", "-", request={**request, "base_sha256": fresh},
+                                  code=5, agent=True)["diagnostics"][0]["code"], "revision_conflict")
+
+    def test_transform_set_updates_generated_place_assembly_part(self):
+        recipe, _ = frame_recipes(self.recipe["base_sha256"], 1)
+        recipe["operations"].append({"op": "transform_set", "select": {"ids": ["frame-0/beam"]},
+                                    "expect_count": 1, "translate_cm": [0, 10000, 0]})
+        recipe["checks"] = [{"type": "position", "id": "beam", "instance": "frame-0/beam",
+                             "expected_cm": [50350, 61000, 1460]}]
+        result = self.cli("compose", self.project, "-", request=recipe, agent=True)
+        self.assertEqual(result["data"]["check_status"], {"pass": 1})
+        self.assertEqual(result["data"]["selections"][0]["operation"], "operations[1]")
 
     def test_preview_publish_and_explicit_edits_are_equivalent(self):
         self.recipe["operations"].extend([
@@ -160,6 +238,50 @@ class ComposeTest(unittest.TestCase):
 
         self.assertEqual({row["spawnTransform"]["translation"]["z"] for row in read_game(self.output)["objects"]},
                          {75})
+
+    def test_support_observations_are_bounded_and_distinguish_final_geometry(self):
+        meshes = self.work / "parts.zip"
+        with ZipFile(meshes, "w") as archive:
+            archive.writestr("bp-mesh/12005.bin.gz", native_mesh((0, 0, -.75), (.5, 1, 2)))
+        self.array["support"] = "water"
+        self.check["expected_cm"][2] = 75
+        self.recipe["operations"].extend([
+            {"op": "update", "id": "post-0-0", "fields": {"at_cm": [500, 700, 85]}},
+            {"op": "delete", "id": "post-0-1"},
+            {"op": "place_relative", "id": "relative", "objectId": 12005, "anchor_id": "post-0-2",
+             "axis": "+Y", "gap_cm": 100, "support": "water", "assembly": "Frame"},
+            {"op": "place_relative", "id": "unsupported", "objectId": 12005, "anchor_id": "post-0-2",
+             "axis": "-Y", "gap_cm": 100, "assembly": "Frame"},
+        ])
+        full = self.cli("compose", self.project, "-", "--meshes", meshes, request=self.recipe)
+        rows = full["data"]["support_observations"]["rows"]
+        self.assertEqual(len(rows), 7)
+        self.assertEqual(rows[0]["at_cm"], [500, 700, 75])
+        self.assertEqual(rows[0]["final_state"], "changed_geometry")
+        self.assertEqual(rows[1]["final_state"], "deleted")
+        self.assertTrue(all(row["final_state"] == "same_geometry" for row in rows[2:]))
+        self.assertEqual(rows[-1]["operation"], "operations[3]")
+        self.assertTrue(all(row["surface"] == "water" and row["sampled_relief_cm"] == 0 for row in rows))
+        self.assertNotIn("unsupported", [row["id"] for row in rows])
+        report = self.work / "report.json"
+        agent = self.cli("--full-report", report, "compose", self.project, "-", "--meshes", meshes,
+                         request=self.recipe, agent=True)
+        compact = agent["data"]["support_observations"]
+        self.assertEqual(compact["steps_count"], 7)
+        self.assertEqual(compact["final_state_counts"], {"same_geometry": 5, "changed_geometry": 1, "deleted": 1})
+        self.assertEqual(len(compact["worst_current_samples"]), 3)
+        self.assertTrue(all(row["final_state"] == "same_geometry" for row in compact["worst_current_samples"]))
+        self.assertEqual(compact["first_historical_sample"]["id"], "post-0-0")
+        self.assertTrue(agent["data"]["truncated"])
+        self.assertEqual(json.loads(report.read_text())["response"]["data"]["support_observations"], full["data"]["support_observations"])
+        self.cli("compose", self.project, "-", "--meshes", meshes, "--out", self.output, request=self.recipe)
+        previous = self.pair()
+        self.check["expected_cm"][2] = 999
+        rejected = self.cli("compose", self.project, "-", "--meshes", meshes, "--out", self.output,
+                            request=self.recipe, code=2)
+        self.assertEqual(rejected["data"]["publication"], "rejected")
+        self.assertEqual(rejected["data"]["support_observations"]["rows"], rows)
+        self.assertEqual(self.pair(), previous)
 
     def test_import_corrects_one_record_and_protects_the_source(self):
         for name in ("wrong-tower.pugc", "wrong-tower.pugc.json"):

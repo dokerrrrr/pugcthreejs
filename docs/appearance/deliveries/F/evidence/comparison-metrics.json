@@ -1,0 +1,1003 @@
+{
+  "schema": "pugc-appearance-views/1",
+  "scope": "all supplied subject triangles; no ROI crop, no terrain/water/sky in appearance score",
+  "conditions": {
+    "coordinates": "game XYZ cm; one sample per pixel center, common orthographic projection",
+    "surface_color": "unlit linear sRGB base color \u00d7 material factor \u00d7 vertex color; PNG sRGB display",
+    "exposure": "one fixed transfer on both arms; no exposure adjustment; external screenshots are not accepted for scoring",
+    "textures": "top-left image UV, affine interpolation in orthographic projection, material wrap, linear-space mip filtering by projected isotropic UV footprint",
+    "controlled_shade_diagnostic": {
+      "metrics_use_this": false,
+      "light_direction_world": [
+        0.3000009360043805,
+        -0.5000015600073009,
+        0.8124025346998625
+      ],
+      "formula": "base color \u00d7 (0.47+0.53\u00d7max(0,n\u00b7l)) using visible face normal",
+      "not_game_pbr": true
+    },
+    "align_depth_cm": 35.0,
+    "align_normal_deg": 40.0,
+    "min_matched_px_for_metrics": 32,
+    "min_matched_fraction_for_measured_view_label": 0.25,
+    "pattern_cell_sizes_px": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "pattern_min_energy_oklab_rms_per_cell": 0.0005,
+    "residual_display_saturates_at_oklab_distance": 0.35,
+    "support_legend_srgb": {
+      "background": [
+        207,
+        207,
+        207
+      ],
+      "native_only": [
+        38,
+        118,
+        189
+      ],
+      "reference_only": [
+        210,
+        84,
+        49
+      ],
+      "shared_but_not_aligned": [
+        142,
+        144,
+        151
+      ],
+      "aligned_but_not_supported": [
+        150,
+        104,
+        166
+      ],
+      "supported": [
+        14,
+        143,
+        114
+      ]
+    }
+  },
+  "limits": [
+    "Hidden, backfacing, clipped, subpixel and texture/alpha-unresolved surfaces are unobserved or unscored.",
+    "A high supported-region match never covers missing silhouette, unmatched geometry, unknown alpha or missing textures.",
+    "Blended layers with fractional opacity and contradictory coplanar colors abstain; no behind-layer substitution.",
+    "Scored pattern is the aligned projected base-color structure, including chromatic gradients; within-surface rows additionally exclude triangle-batch/material boundaries.",
+    "Source image appearance is treated as declared base color; baked illumination cannot be unbaked. Arbitrary shaded captures/exposures are not comparable.",
+    "No PBR normal, metallic, roughness, emissive, shadow, ambient occlusion, environment lighting or PUBG client fidelity is established by these frames.",
+    "Scale-dependent observations can be spatially correlated; counts across cameras are repeated projected observations, not independent surfaces or a confidence interval."
+  ],
+  "summary": {
+    "views_total": 4,
+    "views_with_numeric_base_color": 4,
+    "fully_framed_views": 4,
+    "views_meeting_reported_support_rule": 4,
+    "matched_pixel_observations": 234347,
+    "front_union_pixel_observations": 234347,
+    "matched_fraction_of_front_candidate_union": 1.0,
+    "overall_similarity_score": null
+  },
+  "views": {
+    "front-overview": {
+      "status": "measured_on_common_visible_support",
+      "geometry_only": {
+        "projected_mesh_silhouette_iou": 1.0,
+        "front_candidate_overlap_px": 66664,
+        "front_candidate_union_px": 66664,
+        "front_candidate_iou": 1.0,
+        "resolved_visibility_iou_where_both_visibility_known": 1.0,
+        "unresolved_visibility_union_px": 0,
+        "reference_only_front_candidate_px": 0,
+        "native_only_front_candidate_px": 0,
+        "median_abs_depth_delta_on_front_overlap_cm": 1.3248030953150192e-05,
+        "p90_abs_depth_delta_on_front_overlap_cm": 5.30881329609656e-05,
+        "within_depth_tolerance_px": 66664,
+        "within_depth_and_normal_tolerance_px": 66664
+      },
+      "base_color_support": {
+        "matched_px": 66664,
+        "fraction_of_front_candidate_union": 1.0,
+        "fraction_of_depth_normal_supported": 1.0,
+        "fraction_of_reference_front": 1.0,
+        "fraction_of_native_front": 1.0,
+        "aligned_but_color_or_visibility_unresolved_px": 0
+      },
+      "color": {
+        "mean_oklab_distance": 1.3538169955002562e-06,
+        "p50_oklab_distance": 7.769376964006369e-08,
+        "p90_oklab_distance": 2.461628412220307e-07,
+        "mean_oklab_native_minus_reference": [
+          -1.0669941334510986e-07,
+          7.520775008781363e-08,
+          8.564979030562818e-08
+        ],
+        "reference_mean_oklab": [
+          0.47208259021846577,
+          -0.01475746956573763,
+          0.013376726932256264
+        ],
+        "native_mean_oklab": [
+          0.4720824835190524,
+          -0.014757394357987546,
+          0.01337681258204657
+        ]
+      },
+      "whole_frame_pattern": [
+        {
+          "cell_px": 1,
+          "cell_width_cm": 3.161290322580645,
+          "sample_count": 65623,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.01990144595785358,
+          "native_gradient_rms": 0.01990147705952452,
+          "gradient_rms_difference": 0.00013362942527466896,
+          "aligned_signed_gradient_cosine": 0.999977457387798,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 71.39492239359295,
+            "anisotropy": 0.41914855019700775
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 71.39725733565335,
+            "anisotropy": 0.41916930732829266
+          },
+          "dominant_axis_difference_deg": 0.0023349420604006355
+        },
+        {
+          "cell_px": 2,
+          "cell_width_cm": 6.32258064516129,
+          "sample_count": 15846,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.02366212740602727,
+          "native_gradient_rms": 0.023661943957224815,
+          "gradient_rms_difference": 6.79416999061244e-05,
+          "aligned_signed_gradient_cosine": 0.999995877739378,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 75.38991171487508,
+            "anisotropy": 0.4518196268640041
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 75.39138348539802,
+            "anisotropy": 0.45181991197479254
+          },
+          "dominant_axis_difference_deg": 0.001471770522940119
+        },
+        {
+          "cell_px": 4,
+          "cell_width_cm": 12.64516129032258,
+          "sample_count": 3682,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.029655073227119716,
+          "native_gradient_rms": 0.029654752181376743,
+          "gradient_rms_difference": 3.526973995408085e-05,
+          "aligned_signed_gradient_cosine": 0.9999992927951442,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 74.34735200342865,
+            "anisotropy": 0.4311178442251282
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 74.34919011686384,
+            "anisotropy": 0.43111401852509723
+          },
+          "dominant_axis_difference_deg": 0.001838113435184141
+        },
+        {
+          "cell_px": 8,
+          "cell_width_cm": 25.29032258064516,
+          "sample_count": 801,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.03302243619921785,
+          "native_gradient_rms": 0.03302133836525025,
+          "gradient_rms_difference": 1.8883657003556118e-05,
+          "aligned_signed_gradient_cosine": 0.9999998370448534,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 67.82577444503677,
+            "anisotropy": 0.39540758642611423
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 67.82552039942523,
+            "anisotropy": 0.39541071639620406
+          },
+          "dominant_axis_difference_deg": 0.0002540456115411871
+        },
+        {
+          "cell_px": 16,
+          "cell_width_cm": 50.58064516129032,
+          "sample_count": 156,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.03252365583742515,
+          "native_gradient_rms": 0.03252217827913772,
+          "gradient_rms_difference": 1.0659785471128492e-05,
+          "aligned_signed_gradient_cosine": 0.9999999473179447,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 69.86480978366723,
+            "anisotropy": 0.31137447743066254
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 69.86797890835939,
+            "anisotropy": 0.3113526623477029
+          },
+          "dominant_axis_difference_deg": 0.003169124692163905
+        }
+      ],
+      "within_surface_pattern": [
+        {
+          "cell_px": 1,
+          "cell_width_cm": 3.161290322580645,
+          "sample_count": 63274,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.01485828949228387,
+          "native_gradient_rms": 0.014857838710011569,
+          "gradient_rms_difference": 7.598681779204223e-05,
+          "aligned_signed_gradient_cosine": 0.9999869230404812,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 78.55575593317528,
+            "anisotropy": 0.6084182483229504
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 78.56203874767334,
+            "anisotropy": 0.6085013505385566
+          },
+          "dominant_axis_difference_deg": 0.006282814498064226
+        },
+        {
+          "cell_px": 2,
+          "cell_width_cm": 6.32258064516129,
+          "sample_count": 14367,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.019341938163486196,
+          "native_gradient_rms": 0.019341953324372396,
+          "gradient_rms_difference": 2.120568643090999e-06,
+          "aligned_signed_gradient_cosine": 0.999999993990309,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 79.65560611384873,
+            "anisotropy": 0.6452609462719961
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 79.65557850602681,
+            "anisotropy": 0.6452593430885535
+          },
+          "dominant_axis_difference_deg": 2.7607821920128117e-05
+        },
+        {
+          "cell_px": 4,
+          "cell_width_cm": 12.64516129032258,
+          "sample_count": 3000,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.025010901600124053,
+          "native_gradient_rms": 0.025010939809229235,
+          "gradient_rms_difference": 2.0895165146432203e-06,
+          "aligned_signed_gradient_cosine": 0.9999999965113534,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 78.8402475468389,
+            "anisotropy": 0.6482726756301229
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 78.84020985358336,
+            "anisotropy": 0.6482710278366329
+          },
+          "dominant_axis_difference_deg": 3.769325553548697e-05
+        },
+        {
+          "cell_px": 8,
+          "cell_width_cm": 25.29032258064516,
+          "sample_count": 516,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.02410781452038523,
+          "native_gradient_rms": 0.024107762551105825,
+          "gradient_rms_difference": 8.84044351232071e-07,
+          "aligned_signed_gradient_cosine": 0.9999999993299613,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 76.11250059876093,
+            "anisotropy": 0.6291332242188851
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 76.11239239635769,
+            "anisotropy": 0.6291322385238715
+          },
+          "dominant_axis_difference_deg": 0.00010820240323994312
+        },
+        {
+          "cell_px": 16,
+          "cell_width_cm": 50.58064516129032,
+          "sample_count": 61,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.021445491250937924,
+          "native_gradient_rms": 0.02144549156657541,
+          "gradient_rms_difference": 1.246525990958239e-07,
+          "aligned_signed_gradient_cosine": 0.9999999999831073,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 80.07820992719427,
+            "anisotropy": 0.6763366925773174
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 80.07820692017197,
+            "anisotropy": 0.6763365760583979
+          },
+          "dominant_axis_difference_deg": 3.0070223004941e-06
+        }
+      ]
+    },
+    "reverse-overview": {
+      "status": "measured_on_common_visible_support",
+      "geometry_only": {
+        "projected_mesh_silhouette_iou": 1.0,
+        "front_candidate_overlap_px": 60745,
+        "front_candidate_union_px": 60745,
+        "front_candidate_iou": 1.0,
+        "resolved_visibility_iou_where_both_visibility_known": 1.0,
+        "unresolved_visibility_union_px": 0,
+        "reference_only_front_candidate_px": 0,
+        "native_only_front_candidate_px": 0,
+        "median_abs_depth_delta_on_front_overlap_cm": 1.1303865960599069e-05,
+        "p90_abs_depth_delta_on_front_overlap_cm": 7.617483075250675e-05,
+        "within_depth_tolerance_px": 60745,
+        "within_depth_and_normal_tolerance_px": 60745
+      },
+      "base_color_support": {
+        "matched_px": 60745,
+        "fraction_of_front_candidate_union": 1.0,
+        "fraction_of_depth_normal_supported": 1.0,
+        "fraction_of_reference_front": 1.0,
+        "fraction_of_native_front": 1.0,
+        "aligned_but_color_or_visibility_unresolved_px": 0
+      },
+      "color": {
+        "mean_oklab_distance": 9.836846202105075e-06,
+        "p50_oklab_distance": 6.921965223227744e-08,
+        "p90_oklab_distance": 2.0703473069261236e-07,
+        "mean_oklab_native_minus_reference": [
+          -7.747670428450093e-06,
+          5.193941960931126e-07,
+          7.517810876182785e-07
+        ],
+        "reference_mean_oklab": [
+          0.4665247345968611,
+          -0.01439238919017574,
+          0.014846065085885275
+        ],
+        "native_mean_oklab": [
+          0.4665169869264327,
+          -0.014391869795979645,
+          0.014846816866972893
+        ]
+      },
+      "whole_frame_pattern": [
+        {
+          "cell_px": 1,
+          "cell_width_cm": 3.161290322580645,
+          "sample_count": 59947,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.02263875796084619,
+          "native_gradient_rms": 0.022636107065563026,
+          "gradient_rms_difference": 0.00043373066027282845,
+          "aligned_signed_gradient_cosine": 0.9998164562113115,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 66.84339690202238,
+            "anisotropy": 0.3638982913113735
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 66.79981229950656,
+            "anisotropy": 0.36336167521385127
+          },
+          "dominant_axis_difference_deg": 0.0435846025158213
+        },
+        {
+          "cell_px": 2,
+          "cell_width_cm": 6.32258064516129,
+          "sample_count": 14569,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.025137004044397736,
+          "native_gradient_rms": 0.025135696436682863,
+          "gradient_rms_difference": 0.00024137841110017936,
+          "aligned_signed_gradient_cosine": 0.9999538948255476,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 72.03737814041355,
+            "anisotropy": 0.40752538830495205
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 72.02930666733002,
+            "anisotropy": 0.4073889051378773
+          },
+          "dominant_axis_difference_deg": 0.00807147308353251
+        },
+        {
+          "cell_px": 4,
+          "cell_width_cm": 12.64516129032258,
+          "sample_count": 3430,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.029746024122950177,
+          "native_gradient_rms": 0.02974626743201965,
+          "gradient_rms_difference": 0.00015608803978307625,
+          "aligned_signed_gradient_cosine": 0.9999862327626959,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 72.97155551941154,
+            "anisotropy": 0.4183957674798003
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 72.95891385130348,
+            "anisotropy": 0.41828971087956723
+          },
+          "dominant_axis_difference_deg": 0.01264166810805989
+        },
+        {
+          "cell_px": 8,
+          "cell_width_cm": 25.29032258064516,
+          "sample_count": 754,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.033163793650134395,
+          "native_gradient_rms": 0.03316274695598345,
+          "gradient_rms_difference": 0.0001066383618886692,
+          "aligned_signed_gradient_cosine": 0.9999948305969987,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 60.35703594416335,
+            "anisotropy": 0.2972070241777004
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 60.325226794641004,
+            "anisotropy": 0.2971377723028039
+          },
+          "dominant_axis_difference_deg": 0.03180914952234559
+        },
+        {
+          "cell_px": 16,
+          "cell_width_cm": 50.58064516129032,
+          "sample_count": 141,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.03282756217547697,
+          "native_gradient_rms": 0.03282404770439359,
+          "gradient_rms_difference": 4.859044560789465e-05,
+          "aligned_signed_gradient_cosine": 0.9999989101591878,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 46.23079643687531,
+            "anisotropy": 0.331047876258436
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 46.17797025294627,
+            "anisotropy": 0.3309585212546413
+          },
+          "dominant_axis_difference_deg": 0.05282618392904226
+        }
+      ],
+      "within_surface_pattern": [
+        {
+          "cell_px": 1,
+          "cell_width_cm": 3.161290322580645,
+          "sample_count": 54822,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.014437771012266369,
+          "native_gradient_rms": 0.014436284014093,
+          "gradient_rms_difference": 0.00023942997925158023,
+          "aligned_signed_gradient_cosine": 0.9998624835218368,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 79.46992856290109,
+            "anisotropy": 0.6338526966247083
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 79.46152111519116,
+            "anisotropy": 0.6333810684996373
+          },
+          "dominant_axis_difference_deg": 0.008407447709927851
+        },
+        {
+          "cell_px": 2,
+          "cell_width_cm": 6.32258064516129,
+          "sample_count": 11658,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.018934756110601098,
+          "native_gradient_rms": 0.01893482005955659,
+          "gradient_rms_difference": 1.350267788019795e-05,
+          "aligned_signed_gradient_cosine": 0.9999997457393341,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 80.25530803001892,
+            "anisotropy": 0.6739293639607752
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 80.25444459792335,
+            "anisotropy": 0.6739265245269436
+          },
+          "dominant_axis_difference_deg": 0.0008634320955707153
+        },
+        {
+          "cell_px": 4,
+          "cell_width_cm": 12.64516129032258,
+          "sample_count": 2251,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.024499622411782794,
+          "native_gradient_rms": 0.024499624856749128,
+          "gradient_rms_difference": 4.6314607601976375e-08,
+          "aligned_signed_gradient_cosine": 0.9999999999982181,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 80.36396990349293,
+            "anisotropy": 0.6893356163452704
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 80.36397043403835,
+            "anisotropy": 0.6893356980769241
+          },
+          "dominant_axis_difference_deg": 5.305454209292293e-07
+        },
+        {
+          "cell_px": 8,
+          "cell_width_cm": 25.29032258064516,
+          "sample_count": 332,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.02344878171373345,
+          "native_gradient_rms": 0.02344878166153653,
+          "gradient_rms_difference": 3.1073483783217844e-08,
+          "aligned_signed_gradient_cosine": 0.9999999999991221,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 79.41943963726335,
+            "anisotropy": 0.6471742779544861
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 79.41944213491647,
+            "anisotropy": 0.6471744719061733
+          },
+          "dominant_axis_difference_deg": 2.4976531136644553e-06
+        },
+        {
+          "cell_px": 16,
+          "cell_width_cm": 50.58064516129032,
+          "sample_count": 28,
+          "status": "insufficient_common_support"
+        }
+      ]
+    },
+    "whole-plan": {
+      "status": "measured_on_common_visible_support",
+      "geometry_only": {
+        "projected_mesh_silhouette_iou": 1.0,
+        "front_candidate_overlap_px": 76583,
+        "front_candidate_union_px": 76583,
+        "front_candidate_iou": 1.0,
+        "resolved_visibility_iou_where_both_visibility_known": 1.0,
+        "unresolved_visibility_union_px": 0,
+        "reference_only_front_candidate_px": 0,
+        "native_only_front_candidate_px": 0,
+        "median_abs_depth_delta_on_front_overlap_cm": 1.882519435980612e-05,
+        "p90_abs_depth_delta_on_front_overlap_cm": 3.078178920077335e-05,
+        "within_depth_tolerance_px": 76583,
+        "within_depth_and_normal_tolerance_px": 76583
+      },
+      "base_color_support": {
+        "matched_px": 76583,
+        "fraction_of_front_candidate_union": 1.0,
+        "fraction_of_depth_normal_supported": 1.0,
+        "fraction_of_reference_front": 1.0,
+        "fraction_of_native_front": 1.0,
+        "aligned_but_color_or_visibility_unresolved_px": 0
+      },
+      "color": {
+        "mean_oklab_distance": 4.3607138418446303e-07,
+        "p50_oklab_distance": 5.713798856277208e-08,
+        "p90_oklab_distance": 1.9090977332325565e-07,
+        "mean_oklab_native_minus_reference": [
+          1.5388241574827232e-07,
+          -1.0196640884921681e-07,
+          -3.4531489430749176e-08
+        ],
+        "reference_mean_oklab": [
+          0.4211128969790583,
+          -0.024675525179280264,
+          0.015391872224613513
+        ],
+        "native_mean_oklab": [
+          0.421113050861474,
+          -0.024675627145689112,
+          0.015391837693124083
+        ]
+      },
+      "whole_frame_pattern": [
+        {
+          "cell_px": 1,
+          "cell_width_cm": 3.161290322580645,
+          "sample_count": 75669,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.01645317549343418,
+          "native_gradient_rms": 0.016452667408731057,
+          "gradient_rms_difference": 4.884459583809059e-05,
+          "aligned_signed_gradient_cosine": 0.9999955937411956,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 85.24261685385385,
+            "anisotropy": 0.2784927084248106
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 85.24505079736412,
+            "anisotropy": 0.2785008512036566
+          },
+          "dominant_axis_difference_deg": 0.002433943510268932
+        },
+        {
+          "cell_px": 2,
+          "cell_width_cm": 6.32258064516129,
+          "sample_count": 18377,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.019712678825706372,
+          "native_gradient_rms": 0.019712632294583084,
+          "gradient_rms_difference": 2.1469134266531996e-05,
+          "aligned_signed_gradient_cosine": 0.9999994069289004,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 83.09029243628319,
+            "anisotropy": 0.2658289481518665
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 83.09084853176319,
+            "anisotropy": 0.2658153791710638
+          },
+          "dominant_axis_difference_deg": 0.000556095479993246
+        },
+        {
+          "cell_px": 4,
+          "cell_width_cm": 12.64516129032258,
+          "sample_count": 4413,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.024008586099946452,
+          "native_gradient_rms": 0.024008566543212186,
+          "gradient_rms_difference": 1.0949148161799374e-05,
+          "aligned_signed_gradient_cosine": 0.999999896008829,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 76.39848068215858,
+            "anisotropy": 0.2311672308287437
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 76.39855686788226,
+            "anisotropy": 0.2311629714924044
+          },
+          "dominant_axis_difference_deg": 7.618572368528476e-05
+        },
+        {
+          "cell_px": 8,
+          "cell_width_cm": 25.29032258064516,
+          "sample_count": 983,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.027438410944702864,
+          "native_gradient_rms": 0.027438503561909567,
+          "gradient_rms_difference": 6.229045994249698e-06,
+          "aligned_signed_gradient_cosine": 0.9999999742369261,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 68.62237821004878,
+            "anisotropy": 0.17083666645866488
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 68.62133854057004,
+            "anisotropy": 0.1708195118346497
+          },
+          "dominant_axis_difference_deg": 0.0010396694787431215
+        },
+        {
+          "cell_px": 16,
+          "cell_width_cm": 50.58064516129032,
+          "sample_count": 195,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.017609938208188035,
+          "native_gradient_rms": 0.017609939084287013,
+          "gradient_rms_difference": 2.538052460910762e-08,
+          "aligned_signed_gradient_cosine": 0.9999999999989627,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 9.916326042945773,
+            "anisotropy": 0.2566249186706093
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 9.916332625365511,
+            "anisotropy": 0.2566250947054635
+          },
+          "dominant_axis_difference_deg": 6.582419743494938e-06
+        }
+      ],
+      "within_surface_pattern": [
+        {
+          "cell_px": 1,
+          "cell_width_cm": 3.161290322580645,
+          "sample_count": 74004,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.01363949875499524,
+          "native_gradient_rms": 0.013639458816276408,
+          "gradient_rms_difference": 2.5913846648343492e-05,
+          "aligned_signed_gradient_cosine": 0.9999981951662975,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 89.37223524601755,
+            "anisotropy": 0.35133426491376735
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 89.3718557070937,
+            "anisotropy": 0.35132422907223243
+          },
+          "dominant_axis_difference_deg": 0.00037953892385189647
+        },
+        {
+          "cell_px": 2,
+          "cell_width_cm": 6.32258064516129,
+          "sample_count": 17218,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.016599901038573676,
+          "native_gradient_rms": 0.016599898078837157,
+          "gradient_rms_difference": 5.755635490761586e-07,
+          "aligned_signed_gradient_cosine": 0.9999999993989175,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 86.87678641673513,
+            "anisotropy": 0.2692166043543167
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 86.87678988445472,
+            "anisotropy": 0.26921725481905057
+          },
+          "dominant_axis_difference_deg": 3.467719594141272e-06
+        },
+        {
+          "cell_px": 4,
+          "cell_width_cm": 12.64516129032258,
+          "sample_count": 3754,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.016417857679171872,
+          "native_gradient_rms": 0.016417858059674263,
+          "gradient_rms_difference": 4.2205353662483304e-08,
+          "aligned_signed_gradient_cosine": 0.9999999999966961,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 8.51422880720203,
+            "anisotropy": 0.3138190058929277
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 8.514227642581053,
+            "anisotropy": 0.31381901598369655
+          },
+          "dominant_axis_difference_deg": 1.1646209827631537e-06
+        },
+        {
+          "cell_px": 8,
+          "cell_width_cm": 25.29032258064516,
+          "sample_count": 769,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.018452535378934556,
+          "native_gradient_rms": 0.01845253454306655,
+          "gradient_rms_difference": 3.2148498294536005e-08,
+          "aligned_signed_gradient_cosine": 0.9999999999984833,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 4.71970440411155,
+            "anisotropy": 0.5856308679247423
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 4.71969905692261,
+            "anisotropy": 0.5856310671529539
+          },
+          "dominant_axis_difference_deg": 5.347188945847847e-06
+        },
+        {
+          "cell_px": 16,
+          "cell_width_cm": 50.58064516129032,
+          "sample_count": 126,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.009546233612402371,
+          "native_gradient_rms": 0.009546236068023833,
+          "gradient_rms_difference": 2.6550364678487783e-08,
+          "aligned_signed_gradient_cosine": 0.9999999999961655,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 59.244712762777134,
+            "anisotropy": 0.2282805432699528
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 59.24465136001067,
+            "anisotropy": 0.228280814739746
+          },
+          "dominant_axis_difference_deg": 6.140276646249276e-05
+        }
+      ]
+    },
+    "low-approach": {
+      "status": "measured_on_common_visible_support",
+      "geometry_only": {
+        "projected_mesh_silhouette_iou": 1.0,
+        "front_candidate_overlap_px": 30355,
+        "front_candidate_union_px": 30355,
+        "front_candidate_iou": 1.0,
+        "resolved_visibility_iou_where_both_visibility_known": 1.0,
+        "unresolved_visibility_union_px": 0,
+        "reference_only_front_candidate_px": 0,
+        "native_only_front_candidate_px": 0,
+        "median_abs_depth_delta_on_front_overlap_cm": 1.0641901951657928e-05,
+        "p90_abs_depth_delta_on_front_overlap_cm": 0.00011576271760418425,
+        "within_depth_tolerance_px": 30355,
+        "within_depth_and_normal_tolerance_px": 30355
+      },
+      "base_color_support": {
+        "matched_px": 30355,
+        "fraction_of_front_candidate_union": 1.0,
+        "fraction_of_depth_normal_supported": 1.0,
+        "fraction_of_reference_front": 1.0,
+        "fraction_of_native_front": 1.0,
+        "aligned_but_color_or_visibility_unresolved_px": 0
+      },
+      "color": {
+        "mean_oklab_distance": 6.238527663134482e-05,
+        "p50_oklab_distance": 1.0602362010558863e-07,
+        "p90_oklab_distance": 3.6431339367481996e-07,
+        "mean_oklab_native_minus_reference": [
+          -2.3852353766769186e-05,
+          3.5922584168212097e-06,
+          3.86938433501855e-06
+        ],
+        "reference_mean_oklab": [
+          0.5181037462890649,
+          -0.008180661715454937,
+          0.016497924271358804
+        ],
+        "native_mean_oklab": [
+          0.5180798939352981,
+          -0.008177069457065441,
+          0.016501793655693823
+        ]
+      },
+      "whole_frame_pattern": [
+        {
+          "cell_px": 1,
+          "cell_width_cm": 3.161290322580645,
+          "sample_count": 28560,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.021959126214063113,
+          "native_gradient_rms": 0.021930889713634768,
+          "gradient_rms_difference": 0.000675461904300571,
+          "aligned_signed_gradient_cosine": 0.9995271310256968,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 83.71946325920825,
+            "anisotropy": 0.4129642613140235
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 83.7573201351251,
+            "anisotropy": 0.41231210806465624
+          },
+          "dominant_axis_difference_deg": 0.0378568759168445
+        },
+        {
+          "cell_px": 2,
+          "cell_width_cm": 6.32258064516129,
+          "sample_count": 6182,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.026313111094703582,
+          "native_gradient_rms": 0.02631387031072227,
+          "gradient_rms_difference": 0.00034513476121551584,
+          "aligned_signed_gradient_cosine": 0.9999139821904731,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 85.42502267155214,
+            "anisotropy": 0.4071215135325537
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 85.43823820682181,
+            "anisotropy": 0.40743616381211306
+          },
+          "dominant_axis_difference_deg": 0.01321553526966568
+        },
+        {
+          "cell_px": 4,
+          "cell_width_cm": 12.64516129032258,
+          "sample_count": 1127,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.03378888911406977,
+          "native_gradient_rms": 0.033790232166667086,
+          "gradient_rms_difference": 9.716326915537941e-05,
+          "aligned_signed_gradient_cosine": 0.9999958664217273,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 85.9924833024387,
+            "anisotropy": 0.5103085556779893
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 85.99535147654197,
+            "anisotropy": 0.5102906746208977
+          },
+          "dominant_axis_difference_deg": 0.0028681741032698937
+        },
+        {
+          "cell_px": 8,
+          "cell_width_cm": 25.29032258064516,
+          "sample_count": 131,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.039812743222844754,
+          "native_gradient_rms": 0.039810062827212576,
+          "gradient_rms_difference": 2.2083447624664323e-05,
+          "aligned_signed_gradient_cosine": 0.9999998484195709,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 81.46642091741545,
+            "anisotropy": 0.5490230178289386
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 81.46783448218784,
+            "anisotropy": 0.5489477514409324
+          },
+          "dominant_axis_difference_deg": 0.001413564772391851
+        },
+        {
+          "cell_px": 16,
+          "cell_width_cm": 50.58064516129032,
+          "sample_count": 0,
+          "status": "insufficient_common_support"
+        }
+      ],
+      "within_surface_pattern": [
+        {
+          "cell_px": 1,
+          "cell_width_cm": 3.161290322580645,
+          "sample_count": 26536,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.015849523279679964,
+          "native_gradient_rms": 0.015824500512685042,
+          "gradient_rms_difference": 0.0004238337273151787,
+          "aligned_signed_gradient_cosine": 0.9996431395753225,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 87.69251813579461,
+            "anisotropy": 0.7137625500417034
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 87.68779977143022,
+            "anisotropy": 0.7133009188630322
+          },
+          "dominant_axis_difference_deg": 0.004718364364393324
+        },
+        {
+          "cell_px": 2,
+          "cell_width_cm": 6.32258064516129,
+          "sample_count": 5241,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.021248907682983962,
+          "native_gradient_rms": 0.02125057296897065,
+          "gradient_rms_difference": 0.000199771234432164,
+          "aligned_signed_gradient_cosine": 0.9999558125970361,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 88.40906120326508,
+            "anisotropy": 0.7879614381463407
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 88.41363131561103,
+            "anisotropy": 0.788063466565625
+          },
+          "dominant_axis_difference_deg": 0.0045701123459451765
+        },
+        {
+          "cell_px": 4,
+          "cell_width_cm": 12.64516129032258,
+          "sample_count": 902,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.028968673191620012,
+          "native_gradient_rms": 0.028969624459240055,
+          "gradient_rms_difference": 7.898544571091427e-05,
+          "aligned_signed_gradient_cosine": 0.9999962835381164,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 89.71218218975899,
+            "anisotropy": 0.880007249174531
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 89.71647109318336,
+            "anisotropy": 0.8800057620271239
+          },
+          "dominant_axis_difference_deg": 0.004288903424367163
+        },
+        {
+          "cell_px": 8,
+          "cell_width_cm": 25.29032258064516,
+          "sample_count": 88,
+          "status": "observed_both",
+          "reference_gradient_rms": 0.034917484668453236,
+          "native_gradient_rms": 0.0349174819003385,
+          "gradient_rms_difference": 4.840184962899414e-08,
+          "aligned_signed_gradient_cosine": 0.9999999999990423,
+          "reference_gradient_axis": {
+            "angle_deg_screen_x_to_down": 90.00925481639878,
+            "anisotropy": 0.9596381539593797
+          },
+          "native_gradient_axis": {
+            "angle_deg_screen_x_to_down": 90.00925072490293,
+            "anisotropy": 0.9596381616710161
+          },
+          "dominant_axis_difference_deg": 4.0914958532312085e-06
+        },
+        {
+          "cell_px": 16,
+          "cell_width_cm": 50.58064516129032,
+          "sample_count": 0,
+          "status": "insufficient_common_support"
+        }
+      ]
+    }
+  }
+}

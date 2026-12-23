@@ -1,0 +1,194 @@
+{
+  "storage": "Lossless WebP. Dimensions and SHA-256 of decoded row-major RGBA match the source PNG.",
+  "nothing_rendered_in_game_client": true,
+  "frames": [
+    {
+      "file": "previews/terrace-approach.webp",
+      "resolution": [
+        1000,
+        630
+      ],
+      "original_png_sha256": "5dacb479e7926b116301a260b1f953986c83ea6f03fe34c36cc52dcff5230a67",
+      "webp_sha256": "74f302ad32b230fb7c3ef190d93db085a058bb3737a404a6824ae323d173102f",
+      "decoded_rgba_sha256": "281c68ee917520abf941a47e7786ab75a2e56a7adceeb1510c1365da60992b33",
+      "decoded_rgba_identical": true,
+      "kind": "native textured Chromium preview",
+      "map_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+      "capture_report_sha256": "0a5c980383e162ec0f66d864dbf45d5c0ab612577c8ba7e0105896068d40ba0d",
+      "matches_independent_optical_report_png": true,
+      "island_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+      "camera_pose": {
+        "eye_cm": [
+          49150.0,
+          47510.0,
+          2730.0
+        ],
+        "target_cm": [
+          51050.0,
+          50650.0,
+          1282.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          80.0,
+          100000.0
+        ],
+        "fov_deg": 32.0
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 5,
+        "textured": 5,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 5
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "matching_optical_report": "optical-review.json",
+      "scope": "Exact author-rendered pixels independently reviewed in the later inspection of the unchanged native pair."
+    },
+    {
+      "file": "previews/frame-rhythm.webp",
+      "resolution": [
+        1000,
+        630
+      ],
+      "original_png_sha256": "1c19ecef0218d812873a88cfb1048f472d77a66257997468935bcd4569b0ade3",
+      "webp_sha256": "68722983d878f48078f386c8034938e1b2d85dc010ef50c265c5180fc4a33040",
+      "decoded_rgba_sha256": "7bfc9795af4a4ea101ec36b709f01736179f7182c037779f6213148689cd3ff9",
+      "decoded_rgba_identical": true,
+      "kind": "native textured Chromium preview",
+      "map_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+      "capture_report_sha256": "ee04e5bd809747338a8ed4b37a18062c83957b9a732bba401e29d1a37cc3444e",
+      "matches_independent_optical_report_png": true,
+      "island_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+      "camera_pose": {
+        "eye_cm": [
+          53530.0,
+          53850.0,
+          1940.0
+        ],
+        "target_cm": [
+          51075.0,
+          50928.0,
+          1325.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          80.0,
+          100000.0
+        ],
+        "fov_deg": 28.0
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 5,
+        "textured": 5,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 5
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "matching_optical_report": "optical-review.json",
+      "scope": "Exact author-rendered pixels independently reviewed in the later inspection of the unchanged native pair."
+    },
+    {
+      "file": "previews/accessible-eye.webp",
+      "resolution": [
+        1000,
+        630
+      ],
+      "original_png_sha256": "13e870e6b8ac5e14c6028c7efcf2643faea549a79e32bf68160961215946faf6",
+      "webp_sha256": "6f494ab9b3c89b3ec06cac26e8f6ab40b7e3e4c66f7b932df116e0c635bcd4c8",
+      "decoded_rgba_sha256": "21a90064959fd13179889ccfcf2584f734ecc48a25d3bc95e247b5f89a1d9e45",
+      "decoded_rgba_identical": true,
+      "kind": "native textured Chromium preview",
+      "map_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+      "capture_report_sha256": "c7aa20b36678cd0adca20bda38a6c7b1c6100c3003723b8bee6e35a979f69667",
+      "matches_independent_optical_report_png": true,
+      "island_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+      "camera_pose": {
+        "eye_cm": [
+          49280.0,
+          48555.0,
+          1505.0
+        ],
+        "target_cm": [
+          51030.0,
+          50776.0,
+          1257.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "fov_deg": 42.0
+      },
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "material_counts": {
+        "slots": 5,
+        "textured": 5,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 5
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "matching_optical_report": "optical-review-first.json",
+      "scope": "Exact author-rendered pixels independently reviewed in the original inspection."
+    },
+    {
+      "file": "previews/neutral-reference.webp",
+      "resolution": [
+        1120,
+        760
+      ],
+      "original_png_sha256": "a764e4e9cf3eb9e9b17eaa61905e73c225fba83eb895ad6f90072573609f99d0",
+      "webp_sha256": "1960f6f5bafaeb8c5c476b43c9452ac42414665cc179aaacd20071c845b8c5eb",
+      "decoded_rgba_sha256": "23459076d8e54defb20242c0eafd7b593f53fdd06d46621a6130e61a98e9c939",
+      "decoded_rgba_identical": true,
+      "kind": "independent geometric panel; not a material look or a game screenshot",
+      "subject": "reference"
+    },
+    {
+      "file": "previews/neutral-native.webp",
+      "resolution": [
+        1120,
+        760
+      ],
+      "original_png_sha256": "56620c2fb7063cbf12d70a3f2f6d30002590a7c70113903dfcbcd57a9ca67338",
+      "webp_sha256": "84f1cc8d962e40088d2597eb5c87fcdd8a3a067d1df295f2a4122f2017bb82be",
+      "decoded_rgba_sha256": "2a43105c206dcfd4d030be411d73ade5f5bb0247c088c894d01a83f29a5c43a4",
+      "decoded_rgba_identical": true,
+      "kind": "independent geometric panel; not a material look or a game screenshot",
+      "subject": "native"
+    }
+  ]
+}

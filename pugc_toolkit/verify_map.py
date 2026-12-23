@@ -5,22 +5,27 @@ from pathlib import Path
 from zlib import error as ZlibError
 
 from . import cli_protocol as cli
-from .game_space import HORIZONTAL_AXES, TRANSFORM, placements_by_id
-from .resources import MESHES, load_placement_geometry
-from .source_ref import source_ref
-from .ugc_project import load_json, raw_with_receipt, xyz
+from .game_space import HORIZONTAL_AXES, SPACE, TRANSFORM, placements_by_id
+from .joint_refs import digest_valid, oriented, selector_error, vector
+from .resources import MESHES, file_sha256, load_placement_geometry
+from .source_ref import is_sha256, source_ref
+from .ugc_project import load_json, read_saved_pair, xyz
 from .ugc_validation import finite
 from .validate_pugc import add_saved_map_options, saved_map_report
 
 COMMON_FIELDS = {"id", "type", "tolerance_cm"}
 CHECK_FIELDS = {
     "gap": {"anchor", "other", "axis", "support", "expected_cm"},
+    "joint": {"a", "b", "expected_gap_cm", "offset_cm", "angle_tolerance_deg", "surface_check_cm", "mesh_sha256"},
     "bounds": {"ids", "expected_cm"},
     "position": {"instance", "expected_cm"},
-    "clear_volume": {"min_cm", "max_cm", "exclude_ids"},
+    "clear_volume": {"min_cm", "max_cm", "exclude_ids", "mesh_sha256"},
     "walkable_route": {"points_cm", "width_cm", "height_cm", "max_step_cm", "step_cm", "support_band_cm",
                        "max_slope_deg", "terrain"},
     "footprint_support": {"instance", "samples"},
+    "rests_on": {"instance", "on", "contact_points_cm", "contact_band_cm", "max_surface_delta_cm",
+                 "surface_z_range_cm", "mesh_sha256", "details"},
+    "overhead": {"ids", "points_cm", "width_cm", "step_cm", "height_range_cm", "min_fraction", "mesh_sha256", "details"},
 }
 VOLUME_ERRORS = (*cli.INPUT_ERRORS, EOFError, ZlibError)
 
@@ -46,6 +51,15 @@ def _ids(check):
 
 def _valid_point(value):
     return isinstance(value, list) and len(value) == 3 and all(map(finite, value))
+
+
+def _valid_names(value):
+    return (isinstance(value, list) and bool(value) and all(isinstance(key, str) and key for key in value)
+            and len(set(value)) == len(value))
+
+
+def _valid_range(value):
+    return (isinstance(value, list) and len(value) == 2 and all(map(finite, value)) and value[0] <= value[1])
 
 
 def _valid_bounds(value):
@@ -89,6 +103,27 @@ def parse_checks(checks, path):
         tolerance = check.get("tolerance_cm", 0 if kind == "clear_volume" else 1)
         if not finite(tolerance) or tolerance < 0:
             _invalid(path, f"{field}.tolerance_cm", "Expected a finite, nonnegative tolerance.")
+        if (kind in {"clear_volume", "rests_on", "overhead"} and "mesh_sha256" in check
+                and (not is_sha256(check["mesh_sha256"]) or check["mesh_sha256"].lower() != check["mesh_sha256"])):
+            _invalid(path, f"{field}.mesh_sha256", "Expected a lowercase SHA-256.")
+        if kind == "joint":
+            for side in ("a", "b"):
+                if error := selector_error(check.get(side), addressed=True):
+                    _invalid(path, f"{field}.{side}", error)
+            if check["a"]["id"] == check["b"]["id"]:
+                _invalid(path, f"{field}.b.id", "Select a different placement.")
+            gap, angle = check.get("expected_gap_cm", 0), check.get("angle_tolerance_deg", .5)
+            if not finite(gap) or (gap != 0 and not oriented(check["a"])):
+                _invalid(path, f"{field}.expected_gap_cm", "A nonzero finite gap requires a normal on a.")
+            if not finite(angle) or not 0 <= angle <= 10:
+                _invalid(path, f"{field}.angle_tolerance_deg", "Expected a tolerance from 0 to 10 degrees.")
+            if "offset_cm" in check and not vector(check["offset_cm"]):
+                _invalid(path, f"{field}.offset_cm", "Expected three finite local centimetres.")
+            if "surface_check_cm" in check and (not finite(check["surface_check_cm"]) or check["surface_check_cm"] < 0):
+                _invalid(path, f"{field}.surface_check_cm", "Expected a nonnegative finite mesh witness tolerance.")
+            if "mesh_sha256" in check and not digest_valid(check["mesh_sha256"]):
+                _invalid(path, f"{field}.mesh_sha256", "Expected a lowercase SHA-256.")
+            continue
         if kind == "clear_volume":
             for corner in ("min_cm", "max_cm"):
                 if not _valid_point(check.get(corner)):
@@ -101,11 +136,46 @@ def parse_checks(checks, path):
                     or len(set(exclude)) != len(exclude)):
                 _invalid(path, f"{field}.exclude_ids", "Expected distinct placement IDs.")
             continue
-        if kind == "walkable_route":
+        if kind in {"rests_on", "overhead"} and type(check.get("details", False)) is not bool:
+            _invalid(path, f"{field}.details", "Expected a boolean.")
+        if kind == "rests_on":
+            target, ids = check.get("instance"), check.get("on")
+            if not isinstance(target, str) or not target:
+                _invalid(path, f"{field}.instance", "Expected a placement ID.")
+            if not _valid_names(ids) or target in ids:
+                _invalid(path, f"{field}.on", "Expected distinct placement IDs excluding the target.")
+            point_set = check.get("contact_points_cm")
+            if "contact_points_cm" in check and (
+                    not isinstance(point_set, list) or not 1 <= len(point_set) <= 512
+                    or not all(map(_valid_point, point_set)) or len({tuple(p) for p in point_set}) != len(point_set)):
+                _invalid(path, f"{field}.contact_points_cm", "Expected 1–512 distinct local XYZ contacts in cm.")
+            for key in ("contact_band_cm", "max_surface_delta_cm"):
+                if key in check and (not finite(check[key]) or check[key] < 0):
+                    _invalid(path, f"{field}.{key}", "Expected finite nonnegative centimetres.")
+            if "surface_z_range_cm" in check and not _valid_range(check["surface_z_range_cm"]):
+                _invalid(path, f"{field}.surface_z_range_cm", "Expected an ordered finite game Z band.")
+            continue
+        if kind in {"walkable_route", "overhead"}:
             points = check.get("points_cm")
             if (not isinstance(points, list) or not 2 <= len(points) <= 512 or not all(map(_valid_point, points))
                     or any(first[:2] == second[:2] for first, second in zip(points, points[1:]))):
                 _invalid(path, f"{field}.points_cm", "Expected 2–512 XYZ points with distinct XY on each leg.")
+            if kind == "overhead":
+                if "tolerance_cm" in check:
+                    _invalid(path, f"{field}.tolerance_cm", "Use height_range_cm and min_fraction for this check.")
+                if not _valid_names(check.get("ids")):
+                    _invalid(path, f"{field}.ids", "Expected distinct selected roof placements.")
+                for key in ("width_cm", "step_cm"):
+                    if key == "step_cm" and key not in check:
+                        continue
+                    if not finite(check.get(key)) or check[key] <= 0:
+                        _invalid(path, f"{field}.{key}", "Expected a positive finite size.")
+                band, fraction = check.get("height_range_cm"), check.get("min_fraction")
+                if not _valid_range(band) or not 0 <= band[0] < band[1]:
+                    _invalid(path, f"{field}.height_range_cm", "Expected increasing heights above the route.")
+                if not finite(fraction) or not 0 < fraction <= 1:
+                    _invalid(path, f"{field}.min_fraction", "Expected a fraction greater than zero and at most one.")
+                continue
             for key in ("width_cm", "height_cm", "max_step_cm", "step_cm", "support_band_cm", "max_slope_deg"):
                 if key not in check and key in {"step_cm", "support_band_cm", "max_slope_deg"}:
                     continue
@@ -189,7 +259,26 @@ def _check(check, placements, get_geometry, meshes, path, index):
     return {**row, **result, "status": "fail"}, problem
 
 
-def _check_volume(check, placements, load_mesh, meshes, path, index, origins):
+def _check_volume(check, placements, load_mesh, meshes, path, index, origins, *, all_obstacles=False):
+    archive = meshes or MESHES
+    pin = check.get("mesh_sha256")
+
+    def check_pin():
+        try:
+            return file_sha256(archive) == pin
+        except OSError:
+            return False
+
+    def changed():
+        diagnostic = cli.diagnostic("mesh_snapshot_mismatch", "Native mesh archive does not match the requested revision.",
+                                    "Use the pinned ZIP or refresh the corridor measurement.",
+                                    path=archive, field=f"checks[{index}].mesh_sha256", check_id=check["id"])
+        return {**check, "tolerance_cm": check.get("tolerance_cm", 0), "status": "unavailable",
+                "coverage": "partial", "obstacle_count": 0,
+                "obstacles": [], "missing_geometry": []}, [diagnostic]
+
+    if pin is not None and not check_pin():
+        return changed()
     tolerance = check.get("tolerance_cm", 0)
     lower, upper = _volume_bounds(check, tolerance)
     count, obstacles, missing = 0, [], []
@@ -210,12 +299,14 @@ def _check_volume(check, placements, load_mesh, meshes, path, index, origins):
             missing.append({**identity, "code": error})
         if reason is not None:
             count += 1
-            if len(obstacles) < 10:
+            if all_obstacles or len(obstacles) < 10:
                 obstacle = {**identity, "reason": reason, "source_ref": item["source_ref"]}
                 if key in origins:
                     obstacle["origin"] = origins[key]
                 obstacles.append(obstacle)
 
+    if pin is not None and not check_pin():
+        return changed()
     row = {**check, "tolerance_cm": tolerance, "obstacle_count": count, "obstacles": obstacles,
            "missing_geometry": missing, "coverage": "partial" if missing else "complete",
            "status": "unavailable" if missing else "fail" if count else "pass"}
@@ -269,8 +360,73 @@ def _check_support(check, placements, static, get_geometry, path, index):
     return {**identity, **result}, diagnostic
 
 
+def _check_contact(check, static, get_geometry, path, index):
+    field = f"checks[{index}]"
+    kind = check["type"]
+    identity = {"id": check["id"], "type": kind, "coordinate_space": "game-xyz-cm", "units": "cm"}
+    ids = [check["instance"], *check["on"]] if kind == "rests_on" else check["ids"]
+    missing = [key for key in ids if key not in static]
+    if missing:
+        diag = cli.diagnostic("placement_missing", "Requested static placement not found.",
+                              "Check instance IDs and the saved map's receipt.", path=path, field=field,
+                              check_id=check["id"], instance_id=missing[0])
+        return {**identity, "coverage": "complete", "status": "fail", "missing_ids": missing}, diag
+    try:
+        geometry = get_geometry()
+        from .contact_geometry import overhead, rests_on
+        digest = file_sha256(geometry.meshes) if geometry.meshes.is_file() else None
+        if check.get("mesh_sha256", digest) != digest:
+            raise cli.CliError(cli.RESOURCE, "mesh_snapshot_mismatch", "Native mesh archive revision differs.",
+                               "Use the ZIP named in the measurement or refresh the requirement.",
+                               path=geometry.meshes)
+        selected = [static[key] for key in ids]
+        result = (rests_on(check, selected[0], selected[1:], geometry) if kind == "rests_on"
+                  else overhead(check, selected, geometry))
+        if file_sha256(geometry.meshes) != digest:
+            raise cli.CliError(cli.RESOURCE, "mesh_snapshot_changed", "Mesh ZIP changed during measurement.",
+                               "Retry with a stable local ZIP.", path=geometry.meshes)
+        json.dumps(result, allow_nan=False)
+    except (*VOLUME_ERRORS, RuntimeError) as exc:
+        failure = cli.from_error(exc, path=path, code=f"{kind}_unavailable")["diagnostics"][0]
+        return {**identity, "status": "unavailable", "coverage": "partial"}, {
+            **failure, "field": field, "check_id": check["id"]}
+    diagnostic = None if result["status"] == "pass" else cli.diagnostic(
+        f"{kind}_mismatch", "Required mesh contact or sampled roof coverage was not met.",
+        "Review the worst contact or first missed point.", path=path, field=field, check_id=check["id"],
+        instance_id=check.get("instance"))
+    return {**identity, "mesh_sha256": digest, **result}, diagnostic
+
+
+def _check_joint(check, placements, get_geometry, path, index):
+    field = f"checks[{index}]"
+    a, b = check["a"]["id"], check["b"]["id"]
+    identity = {"id": check["id"], "type": "joint", "a": a, "b": b,
+                "client_collision": "unknown", "coordinate_space": SPACE}
+    if missing := [key for key in (a, b) if key not in placements]:
+        problem = cli.diagnostic("placement_missing", "Expected static joint instance not found.",
+                                 "Compare the saved instance IDs with the request.",
+                                 path=path, field=field, instance_id=missing[0], check_id=check["id"])
+        return {**identity, "status": "fail", "coverage": "complete", "missing_ids": missing}, problem
+    try:
+        geometry = get_geometry()
+        from .joint_geometry import measure
+
+        result = measure(check, placements[a], placements[b], geometry)
+        json.dumps(result, allow_nan=False)
+    except (*VOLUME_ERRORS, RuntimeError) as exc:
+        problem = cli.from_error(exc, path=path, code="joint_unavailable")["diagnostics"][0]
+        return {**identity, "status": "unavailable", "coverage": "partial"}, {
+            **problem, "field": field, "check_id": check["id"]}
+    problem = None
+    if result["status"] != "pass":
+        problem = cli.diagnostic("joint_mismatch", f"Joint between {a} and {b} is out of tolerance.",
+                                 "Review signed gap, in-plane error, normals and optional triangle witnesses.",
+                                 path=path, field=field, instance_id=b, check_id=check["id"])
+    return {**identity, **result}, problem
+
+
 def verify_decoded(raw, receipt, checks, *, profile, allowed_ids, strict_scale=False, map_path,
-                   checks_path, meshes, base_level, origins=None):
+                   checks_path, meshes, base_level, origins=None, all_obstacles=False):
     report = saved_map_report(raw, receipt, profile, allowed_ids, strict_scale=strict_scale)
     data = {"pugc_sha256": receipt["pugc_sha256"], "valid": report["valid"], "checks": []}
     validation = cli.validation_response(report, map_path, "invalid_map", data=data)
@@ -305,11 +461,17 @@ def verify_decoded(raw, receipt, checks, *, profile, allowed_ids, strict_scale=F
             if unknown := set(check.get("exclude_ids", [])) - placements.keys():
                 _invalid(checks_path, f"checks[{index}].exclude_ids", f"Unknown placements: {sorted(unknown)}.")
             row, problems = _check_volume(check, static_placements(), load_volume_mesh, meshes,
-                                          checks_path, index, origins or {})
+                                          checks_path, index, origins or {}, all_obstacles=all_obstacles)
             data["checks"].append(row)
             diagnostics.extend(problems)
             continue
-        if check["type"] in {"walkable_route", "footprint_support"}:
+        if check["type"] == "joint":
+            row, diagnostic = _check_joint(check, {item["id"]: item for item in static_placements()},
+                                           get_geometry, checks_path, index)
+        elif check["type"] in {"rests_on", "overhead"}:
+            row, diagnostic = _check_contact(check, {item["id"]: item for item in static_placements()},
+                                             get_geometry, checks_path, index)
+        elif check["type"] in {"walkable_route", "footprint_support"}:
             row, diagnostic = _check_support(check, placements, static_placements(), get_geometry, checks_path, index)
         else:
             row, diagnostic = _check(check, placements, get_geometry, meshes, checks_path, index)
@@ -329,10 +491,14 @@ def _verify(args):
         profile = load_json(args.profile)
     except (OSError, ValueError) as exc:
         return cli.from_error(exc, path=args.profile, code="invalid_profile")
-    raw, receipt = raw_with_receipt(args.pugc, args.receipt)
-    return verify_decoded(raw, receipt, checks, profile=profile, allowed_ids=args.allowed_ids,
+    raw, receipt, identity = read_saved_pair(args.pugc, args.receipt,
+                                             expected_pair=args.expect_pair_sha256)
+    result = verify_decoded(raw, receipt, checks, profile=profile, allowed_ids=args.allowed_ids,
                           strict_scale=args.strict_scale, map_path=args.pugc, checks_path=args.checks,
-                          meshes=args.meshes, base_level=args.base_level)
+                          meshes=args.meshes, base_level=args.base_level,
+                          all_obstacles=bool(getattr(args, "full_report", None)))
+    result["data"].update(identity)
+    return result
 
 
 def run(args):

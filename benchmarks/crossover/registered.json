@@ -1,0 +1,63 @@
+{
+  "family": "author a repeated static motif, then keep one hand-adjusted shade",
+  "schema": 1,
+  "arms": {
+    "main": "unchanged main and reusable stdlib helper",
+    "repeat": "repeat CLI and same reusable stdlib helper"
+  },
+  "allocation": {
+    "A": [
+      [
+        "main",
+        "cove"
+      ],
+      [
+        "repeat",
+        "lane"
+      ]
+    ],
+    "B": [
+      [
+        "repeat",
+        "cove"
+      ],
+      [
+        "main",
+        "lane"
+      ]
+    ],
+    "C": [
+      [
+        "main",
+        "lane"
+      ],
+      [
+        "repeat",
+        "cove"
+      ]
+    ],
+    "D": [
+      [
+        "repeat",
+        "lane"
+      ],
+      [
+        "main",
+        "cove"
+      ]
+    ]
+  },
+  "cases": {
+    "cove": "5faba2c3453ec1739d30d58ff7acabf5c5b49b931db55cff8d912a73646efb2c",
+    "lane": "824f19b5740f05c3a34c6514cbc15eb5c4fe50a307e45b1b25184ff91807ffa0"
+  },
+  "common_helper_sha256": "aea77085fccf27f226bea0ca17200302b6f282745f84661e2f3ff106e8d19f18",
+  "outcome": "all record IDs/order, translations, yaw (equivalent quaternions), scales, assembly grouping, original record preservation, and separate CLI validation",
+  "blinding": "new independent author sessions; only own sequential runs visible; both tools labeled pugc; not a security boundary or blind to available capabilities; evaluator checks numeric criteria",
+  "limitations": [
+    "one family",
+    "no backend billed token telemetry",
+    "prepared helper is provided to both arms and its size disclosed",
+    "no human/client conclusions"
+  ]
+}

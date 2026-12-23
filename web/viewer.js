@@ -136,7 +136,20 @@ export class Viewer {
           if (!image) return this.neutral;
           const tex = new THREE.Texture(image);
           tex.colorSpace = THREE.SRGBColorSpace;
-          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          // Native archive convention is unchanged. Reference UVs are top-left,
+          // already transformed by the importer, with declared sampler wrapping.
+          const wrap = k => k === 'clamp' ? THREE.ClampToEdgeWrapping :
+            k === 'mirror' ? THREE.MirroredRepeatWrapping : THREE.RepeatWrapping;
+          tex.wrapS = wrap(material.wrap_s);
+          tex.wrapT = wrap(material.wrap_t);
+          if (material.reference_surface) {
+            tex.flipY = false;
+            const filters = {9728: THREE.NearestFilter, 9729: THREE.LinearFilter,
+              9984: THREE.NearestMipmapNearestFilter, 9985: THREE.LinearMipmapNearestFilter,
+              9986: THREE.NearestMipmapLinearFilter, 9987: THREE.LinearMipmapLinearFilter};
+            tex.magFilter = filters[material.mag_filter] ?? (material.reference_filter === 'nearest' ? THREE.NearestFilter : THREE.LinearFilter);
+            tex.minFilter = filters[material.min_filter] ?? THREE.LinearMipmapLinearFilter;
+          }
           tex.needsUpdate = true;
           const alphaMap = mask ? new THREE.Texture(mask) : null;
           if (alphaMap) {
@@ -145,6 +158,8 @@ export class Viewer {
           }
           bindings.set(material.material, index + 1);
           return new THREE.MeshStandardMaterial({
+            color: material.color_factor_linear ? new THREE.Color().fromArray(material.color_factor_linear) : 0xffffff,
+            opacity: material.color_factor_linear?.[3] ?? 1,
             map: tex, alphaMap, alphaTest: material.alpha_test ?? 0, roughness: 0.85, side: THREE.DoubleSide,
           });
         });

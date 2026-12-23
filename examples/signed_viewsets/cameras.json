@@ -1,0 +1,14 @@
+{
+  "schema": "pugc-viewset-spec/1",
+  "resolution": [640, 400],
+  "render_profile": {
+    "style": "presentation", "exposure": 1,
+    "sun_azimuth_deg": 140, "sun_elevation_deg": 45, "sun_intensity": 3,
+    "shadows": true
+  },
+  "cameras": {
+    "plan": {"eye_cm":[50300,51000,3700],"target_cm":[50300,51000,1260],"ortho_height_cm":1600,"clip_cm":[1,9000]},
+    "axon": {"eye_cm":[52600,49000,3200],"target_cm":[50300,51000,1260],"ortho_height_cm":1880,"clip_cm":[1,12000]},
+    "eye": {"eye_cm":[50300,48900,1360],"target_cm":[50300,51000,1360],"ground_z_cm":1200,"eye_height_cm":160,"fov_deg":46,"clip_cm":[1,10000]}
+  }
+}

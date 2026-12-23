@@ -5,10 +5,10 @@ const WATER = 2;
 const FIRST_PLACEMENT = 3;
 const entryPoint = /\bvoid main\s*\(\s*\)/;
 
-function pickMaterial(source, surface) {
+function pickMaterial(source, surface, withDepth) {
   const material = source.clone();
   material.blending = NoBlending;
-  material.customProgramCacheKey = () => `pick-${surface}:${source.customProgramCacheKey()}`;
+  material.customProgramCacheKey = () => `pick-${surface}-${withDepth}:${source.customProgramCacheKey()}`;
   material.onBeforeCompile = (shader, renderer) => {
     source.onBeforeCompile(shader, renderer);
     // Keep vertex transforms and the original fragment tests, including alpha cutouts.
@@ -23,6 +23,7 @@ function pickMaterial(source, surface) {
     `;
     shader.fragmentShader = `
       flat in highp float pugcSurfaceId;
+      ${withDepth ? 'layout(location = 1) out highp vec4 pugcWindowDepth;' : ''}
       ${shader.fragmentShader.replace(entryPoint, 'void pugcFragment()')}
       void main() {
         pugcFragment();
@@ -30,6 +31,11 @@ function pickMaterial(source, surface) {
         uint id = uint(pugcSurfaceId);
         gl_FragColor = vec4(float(id & 255u), float((id >> 8u) & 255u),
                             float((id >> 16u) & 255u), 255.0) / 255.0;
+        ${withDepth ? `
+          uint bits = floatBitsToUint(gl_FragCoord.z);
+          pugcWindowDepth = vec4(float(bits & 255u), float((bits >> 8u) & 255u),
+                                float((bits >> 16u) & 255u), float(bits >> 24u)) / 255.0;
+        ` : ''}
       }
     `;
   };
@@ -55,7 +61,7 @@ function pickObjects(viewer) {
   return objects;
 }
 
-function drawIds(viewer, width, height, pixels) {
+function drawIds(viewer, width, height, pixels, depthPixels) {
   const { renderer, scene } = viewer;
   const objects = pickObjects(viewer);
   const key = (material, surface) => `${material.id}:${surface}`;
@@ -65,13 +71,17 @@ function drawIds(viewer, width, height, pixels) {
   }
   // Three sorts opaque draws by material ID. Preserve that order for equal-depth fragments.
   const variants = new Map([...sources].sort((a, b) => a[1].material.id - b[1].material.id)
-    .map(([id, { material, surface }]) => [id, pickMaterial(material, surface)]));
-  const target = new WebGLRenderTarget(width, height);
+    .map(([id, { material, surface }]) => [id, pickMaterial(material, surface, Boolean(depthPixels))]));
+  const target = new WebGLRenderTarget(width, height, { count: depthPixels ? 2 : 1 });
   const previousTarget = renderer.getRenderTarget();
   const background = scene.background;
   const onShaderError = renderer.debug.onShaderError;
   const gl = renderer.getContext();
   const dither = gl.isEnabled(gl.DITHER);
+  function check(stage) {
+    const error = gl.getError();
+    if (gl.isContextLost() || error !== gl.NO_ERROR) throw new Error(`WebGL pick ${stage} failed (${error})`);
+  }
   try {
     for (const { mesh, original, surface } of objects) {
       const variant = material => variants.get(key(material, surface));
@@ -84,9 +94,15 @@ function drawIds(viewer, width, height, pixels) {
     scene.background = new Color(0);
     gl.disable(gl.DITHER);
     renderer.setRenderTarget(target);
+    check('target');
     viewer.draw();
-    renderer.readRenderTargetPixels(target, 0, 0, width, height, pixels);
-    if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR) throw new Error('WebGL pixel index capture failed');
+    check('draw');
+    renderer.readRenderTargetPixels(target, 0, 0, width, height, pixels, 0, 0);
+    check('ID read');
+    if (depthPixels) {
+      renderer.readRenderTargetPixels(target, 0, 0, width, height, depthPixels, 0, 1);
+      check('depth read');
+    }
   } finally {
     renderer.setRenderTarget(previousTarget);
     renderer.debug.onShaderError = onShaderError;
@@ -98,24 +114,45 @@ function drawIds(viewer, width, height, pixels) {
   }
 }
 
-export async function captureIds(viewer, width, height, pixels) {
-  drawIds(viewer, width, height, pixels);
-  const codes = new Uint8Array(width * height * 3);
-  let dst = 0;
-  for (let y = height - 1; y >= 0; y--) {
-    const row = y * width * 4;
-    for (let x = 0; x < width; x++) {
-      const src = row + x * 4;
-      codes[dst++] = pixels[src];
-      codes[dst++] = pixels[src + 1];
-      codes[dst++] = pixels[src + 2];
-    }
-  }
-  const compressed = new Blob([codes]).stream().pipeThrough(new CompressionStream('deflate'));
+async function encodePlane(plane) {
+  const compressed = new Blob([plane]).stream().pipeThrough(new CompressionStream('deflate'));
   const bytes = new Uint8Array(await new Response(compressed).arrayBuffer());
   let binary = '';
   for (let offset = 0; offset < bytes.length; offset += 32768) {
     binary += String.fromCharCode(...bytes.subarray(offset, offset + 32768));
   }
   return btoa(binary);
+}
+
+export async function captureIds(viewer, width, height, pixels, withDepth = false) {
+  const depthPixels = withDepth ? new Uint8Array(width * height * 4) : null;
+  drawIds(viewer, width, height, pixels, depthPixels);
+  const codes = new Uint8Array(width * height * 3);
+  const depth = withDepth ? new Uint8Array(width * height * 4) : null;
+  let slot = 0;
+  for (let y = height - 1; y >= 0; y--) {
+    const row = y * width * 4;
+    for (let x = 0; x < width; x++, slot++) {
+      const src = row + x * 4;
+      codes[slot * 3] = pixels[src];
+      codes[slot * 3 + 1] = pixels[src + 1];
+      codes[slot * 3 + 2] = pixels[src + 2];
+      if (depth && (pixels[src] || pixels[src + 1] || pixels[src + 2])) {
+        depth.set(depthPixels.subarray(src, src + 4), slot * 4);
+      }
+    }
+  }
+  const result = { ids: await encodePlane(codes) };
+  if (depth) {
+    const camera = viewer.camera;
+    result.depth = await encodePlane(depth);
+    result.camera = {
+      type: camera.isOrthographicCamera ? 'orthographic' : 'perspective',
+      clip_m: [camera.near, camera.far],
+      inverse_projection: camera.projectionMatrixInverse.elements,
+      projection: camera.projectionMatrix.elements,
+      camera_world: camera.matrixWorld.elements,
+    };
+  }
+  return result;
 }

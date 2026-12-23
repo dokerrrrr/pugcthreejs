@@ -1,0 +1,21 @@
+newmtl limestone
+Kd 0.803922 0.745098 0.627451
+
+newmtl terracotta
+Kd 0.674510 0.317647 0.231373
+
+newmtl graphite
+Kd 0.254902 0.325490 0.345098
+
+newmtl sage
+Kd 0.400000 0.529412 0.501961
+
+newmtl white_steel
+Kd 0.894118 0.886275 0.850980
+
+newmtl travertine
+Kd 0.800000 0.745098 0.647059
+
+newmtl glass_frame
+Kd 0.564706 0.623529 0.619608
+

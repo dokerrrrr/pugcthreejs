@@ -1,0 +1,825 @@
+{
+  "suite": "PUGC CLI static reference acceptance",
+  "reproduce": "python tools/check_reference_formats.py --pugc /path/to/pugc --require-fbx",
+  "fixtures_root": "tests/fixtures/reference-geometry",
+  "cli_version": "pugc 1.2.0+refgeo.1",
+  "fbx_required": true,
+  "fbx_checked": 3,
+  "fixture_count": 15,
+  "fixture_passed": 15,
+  "coverage_scope": "Original fixed static geometry samples. No external assets, native map or PUBG client.",
+  "input_bytes_preserved": true,
+  "fixture_sidecar_sha256": {
+    "mesh/panel.bin": "c689fdc798068726891b25e25b47f0dd79817b58a1ff345bf5f745b8ce0bea93",
+    "mesh/panel.mtl": "b120f1ad8a21759edb502790911c3aec8ea80bdbc348800e83397fd0e69c4a2b"
+  },
+  "checks": {
+    "missing_units_and_up_rejected": true,
+    "pugc_output_rejected": true,
+    "existing_non_reference_json_preserved": true,
+    "native_build_refusal": "schema: unsupported project version (expected 1 or 2)",
+    "explicit_obj_mtl": {
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/mesh/panel.obj",
+        "--unit-cm",
+        "100",
+        "--up",
+        "Y",
+        "--mtl",
+        "inputs/mesh/panel.mtl",
+        "--out",
+        "outputs/panel-obj-mtl.ref.json"
+      ],
+      "material_file": {
+        "name": "panel.mtl",
+        "sha256": "b120f1ad8a21759edb502790911c3aec8ea80bdbc348800e83397fd0e69c4a2b",
+        "kind": "explicit_mtl"
+      },
+      "hints": {
+        "Brick": {
+          "material_name": "Brick",
+          "texture_present": false,
+          "diffuse_rgb": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "diffuse_space": "Wavefront Kd; transfer function unspecified"
+        },
+        "Lime": {
+          "material_name": "Lime",
+          "texture_present": false,
+          "diffuse_rgb": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "diffuse_space": "Wavefront Kd; transfer function unspecified"
+        }
+      },
+      "geometry_unchanged": true
+    },
+    "aligned_panel": {
+      "alignment": {
+        "unit_cm": 100.0,
+        "up": "Y",
+        "origin_cm": [
+          1000.0,
+          2000.0,
+          300.0
+        ],
+        "source_origin": [
+          3.0,
+          4.0,
+          -3.0
+        ],
+        "yaw_deg": 90.0,
+        "mirror_x": true,
+        "split_edge_islands": true
+      },
+      "bounds_cm": [
+        [
+          800.0,
+          1800.0,
+          0.0
+        ],
+        [
+          1300.0,
+          2600.0,
+          300.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "positive_z_winding": true
+    }
+  },
+  "formats": [
+    {
+      "fixture": "mesh/panel.obj",
+      "variant": "Wavefront OBJ",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/mesh/panel.obj",
+        "--unit-cm",
+        "100",
+        "--up",
+        "Y",
+        "--out",
+        "outputs/panel.obj.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "a7a183b5a16f09251ce4c67a70c2df7b7ace9133dd617d067b955c0058fc60dd",
+      "adapter_unit_cm": null,
+      "adapter_up": null,
+      "applied_unit_cm": 100,
+      "applied_source_up": "Y",
+      "bounds_cm": [
+        [
+          -300.0,
+          0.0,
+          100.0
+        ],
+        [
+          500.0,
+          500.0,
+          400.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 4,
+      "triangles": 4,
+      "triangles_by_material": {
+        "Brick": 2,
+        "Lime": 2
+      },
+      "material_appearance_hints": {},
+      "warnings": [
+        "OBJ directive ignored: mtllib"
+      ]
+    },
+    {
+      "fixture": "mesh/panel.stl",
+      "variant": "binary STL",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/mesh/panel.stl",
+        "--unit-cm",
+        "100",
+        "--up",
+        "Z",
+        "--out",
+        "outputs/panel.stl.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "9305d9f8a2917b422d85b8645fa4e47a7ba3161de3ee91941088eaeda4aa7de3",
+      "adapter_unit_cm": null,
+      "adapter_up": null,
+      "applied_unit_cm": 100,
+      "applied_source_up": "Z",
+      "bounds_cm": [
+        [
+          -300.0,
+          0.0,
+          100.0
+        ],
+        [
+          500.0,
+          500.0,
+          400.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 2,
+      "triangles": 4,
+      "triangles_by_material": {
+        "": 4
+      },
+      "material_appearance_hints": {},
+      "warnings": []
+    },
+    {
+      "fixture": "mesh/panel-ascii.stl",
+      "variant": "ASCII STL",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/mesh/panel-ascii.stl",
+        "--unit-cm",
+        "100",
+        "--up",
+        "Z",
+        "--out",
+        "outputs/panel-ascii.stl.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "c9b5497aa5d1a4b46d42d525559bf12f9adf1aab301df8a6a563223a89a88fa1",
+      "adapter_unit_cm": null,
+      "adapter_up": null,
+      "applied_unit_cm": 100,
+      "applied_source_up": "Z",
+      "bounds_cm": [
+        [
+          -300.0,
+          0.0,
+          100.0
+        ],
+        [
+          500.0,
+          500.0,
+          400.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 2,
+      "triangles": 4,
+      "triangles_by_material": {
+        "": 4
+      },
+      "material_appearance_hints": {},
+      "warnings": []
+    },
+    {
+      "fixture": "mesh/panel.gltf",
+      "variant": "glTF 2.0 with external geometry .bin",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/mesh/panel.gltf",
+        "--out",
+        "outputs/panel.gltf.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "e8018bd28411de5867abf700cd632b97bd52d55d48f3f4272a350bbc82584f62",
+      "adapter_unit_cm": 100,
+      "adapter_up": "Y",
+      "applied_unit_cm": 100,
+      "applied_source_up": "Y",
+      "bounds_cm": [
+        [
+          -300.0,
+          0.0,
+          100.0
+        ],
+        [
+          500.0,
+          500.0,
+          400.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 4,
+      "triangles": 4,
+      "triangles_by_material": {
+        "Brick": 2,
+        "Lime": 2
+      },
+      "material_appearance_hints": {
+        "Brick": {
+          "material_name": "Brick",
+          "base_color_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "base_color_space": "linear-srgb",
+          "texture_present": false
+        },
+        "Lime": {
+          "material_name": "Lime",
+          "base_color_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "base_color_space": "linear-srgb",
+          "texture_present": false
+        }
+      },
+      "warnings": []
+    },
+    {
+      "fixture": "mesh/panel.glb",
+      "variant": "binary glTF 2.0",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/mesh/panel.glb",
+        "--out",
+        "outputs/panel.glb.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "dc5319ce291af2adcea28113cd9990367199c85c816a0a07c738f897126251fe",
+      "adapter_unit_cm": 100,
+      "adapter_up": "Y",
+      "applied_unit_cm": 100,
+      "applied_source_up": "Y",
+      "bounds_cm": [
+        [
+          -300.0,
+          0.0,
+          100.0
+        ],
+        [
+          500.0,
+          500.0,
+          400.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 4,
+      "triangles": 4,
+      "triangles_by_material": {
+        "Brick": 2,
+        "Lime": 2
+      },
+      "material_appearance_hints": {
+        "Brick": {
+          "material_name": "Brick",
+          "base_color_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "base_color_space": "linear-srgb",
+          "texture_present": false
+        },
+        "Lime": {
+          "material_name": "Lime",
+          "base_color_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "base_color_space": "linear-srgb",
+          "texture_present": false
+        }
+      },
+      "warnings": []
+    },
+    {
+      "fixture": "mesh/panel.dae",
+      "variant": "COLLADA 1.4.1",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/mesh/panel.dae",
+        "--out",
+        "outputs/panel.dae.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "945e41bb89703f9c3bd6ae3032cddbcfa0f39a7ce37eb5f196d2a4111eadc8b9",
+      "adapter_unit_cm": 100,
+      "adapter_up": "Y",
+      "applied_unit_cm": 100,
+      "applied_source_up": "Y",
+      "bounds_cm": [
+        [
+          -300.0,
+          0.0,
+          100.0
+        ],
+        [
+          500.0,
+          500.0,
+          400.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 4,
+      "triangles": 4,
+      "triangles_by_material": {
+        "Brick": 2,
+        "Lime": 2
+      },
+      "material_appearance_hints": {},
+      "warnings": []
+    },
+    {
+      "fixture": "mesh/panel.fbx",
+      "variant": "binary FBX 7.4 (Y up)",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/mesh/panel.fbx",
+        "--out",
+        "outputs/panel.fbx.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "c4c9ed2c16476844ea90503eb8ea211c2e04b8a71b1c07846c38c161325e98d5",
+      "adapter_unit_cm": 100,
+      "adapter_up": "Y",
+      "applied_unit_cm": 100,
+      "applied_source_up": "Y",
+      "bounds_cm": [
+        [
+          -300.0,
+          0.0,
+          100.0
+        ],
+        [
+          500.0,
+          500.0,
+          400.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 4,
+      "triangles": 4,
+      "triangles_by_material": {
+        "Brick": 2,
+        "Lime": 2
+      },
+      "material_appearance_hints": {},
+      "warnings": [
+        "FBX imported as static geometry; animation, visibility and textures are ignored"
+      ]
+    },
+    {
+      "fixture": "mesh/panel-zup.fbx",
+      "variant": "binary FBX 7.4 (Z up)",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/mesh/panel-zup.fbx",
+        "--out",
+        "outputs/panel-zup.fbx.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "e74c010a160b0d01f9d15fbf6b3ff8dea39602e01f4c003554b7f4d59e5034e1",
+      "adapter_unit_cm": 100,
+      "adapter_up": "Y",
+      "applied_unit_cm": 100,
+      "applied_source_up": "Y",
+      "bounds_cm": [
+        [
+          -300.0,
+          -0.0,
+          100.0
+        ],
+        [
+          500.0,
+          500.00003,
+          400.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 4,
+      "triangles": 4,
+      "triangles_by_material": {
+        "Brick": 2,
+        "Lime": 2
+      },
+      "material_appearance_hints": {},
+      "warnings": [
+        "FBX imported as static geometry; animation, visibility and textures are ignored"
+      ]
+    },
+    {
+      "fixture": "mesh/panel-ascii.fbx",
+      "variant": "ASCII FBX 7.5 (cm)",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/mesh/panel-ascii.fbx",
+        "--out",
+        "outputs/panel-ascii.fbx.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "6bfaf2ee6c8d1508aafbf92025dae63e7f296f971b82f4b20b51e6a04f84ff76",
+      "adapter_unit_cm": 100,
+      "adapter_up": "Y",
+      "applied_unit_cm": 100,
+      "applied_source_up": "Y",
+      "bounds_cm": [
+        [
+          -3.0,
+          0.0,
+          1.0
+        ],
+        [
+          5.0,
+          5.0,
+          4.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 4,
+      "triangles": 4,
+      "triangles_by_material": {
+        "Brick": 2,
+        "Lime": 2
+      },
+      "material_appearance_hints": {},
+      "warnings": [
+        "FBX imported as static geometry; animation, visibility and textures are ignored"
+      ]
+    },
+    {
+      "fixture": "level/wedge.map",
+      "variant": "classic Quake MAP",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/level/wedge.map",
+        "--unit-cm",
+        "2.5",
+        "--out",
+        "outputs/wedge.map.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "451b5da1370093c6285a73ad7d8570368331388cccfb42f93124d3542f62c35c",
+      "adapter_unit_cm": null,
+      "adapter_up": "Z",
+      "applied_unit_cm": 2.5,
+      "applied_source_up": "Z",
+      "bounds_cm": [
+        [
+          -80.0,
+          0.0,
+          0.0
+        ],
+        [
+          80.0,
+          160.0,
+          160.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 3,
+      "triangles": 12,
+      "triangles_by_material": {
+        "r_floor": 2,
+        "r_roof": 2,
+        "r_wall": 8
+      },
+      "material_appearance_hints": {},
+      "warnings": [
+        "MAP omitted 1 non-world entity block(s).",
+        "Editor solids are raw brush shells: overlapping and tool-material faces are kept; UVs and compiled visibility are not reconstructed."
+      ],
+      "z_probe_at_xy_cm_10_50": [
+        0.0,
+        105.0
+      ]
+    },
+    {
+      "fixture": "level/wedge-q3.map",
+      "variant": "Quake III MAP with omitted patch",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/level/wedge-q3.map",
+        "--unit-cm",
+        "2.5",
+        "--out",
+        "outputs/wedge-q3.map.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "b954b6f167bc51db5427e0ce97a97092112bc6c257485c650e9b36866a721b68",
+      "adapter_unit_cm": null,
+      "adapter_up": "Z",
+      "applied_unit_cm": 2.5,
+      "applied_source_up": "Z",
+      "bounds_cm": [
+        [
+          -80.0,
+          0.0,
+          0.0
+        ],
+        [
+          80.0,
+          160.0,
+          160.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 3,
+      "triangles": 12,
+      "triangles_by_material": {
+        "r_floor": 2,
+        "r_roof": 2,
+        "r_wall": 8
+      },
+      "material_appearance_hints": {},
+      "warnings": [
+        "MAP omitted 1 non-world entity block(s).",
+        "MAP omitted 1 patchDef2 block(s).",
+        "Editor solids are raw brush shells: overlapping and tool-material faces are kept; UVs and compiled visibility are not reconstructed."
+      ],
+      "z_probe_at_xy_cm_10_50": [
+        0.0,
+        105.0
+      ]
+    },
+    {
+      "fixture": "level/wedge-valve220.map",
+      "variant": "Valve 220 MAP",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/level/wedge-valve220.map",
+        "--unit-cm",
+        "2.5",
+        "--out",
+        "outputs/wedge-valve220.map.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "21f04d7676cb272956140090350cda4abfcb545faeffb3fad7f5e7d8c9155a04",
+      "adapter_unit_cm": null,
+      "adapter_up": "Z",
+      "applied_unit_cm": 2.5,
+      "applied_source_up": "Z",
+      "bounds_cm": [
+        [
+          -80.0,
+          0.0,
+          0.0
+        ],
+        [
+          80.0,
+          160.0,
+          160.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 3,
+      "triangles": 12,
+      "triangles_by_material": {
+        "r_floor": 2,
+        "r_roof": 2,
+        "r_wall": 8
+      },
+      "material_appearance_hints": {},
+      "warnings": [
+        "Editor solids are raw brush shells: overlapping and tool-material faces are kept; UVs and compiled visibility are not reconstructed."
+      ],
+      "z_probe_at_xy_cm_10_50": [
+        0.0,
+        105.0
+      ]
+    },
+    {
+      "fixture": "level/wedge.vmf",
+      "variant": "Source VMF",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/level/wedge.vmf",
+        "--unit-cm",
+        "2.5",
+        "--out",
+        "outputs/wedge.vmf.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "316bd7e7d211ae53e4dbb971e97fbb6ad99d412d7ee0c2a0a772244fe00df5bd",
+      "adapter_unit_cm": null,
+      "adapter_up": "Z",
+      "applied_unit_cm": 2.5,
+      "applied_source_up": "Z",
+      "bounds_cm": [
+        [
+          -80.0,
+          0.0,
+          0.0
+        ],
+        [
+          80.0,
+          160.0,
+          160.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 3,
+      "triangles": 12,
+      "triangles_by_material": {
+        "r_floor": 2,
+        "r_roof": 2,
+        "r_wall": 8
+      },
+      "material_appearance_hints": {},
+      "warnings": [
+        "VMF omitted 1 non-world entity block(s) and 0 hidden block(s).",
+        "Editor solids are raw brush shells: overlapping and tool-material faces are kept; UVs and compiled visibility are not reconstructed."
+      ],
+      "z_probe_at_xy_cm_10_50": [
+        0.0,
+        105.0
+      ]
+    },
+    {
+      "fixture": "level/quake29-wedge.bsp",
+      "variant": "Quake BSP 29",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/level/quake29-wedge.bsp",
+        "--unit-cm",
+        "2.5",
+        "--out",
+        "outputs/quake29-wedge.bsp.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "c4b418b063b30b81a47600317121933dcc28689d33dba2a1bcb05589bb9a1393",
+      "adapter_unit_cm": null,
+      "adapter_up": "Z",
+      "applied_unit_cm": 2.5,
+      "applied_source_up": "Z",
+      "bounds_cm": [
+        [
+          -80.0,
+          0.0,
+          0.0
+        ],
+        [
+          80.0,
+          160.0,
+          160.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 6,
+      "triangles": 12,
+      "triangles_by_material": {
+        "r_floor": 2,
+        "r_roof": 2,
+        "r_wall": 8
+      },
+      "material_appearance_hints": {},
+      "warnings": [
+        "Compiled BSP import is world draw geometry only: submodels, entities, collision brushes, embedded/external textures, shaders and lighting are not reconstructed."
+      ],
+      "z_probe_at_xy_cm_10_50": [
+        0.0,
+        105.0
+      ]
+    },
+    {
+      "fixture": "level/ibsp46-wedge.bsp",
+      "variant": "Quake III IBSP 46",
+      "command": [
+        "pugc",
+        "--json",
+        "reference",
+        "import",
+        "inputs/level/ibsp46-wedge.bsp",
+        "--unit-cm",
+        "2.5",
+        "--out",
+        "outputs/ibsp46-wedge.bsp.ref.json"
+      ],
+      "status": "passed",
+      "source_sha256": "e5e5fcf0f99024f2427c8112a556cd379296f7b0d6d22eb2a1c5c7fa718cc29a",
+      "adapter_unit_cm": null,
+      "adapter_up": "Z",
+      "applied_unit_cm": 2.5,
+      "applied_source_up": "Z",
+      "bounds_cm": [
+        [
+          -80.0,
+          0.0,
+          0.0
+        ],
+        [
+          80.0,
+          160.0,
+          160.0
+        ]
+      ],
+      "distinct_corners": 8,
+      "part_count": 6,
+      "triangles": 12,
+      "triangles_by_material": {
+        "textures/r_floor": 2,
+        "textures/r_roof": 2,
+        "textures/r_wall": 8
+      },
+      "material_appearance_hints": {},
+      "warnings": [
+        "IBSP 46 omitted 1 patch draw surface(s).",
+        "Compiled BSP import is world draw geometry only: submodels, entities, collision brushes, embedded/external textures, shaders and lighting are not reconstructed."
+      ],
+      "z_probe_at_xy_cm_10_50": [
+        0.0,
+        105.0
+      ]
+    }
+  ]
+}

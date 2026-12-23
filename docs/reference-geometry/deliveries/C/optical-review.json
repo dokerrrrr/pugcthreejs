@@ -1,0 +1,223 @@
+{
+  "case": "C",
+  "pass": "revision after recorded first failure",
+  "pair_sha256": "8842c74c874613aeb0ea31c0bb5e6dd722302c866e54d83c26d8ed899183237c",
+  "first_pair_sha256": "7ee68e4645a75fc6b91fd0581f68adc9a1acfe16daac8fe812ebc4ac8d3bfd11",
+  "first_geometry_pass": false,
+  "geometric_status": "PASS",
+  "independent_optical_status": "PASS",
+  "scope": "Chromium textured native stock; paired primary shots without island",
+  "primary_views": [
+    "open-crescent",
+    "outer-screen"
+  ],
+  "optical_cues": [
+    {
+      "cue": "pale deck vs warm screen",
+      "status": "pass",
+      "evidence": "Pale concrete reads distinctly from the warm brown screen."
+    },
+    {
+      "cue": "distinct cooler canopy",
+      "status": "pass",
+      "evidence": "Revised canopy retains cool green; the continuous crown now covers the visually noisy rib troughs/indentations in the first version."
+    },
+    {
+      "cue": "continuous curve, true apertures and coherent canopy",
+      "status": "partial",
+      "evidence": "Three clear slots, clear central crescent and open canopy; some deck edge facets, screen seams and a few canopy pin seams still visible."
+    }
+  ],
+  "views": {
+    "open-crescent": {
+      "image_sha256": "83679beff0af80aada8b2803e99377f1ab8dd43d6529ad496dc313703b964a7d",
+      "capture_report_sha256": "d5d3bf8b283cc39523a16a505977f6c661b1d718289b5278a73f361962047009",
+      "pugc_sha256": "52fa4fbcdd56f5f233fb9a883fc48bdd7fdc496cc1593eb391423879ca21fbaf",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 4,
+        "textured": 4,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 4
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          49350.0,
+          52300.0,
+          2400.0
+        ],
+        "target_cm": [
+          51300.0,
+          50830.0,
+          1245.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1550.0
+      },
+      "resolution": [
+        1200,
+        870
+      ],
+      "island_sha256": null,
+      "diagnostics": []
+    },
+    "outer-screen": {
+      "image_sha256": "c4de3bb76db53fdc95fce8441e0cd7fd8e6eecd646c3a777c6a32321248f3bcd",
+      "capture_report_sha256": "ea1add195142ab8aa569f50392e8d2351c80f630d9e8d5ec7964eae2112e2cff",
+      "pugc_sha256": "52fa4fbcdd56f5f233fb9a883fc48bdd7fdc496cc1593eb391423879ca21fbaf",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 4,
+        "textured": 4,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 4
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          52530.0,
+          48750.0,
+          2140.0
+        ],
+        "target_cm": [
+          51300.0,
+          50830.0,
+          1245.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1550.0
+      },
+      "resolution": [
+        1200,
+        870
+      ],
+      "island_sha256": null,
+      "diagnostics": []
+    },
+    "plan": {
+      "image_sha256": "3a414f0d73281c0277df974eca517fb42701b73e037beb40e79d9c4d33ca7f37",
+      "capture_report_sha256": "c8fe8218a7095d9c295de01e569b890fd71a1b151200c8da2d409434bf7304fc",
+      "pugc_sha256": "52fa4fbcdd56f5f233fb9a883fc48bdd7fdc496cc1593eb391423879ca21fbaf",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 4,
+        "textured": 4,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 4
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          51300.0,
+          50870.0,
+          4200.0
+        ],
+        "target_cm": [
+          51300.0,
+          50869.0,
+          1245.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1550.0
+      },
+      "resolution": [
+        1200,
+        870
+      ],
+      "island_sha256": null,
+      "diagnostics": []
+    },
+    "fixed-site": {
+      "image_sha256": "adcac0cd04219edd8be2a4be01ce12fc7f188bb7fad51417b3150b60acfa50d6",
+      "capture_report_sha256": "c03cb6d49ab1ba3e18a932659c708451cbeec827050f22f28179f253c3899d66",
+      "pugc_sha256": "52fa4fbcdd56f5f233fb9a883fc48bdd7fdc496cc1593eb391423879ca21fbaf",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 4,
+        "textured": 4,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 4
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          49540.0,
+          52780.0,
+          1850.0
+        ],
+        "target_cm": [
+          51300.0,
+          50830.0,
+          1245.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1400.0
+      },
+      "resolution": [
+        1200,
+        870
+      ],
+      "island_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+      "diagnostics": []
+    }
+  },
+  "in_situ": "Fixed-anchor textured island view shows the deck, openings, undercroft and piers, without the courtyard-type obscuration seen in A. The render, clipped terrain bounds and separate roof-to-post checks do not certify collision, traversability, or PUBG PC client behavior.",
+  "supplemental_ties": "See connection-check.json (36 stock triangle ray pairs, signed post-to-soffit differential); not part of frozen gates."
+}

@@ -1,4 +1,5 @@
 """Exercise the JSON interface through the same subprocess entry point agents use."""
+from importlib.util import find_spec
 import hashlib
 import json
 import os
@@ -20,10 +21,11 @@ class MachineCliTest(unittest.TestCase):
         self.work = Path(workspace.name)
         self.env = {**os.environ, "PYTHONPATH": str(ROOT)}
 
-    def cli(self, *args, machine=True):
-        prefix = ["--json"] if machine else []
+    def cli(self, *args, machine=True, agent=False, request=None):
+        prefix = ["--agent"] if agent else ["--json"] if machine else []
         return subprocess.run([sys.executable, "-B", "-m", "pugc_toolkit", *prefix, *args],
-                              cwd=self.work, env=self.env, capture_output=True, text=True, timeout=90)
+                              cwd=self.work, env=self.env, capture_output=True, encoding="utf-8",
+                              input=json.dumps(request) if request is not None else None, timeout=90)
 
     def machine(self, *args, code=0, reason=None):
         process = self.cli(*args)
@@ -36,6 +38,156 @@ class MachineCliTest(unittest.TestCase):
             self.assertEqual(result["diagnostics"][0]["code"], reason)
             self.assertTrue(result["diagnostics"][0]["action"])
         return result
+
+    def agent(self, *args, code=0, request=None):
+        process = self.cli(*args, agent=True, request=request)
+        result = json.loads(process.stdout)
+        self.assertEqual(process.returncode, code, (args, result, process.stderr))
+        self.assertEqual((result["exit_code"], result["schema"], result["data"]["view"]), (code, 1, "agent/1"))
+        return result
+
+    @staticmethod
+    def unpack(table):
+        missing = {tuple(point) for point in table.get("missing", ())}
+        return [{**table["shared"], **{key: row[col] for col, key in enumerate(table["columns"])
+                                       if (index, col) not in missing}}
+                for index, row in enumerate(table["rows"])]
+
+    def test_agent_discovery_focused_schemas_and_lossless_table(self):
+        from pugc_toolkit.agent_view import table
+        from pugc_toolkit.verify_map import parse_checks
+
+        found = self.agent("capabilities")["data"]
+        self.assertIn("pugc --agent doctor --render --offline", found["unverified"].values())
+        self.assertIn("pugc --agent init map.json --name Demo", found["start"].values())
+        self.assertIn("--agent", self.agent("--help")["data"]["help"])
+        unknown = self.agent("schema", "edit", "--op", "place_assembly", code=64)["diagnostics"][0]
+        self.assertIn("array", unknown["action"])
+        self.assertNotIn("place_assembly", unknown["action"])
+        self.assertIn("$defs", self.machine("schema", "compose")["data"])
+        walk = self.agent("schema", "verify", "--check", "walkable_route")["data"]
+        self.assertEqual(walk["defaults"]["max_slope_deg"], 45)
+        parse_checks(walk["example"]["checks"], None)
+        rows = [{"id": 0, "n": None, "zero": 0}, {"id": "0", "zero": False},
+                {"id": "x", "n": "missing", "zero": 0}]
+        self.assertEqual([json.dumps(row, sort_keys=True) for row in self.unpack(table(rows))],
+                         [json.dumps(row, sort_keys=True) for row in rows])
+
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL required for PUGC")
+    def test_agent_schema_examples_and_compact_inspect_search(self):
+        self.agent("init", "col.json", "--name", "Галерея")
+        rev = self.agent("inspect", "col.json")["data"]["project_sha256"]
+        for operation in ("array", "place_assembly"):
+            focused = self.agent("schema", "compose", "--op", operation)["data"]
+            recipe = {**focused["example"], "base_sha256": rev}
+            result = self.agent("compose", "col.json", "-", request=recipe)
+            self.assertEqual(result["data"]["publication"], "preview")
+        self.agent("place", "col.json", "0", "12005", "--at-cm", "0", "12.3456", "0",
+                   "--assembly", "Галерея у воды", "--role", "опора")
+        self.agent("place", "col.json", "upright", "12005", "--at-cm", "25", "20", "0",
+                   "--assembly", "Галерея у воды", "--role", "опора")
+        process = self.cli("inspect", "col.json", "--list", agent=True)
+        self.assertIn("Галерея у воды", process.stdout)
+        self.assertNotIn(chr(92) + "u0413", process.stdout)
+        compact = json.loads(process.stdout)["data"]
+        self.assertEqual(compact["shared"]["scale"], [1, 1, 1])
+        self.assertEqual(self.unpack(compact)[0]["at_cm"], [0, 12.3456, 0])
+        legacy = self.machine("inspect", "col.json", "--list")["data"]
+        self.assertEqual(compact["project_sha256"], legacy["project_sha256"])
+        self.assertEqual([row["id"] for row in self.unpack(compact)], [row["id"] for row in legacy["placements"]])
+        wall = self.agent("search", "wall", "--limit", "8")["data"]
+        old = self.machine("search", "wall", "--limit", "8", "--compact")["data"]
+        self.assertEqual(wall["next_offset"], old["next_offset"])
+        self.assertEqual(wall["total"], old["total"])
+        self.assertEqual([row["objectId"] for row in self.unpack(wall)], [row["objectId"] for row in old["results"]])
+        self.assertIn("approx_cm", self.unpack(wall)[0])
+
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL required for PUGC")
+    def test_agent_exit_parity_reports_and_last_failure(self):
+        initial = self.agent("init", "col.json", "--name", "Test")
+        self.assertEqual(initial["artifacts"]["project"], str(self.work / "col.json"))
+        args = ("place", "col.json", "home", "10049", "--at-cm", "0", "0", "0",
+                "--scale", "1.25", "1", "1", "--assembly", "Street")
+        self.assertEqual(self.agent(*args)["diagnostics"][0]["code"], "house_scale")
+        self.agent("build", "col.json", "map.pugc")
+        sidecar = self.work / "map.pugc.json"
+        receipt = sidecar.read_bytes()
+        request = {"schema": 1, "checks": [
+            {"id": f"at-{i}", "type": "position", "instance": "home", "expected_cm": [x, 0, 0]}
+            for i, x in enumerate([0] * 100 + [100])]}
+        ordinary = self.cli("verify", "map.pugc", "-", request=request)
+        self.assertEqual(ordinary.returncode, 2)
+        agg = self.agent("--full-report", "full.json", "verify", "map.pugc", "-", code=2, request=request)
+        self.assertEqual(agg["data"]["check_status"], {"pass": 100, "fail": 1})
+        self.assertEqual(agg["data"]["checks"][0]["id"], "at-100")
+        self.assertEqual(agg["diagnostics"][0]["code"], "house_scale")
+        self.assertEqual(json.loads((self.work / "full.json").read_text())["response"], json.loads(ordinary.stdout))
+        page = self.agent("report", "full.json", "--check", "at-100", "--field", "position_cm")["data"]
+        self.assertEqual(page["rows"], [0, 0, 0])
+        self.assertEqual(page["original_exit_code"], 2)
+        cases = [
+            (("validate", "--project", "missing.json"), 4),
+            (("validate", "--project", "invalid.json"), 1),
+            (("init", "invalid.json"), 64),
+            (("init", "bad/place.json", "--name", "Bad"), 5),
+        ]
+        (self.work / "invalid.json").write_text("{", encoding="utf-8")
+        for cmd, code in cases:
+            with self.subTest(code=code):
+                legacy = self.machine(*cmd, code=code)
+                compact = self.agent(*cmd, code=code)
+                self.assertEqual([item["code"] for item in legacy["diagnostics"]],
+                                 [item["code"] for item in compact["diagnostics"]])
+                if code in {1, 4}:
+                    saved = self.agent("--full-report", "full.json", *cmd, code=code)
+                    self.assertIn("full_report", saved["artifacts"])
+                    self.assertEqual(json.loads((self.work / "full.json").read_text())["response"], legacy)
+        request = {"schema": 1, "base_sha256": "0" * 64, "operations": []}
+        conflict = self.agent("edit", "col.json", "-", "--dry-run", request=request, code=5)
+        self.assertEqual(conflict["diagnostics"][0]["code"], "revision_conflict")
+        collision = self.agent("--full-report", sidecar, "verify", "map.pugc", "-", request=request, code=5)
+        self.assertNotIn("full_report", collision["artifacts"])
+        self.assertEqual(sidecar.read_bytes(), receipt)
+        destination = self.work / "never-written.png"
+        self.agent("--full-report", destination, "preview", "map.pugc", "--out", destination, code=5)
+        self.assertFalse(destination.exists())
+
+    @unittest.skipUnless(shutil.which("openssl") and find_spec("numpy"), "Needs geometry dependencies")
+    def test_agent_reports_all_obstacles_and_exact_source_ref(self):
+        from examples.clear_volume.demo import box_triangles, write_meshes
+
+        write_meshes(self.work / "parts.zip", {12005: box_triangles((-.5, -.5, 0), (.5, .5, 2))})
+        base = self.agent("init", "col.json", "--name", "Volume")["data"]["project_sha256"]
+        operations = [{"op": "array", "id": "post", "fields": {"objectId": 12005, "at_cm": [50000, 51000, 1200],
+                       "assembly": "Галерея у воды", "role": "опора"}, "axes": [{"count": 12, "step_cm": [200, 0, 0]}]}]
+        self.agent("compose", "col.json", "-", "--out", "map.pugc", request={
+            "schema": 1, "base_sha256": base, "operations": operations})
+        verify = ("verify", "map.pugc", "-", "--meshes", "parts.zip")
+        request = {"schema": 1, "checks": [{"id": "volume", "type": "clear_volume",
+                                           "min_cm": [49900, 50990, 1220], "max_cm": [52300, 51010, 1360]}]}
+        old = json.loads(self.cli(*verify, request=request).stdout)["data"]["checks"][0]
+        self.assertEqual((old["obstacle_count"], len(old["obstacles"])), (12, 10))
+        result = self.agent("--full-report", "detail.json", *verify, code=2, request=request)
+        self.assertEqual(result["data"]["checks"][0]["obstacles_count"], 12)
+        page = self.agent("report", "detail.json", "--check", "volume", "--offset", "11", "--limit", "1",
+                          "--source-ref-out", "ref.json")["data"]
+        self.assertEqual((page["returned"], page["recorded"], page["total"]), (1, 12, 12))
+        self.assertEqual(json.loads((self.work / "ref.json").read_text()), page["rows"][0]["source_ref"])
+        self.agent("import", "map.pugc", "imported.json")
+        row, = self.unpack(self.agent("inspect", "imported.json", "--source-ref", "ref.json")["data"])
+        self.assertEqual(row["id"], page["rows"][0]["instance_id"])
+
+    def test_route_ranges_split_at_success_leg_reason_and_obstacle(self):
+        from pugc_toolkit.agent_view import route_ranges
+
+        samples = [{"leg": int(i >= 5), "distance_cm": i * 50, "at_cm": [i * 50, 0, 0]}
+                   for i in range(8)]
+        issues = [{**row, "reason": "blocked" if i >= 5 else "no_support",
+                   **({"obstacle": {"instance_id": "a" if i < 7 else "b"}} if i >= 5 else {})}
+                  for i, row in enumerate(samples) if i != 2]
+        spans = route_ranges(samples, issues)
+        self.assertEqual([row["count"] for row in spans], [2, 2, 2, 1])
+        self.assertEqual(spans[1]["distance_cm"], [150, 200])
 
     def test_discovery_and_usage(self):
         capabilities = self.machine("capabilities")["data"]

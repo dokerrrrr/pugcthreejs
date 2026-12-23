@@ -1,0 +1,680 @@
+{
+  "schema": 2,
+  "pugc_sha256": "52fa4fbcdd56f5f233fb9a883fc48bdd7fdc496cc1593eb391423879ca21fbaf",
+  "instances": [
+    {
+      "id": "deck-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-01",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-02",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-03",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-04",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-05",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-06",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-07",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-08",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-09",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-10",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-11",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-12",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-13",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-14",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-15",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-16",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-17",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-18",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-19",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-20",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-21",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-22",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-23",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-24",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-25",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-26",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-27",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-28",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-29",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-30",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-31",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-32",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-33",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-34",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-35",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "deck-36",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "01-Crescent-Deck"
+    },
+    {
+      "id": "sill-00",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-00",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "web-00",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-01",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-01",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "web-01",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-02",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-02",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-03",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-03",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-04",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-04",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "web-04",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-05",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-05",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "web-05",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-06",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-06",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "web-06",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-07",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-07",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-08",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-08",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-09",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-09",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "web-09",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-10",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-10",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "web-10",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-11",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-11",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "web-11",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-12",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-12",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-13",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-13",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-14",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-14",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "web-14",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "sill-15",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "lintel-15",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "web-15",
+      "zone": "near",
+      "objectId": 16058,
+      "assembly": "02-Amber-Screen"
+    },
+    {
+      "id": "canopy-crown-00",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-crown-01",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-crown-02",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-crown-03",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-crown-04",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-crown-05",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-crown-06",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-crown-07",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-crown-08",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-crown-09",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-crown-10",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-soffit-00",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-soffit-01",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-soffit-02",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-soffit-03",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-soffit-04",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-soffit-05",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-soffit-06",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-soffit-07",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-soffit-08",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-soffit-09",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "canopy-soffit-10",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "03-Banked-Canopy"
+    },
+    {
+      "id": "base_pier-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "04-Limestone-Piers"
+    },
+    {
+      "id": "base_pier-01",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "04-Limestone-Piers"
+    },
+    {
+      "id": "base_pier-02",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "04-Limestone-Piers"
+    },
+    {
+      "id": "base_pier-03",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "04-Limestone-Piers"
+    },
+    {
+      "id": "base_pier-04",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "04-Limestone-Piers"
+    },
+    {
+      "id": "base_pier-05",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "04-Limestone-Piers"
+    },
+    {
+      "id": "base_pier-06",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "04-Limestone-Piers"
+    },
+    {
+      "id": "canopy_post-00",
+      "zone": "near",
+      "objectId": 12072,
+      "assembly": "05-Charcoal-Posts"
+    },
+    {
+      "id": "canopy_post-01",
+      "zone": "near",
+      "objectId": 12072,
+      "assembly": "05-Charcoal-Posts"
+    },
+    {
+      "id": "canopy_post-02",
+      "zone": "near",
+      "objectId": 12072,
+      "assembly": "05-Charcoal-Posts"
+    },
+    {
+      "id": "canopy_post-03",
+      "zone": "near",
+      "objectId": 12072,
+      "assembly": "05-Charcoal-Posts"
+    }
+  ],
+  "coordinate_space": "game-xyz-cm",
+  "approved_road": {}
+}

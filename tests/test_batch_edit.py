@@ -76,6 +76,63 @@ class BatchEditTest(unittest.TestCase):
         self.assertEqual(reopened["objects"][0]["spawnTransform"]["translation"]["unitTag"], "cm")
         self.assertEqual(reopened["objects"][0]["spawnTransform"]["rotation"]["rotationTag"], "authored")
 
+    def test_transform_set_frozen_filter_mesh_resource_and_protected(self):
+        self.cli("init", self.project, "--name", "Selection")
+        self.cli("place", self.project, "tilted", "12005", "--at", "1", "0", "2", "--assembly", "Line")
+        self.cli("place", self.project, "road", "12005", "--at", "5", "0", "2", "--assembly", "Line", "--zone", "road")
+        self.cli("approve-road", self.project)
+        scene = json.loads(self.project.read_bytes())
+        scene["instances"][0]["spawnTransform"]["rotation"] = {"x": .5, "y": .5, "z": .5, "w": .5}
+        self.project.write_text(json.dumps(scene), encoding="utf-8")
+        operation = {"op": "transform_set", "select": {"assembly": "Line", "bounds_cm": [1, 0, 2, 1, 0, 2], "by": "pivot"},
+                     "expect_count": 1, "translate_cm": [0, 100, 0], "yaw_deg": 90, "center_cm": [0, 0, 0]}
+        for bad, status, reason in [
+            ({**operation, "select": {"ids": ["road"]}}, 1, "selection_protected"),
+            ({**operation, "select": {"ids": ["tilted", "tilted"]}}, 1, "invalid_selection"),
+            ({**operation, "select": {**operation["select"], "by": "mesh"}}, 4, "archive_missing"),
+        ]:
+            before = self.plan(bad)
+            result = self.cli("edit", self.project, self.request, "--meshes", "missing.zip", code=status)
+            self.assertEqual(result["diagnostics"][0]["code"], reason)
+            self.assertEqual(self.project.read_bytes(), before)
+        self.plan(operation)
+        self.cli("edit", self.project, self.request, "--meshes", "missing.zip")
+        rows = json.loads(self.project.read_bytes())["instances"]
+        at = rows[0]["spawnTransform"]["translation"]
+        self.assertAlmostEqual(at["x"], 0)
+        self.assertEqual((at["y"], at["z"]), (101, 2))
+        self.assertAlmostEqual(rows[0]["spawnTransform"]["rotation"]["y"], .7071067811865476)
+        self.assertEqual(rows[1], scene["instances"][1])
+
+    def test_static_and_device_selection_is_rejected_as_one_batch(self):
+        from pugc_toolkit.game_space import TRANSFORM
+
+        self.cli("init", self.project, "--name", "Devices")
+        for name in ("prop", "device"):
+            self.cli("place", self.project, name, "12005", "--at", "0", "0", "0", "--assembly", "Both")
+        data = json.loads(self.project.read_bytes())
+        row = data["instances"][1]
+        row["game_original"] = {"deviceIndex": 0, "objectId": row["objectId"], TRANSFORM: row[TRANSFORM]}
+        self.project.write_text(json.dumps(data), encoding="utf-8")
+        source = self.plan({"op": "transform_set", "select": {"assembly": "Both"}, "expect_count": 2,
+                            "translate_cm": [0, 100, 0]})
+        error = self.cli("edit", self.project, self.request, code=1)["diagnostics"][0]
+        self.assertEqual((error["code"], error["instance_id"], error["reason"]), ("selection_protected", "device", "device"))
+        self.assertEqual(self.project.read_bytes(), source)
+
+    def test_detection_with_shuffled_order_new_row_and_gap(self):
+        from random import Random
+        from pugc_toolkit.game_space import transform_cm
+        from pugc_toolkit.selection import detect_lines
+
+        records = [{"id": f"item-{i}-{y}", "objectId": 12005, "spawnTransform": transform_cm((200 * i, y, 1200))}
+                   for y in (51000, 51600, 52200) for i in range(50) if y != 52200 or i not in {20, 21, 22}]
+        Random(42).shuffle(records)
+        lines = detect_lines(records)
+        self.assertEqual([(row["count"], row["cross_cm"]) for row, _ in lines[:2]], [(50, 51000), (50, 51600)])
+        self.assertEqual([row["count"] for row, _ in lines if row["axis"] == "X" and row["cross_cm"] == 52200], [27, 20])
+        self.assertTrue(all(row["id"].endswith("51600") for row in lines[1][1]))
+
     def test_last_error_approved_road_and_concurrent_writer_leave_project_unchanged(self):
         self.cli("init", self.project, "--name", "Road")
         self.cli("place", self.project, "road", "12005", "--at", "0", "0", "0", "--assembly", "Road",

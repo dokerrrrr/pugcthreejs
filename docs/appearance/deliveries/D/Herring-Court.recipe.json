@@ -1,0 +1,2646 @@
+{
+  "schema": 1,
+  "base_sha256": "46f49ff3b48fbe8a37e782299e335f35f3e18e7235d5186077619eb0eb917ec6",
+  "operations": [
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-00",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          50236.11154,
+          50602.0,
+          1090.99173
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-01",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          50236.11154,
+          50898.0,
+          1091.01573
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-02",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          50236.11154,
+          51194.0,
+          1091.03973
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-03",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          50236.11154,
+          51490.0,
+          1091.06373
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-04",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          50619.11154,
+          50602.0,
+          1091.08773
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-05",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          50619.11154,
+          50898.0,
+          1091.11173
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-06",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          50619.11154,
+          51194.0,
+          1091.13573
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-07",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          50619.11154,
+          51490.0,
+          1091.15973
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-08",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          51002.11154,
+          50602.0,
+          1091.18373
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-09",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          51002.11154,
+          50898.0,
+          1091.20773
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-10",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          51002.11154,
+          51194.0,
+          1091.23173
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-11",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          51002.11154,
+          51490.0,
+          1091.25573
+        ],
+        "scale": [
+          1.73,
+          1.2,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-12",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          50029.86811,
+          50472.5,
+          1090.97973
+        ],
+        "scale": [
+          0.26,
+          0.15,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-13",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          49990.72375,
+          50509.5,
+          1091.00373
+        ],
+        "scale": [
+          0.26,
+          0.39,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-14",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          49951.5993,
+          50546.5,
+          1091.02773
+        ],
+        "scale": [
+          0.26,
+          0.62,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-15",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          49932.00721,
+          50715.16667,
+          1091.05173
+        ],
+        "scale": [
+          1.76,
+          0.75,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-16",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          49932.00721,
+          51015.5,
+          1091.07573
+        ],
+        "scale": [
+          1.76,
+          0.75,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-17",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          49932.00721,
+          51315.83333,
+          1091.09973
+        ],
+        "scale": [
+          1.76,
+          0.75,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-18",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          49935.81692,
+          51483.2,
+          1091.12373
+        ],
+        "scale": [
+          0.24,
+          0.72,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-19",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          49943.39654,
+          51517.6,
+          1090.69173
+        ],
+        "scale": [
+          0.24,
+          0.68,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-20",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          49950.99606,
+          51552.0,
+          1090.71573
+        ],
+        "scale": [
+          0.24,
+          0.63,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-21",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          49958.59558,
+          51586.4,
+          1090.73973
+        ],
+        "scale": [
+          0.24,
+          0.58,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "courtyard_slate_paving-22",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "court",
+        "at_cm": [
+          49966.17519,
+          51620.8,
+          1090.76373
+        ],
+        "scale": [
+          0.24,
+          0.54,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-00",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50087.18011,
+          50277.99429,
+          1084.02745
+        ],
+        "scale": [
+          0.57,
+          0.71,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-01",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50506.68011,
+          50277.99429,
+          1084.05145
+        ],
+        "scale": [
+          0.57,
+          0.71,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-02",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50081.55069,
+          50277.10045,
+          1083.77545
+        ],
+        "scale": [
+          0.13,
+          0.1,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-03",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50885.37047,
+          50277.10045,
+          1083.79945
+        ],
+        "scale": [
+          0.13,
+          0.1,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-04",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50068.15069,
+          50311.90045,
+          1083.82345
+        ],
+        "scale": [
+          0.13,
+          0.1,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-05",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50914.37047,
+          50311.90045,
+          1083.84745
+        ],
+        "scale": [
+          0.13,
+          0.1,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-06",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50054.75069,
+          50346.70045,
+          1083.87145
+        ],
+        "scale": [
+          0.13,
+          0.1,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-07",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50920.83481,
+          50346.70045,
+          1083.89545
+        ],
+        "scale": [
+          0.13,
+          0.14,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-08",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50041.35069,
+          50381.50045,
+          1083.91945
+        ],
+        "scale": [
+          0.13,
+          0.1,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-09",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50920.3651,
+          50381.50045,
+          1083.94345
+        ],
+        "scale": [
+          0.13,
+          0.19,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-10",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50026.4227,
+          50416.30045,
+          1083.96745
+        ],
+        "scale": [
+          0.13,
+          0.12,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_entry_apron-11",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50919.89539,
+          50416.30045,
+          1083.99145
+        ],
+        "scale": [
+          0.13,
+          0.24,
+          0.24
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "north_sandstone_loading_strip-00",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50039.08762,
+          51635.10933,
+          1081.91388
+        ],
+        "scale": [
+          0.47,
+          0.97,
+          0.34
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "north_sandstone_loading_strip-01",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50616.08762,
+          51635.10933,
+          1081.93788
+        ],
+        "scale": [
+          0.47,
+          0.97,
+          0.34
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "north_sandstone_loading_strip-02",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          49916.43327,
+          51634.92346,
+          1081.66188
+        ],
+        "scale": [
+          0.11,
+          0.22,
+          0.34
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "north_sandstone_loading_strip-03",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          49942.00904,
+          51663.12346,
+          1081.68588
+        ],
+        "scale": [
+          0.11,
+          0.18,
+          0.34
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "north_sandstone_loading_strip-04",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          49970.57875,
+          51691.32346,
+          1081.70988
+        ],
+        "scale": [
+          0.11,
+          0.13,
+          0.34
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "north_sandstone_loading_strip-05",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          49998.45069,
+          51719.52346,
+          1081.73388
+        ],
+        "scale": [
+          0.11,
+          0.1,
+          0.34
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "north_sandstone_loading_strip-06",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "approach",
+        "at_cm": [
+          50025.65069,
+          51747.72346,
+          1081.75788
+        ],
+        "scale": [
+          0.11,
+          0.1,
+          0.34
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "warm_brick_screen_web_0",
+      "fields": {
+        "objectId": 12059,
+        "assembly": "masonry",
+        "at_cm": [
+          49919.10364,
+          51552.58472,
+          1302.59189
+        ],
+        "scale": [
+          0.52,
+          1.27,
+          0.65
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "warm_brick_screen_web_1",
+      "fields": {
+        "objectId": 12059,
+        "assembly": "masonry",
+        "at_cm": [
+          50367.00993,
+          51552.58472,
+          1302.59189
+        ],
+        "scale": [
+          0.87,
+          1.27,
+          0.65
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "warm_brick_screen_web_2",
+      "fields": {
+        "objectId": 12059,
+        "assembly": "masonry",
+        "at_cm": [
+          51023.33664,
+          51552.58472,
+          1302.59189
+        ],
+        "scale": [
+          0.29,
+          1.27,
+          0.65
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "warm_brick_screen_lintel-0",
+      "fields": {
+        "objectId": 12059,
+        "assembly": "masonry",
+        "at_cm": [
+          49918.64177,
+          51552.58472,
+          1377.75904
+        ],
+        "scale": [
+          0.84,
+          1.27,
+          0.2
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "warm_brick_screen_lintel-1",
+      "fields": {
+        "objectId": 12059,
+        "assembly": "masonry",
+        "at_cm": [
+          50333.97511,
+          51552.58472,
+          1377.75904
+        ],
+        "scale": [
+          0.84,
+          1.27,
+          0.2
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "warm_brick_screen_lintel-2",
+      "fields": {
+        "objectId": 12059,
+        "assembly": "masonry",
+        "at_cm": [
+          50749.30844,
+          51552.58472,
+          1377.75904
+        ],
+        "scale": [
+          0.84,
+          1.27,
+          0.2
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "warm_brick_return_0",
+      "fields": {
+        "objectId": 12059,
+        "assembly": "masonry",
+        "at_cm": [
+          50011.1491,
+          50764.11525,
+          1264.47351
+        ],
+        "scale": [
+          0.53,
+          1.07,
+          0.52
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "warm_brick_return_1",
+      "fields": {
+        "objectId": 12059,
+        "assembly": "masonry",
+        "at_cm": [
+          50011.1491,
+          51164.90546,
+          1264.47351
+        ],
+        "scale": [
+          0.78,
+          1.07,
+          0.52
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "warm_brick_return_lintel-0",
+      "fields": {
+        "objectId": 12059,
+        "assembly": "masonry",
+        "at_cm": [
+          50011.1491,
+          50765.66707,
+          1327.94428
+        ],
+        "scale": [
+          0.79,
+          1.07,
+          0.15
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "warm_brick_return_lintel-1",
+      "fields": {
+        "objectId": 12059,
+        "assembly": "masonry",
+        "at_cm": [
+          50011.1491,
+          51160.16707,
+          1327.94428
+        ],
+        "scale": [
+          0.79,
+          1.07,
+          0.15
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "detached_low_sandstone_bench",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "fixtures",
+        "at_cm": [
+          50103.91194,
+          51354.51594,
+          1109.17572
+        ],
+        "scale": [
+          0.16,
+          0.68,
+          0.99
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_niche_shelf",
+      "fields": {
+        "objectId": 13009,
+        "assembly": "fixtures",
+        "at_cm": [
+          50016.30896,
+          51473.64692,
+          1109.02556
+        ],
+        "scale": [
+          0.22,
+          0.51,
+          0.77
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.707106781187,
+          0.707106781187
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "diagonal_slit_transition_ramp",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          51164.70524,
+          51049.44591,
+          1138.49642
+        ],
+        "scale": [
+          1.34,
+          0.66,
+          2.15
+        ],
+        "rotation_xyzw": [
+          -0.103702549664,
+          -0.187084351937,
+          0.854376426042,
+          0.473588586303
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "raised_diagonal_slate_gallery-00",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          51466.00492,
+          51092.67987,
+          1176.99173
+        ],
+        "scale": [
+          1.41,
+          1.21,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.874619707139,
+          0.484809620246
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "raised_diagonal_slate_gallery-01",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          51338.8243,
+          51296.21141,
+          1177.01573
+        ],
+        "scale": [
+          1.41,
+          1.21,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.874619707139,
+          0.484809620246
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "raised_diagonal_slate_gallery-02",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          51792.50344,
+          51296.69879,
+          1177.03973
+        ],
+        "scale": [
+          1.41,
+          1.21,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.874619707139,
+          0.484809620246
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "raised_diagonal_slate_gallery-03",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          51665.32282,
+          51500.23033,
+          1177.06373
+        ],
+        "scale": [
+          1.41,
+          1.21,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.874619707139,
+          0.484809620246
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "raised_diagonal_slate_gallery-04",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          52024.55988,
+          51318.28307,
+          1176.78773
+        ],
+        "scale": [
+          0.22,
+          0.13,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.874619707139,
+          0.484809620246
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "raised_diagonal_slate_gallery-05",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          52035.25031,
+          51361.12466,
+          1176.81173
+        ],
+        "scale": [
+          0.22,
+          0.33,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.874619707139,
+          0.484809620246
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "raised_diagonal_slate_gallery-06",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          52045.94075,
+          51403.96626,
+          1176.83573
+        ],
+        "scale": [
+          0.22,
+          0.53,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.874619707139,
+          0.484809620246
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "raised_diagonal_slate_gallery-07",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          52009.83666,
+          51491.75737,
+          1176.85973
+        ],
+        "scale": [
+          0.94,
+          0.62,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.874619707139,
+          0.484809620246
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "raised_diagonal_slate_gallery-08",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          51926.9043,
+          51624.4769,
+          1176.88373
+        ],
+        "scale": [
+          0.94,
+          0.62,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.874619707139,
+          0.484809620246
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "raised_diagonal_slate_gallery-09",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          51858.74372,
+          51696.26575,
+          1176.90773
+        ],
+        "scale": [
+          0.26,
+          0.5,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.874619707139,
+          0.484809620246
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "raised_diagonal_slate_gallery-10",
+      "fields": {
+        "objectId": 13003,
+        "assembly": "raised",
+        "at_cm": [
+          51805.35493,
+          51707.12392,
+          1176.93173
+        ],
+        "scale": [
+          0.26,
+          0.26,
+          2.76
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.874619707139,
+          0.484809620246
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_arcade_post_0",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "arcade",
+        "at_cm": [
+          51451.9045,
+          50991.30043,
+          1296.45248
+        ],
+        "scale": [
+          0.79,
+          0.79,
+          0.94
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.275637355817,
+          0.961261695938
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_arcade_post_1",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "arcade",
+        "at_cm": [
+          51260.07373,
+          51298.29384,
+          1310.83907
+        ],
+        "scale": [
+          0.79,
+          0.79,
+          1.06
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.275637355817,
+          0.961261695938
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_arcade_post_2",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "arcade",
+        "at_cm": [
+          51735.15257,
+          51168.29346,
+          1296.45248
+        ],
+        "scale": [
+          0.79,
+          0.79,
+          0.94
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.275637355817,
+          0.961261695938
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_arcade_post_3",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "arcade",
+        "at_cm": [
+          51543.32179,
+          51475.28687,
+          1310.83907
+        ],
+        "scale": [
+          0.79,
+          0.79,
+          1.06
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.275637355817,
+          0.961261695938
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_arcade_post_4",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "arcade",
+        "at_cm": [
+          52010.34639,
+          51363.83721,
+          1297.50248
+        ],
+        "scale": [
+          0.79,
+          0.79,
+          0.94
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.275637355817,
+          0.961261695938
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_arcade_post_5",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "arcade",
+        "at_cm": [
+          51832.82344,
+          51647.93333,
+          1310.47157
+        ],
+        "scale": [
+          0.79,
+          0.79,
+          1.06
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.275637355817,
+          0.961261695938
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-00",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51451.35499,
+          51105.88731,
+          1484.75965
+        ],
+        "scale": [
+          2.46,
+          2.15,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-01",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51657.71203,
+          51234.83646,
+          1484.73579
+        ],
+        "scale": [
+          2.46,
+          2.15,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-02",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51864.06907,
+          51363.78561,
+          1484.71192
+        ],
+        "scale": [
+          2.46,
+          2.15,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-03",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51285.68269,
+          51139.40217,
+          1512.56676
+        ],
+        "scale": [
+          1.23,
+          1.08,
+          1.12
+        ],
+        "rotation_xyzw": [
+          0.714323497638,
+          0.204828966887,
+          0.184447949964,
+          0.643246444841
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-04",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51594.82786,
+          51332.60145,
+          1512.37342
+        ],
+        "scale": [
+          1.23,
+          1.08,
+          1.12
+        ],
+        "rotation_xyzw": [
+          0.714323497638,
+          0.204828966887,
+          0.184447949964,
+          0.643246444841
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-05",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51339.27043,
+          51285.26011,
+          1506.84781
+        ],
+        "scale": [
+          2.46,
+          2.15,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-06",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51545.62747,
+          51414.20926,
+          1506.82394
+        ],
+        "scale": [
+          2.46,
+          2.15,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-07",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51751.98451,
+          51543.1584,
+          1506.80007
+        ],
+        "scale": [
+          2.46,
+          2.15,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-08",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51611.10682,
+          51314.36689,
+          1509.06207
+        ],
+        "scale": [
+          1.23,
+          1.08,
+          1.12
+        ],
+        "rotation_xyzw": [
+          -0.184447949964,
+          0.643246444841,
+          0.714323497638,
+          -0.204828966887
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-09",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51920.252,
+          51507.56617,
+          1508.86873
+        ],
+        "scale": [
+          1.23,
+          1.08,
+          1.12
+        ],
+        "rotation_xyzw": [
+          -0.184447949964,
+          0.643246444841,
+          0.714323497638,
+          -0.204828966887
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-10",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          52026.32629,
+          51362.0207,
+          1475.33347
+        ],
+        "scale": [
+          0.37,
+          0.4,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-11",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51996.81056,
+          51367.77065,
+          1491.76986
+        ],
+        "scale": [
+          0.13,
+          1.08,
+          0.21
+        ],
+        "rotation_xyzw": [
+          0.714323497638,
+          0.204828966887,
+          0.184447949964,
+          0.643246444841
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-12",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          52034.11912,
+          51409.93612,
+          1479.11823
+        ],
+        "scale": [
+          1.01,
+          0.4,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-13",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51977.89328,
+          51399.03771,
+          1495.21568
+        ],
+        "scale": [
+          0.34,
+          1.08,
+          0.21
+        ],
+        "rotation_xyzw": [
+          0.714323497638,
+          0.204828966887,
+          0.184447949964,
+          0.643246444841
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-14",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          52026.25969,
+          51452.70711,
+          1483.62954
+        ],
+        "scale": [
+          1.33,
+          0.47,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-15",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51953.79593,
+          51436.68392,
+          1499.51777
+        ],
+        "scale": [
+          0.45,
+          1.08,
+          0.25
+        ],
+        "rotation_xyzw": [
+          0.714323497638,
+          0.204828966887,
+          0.184447949964,
+          0.643246444841
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-16",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          52002.71348,
+          51490.38893,
+          1488.2468
+        ],
+        "scale": [
+          1.33,
+          0.47,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-17",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51930.41374,
+          51474.10325,
+          1507.08282
+        ],
+        "scale": [
+          0.45,
+          1.08,
+          0.25
+        ],
+        "rotation_xyzw": [
+          0.714323497638,
+          0.204828966887,
+          0.184447949964,
+          0.643246444841
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-18",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51979.16727,
+          51528.07074,
+          1492.86406
+        ],
+        "scale": [
+          1.33,
+          0.47,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-19",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51906.84867,
+          51511.81525,
+          1511.36115
+        ],
+        "scale": [
+          0.45,
+          1.08,
+          0.25
+        ],
+        "rotation_xyzw": [
+          0.714323497638,
+          0.204828966887,
+          0.184447949964,
+          0.643246444841
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-20",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51955.62106,
+          51565.75256,
+          1497.48132
+        ],
+        "scale": [
+          1.33,
+          0.47,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-21",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          52025.43294,
+          51576.58425,
+          1510.13936
+        ],
+        "scale": [
+          0.45,
+          1.08,
+          0.25
+        ],
+        "rotation_xyzw": [
+          -0.184447949964,
+          0.643246444841,
+          0.714323497638,
+          -0.204828966887
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-22",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51932.07485,
+          51603.43438,
+          1502.09859
+        ],
+        "scale": [
+          1.33,
+          0.47,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-23",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          52001.86787,
+          51614.29624,
+          1514.41769
+        ],
+        "scale": [
+          0.45,
+          1.08,
+          0.25
+        ],
+        "rotation_xyzw": [
+          -0.184447949964,
+          0.643246444841,
+          0.714323497638,
+          -0.204828966887
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-24",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51908.52863,
+          51641.11619,
+          1506.71585
+        ],
+        "scale": [
+          1.33,
+          0.47,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-25",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51978.3028,
+          51652.00824,
+          1518.69601
+        ],
+        "scale": [
+          0.45,
+          1.08,
+          0.25
+        ],
+        "rotation_xyzw": [
+          -0.184447949964,
+          0.643246444841,
+          0.714323497638,
+          -0.204828966887
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-26",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51884.99969,
+          51678.77038,
+          1511.6434
+        ],
+        "scale": [
+          1.33,
+          0.47,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-27",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51954.73772,
+          51689.72024,
+          1522.97434
+        ],
+        "scale": [
+          0.45,
+          1.08,
+          0.25
+        ],
+        "rotation_xyzw": [
+          -0.184447949964,
+          0.643246444841,
+          0.714323497638,
+          -0.204828966887
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-fascia-28",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "arcade",
+        "at_cm": [
+          51842.32666,
+          51701.29981,
+          1515.97567
+        ],
+        "scale": [
+          0.84,
+          0.42,
+          0.17
+        ],
+        "rotation_xyzw": [
+          0.050259066019,
+          0.014411555274,
+          0.275260347665,
+          0.959946912262
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "standing-seam_arcade_canopy-skin-29",
+      "fields": {
+        "objectId": 12065,
+        "assembly": "arcade",
+        "at_cm": [
+          51890.04415,
+          51702.23773,
+          1527.29767
+        ],
+        "scale": [
+          0.29,
+          1.08,
+          0.22
+        ],
+        "rotation_xyzw": [
+          -0.184447949964,
+          0.643246444841,
+          0.714323497638,
+          -0.204828966887
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "small_shade_visor-0-0",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "fixtures",
+        "at_cm": [
+          50133.26382,
+          51146.5,
+          1361.5
+        ],
+        "scale": [
+          1.46,
+          0.25,
+          0.25
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "small_shade_visor-1-0",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "fixtures",
+        "at_cm": [
+          49989.80319,
+          51223.5,
+          1361.62
+        ],
+        "scale": [
+          1.46,
+          1.33,
+          0.25
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "small_shade_visor-1-1",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "fixtures",
+        "at_cm": [
+          50133.40956,
+          51223.5,
+          1361.5
+        ],
+        "scale": [
+          1.46,
+          1.33,
+          0.25
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "small_shade_visor-2-0",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "fixtures",
+        "at_cm": [
+          49989.88191,
+          51354.5,
+          1361.5
+        ],
+        "scale": [
+          1.46,
+          1.33,
+          0.25
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "small_shade_visor-2-1",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "fixtures",
+        "at_cm": [
+          50133.64573,
+          51354.5,
+          1361.62
+        ],
+        "scale": [
+          1.46,
+          1.33,
+          0.25
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "small_shade_visor-3-0",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "fixtures",
+        "at_cm": [
+          49989.96064,
+          51485.5,
+          1361.62
+        ],
+        "scale": [
+          1.46,
+          1.33,
+          0.25
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "small_shade_visor-3-1",
+      "fields": {
+        "objectId": 16200,
+        "assembly": "fixtures",
+        "at_cm": [
+          50133.88191,
+          51485.5,
+          1361.5
+        ],
+        "scale": [
+          1.46,
+          1.33,
+          0.25
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "pale_small_visor_support",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "fixtures",
+        "at_cm": [
+          50194.61245,
+          51174.65557,
+          1198.55602
+        ],
+        "scale": [
+          0.63,
+          0.81,
+          0.83
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

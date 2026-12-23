@@ -1,0 +1,1157 @@
+{
+  "scope": "Representative fitted poses; not whole-map appearance. The sloped panel's local face was measured before pitch, since only native yaw is supported.",
+  "measurements": [
+    {
+      "part_id": "r00001",
+      "facing": "+z",
+      "native_scale": [
+        3.6,
+        0.45,
+        18.0
+      ],
+      "native_yaw_deg": 0.0,
+      "geometry_scope": "no_fit_or_placement_check; measured stock dimensions are informational",
+      "limitations": [
+        "Finish comparison only; does not prove size, role suitability, fit, placement, collision, whole-map budgets or gameplay.",
+        "Observed score compares unlit palette and texture contrast at the supplied scale and yaw; it does not guarantee the same pattern or shader."
+      ],
+      "objectId": 13013,
+      "name": "SM_NE_SideWalk_Sign_02",
+      "appearance_score": 0.05986,
+      "appearance_comparison": {
+        "status": "observed",
+        "palette_loss": 0.031708,
+        "unknown_area_penalty": 0.0,
+        "directional_detail_loss": 0.033345,
+        "detail_loss": 0.036028,
+        "matched_detail_lags": [
+          {
+            "lag_cm": 1.0,
+            "loss": 0.043569
+          },
+          {
+            "lag_cm": 4.0,
+            "loss": 0.034117
+          },
+          {
+            "lag_cm": 16.0,
+            "loss": 0.03373
+          },
+          {
+            "lag_cm": 64.0,
+            "loss": 0.032694
+          }
+        ],
+        "score": 0.05986
+      },
+      "finish": {
+        "surface_area_cm2": 24300.0,
+        "supported_area_fraction": 1.0,
+        "textured_area_fraction": 1.0,
+        "detail_lags_cm": [
+          {
+            "lag_cm": 1.0,
+            "pairs": 4022,
+            "pair_fraction": 0.982173,
+            "delta_oklab_p50_p90": [
+              0.024594,
+              0.077265
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 4042,
+                "delta_oklab_p50_p90": [
+                  0.015278,
+                  0.062441
+                ]
+              },
+              "y": {
+                "pairs": 4013,
+                "delta_oklab_p50_p90": [
+                  0.022009,
+                  0.070488
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          },
+          {
+            "lag_cm": 4.0,
+            "pairs": 3854,
+            "pair_fraction": 0.941148,
+            "delta_oklab_p50_p90": [
+              0.033098,
+              0.096025
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 3912,
+                "delta_oklab_p50_p90": [
+                  0.031124,
+                  0.092118
+                ]
+              },
+              "y": {
+                "pairs": 3850,
+                "delta_oklab_p50_p90": [
+                  0.025202,
+                  0.078491
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          },
+          {
+            "lag_cm": 16.0,
+            "pairs": 3204,
+            "pair_fraction": 0.782418,
+            "delta_oklab_p50_p90": [
+              0.038434,
+              0.101047
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 3380,
+                "delta_oklab_p50_p90": [
+                  0.038453,
+                  0.099766
+                ]
+              },
+              "y": {
+                "pairs": 3190,
+                "delta_oklab_p50_p90": [
+                  0.028003,
+                  0.084706
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          },
+          {
+            "lag_cm": 64.0,
+            "pairs": 1251,
+            "pair_fraction": 0.305495,
+            "delta_oklab_p50_p90": [
+              0.038487,
+              0.101004
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 1632,
+                "delta_oklab_p50_p90": [
+                  0.036817,
+                  0.097056
+                ]
+              },
+              "y": {
+                "pairs": 1105,
+                "delta_oklab_p50_p90": [
+                  0.024518,
+                  0.079729
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          }
+        ],
+        "slots": [
+          {
+            "material": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_Stadium_Floor_Patterns_Proxy",
+            "status": "textured",
+            "area_fraction": 1.0,
+            "observed_area_fraction": 1.0,
+            "evidence": {
+              "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_Stadium_Floor_Patterns_Proxy",
+              "binding": "source_alias",
+              "evidence_type": "pugc_editor",
+              "texture_entry": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_Bus_Terminal_Floor_Patterns_01_D.webp",
+              "source_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+              "texture_sampling": "repeat_bilinear_srgb_rgba",
+              "shader_scope": "base_color_only",
+              "alias_match": "full_path",
+              "texture_sha256": "542d81eac7205adc2348a2687edf0f0610a1b4ef6a3d7edc5a29cb972f07dc41",
+              "image_size_px": [
+                1024,
+                1024
+              ],
+              "alpha_entry": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_Bus_Terminal_Floor_Patterns_01_D.webp",
+              "alpha_source": "texture_alpha"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "r00002",
+      "facing": "+y",
+      "native_scale": [
+        1.67,
+        0.68,
+        1.7
+      ],
+      "native_yaw_deg": 0.0,
+      "geometry_scope": "no_fit_or_placement_check; measured stock dimensions are informational",
+      "limitations": [
+        "Finish comparison only; does not prove size, role suitability, fit, placement, collision, whole-map budgets or gameplay.",
+        "Observed score compares unlit palette and texture contrast at the supplied scale and yaw; it does not guarantee the same pattern or shader."
+      ],
+      "objectId": 12005,
+      "name": "Baltic_Ex_Wall_03_Pillar",
+      "appearance_score": 0.047263,
+      "appearance_comparison": {
+        "status": "observed",
+        "palette_loss": 0.025421,
+        "unknown_area_penalty": 0.0,
+        "directional_detail_loss": 0.027112,
+        "detail_loss": 0.02739,
+        "matched_detail_lags": [
+          {
+            "lag_cm": 1.0,
+            "loss": 0.021799
+          },
+          {
+            "lag_cm": 4.0,
+            "loss": 0.029181
+          },
+          {
+            "lag_cm": 16.0,
+            "loss": 0.025073
+          },
+          {
+            "lag_cm": 64.0,
+            "loss": 0.033508
+          }
+        ],
+        "score": 0.047263
+      },
+      "finish": {
+        "surface_area_cm2": 47577.0776,
+        "supported_area_fraction": 1.0,
+        "textured_area_fraction": 1.0,
+        "detail_lags_cm": [
+          {
+            "lag_cm": 1.0,
+            "pairs": 3906,
+            "pair_fraction": 0.953613,
+            "delta_oklab_p50_p90": [
+              0.014094,
+              0.038425
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 3869,
+                "delta_oklab_p50_p90": [
+                  0.014905,
+                  0.038635
+                ]
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 4063,
+                "delta_oklab_p50_p90": [
+                  0.013502,
+                  0.036894
+                ]
+              }
+            }
+          },
+          {
+            "lag_cm": 4.0,
+            "pairs": 3525,
+            "pair_fraction": 0.860596,
+            "delta_oklab_p50_p90": [
+              0.020716,
+              0.051872
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 3375,
+                "delta_oklab_p50_p90": [
+                  0.019743,
+                  0.051907
+                ]
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 3982,
+                "delta_oklab_p50_p90": [
+                  0.020299,
+                  0.051768
+                ]
+              }
+            }
+          },
+          {
+            "lag_cm": 16.0,
+            "pairs": 2784,
+            "pair_fraction": 0.679688,
+            "delta_oklab_p50_p90": [
+              0.025194,
+              0.062261
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 2442,
+                "delta_oklab_p50_p90": [
+                  0.024358,
+                  0.063006
+                ]
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 3762,
+                "delta_oklab_p50_p90": [
+                  0.02446,
+                  0.059983
+                ]
+              }
+            }
+          },
+          {
+            "lag_cm": 64.0,
+            "pairs": 986,
+            "pair_fraction": 0.240723,
+            "delta_oklab_p50_p90": [
+              0.028668,
+              0.069167
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 236,
+                "delta_oklab_p50_p90": [
+                  0.031072,
+                  0.079112
+                ]
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 3035,
+                "delta_oklab_p50_p90": [
+                  0.028105,
+                  0.068083
+                ]
+              }
+            }
+          }
+        ],
+        "slots": [
+          {
+            "material": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_ConcreteWall02_KTH_Proxy",
+            "status": "textured",
+            "area_fraction": 1.0,
+            "observed_area_fraction": 1.0,
+            "evidence": {
+              "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_ConcreteWall02_KTH_Proxy",
+              "binding": "source_alias",
+              "evidence_type": "pugc_editor",
+              "texture_entry": "TslGame/Content/Assets/World/Baltic/Buildings/Textures/T_Baltic_Concrete_Rough_01_D.webp",
+              "source_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+              "texture_sampling": "repeat_bilinear_srgb_rgba",
+              "shader_scope": "base_color_only",
+              "alias_match": "full_path",
+              "texture_sha256": "aed6080e1129a1469837e2a41c8961789e5d0fb48abcc6f6f52692460c493aab",
+              "image_size_px": [
+                1024,
+                1024
+              ],
+              "alpha_source": "no_translucent_texels; client alpha mode unverified"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "r00012",
+      "facing": "+z",
+      "native_scale": [
+        11.31,
+        0.1,
+        3.51
+      ],
+      "native_yaw_deg": 90.0,
+      "geometry_scope": "no_fit_or_placement_check; measured stock dimensions are informational",
+      "limitations": [
+        "Finish comparison only; does not prove size, role suitability, fit, placement, collision, whole-map budgets or gameplay.",
+        "Observed score compares unlit palette and texture contrast at the supplied scale and yaw; it does not guarantee the same pattern or shader."
+      ],
+      "objectId": 13012,
+      "name": "SM_NE_SideWalk_Sign_01",
+      "appearance_score": 0.052978,
+      "appearance_comparison": {
+        "status": "observed",
+        "palette_loss": 0.032565,
+        "unknown_area_penalty": 0.0,
+        "directional_detail_loss": 0.022712,
+        "detail_loss": 0.026791,
+        "matched_detail_lags": [
+          {
+            "lag_cm": 1.0,
+            "loss": 0.037488
+          },
+          {
+            "lag_cm": 4.0,
+            "loss": 0.028174
+          },
+          {
+            "lag_cm": 16.0,
+            "loss": 0.016487
+          },
+          {
+            "lag_cm": 64.0,
+            "loss": 0.025015
+          }
+        ],
+        "score": 0.052978
+      },
+      "finish": {
+        "surface_area_cm2": 16965.0,
+        "supported_area_fraction": 1.0,
+        "textured_area_fraction": 1.0,
+        "detail_lags_cm": [
+          {
+            "lag_cm": 1.0,
+            "pairs": 3875,
+            "pair_fraction": 0.949988,
+            "delta_oklab_p50_p90": [
+              0.027829,
+              0.080402
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 3800,
+                "delta_oklab_p50_p90": [
+                  0.031424,
+                  0.087033
+                ]
+              },
+              "y": {
+                "pairs": 4062,
+                "delta_oklab_p50_p90": [
+                  0.003494,
+                  0.012548
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          },
+          {
+            "lag_cm": 4.0,
+            "pairs": 3381,
+            "pair_fraction": 0.82888,
+            "delta_oklab_p50_p90": [
+              0.03097,
+              0.085274
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 3057,
+                "delta_oklab_p50_p90": [
+                  0.030866,
+                  0.080321
+                ]
+              },
+              "y": {
+                "pairs": 4018,
+                "delta_oklab_p50_p90": [
+                  0.011648,
+                  0.042056
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          },
+          {
+            "lag_cm": 16.0,
+            "pairs": 1761,
+            "pair_fraction": 0.431723,
+            "delta_oklab_p50_p90": [
+              0.032866,
+              0.085532
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 929,
+                "delta_oklab_p50_p90": [
+                  0.030151,
+                  0.084595
+                ]
+              },
+              "y": {
+                "pairs": 3843,
+                "delta_oklab_p50_p90": [
+                  0.023152,
+                  0.07447
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          },
+          {
+            "lag_cm": 64.0,
+            "pairs": 333,
+            "pair_fraction": 0.081638,
+            "delta_oklab_p50_p90": [
+              0.035855,
+              0.095735
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "y": {
+                "pairs": 3173,
+                "delta_oklab_p50_p90": [
+                  0.032302,
+                  0.08994
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          }
+        ],
+        "slots": [
+          {
+            "material": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_Stadium_Floor_Patterns_Proxy",
+            "status": "textured",
+            "area_fraction": 1.0,
+            "observed_area_fraction": 1.0,
+            "evidence": {
+              "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_Stadium_Floor_Patterns_Proxy",
+              "binding": "source_alias",
+              "evidence_type": "pugc_editor",
+              "texture_entry": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_Bus_Terminal_Floor_Patterns_01_D.webp",
+              "source_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+              "texture_sampling": "repeat_bilinear_srgb_rgba",
+              "shader_scope": "base_color_only",
+              "alias_match": "full_path",
+              "texture_sha256": "542d81eac7205adc2348a2687edf0f0610a1b4ef6a3d7edc5a29cb972f07dc41",
+              "image_size_px": [
+                1024,
+                1024
+              ],
+              "alpha_entry": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_Bus_Terminal_Floor_Patterns_01_D.webp",
+              "alpha_source": "texture_alpha"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "r00013",
+      "facing": "+z",
+      "native_scale": [
+        7.11,
+        0.9,
+        3.51
+      ],
+      "native_yaw_deg": 0.0,
+      "geometry_scope": "no_fit_or_placement_check; measured stock dimensions are informational",
+      "limitations": [
+        "Finish comparison only; does not prove size, role suitability, fit, placement, collision, whole-map budgets or gameplay.",
+        "Observed score compares unlit palette and texture contrast at the supplied scale and yaw; it does not guarantee the same pattern or shader."
+      ],
+      "objectId": 13012,
+      "name": "SM_NE_SideWalk_Sign_01",
+      "appearance_score": 0.049626,
+      "appearance_comparison": {
+        "status": "observed",
+        "palette_loss": 0.032464,
+        "unknown_area_penalty": 0.0,
+        "directional_detail_loss": 0.022496,
+        "detail_loss": 0.020978,
+        "matched_detail_lags": [
+          {
+            "lag_cm": 1.0,
+            "loss": 0.023589
+          },
+          {
+            "lag_cm": 4.0,
+            "loss": 0.023236
+          },
+          {
+            "lag_cm": 16.0,
+            "loss": 0.016526
+          },
+          {
+            "lag_cm": 64.0,
+            "loss": 0.020561
+          }
+        ],
+        "score": 0.049626
+      },
+      "finish": {
+        "surface_area_cm2": 95985.0,
+        "supported_area_fraction": 1.0,
+        "textured_area_fraction": 1.0,
+        "detail_lags_cm": [
+          {
+            "lag_cm": 1.0,
+            "pairs": 4034,
+            "pair_fraction": 0.988968,
+            "delta_oklab_p50_p90": [
+              0.017169,
+              0.064744
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 4055,
+                "delta_oklab_p50_p90": [
+                  0.005328,
+                  0.019253
+                ]
+              },
+              "y": {
+                "pairs": 4032,
+                "delta_oklab_p50_p90": [
+                  0.023124,
+                  0.079075
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          },
+          {
+            "lag_cm": 4.0,
+            "pairs": 3947,
+            "pair_fraction": 0.967639,
+            "delta_oklab_p50_p90": [
+              0.028568,
+              0.08334
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 3979,
+                "delta_oklab_p50_p90": [
+                  0.015298,
+                  0.055396
+                ]
+              },
+              "y": {
+                "pairs": 3936,
+                "delta_oklab_p50_p90": [
+                  0.03114,
+                  0.088035
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          },
+          {
+            "lag_cm": 16.0,
+            "pairs": 3615,
+            "pair_fraction": 0.886247,
+            "delta_oklab_p50_p90": [
+              0.032309,
+              0.086333
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 3712,
+                "delta_oklab_p50_p90": [
+                  0.026597,
+                  0.078697
+                ]
+              },
+              "y": {
+                "pairs": 3606,
+                "delta_oklab_p50_p90": [
+                  0.032272,
+                  0.085668
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          },
+          {
+            "lag_cm": 64.0,
+            "pairs": 2441,
+            "pair_fraction": 0.598431,
+            "delta_oklab_p50_p90": [
+              0.033279,
+              0.09035
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 2689,
+                "delta_oklab_p50_p90": [
+                  0.03016,
+                  0.079081
+                ]
+              },
+              "y": {
+                "pairs": 2353,
+                "delta_oklab_p50_p90": [
+                  0.030714,
+                  0.082854
+                ]
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          }
+        ],
+        "slots": [
+          {
+            "material": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_Stadium_Floor_Patterns_Proxy",
+            "status": "textured",
+            "area_fraction": 1.0,
+            "observed_area_fraction": 1.0,
+            "evidence": {
+              "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_Stadium_Floor_Patterns_Proxy",
+              "binding": "source_alias",
+              "evidence_type": "pugc_editor",
+              "texture_entry": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_Bus_Terminal_Floor_Patterns_01_D.webp",
+              "source_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+              "texture_sampling": "repeat_bilinear_srgb_rgba",
+              "shader_scope": "base_color_only",
+              "alias_match": "full_path",
+              "texture_sha256": "542d81eac7205adc2348a2687edf0f0610a1b4ef6a3d7edc5a29cb972f07dc41",
+              "image_size_px": [
+                1024,
+                1024
+              ],
+              "alpha_entry": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_Bus_Terminal_Floor_Patterns_01_D.webp",
+              "alpha_source": "texture_alpha"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "r00014",
+      "facing": "-y",
+      "native_scale": [
+        0.18,
+        0.42,
+        0.51
+      ],
+      "native_yaw_deg": 0.0,
+      "geometry_scope": "no_fit_or_placement_check; measured stock dimensions are informational",
+      "limitations": [
+        "Finish comparison only; does not prove size, role suitability, fit, placement, collision, whole-map budgets or gameplay.",
+        "Observed score compares unlit palette and texture contrast at the supplied scale and yaw; it does not guarantee the same pattern or shader."
+      ],
+      "objectId": 12066,
+      "name": "SM_Tiger_Fence_Metal_01b",
+      "appearance_score": 0.043817,
+      "appearance_comparison": {
+        "status": "observed",
+        "palette_loss": 0.035878,
+        "unknown_area_penalty": 0.0,
+        "directional_detail_loss": 0.008854,
+        "detail_loss": 0.01041,
+        "matched_detail_lags": [
+          {
+            "lag_cm": 1.0,
+            "loss": 0.007506
+          },
+          {
+            "lag_cm": 4.0,
+            "loss": 0.008146
+          },
+          {
+            "lag_cm": 16.0,
+            "loss": 0.015577
+          }
+        ],
+        "score": 0.043817
+      },
+      "finish": {
+        "surface_area_cm2": 2464.4912,
+        "supported_area_fraction": 1.0,
+        "textured_area_fraction": 1.0,
+        "detail_lags_cm": [
+          {
+            "lag_cm": 1.0,
+            "pairs": 2311,
+            "pair_fraction": 0.564209,
+            "delta_oklab_p50_p90": [
+              0.008598,
+              0.025467
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 1675,
+                "delta_oklab_p50_p90": [
+                  0.010843,
+                  0.030893
+                ]
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 3542,
+                "delta_oklab_p50_p90": [
+                  0.005398,
+                  0.012154
+                ]
+              }
+            }
+          },
+          {
+            "lag_cm": 4.0,
+            "pairs": 646,
+            "pair_fraction": 0.157715,
+            "delta_oklab_p50_p90": [
+              0.009057,
+              0.029861
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 102,
+                "delta_oklab_p50_p90": [
+                  0.008413,
+                  0.017647
+                ]
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 2631,
+                "delta_oklab_p50_p90": [
+                  0.006535,
+                  0.015047
+                ]
+              }
+            }
+          },
+          {
+            "lag_cm": 16.0,
+            "pairs": 32,
+            "pair_fraction": 0.007812,
+            "delta_oklab_p50_p90": [
+              0.009905,
+              0.036863
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 471,
+                "delta_oklab_p50_p90": [
+                  0.007788,
+                  0.018736
+                ]
+              }
+            }
+          },
+          {
+            "lag_cm": 64.0,
+            "pairs": 0,
+            "pair_fraction": 0.0,
+            "delta_oklab_p50_p90": null,
+            "directional_cm": {
+              "x": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              }
+            }
+          }
+        ],
+        "slots": [
+          {
+            "material": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Tiger_Fence_Metal_02_Proxy",
+            "status": "textured",
+            "area_fraction": 0.091333,
+            "observed_area_fraction": 0.091333,
+            "evidence": {
+              "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Tiger_Fence_Metal_02_Proxy",
+              "binding": "source_alias",
+              "evidence_type": "pugc_editor",
+              "texture_entry": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_Metal_01_D.webp",
+              "source_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+              "texture_sampling": "repeat_bilinear_srgb_rgba",
+              "shader_scope": "base_color_only",
+              "alias_match": "full_path",
+              "texture_sha256": "0e6224b547672f02fa14be732d6210924273ceb0626b18496fe5895de11ad92f",
+              "image_size_px": [
+                1024,
+                1024
+              ],
+              "alpha_source": "no_translucent_texels; client alpha mode unverified"
+            }
+          },
+          {
+            "material": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Tiger_Fence_Metal_01_Proxy",
+            "status": "textured",
+            "area_fraction": 0.908667,
+            "observed_area_fraction": 0.908667,
+            "evidence": {
+              "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Tiger_Fence_Metal_01_Proxy",
+              "binding": "source_alias",
+              "evidence_type": "pugc_editor",
+              "texture_entry": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_Roof_Metal_Sheet_01_D.webp",
+              "source_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+              "texture_sampling": "repeat_bilinear_srgb_rgba",
+              "shader_scope": "base_color_only",
+              "alias_match": "full_path",
+              "texture_sha256": "35ebd1544a1233dcd46fee540c6b2ecc85eec1511c5eea0af01f57f1a5b2bd68",
+              "image_size_px": [
+                1024,
+                1024
+              ],
+              "alpha_source": "no_translucent_texels; client alpha mode unverified"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "r00036",
+      "facing": "-y",
+      "native_scale": [
+        0.1,
+        1.24,
+        0.25
+      ],
+      "native_yaw_deg": 0.0,
+      "geometry_scope": "no_fit_or_placement_check; measured stock dimensions are informational",
+      "limitations": [
+        "Finish comparison only; does not prove size, role suitability, fit, placement, collision, whole-map budgets or gameplay.",
+        "Observed score compares unlit palette and texture contrast at the supplied scale and yaw; it does not guarantee the same pattern or shader."
+      ],
+      "objectId": 16211,
+      "name": "Race_SM_NE_TestTrack_Billboard_Sign",
+      "appearance_score": 0.017274,
+      "appearance_comparison": {
+        "status": "observed",
+        "palette_loss": 0.010352,
+        "unknown_area_penalty": 0.0,
+        "directional_detail_loss": 0.010473,
+        "detail_loss": 0.007825,
+        "matched_detail_lags": [
+          {
+            "lag_cm": 1.0,
+            "loss": 0.00151
+          },
+          {
+            "lag_cm": 4.0,
+            "loss": 0.009936
+          },
+          {
+            "lag_cm": 16.0,
+            "loss": 0.011367
+          },
+          {
+            "lag_cm": 64.0,
+            "loss": 0.008487
+          }
+        ],
+        "score": 0.017274
+      },
+      "finish": {
+        "surface_area_cm2": 46685.7563,
+        "supported_area_fraction": 1.0,
+        "textured_area_fraction": 1.0,
+        "detail_lags_cm": [
+          {
+            "lag_cm": 1.0,
+            "pairs": 3995,
+            "pair_fraction": 0.975342,
+            "delta_oklab_p50_p90": [
+              0.004636,
+              0.019225
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 4008,
+                "delta_oklab_p50_p90": [
+                  0.005567,
+                  0.020754
+                ]
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 4017,
+                "delta_oklab_p50_p90": [
+                  0.002766,
+                  0.012064
+                ]
+              }
+            }
+          },
+          {
+            "lag_cm": 4.0,
+            "pairs": 3741,
+            "pair_fraction": 0.91333,
+            "delta_oklab_p50_p90": [
+              0.009099,
+              0.027437
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 3741,
+                "delta_oklab_p50_p90": [
+                  0.009565,
+                  0.027428
+                ]
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 3814,
+                "delta_oklab_p50_p90": [
+                  0.00744,
+                  0.024105
+                ]
+              }
+            }
+          },
+          {
+            "lag_cm": 16.0,
+            "pairs": 2844,
+            "pair_fraction": 0.694336,
+            "delta_oklab_p50_p90": [
+              0.012295,
+              0.034643
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 2838,
+                "delta_oklab_p50_p90": [
+                  0.011355,
+                  0.031305
+                ]
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 3102,
+                "delta_oklab_p50_p90": [
+                  0.011405,
+                  0.031525
+                ]
+              }
+            }
+          },
+          {
+            "lag_cm": 64.0,
+            "pairs": 556,
+            "pair_fraction": 0.135742,
+            "delta_oklab_p50_p90": [
+              0.013364,
+              0.037486
+            ],
+            "directional_cm": {
+              "x": {
+                "pairs": 434,
+                "delta_oklab_p50_p90": [
+                  0.007699,
+                  0.023765
+                ]
+              },
+              "y": {
+                "pairs": 0,
+                "delta_oklab_p50_p90": null
+              },
+              "z": {
+                "pairs": 970,
+                "delta_oklab_p50_p90": [
+                  0.012592,
+                  0.037905
+                ]
+              }
+            }
+          }
+        ],
+        "slots": [
+          {
+            "material": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_TestTrack_Billboard_Metal_Proxy",
+            "status": "textured",
+            "area_fraction": 1.0,
+            "observed_area_fraction": 1.0,
+            "evidence": {
+              "slot": "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_TestTrack_Billboard_Metal_Proxy",
+              "binding": "source_alias",
+              "evidence_type": "pugc_editor",
+              "texture_entry": "TslGame/Content/Assets/World/Neon/Buildings/Textures/EVCarFactory/T_NE_Heaven_Billboard04_01_A.webp",
+              "source_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+              "texture_sampling": "repeat_bilinear_srgb_rgba",
+              "shader_scope": "base_color_only",
+              "alias_match": "full_path",
+              "texture_sha256": "b58ddcdf031b2622c528df53fcd7cb77f9ef446bde264bdeeceee2e644bf8a49",
+              "image_size_px": [
+                1024,
+                1024
+              ],
+              "alpha_source": "no_translucent_texels; client alpha mode unverified"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

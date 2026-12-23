@@ -1,0 +1,35 @@
+{
+  "schema": 2,
+  "coordinate_space": "game-xyz-cm",
+  "game": {
+    "name": "Floating Planes",
+    "dataVersion": 3,
+    "buildVersion": "2611.1.2",
+    "editFileData": {
+      "createAccountId": "",
+      "createTime": 1797977621,
+      "lastModifierAccountId": "",
+      "lastModifiedTime": 1797977621,
+      "editPlayers": [],
+      "lastHostPlayerData": null
+    },
+    "creatorData": {
+      "name": "Floating Planes",
+      "description": "",
+      "mainTagId": "MainTag_None",
+      "subTagIds": [],
+      "versionMajor": 1,
+      "versionMinor": 0,
+      "ownerAccountId": "",
+      "ownerNickName": ""
+    },
+    "deviceEventList": [],
+    "userSelectableData": {
+      "modUserSelectPlayType": "NONE"
+    },
+    "roundRuleData": {},
+    "characterRuleData": {},
+    "gameRuleData": {}
+  },
+  "instances": []
+}

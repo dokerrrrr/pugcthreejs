@@ -1,0 +1,6 @@
+{"schema": 1, "status": "ok", "exit_code": 0, "data": {"position_cm": [51000.0, 51000.0], "terrain_z_cm": 1064.0625, "water_z_cm": 0, "coverage": "complete"}, "artifacts": {}, "diagnostics": []}
+{"schema": 1, "status": "ok", "exit_code": 0, "data": {"position_cm": [51570.0, 50950.0], "terrain_z_cm": 1062.6171875, "water_z_cm": 0, "coverage": "complete"}, "artifacts": {}, "diagnostics": []}
+{"schema": 1, "status": "ok", "exit_code": 0, "data": {"position_cm": [51770.0, 50872.0], "terrain_z_cm": 1061.8359375, "water_z_cm": 0, "coverage": "complete"}, "artifacts": {}, "diagnostics": []}
+{"schema": 1, "status": "ok", "exit_code": 0, "data": {"position_cm": [51875.0, 50850.0], "terrain_z_cm": 1061.42578125, "water_z_cm": 0, "coverage": "complete"}, "artifacts": {}, "diagnostics": []}
+{"schema": 1, "status": "ok", "exit_code": 0, "data": {"position_cm": [51905.0, 50839.0], "terrain_z_cm": 1061.30859375, "water_z_cm": 0, "coverage": "complete"}, "artifacts": {}, "diagnostics": []}
+{"schema": 1, "status": "ok", "exit_code": 0, "data": {"position_cm": [51934.0, 50828.0], "terrain_z_cm": 1061.1953125, "water_z_cm": 0, "coverage": "complete"}, "artifacts": {}, "diagnostics": []}

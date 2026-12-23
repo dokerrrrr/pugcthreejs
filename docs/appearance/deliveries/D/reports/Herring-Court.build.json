@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "status": "ok",
+  "exit_code": 0,
+  "data": {
+    "pugc_sha256": "3124752eb6f804d845c18ac20d121f9d5971b5314c95f35d445d23484a62ef8f",
+    "valid": true,
+    "checks": [],
+    "coverage": "complete",
+    "base_sha256": "46f49ff3b48fbe8a37e782299e335f35f3e18e7235d5186077619eb0eb917ec6",
+    "instances": 110,
+    "changes": {
+      "add": 110,
+      "update": 0,
+      "delete": 0
+    },
+    "publication": "published"
+  },
+  "artifacts": {
+    "pugc": "Herring-Court.pugc",
+    "receipt": "Herring-Court.pugc.json"
+  },
+  "diagnostics": []
+}

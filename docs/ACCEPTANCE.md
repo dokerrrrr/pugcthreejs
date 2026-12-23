@@ -256,3 +256,254 @@ python -B tests/three_acceptance.py --work /path/to/results \
 
 GitHub Actions runs unit tests, builds the packages, and checks Chromium
 and WebGL.
+
+### Issue #19: compact agent transport
+
+Run with separately installed wheels and the verified island and local mesh ZIP.
+The benchmark constructs the colonnade once, copies identical map and receipt
+bytes into separate directories, measures all stdout including the final
+newline with `tiktoken==0.12.0` / `o200k_base`, and reads first/last/first
+pages from the saved report without performing verification again.
+
+```sh
+python tests/benchmark_agent_view.py \
+  --pugc /candidate-venv/bin/pugc --baseline /baseline-venv/bin/pugc \
+  --meshes /assets/ugc_meshes_all.zip --island /assets/mod_main_level.glb \
+  --out agent-transport.json
+python -m unittest discover -s tests -p test_machine_cli.py -v
+```
+
+| Probe | Baseline feb73a5 | Agent view | Target |
+| --- | ---: | ---: | ---: |
+| 8 walls (legacy already used `--compact`) | 2,382 | 340 | ≤600 |
+| 20 posts with Cyrillic assembly and role | 3,803 | 627 | ≤800 |
+| 98 m walk, including full-report publication | 19,063 | 258 | ≤500 |
+| Array schema | 2,626 | 343 | ≤450 |
+| Capabilities from a fresh directory | 330 | 248 | ≤500 |
+
+Hash and path token lengths can vary slightly between runs. The route has 197
+stations and a contiguous, 129-station `no_support` finding from 3,400 cm to
+9,800 cm; 3-row disclosures took 248 tokens each. A next dry-run edit used
+75 request tokens in either mode, plus 154 baseline or 153 compact response
+tokens. The focused array example succeeded once its advertised revision
+placeholder was replaced. Regression tests additionally check all 12 recorded
+volume obstacles (legacy still returns ten), exact source-ref inspection,
+a failure after 100 passing checks, status parity, non-writing path collisions,
+and Cyrillic. These are deterministic CLI checks, not model-usage or success-rate
+measurements; the independent clean-context model trial from #18 remains open.
+
+### Issue #21: choose and transform a row
+
+```sh
+python tests/benchmark_group_selection.py --pugc /candidate-venv/bin/pugc
+PUGC_TEST_ENTRY=/candidate-venv/bin/pugc python -m unittest discover -s tests -p test_compose.py
+python -m unittest discover -s tests -p test_batch_edit.py
+```
+
+The controlled viewpoint is on the lower-Y side; orientation is not guessed.
+For the bare import, two calls discover and lock the chosen row (353 and 327
+stdout tokens); the summary locates Y=51,000/51,600 cm, 50 parts each, at
+200-cm spacing along X. The snapshot pins source indices 50–99 without
+copying the IDs through the model context. The saved selection command used
+71 command tokens including its revision pin. JSON request cost was 77 tokens
+using the file or 104 for the inline filter, versus 1,402 for fifty explicit
+updates. Dry-run/application replies were 309/327 tokens; confirming
+`[59800,51700,1200]` cost 263. Hash and path token widths vary by run.
+The test compares the exact map and receipt bytes against fifty explicit
+updates, preserving the other 50 records and all heights. Separate tests
+cover a similar third row, a gap, shuffled order, count/hash/revision
+conflicts, device and road protection, mesh-resource refusal, and yaw.
+### Issues #26 and #40: frame observations
+
+Run the real Chromium probe against a render installation and query the
+original files through a base-only installation of the same wheel. Use a
+local Chromium and pre-populated tokenizer cache to keep the run offline.
+
+```sh
+python tests/pick_acceptance.py --pugc /render-venv/bin/pugc   --base-pugc /base-venv/bin/pugc --chromium /local/chrome-headless-shell
+PUGC_PICK_TEST_ENTRY=/base-venv/bin/pugc python -m unittest discover -s tests -p test_pick_index.py
+```
+
+On the 320 × 180 controlled gate scene, changing only gate-a's Y by +300 cm
+made gate-b go from **0 to 200 observed pixels**. The 100-pixel condition
+returned 2 and then 0, and pixel `[160,90]` changed from gate-a to gate-b.
+The selected sample pixel for each region row returned the same source ID.
+With explicit target-only renders, measured retained pixels agreed with the
+complete frame; a mask from the other revision was refused. The annotated copy
+was rejected with the original index. The 2× crop was 64 × 88, a contact-sheet
+panel click resolved through its paired original, and its caption resolved to
+background. The base-only query exported a source reference that resolved
+after a binary-only import.
+
+The tested rectangle reply took **263 o200k_base tokens** and ten successive
+queries produced identical output without a browser. A separate generated
+three-visible-ID fixture used **370 tokens**. Tests also exercised rotated and
+clipped orthographic views, available and unavailable alpha cutouts, terrain,
+water, missing meshes, a truncated or unknown-code plane, and swapped
+identical-color captures with different instance tables. The recorded pixels
+are renderer observations, not game physics or human sightline/composition
+scores. The separate #27 B/B2 case and human blind walks were not rerun in
+this fixture; automatic release/draft gating is outside this command.
+
+### #40: reusable signed viewsets and blind-rating procedure
+
+`examples/signed_viewsets/replay.py` runs the five-bench fixture end to end with
+the installed public CLI, a local Chromium and actual source meshes:
+
+```sh
+python examples/signed_viewsets/replay.py --pugc /render-venv/bin/pugc \
+  --chromium /local/chrome-headless-shell --meshes ACCESSIBLE_MESHES.zip --out new-run
+```
+
+One marked original, a separate marked copy, its short pick reply, source
+reference, edited/unmodified receipts, and three views each of the original,
+conflicting and edited map are separate evidence. The source reference is
+resolved after binary-only import. The replay rejects a foreign projection,
+outdated pair on a new map, derived marked PNG, mixed panel files, and
+mislabeled projection; background has no target. It forces one stale edit,
+reacquires the same bench on fresh evidence, and verifies the new original and
+exact intended change without editing any neighbor in that second operation.
+The A/B capture conditions must match. This remains a controlled geometry
+presentation (no material assets requested), not a visual score, an external
+map study, or a client test.
+
+For **two independent blind assessments** use two people who have not seen the
+map history, annotations or answer key; record separately if an assessment is
+from a model, with model/settings/input policy, not as a human rating. Do not
+have the same person score both packets, do not share one assessor's ratings
+with the other, and do not expose original file metadata or provenance. Only
+the coordinator should have the researcher key:
+
+```sh
+python examples/signed_viewsets/blind_packets.py --pugc /render-venv/bin/pugc \
+  --first new-run/current/viewset.json --second new-run/after/viewset.json \
+  --out two-packets --key researcher-only.json
+```
+
+Use the same display size, order rules and rubric for each assessor. Share
+`assessor-1` and `assessor-2` separately without the key. Each sees both
+conditions and one anonymous hidden repeat (contrasting conditions across the
+packets). Capture source images are copied as pixel-only PNGs with neutral case
+labels. Collect per-view evidence plus the three ordinal scores (readability,
+composition, visual finish), in order, before revealing which condition each
+case is. Report paired A/B differences and absolute between-assessor differences
+by criterion, repeat drift per assessor, missing scores/views and the original
+ratings. For a single fixture these are descriptive differences, not a
+generalized reliability or preference claim. If independent people or two
+independent clean-context model sessions are unavailable, mark the respective
+experiment **not run**; packet generation and CLI repeatability are not
+ratings or evaluator independence.
+
+#### Recorded model-only blind replay
+
+Two separate blind review sessions using the same **Terra 6.1 Low** backend
+scored only their respective anonymous packet, rubric and review order. The
+coordinator matched each case to the source manifest and hidden-repeat role
+after the reviews. The [released anonymous ratings](acceptance/signed-viewset-blind-results.json)
+preserve the scores, case order and decoded condition assignments. Recompute
+the descriptive checks without either reviewer:
+
+```sh
+python examples/signed_viewsets/summarize_blind.py docs/acceptance/signed-viewset-blind-results.json
+```
+
+Both called it a tie. All cases scored 4 for readability, 3 for composition,
+and 3 for visual finish; there were no missing scores or views. Absolute
+hidden-repeat drift was **[0, 0, 0]** for each reviewer (the first condition was
+repeated for A, the second for B). Absolute differences between reviewers
+were **[0, 0, 0]** for each condition; each reviewer's second-minus-first
+differences were also zero. Both noted that the benches read separately in
+axonometry, but rear benches overlap at eye level and the image contains
+considerable empty space. One noted weak plan contrast; the other noticed
+uneven thin edges. These were two sessions on one backend and one controlled
+fixture, not two kinds of model, human testing, PUBG-client testing, or proof
+of artistic superiority.
+### Issue #32: registered XYZ, then sampled support
+
+Use the installed render and base-only wheels. For the gallery run, generate
+the B and B2 binaries and their receipts using the control recipe in
+[#27](https://github.com/dokerrrrr/pugcthreejs/issues/27). The acceptance script
+copies those files before use and captures a single fixed entry camera per map.
+
+```sh
+PUGCTHREEJS_ASSET_DIR=/local/assets python tests/depth_acceptance.py   --pugc /render-venv/bin/pugc --base-pugc /base-venv/bin/pugc   --chromium /local/chrome-headless-shell --island /local/assets/mod_main_level.glb   --gallery-dir /local/gallery --gallery-meshes /local/assets/ugc_meshes_all.zip   --baseline-pugc /id-only-venv/bin/pugc --out depth-results.json
+python -m unittest discover -s tests -p 'test_pick_*.py'
+```
+
+Measured in local headless Chromium 151 with an installed wheel. The rotated
+synthetic deck has a known Z plane and a non-unit model scale. Independent
+analytic ray/plane intersections gave maximum observed XYZ residuals of
+**0.36935 cm perspective**, **0.09565 cm orthographic**, and **0.10995 cm** at
+a camera-to-target distance of **1,998.906 cm**. Reprojecting returned points
+hit the original pixel centers. The suite also checks the alpha cutout and
+the surface behind it, missing geometry, background, the last in-bounds
+pixel, invalid and truncated depth, and refusal with a weak near/far range.
+
+| Fixed gallery pixel | ID | X cm | Y cm | Z cm |
+| --- | --- | ---: | ---: | ---: |
+| B [320,280] | pier | 57,979.5465 | 51,000.7679 | 123.0148 |
+| B [470,280] | pier | 57,979.5156 | 51,231.1143 | 123.0215 |
+| B2 [470,280] | bench | 57,878.3691 | 51,198.6253 | 145.0889 |
+
+The installed ID-only baseline returned the same pier record at the first
+two pixels and no XYZ. An independent `area` on the confirmed pier reported
+**123.0554661 cm** across 64/64 samples. Separate, unmerged #23 and #32 source
+entry points agreed on that rectangle, revision, coverage and heights.
+The B point reference was refused in B2 before writing. On terrain the
+observed depth height differed from the native terrain query by **0.00297 cm**
+at one dry control point. The anchored prop was written once and
+`verify footprint_support` passed on the resulting binary. Water returned
+an observation but was refused as support. An oversized sampled footprint
+was also refused, leaving the source project unchanged.
+
+| Transport measurement | ID-only | Depth-enabled |
+| --- | ---: | ---: |
+| Synthetic 192 × 108 index | 1,196 B | 8,152 B |
+| Synthetic PNG | 1,275 B | 1,275 B, identical decoded pixels |
+| Gallery B 640 × 360 index | 6,656 B | 44,031 B |
+| Gallery B PNG | 101,858 B | 101,858 B |
+| Synthetic pick reply, o200k_base | 108 tokens, no XYZ | 219 tokens, including saved reference |
+
+The sampled synthetic run measured about 0.10 s for the point command,
+0.24 s for placement, and 0.38 s/267 tokens for the `area` query already
+given an XY. One gallery render took 1.95 s without depth and 2.10 s with it.
+These are single-run wall times and CLI token counts, not a broad speed claim,
+image token conversion, or a controlled model/manual search comparison.
+No game client or triangle-normal orientation was tested.
+### #28 compatibility with the published #24 and #22 contracts
+
+```sh
+python -m unittest discover -s tests -p 'test_extension_contracts.py' -v
+```
+
+The default suite uses test-only fragments in `tests/fixtures/extension_contracts/`,
+with all transitive references for the exercised rules. No sibling Git history,
+network, or special environment variables are required in shallow CI. The
+fragments omit verification checks and unrelated operation alternatives.
+
+To additionally run against the full published schemas and verify each fragment
+and its pinned Git blob, pass the original files byte-for-byte:
+
+```sh
+schema=docs/schemas/game-space-v2.schema.json
+git show 2c182bf2e77b6cdcc52aaabe0c6ccb70e671849e:"$schema" > /tmp/pugc-joint-schema.json
+git show 03aa68f7289f1dfe3e8fd2a3fe69d4deb67d8a81:"$schema" > /tmp/pugc-palette-schema.json
+PUGC_JOINT_SCHEMA=/tmp/pugc-joint-schema.json PUGC_PALETTE_SCHEMA=/tmp/pugc-palette-schema.json \
+  python -m unittest discover -s tests -p 'test_extension_contracts.py' -v
+```
+
+The source Git blob IDs are `1d4734af066fd0b74c27fbfd340cc24592764804` (#24)
+and `d16b23c91ce60e3f663602d1bcf99255d8432134` (#22). If the sibling commits
+are unavailable locally, those variables may instead point to exact copies
+of the complete original files.
+
+Verified without loading geometry: exact attachments to previously placed
+IDs (including array/assembly IDs); the two ordered span targets; subsequent
+updates/deletes of the newly declared ID; precise target pointers and broken
+producer dependencies; no guessed identity effects for arbitrary schema-valid
+operations. Shape validation can read a palette slot reference without
+resolving it. The palette producer's already-compacted role/slot rows survive
+the agent formatter, and a full report cannot alias a palette input, even
+when the path is missing or a hard-link alias. This does **not** exercise
+joint alignment, palette ranking/resolution, or publication of a scene using
+both extensions together.

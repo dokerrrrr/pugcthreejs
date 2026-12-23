@@ -1,0 +1,70 @@
+{
+  "schema": "pugc-viewset-spec/1",
+  "resolution": [
+    1024,
+    640
+  ],
+  "render_profile": {
+    "style": "presentation",
+    "exposure": 1.15,
+    "sun_azimuth_deg": 305,
+    "sun_elevation_deg": 45,
+    "sun_intensity": 2,
+    "shadows": true
+  },
+  "cameras": {
+    "plan": {
+      "eye_cm": [
+        51200.0,
+        50590.0,
+        2264.0625
+      ],
+      "target_cm": [
+        51200.0,
+        50590.0,
+        1064.0625
+      ],
+      "ortho_height_cm": 900,
+      "clip_cm": [
+        1,
+        5000
+      ]
+    },
+    "axon": {
+      "eye_cm": [
+        51620.0,
+        49940.0,
+        1884.0625
+      ],
+      "target_cm": [
+        51200.0,
+        50590.0,
+        1094.0625
+      ],
+      "ortho_height_cm": 1060,
+      "clip_cm": [
+        1,
+        5500
+      ]
+    },
+    "eye": {
+      "eye_cm": [
+        50380.0,
+        50590.0,
+        1228.0625
+      ],
+      "target_cm": [
+        51120.0,
+        50590.0,
+        1228.0625
+      ],
+      "ground_z_cm": 1064.0625,
+      "eye_height_cm": 164,
+      "fov_deg": 53,
+      "clip_cm": [
+        10,
+        12000
+      ]
+    }
+  }
+}

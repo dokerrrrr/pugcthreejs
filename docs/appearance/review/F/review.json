@@ -1,0 +1,1271 @@
+{
+  "schema": "pugc-appearance-attainable-review/1",
+  "frozen_inputs": {
+    "packet/BRIEF.md": "a29dbc08afef33d31460e4515a625d1c2ba5d03aa0dcedfd327ed8fbdd1748d5",
+    "packet/cameras.json": "3a29e509c989212ac3603b73f02c42eb7442950755b4c8cfec3953b4c7e32181",
+    "packet/reference-views.png": "fad510465ccec8e5be56f905109baa2d1d4c7a3fbda6691d862dced80eed15a9",
+    "packet/reference.glb": "c2705e4838fadecf28ce44fec238dd9ca679d790eac5d87f9277c076e6f63905",
+    "sealed/PROTOCOL.md": "a60d07b8573812c9d98cadd9f9adc077c7bd4f6c6b3545a8fc3c95cffe80eb28",
+    "sealed/whole_controls.json": "271f56964af698aca192b5db84a3ad00a967fe688cf6d96ae71f767f7d89657a"
+  },
+  "pre_author_manifest_sha256": "ccf87594cfd95da95dcda77c7a6c20a10b3690354c57bd66c80d6580fa7d9a87",
+  "review_inputs": {
+    "rotated_glb_sha256": "c4d30d5822870e4cfd326509a42649cda80ec9f8fd1d67975f8bc01a4e3dc912",
+    "marker_locations_sha256": "8ae2cd89d6464c304e947a1fb3abf7b975e3bac3a92abf30b813ffd3d60313b6",
+    "oracle_pair_sha256": "30212888b9ce80e5fd779c618b228fb0aee15b2224b54a6a5a671375187f6222",
+    "stock_swap_pair_sha256": "e098b73298a438c80749afcf606b89a2ef376489c521d1d1b2818885888af7ba",
+    "author_pair_sha256": "2cbb47509e2f93bd06a599e38b3b6ac4d420a7a024829eb8f26993138efba540",
+    "author_map_sha256": "a08a7f3febdf38b6d8c31e1f20a334fa09adb63f17ce789dacae77a534eb6b2a",
+    "author_sidecar_sha256": "fe7557f67c1ed25048ed9463e1406427de693a4b866971f24c13f02e5ae3632f",
+    "mesh_sha256": "fd0354e746b0f51c0479f4e9629277fd3e3abd6f4f90cff87aaf30346138e7a2",
+    "texture_sha256": "9e282ec3eb9ac9d4935430d7c0b00c7990dce10dd232bf002e89a2736088a196"
+  },
+  "both_negatives_keep_geometry_and_uv": true,
+  "rotated_atlases_equal_pixel_joint_histogram": true,
+  "stock_swap_changes_four_marker_finishes_only": true,
+  "pre_author_whole_control_replay": {
+    "attainable": {
+      "front-overview": true,
+      "reverse-overview": true,
+      "whole-plan": true,
+      "low-approach": true
+    },
+    "native_marker_swap": {
+      "front-overview": true,
+      "reverse-overview": true,
+      "whole-plan": true,
+      "low-approach": true
+    },
+    "same_histogram_uv_misrotation": {
+      "front-overview": true,
+      "reverse-overview": true,
+      "whole-plan": true,
+      "low-approach": true
+    }
+  },
+  "view_size": [
+    620,
+    440
+  ],
+  "marker_masks": [
+    {
+      "marker": 1,
+      "isolated_visible_px": 384,
+      "visible_in_full_reference_px": 0,
+      "supported_in_full_reference_px": 0,
+      "reference_front_instead_of_marker_px": 384,
+      "median_occluder_distance_ahead_cm": 223.67371661954246,
+      "coincident_in_full_reference_px": 0,
+      "overlap_with_other_marker_masks_px": 0,
+      "visible_bbox_xyxy_exclusive": null,
+      "isolated_bbox_xyxy_exclusive": [
+        371,
+        148,
+        393,
+        171
+      ],
+      "status": "unobservable_in_frozen_top_view",
+      "visible_mask_sha256": "4b1ce97eec30c0fbcea72e51e47f92fd550fdbd208cc7adb8f40b47750660544"
+    },
+    {
+      "marker": 2,
+      "isolated_visible_px": 388,
+      "visible_in_full_reference_px": 388,
+      "supported_in_full_reference_px": 388,
+      "reference_front_instead_of_marker_px": 0,
+      "median_occluder_distance_ahead_cm": null,
+      "coincident_in_full_reference_px": 0,
+      "overlap_with_other_marker_masks_px": 0,
+      "visible_bbox_xyxy_exclusive": [
+        439,
+        125,
+        461,
+        147
+      ],
+      "isolated_bbox_xyxy_exclusive": [
+        439,
+        125,
+        461,
+        147
+      ],
+      "status": "visible",
+      "visible_mask_sha256": "7b526a80fe06e1f7ac6055e063d334b3375a23f3605afae8acb13a07e658f2fe"
+    },
+    {
+      "marker": 3,
+      "isolated_visible_px": 385,
+      "visible_in_full_reference_px": 385,
+      "supported_in_full_reference_px": 385,
+      "reference_front_instead_of_marker_px": 0,
+      "median_occluder_distance_ahead_cm": null,
+      "coincident_in_full_reference_px": 0,
+      "overlap_with_other_marker_masks_px": 0,
+      "visible_bbox_xyxy_exclusive": [
+        503,
+        201,
+        525,
+        223
+      ],
+      "isolated_bbox_xyxy_exclusive": [
+        503,
+        201,
+        525,
+        223
+      ],
+      "status": "visible",
+      "visible_mask_sha256": "652360c9fac45845d38293ba36f5a0476ddb83185e7226a03ae5022150cb0247"
+    },
+    {
+      "marker": 4,
+      "isolated_visible_px": 384,
+      "visible_in_full_reference_px": 384,
+      "supported_in_full_reference_px": 384,
+      "reference_front_instead_of_marker_px": 0,
+      "median_occluder_distance_ahead_cm": null,
+      "coincident_in_full_reference_px": 0,
+      "overlap_with_other_marker_masks_px": 0,
+      "visible_bbox_xyxy_exclusive": [
+        577,
+        175,
+        600,
+        197
+      ],
+      "isolated_bbox_xyxy_exclusive": [
+        577,
+        175,
+        600,
+        197
+      ],
+      "status": "visible",
+      "visible_mask_sha256": "2db0c67de28731770a4d4cd75b3d979fc18108dcb30333d9a6c121befbea4c8a"
+    }
+  ],
+  "arms": {
+    "attainable": {
+      "views": {
+        "front-overview": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 3.755310920894317e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 66664,
+          "joint_known_matched_px": 66664,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 66664,
+          "native_visible_known_px": 66664,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 1.3095013585000175e-06,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 63671,
+              "signed_gradient_cosine": 0.9999868279590473,
+              "dominant_axis_delta_deg": 0.006402943402193273
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 3012,
+              "signed_gradient_cosine": 0.9999999965215264,
+              "dominant_axis_delta_deg": 3.918481331766088e-05
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 61,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        },
+        "reverse-overview": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 2.9517582333937753e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 60745,
+          "joint_known_matched_px": 60745,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 60745,
+          "native_visible_known_px": 60745,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 9.800625444493118e-06,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 55933,
+              "signed_gradient_cosine": 0.9997633390690539,
+              "dominant_axis_delta_deg": 0.01080253371456763
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 2256,
+              "signed_gradient_cosine": 0.9999999999992556,
+              "dominant_axis_delta_deg": 1.12944906049961e-06
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 28,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        },
+        "whole-plan": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 2.910492383989549e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 76583,
+          "joint_known_matched_px": 76583,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 76583,
+          "native_visible_known_px": 76583,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 4.0721720711072345e-07,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 74042,
+              "signed_gradient_cosine": 0.9999982040780094,
+              "dominant_axis_delta_deg": 0.00038019794145327523
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 3763,
+              "signed_gradient_cosine": 0.9999999999986868,
+              "dominant_axis_delta_deg": 2.765824916650672e-06
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 126,
+              "signed_gradient_cosine": 0.9999999999979234,
+              "dominant_axis_delta_deg": 3.9956445050393086e-06
+            }
+          ]
+        },
+        "low-approach": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 6.197625964432518e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 30355,
+          "joint_known_matched_px": 30355,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 30355,
+          "native_visible_known_px": 30355,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 6.231704543272665e-05,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 27372,
+              "signed_gradient_cosine": 0.9991727724637209,
+              "dominant_axis_delta_deg": 0.05105182907702499
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 915,
+              "signed_gradient_cosine": 0.9999964008824922,
+              "dominant_axis_delta_deg": 0.004449298524320966
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 0,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        }
+      },
+      "statistics": {
+        "mesh_iou": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "joint_known_fraction_of_ref_mesh": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "native_visible_known_fraction": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "mean_oklab_distance": {
+          "min": 4.0721720711072345e-07,
+          "mean": 1.8458597360707627e-05,
+          "max": 6.231704543272665e-05
+        }
+      },
+      "whole_gates": {
+        "whole_shape": true,
+        "common_known_area": true,
+        "visible_native_materials": true,
+        "whole_color": true,
+        "all_views_fully_framed": true
+      },
+      "markers": [
+        {
+          "marker": 1,
+          "status": "unobservable_in_frozen_top_view",
+          "depth_and_normal_px": 0,
+          "matched_known_px": 0,
+          "coverage": null,
+          "mean_oklab_distance": null,
+          "reference_mean_srgb8": null,
+          "reference_mean_srgb8_on_match": null,
+          "native_mean_srgb8_on_match": null,
+          "distinct_native_placements_on_match": 0,
+          "dominant_native_placement_fraction": null,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": null,
+          "color_pass": null
+        },
+        {
+          "marker": 2,
+          "status": "measured",
+          "depth_and_normal_px": 388,
+          "matched_known_px": 388,
+          "coverage": 1.0,
+          "mean_oklab_distance": 2.097937960719849e-07,
+          "reference_mean_srgb8": [
+            108.33,
+            56.6,
+            44.0
+          ],
+          "reference_mean_srgb8_on_match": [
+            108.33,
+            56.6,
+            44.0
+          ],
+          "native_mean_srgb8_on_match": [
+            108.33,
+            56.6,
+            44.0
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": true
+        },
+        {
+          "marker": 3,
+          "status": "measured",
+          "depth_and_normal_px": 385,
+          "matched_known_px": 385,
+          "coverage": 1.0,
+          "mean_oklab_distance": 1.2825088121547435e-07,
+          "reference_mean_srgb8": [
+            108.56,
+            56.65,
+            44.0
+          ],
+          "reference_mean_srgb8_on_match": [
+            108.56,
+            56.65,
+            44.0
+          ],
+          "native_mean_srgb8_on_match": [
+            108.56,
+            56.65,
+            44.0
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": true
+        },
+        {
+          "marker": 4,
+          "status": "measured",
+          "depth_and_normal_px": 384,
+          "matched_known_px": 384,
+          "coverage": 1.0,
+          "mean_oklab_distance": 3.1521334423652753e-07,
+          "reference_mean_srgb8": [
+            74.72,
+            97.11,
+            118.72
+          ],
+          "reference_mean_srgb8_on_match": [
+            74.72,
+            97.11,
+            118.72
+          ],
+          "native_mean_srgb8_on_match": [
+            74.72,
+            97.11,
+            118.72
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": true
+        }
+      ],
+      "all_marker_gates": null
+    },
+    "native_marker_swap": {
+      "views": {
+        "front-overview": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 3.755310920894317e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 66664,
+          "joint_known_matched_px": 66664,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 66664,
+          "native_visible_known_px": 66664,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 0.004943019196238042,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 63671,
+              "signed_gradient_cosine": 0.9743641904186474,
+              "dominant_axis_delta_deg": 0.03265727431637799
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 3012,
+              "signed_gradient_cosine": 0.9871505807571554,
+              "dominant_axis_delta_deg": 0.05589310479723508
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 61,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        },
+        "reverse-overview": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 2.9517582333937753e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 60745,
+          "joint_known_matched_px": 60745,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 60745,
+          "native_visible_known_px": 60745,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 0.00398007697733908,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 55933,
+              "signed_gradient_cosine": 0.9809455662271394,
+              "dominant_axis_delta_deg": 0.0030585679475336747
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 2256,
+              "signed_gradient_cosine": 0.9878799411756507,
+              "dominant_axis_delta_deg": 0.12402202105282356
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 28,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        },
+        "whole-plan": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 2.910492383989549e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 76583,
+          "joint_known_matched_px": 76583,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 76583,
+          "native_visible_known_px": 76583,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 0.002219660173281706,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 74042,
+              "signed_gradient_cosine": 0.9852543933669661,
+              "dominant_axis_delta_deg": 0.07095902512355678
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 3763,
+              "signed_gradient_cosine": 0.9935254278249804,
+              "dominant_axis_delta_deg": 0.07555684003423835
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 126,
+              "signed_gradient_cosine": 0.9999999999979234,
+              "dominant_axis_delta_deg": 3.9956445050393086e-06
+            }
+          ]
+        },
+        "low-approach": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 6.197625964432518e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 30355,
+          "joint_known_matched_px": 30355,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 30355,
+          "native_visible_known_px": 30355,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 0.009480995986468415,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 27372,
+              "signed_gradient_cosine": 0.9716160677742411,
+              "dominant_axis_delta_deg": 0.10443749360054255
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 915,
+              "signed_gradient_cosine": 0.9744481910843907,
+              "dominant_axis_delta_deg": 0.03084454061470865
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 0,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        }
+      },
+      "statistics": {
+        "mesh_iou": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "joint_known_fraction_of_ref_mesh": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "native_visible_known_fraction": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "mean_oklab_distance": {
+          "min": 0.002219660173281706,
+          "mean": 0.005155938083331811,
+          "max": 0.009480995986468415
+        }
+      },
+      "whole_gates": {
+        "whole_shape": true,
+        "common_known_area": true,
+        "visible_native_materials": true,
+        "whole_color": true,
+        "all_views_fully_framed": true
+      },
+      "markers": [
+        {
+          "marker": 1,
+          "status": "unobservable_in_frozen_top_view",
+          "depth_and_normal_px": 0,
+          "matched_known_px": 0,
+          "coverage": null,
+          "mean_oklab_distance": null,
+          "reference_mean_srgb8": null,
+          "reference_mean_srgb8_on_match": null,
+          "native_mean_srgb8_on_match": null,
+          "distinct_native_placements_on_match": 0,
+          "dominant_native_placement_fraction": null,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": null,
+          "color_pass": null
+        },
+        {
+          "marker": 2,
+          "status": "measured",
+          "depth_and_normal_px": 388,
+          "matched_known_px": 388,
+          "coverage": 1.0,
+          "mean_oklab_distance": 0.14652184287527786,
+          "reference_mean_srgb8": [
+            108.33,
+            56.6,
+            44.0
+          ],
+          "reference_mean_srgb8_on_match": [
+            108.33,
+            56.6,
+            44.0
+          ],
+          "native_mean_srgb8_on_match": [
+            75.14,
+            96.83,
+            118.13
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": false
+        },
+        {
+          "marker": 3,
+          "status": "measured",
+          "depth_and_normal_px": 385,
+          "matched_known_px": 385,
+          "coverage": 1.0,
+          "mean_oklab_distance": 0.14700444247815517,
+          "reference_mean_srgb8": [
+            108.56,
+            56.65,
+            44.0
+          ],
+          "reference_mean_srgb8_on_match": [
+            108.56,
+            56.65,
+            44.0
+          ],
+          "native_mean_srgb8_on_match": [
+            74.79,
+            97.06,
+            118.59
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": false
+        },
+        {
+          "marker": 4,
+          "status": "measured",
+          "depth_and_normal_px": 384,
+          "matched_known_px": 384,
+          "coverage": 1.0,
+          "mean_oklab_distance": 0.1471617592809101,
+          "reference_mean_srgb8": [
+            74.72,
+            97.11,
+            118.72
+          ],
+          "reference_mean_srgb8_on_match": [
+            74.72,
+            97.11,
+            118.72
+          ],
+          "native_mean_srgb8_on_match": [
+            108.57,
+            56.66,
+            44.01
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": false
+        }
+      ],
+      "all_marker_gates": false
+    },
+    "same_histogram_uv_misrotation": {
+      "views": {
+        "front-overview": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 3.755310920894317e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 66664,
+          "joint_known_matched_px": 66664,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 66664,
+          "native_visible_known_px": 66664,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 0.09083600371570465,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 63671,
+              "signed_gradient_cosine": 0.09224582161660329,
+              "dominant_axis_delta_deg": 3.9210711461449392
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 3012,
+              "signed_gradient_cosine": 0.06472777932235495,
+              "dominant_axis_delta_deg": 4.890578202812961
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 61,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        },
+        "reverse-overview": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 2.9517582333937753e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 60745,
+          "joint_known_matched_px": 60745,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 60745,
+          "native_visible_known_px": 60745,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 0.09269872320677267,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 55933,
+              "signed_gradient_cosine": -0.04773231789952847,
+              "dominant_axis_delta_deg": 3.2160532629864775
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 2256,
+              "signed_gradient_cosine": 0.04006010102561627,
+              "dominant_axis_delta_deg": 2.147031120581815
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 28,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        },
+        "whole-plan": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 2.910492383989549e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 76583,
+          "joint_known_matched_px": 76583,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 76583,
+          "native_visible_known_px": 76583,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 0.10502587356196928,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 74042,
+              "signed_gradient_cosine": 0.0372418864808567,
+              "dominant_axis_delta_deg": 9.599801618113744
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 3763,
+              "signed_gradient_cosine": 0.05101326997037454,
+              "dominant_axis_delta_deg": 12.505750924267971
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 126,
+              "signed_gradient_cosine": -0.08081803356169798,
+              "dominant_axis_delta_deg": 54.69140430168309
+            }
+          ]
+        },
+        "low-approach": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 6.197625964432518e-06,
+          "both_completely_framed": true,
+          "reference_mesh_px": 30355,
+          "joint_known_matched_px": 30355,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 30355,
+          "native_visible_known_px": 30355,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 0.07650655368745445,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 27372,
+              "signed_gradient_cosine": 0.01951198021861313,
+              "dominant_axis_delta_deg": 3.4856266827730735
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 915,
+              "signed_gradient_cosine": 0.09446814539990066,
+              "dominant_axis_delta_deg": 2.350642051818724
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 0,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        }
+      },
+      "statistics": {
+        "mesh_iou": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "joint_known_fraction_of_ref_mesh": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "native_visible_known_fraction": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "mean_oklab_distance": {
+          "min": 0.07650655368745445,
+          "mean": 0.09126678854297526,
+          "max": 0.10502587356196928
+        }
+      },
+      "whole_gates": {
+        "whole_shape": true,
+        "common_known_area": true,
+        "visible_native_materials": true,
+        "whole_color": false,
+        "all_views_fully_framed": true
+      },
+      "markers": [
+        {
+          "marker": 1,
+          "status": "unobservable_in_frozen_top_view",
+          "depth_and_normal_px": 0,
+          "matched_known_px": 0,
+          "coverage": null,
+          "mean_oklab_distance": null,
+          "reference_mean_srgb8": null,
+          "reference_mean_srgb8_on_match": null,
+          "native_mean_srgb8_on_match": null,
+          "distinct_native_placements_on_match": 0,
+          "dominant_native_placement_fraction": null,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": null,
+          "color_pass": null
+        },
+        {
+          "marker": 2,
+          "status": "measured",
+          "depth_and_normal_px": 388,
+          "matched_known_px": 388,
+          "coverage": 1.0,
+          "mean_oklab_distance": 0.1267308029004123,
+          "reference_mean_srgb8": [
+            123.05,
+            87.02,
+            74.89
+          ],
+          "reference_mean_srgb8_on_match": [
+            123.05,
+            87.02,
+            74.89
+          ],
+          "native_mean_srgb8_on_match": [
+            108.33,
+            56.6,
+            44.0
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": false
+        },
+        {
+          "marker": 3,
+          "status": "measured",
+          "depth_and_normal_px": 385,
+          "matched_known_px": 385,
+          "coverage": 1.0,
+          "mean_oklab_distance": 0.12661300392567434,
+          "reference_mean_srgb8": [
+            123.2,
+            87.21,
+            75.01
+          ],
+          "reference_mean_srgb8_on_match": [
+            123.2,
+            87.21,
+            75.01
+          ],
+          "native_mean_srgb8_on_match": [
+            108.56,
+            56.65,
+            44.0
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": false
+        },
+        {
+          "marker": 4,
+          "status": "measured",
+          "depth_and_normal_px": 384,
+          "matched_known_px": 384,
+          "coverage": 1.0,
+          "mean_oklab_distance": 0.1466601250728369,
+          "reference_mean_srgb8": [
+            109.9,
+            123.24,
+            137.19
+          ],
+          "reference_mean_srgb8_on_match": [
+            109.9,
+            123.24,
+            137.19
+          ],
+          "native_mean_srgb8_on_match": [
+            74.72,
+            97.11,
+            118.72
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": false
+        }
+      ],
+      "all_marker_gates": false
+    },
+    "first_author_submission": {
+      "views": {
+        "front-overview": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 1.3248030953150192e-05,
+          "both_completely_framed": true,
+          "reference_mesh_px": 66664,
+          "joint_known_matched_px": 66664,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 66664,
+          "native_visible_known_px": 66664,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 1.3538169955002562e-06,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 63671,
+              "signed_gradient_cosine": 0.9999868275897917,
+              "dominant_axis_delta_deg": 0.0063999272645673955
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 3012,
+              "signed_gradient_cosine": 0.9999999965229229,
+              "dominant_axis_delta_deg": 3.740718818789901e-05
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 61,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        },
+        "reverse-overview": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 1.1303865960599069e-05,
+          "both_completely_framed": true,
+          "reference_mesh_px": 60745,
+          "joint_known_matched_px": 60745,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 60745,
+          "native_visible_known_px": 60745,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 9.836846202105075e-06,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 55933,
+              "signed_gradient_cosine": 0.9997633394038751,
+              "dominant_axis_delta_deg": 0.010797880916683766
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 2256,
+              "signed_gradient_cosine": 0.9999999999981938,
+              "dominant_axis_delta_deg": 1.042906887960271e-06
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 28,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        },
+        "whole-plan": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 1.882519435980612e-05,
+          "both_completely_framed": true,
+          "reference_mesh_px": 76583,
+          "joint_known_matched_px": 76583,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 76583,
+          "native_visible_known_px": 76583,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 4.3607138418446303e-07,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 74042,
+              "signed_gradient_cosine": 0.9999982040118485,
+              "dominant_axis_delta_deg": 0.00037963984811995033
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 3763,
+              "signed_gradient_cosine": 0.9999999999966827,
+              "dominant_axis_delta_deg": 2.0326185818930753e-06
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 126,
+              "signed_gradient_cosine": 0.9999999999961655,
+              "dominant_axis_delta_deg": 6.140276646249276e-05
+            }
+          ]
+        },
+        "low-approach": {
+          "mesh_iou": 1.0,
+          "median_depth_delta_cm": 1.0641901951657928e-05,
+          "both_completely_framed": true,
+          "reference_mesh_px": 30355,
+          "joint_known_matched_px": 30355,
+          "joint_known_fraction_of_ref_mesh": 1.0,
+          "native_visible_px": 30355,
+          "native_visible_known_px": 30355,
+          "native_visible_known_fraction": 1.0,
+          "mean_oklab_distance": 6.238527663134482e-05,
+          "within_surface_pattern": [
+            {
+              "cell_px": 1,
+              "sample_count": 27372,
+              "signed_gradient_cosine": 0.9991727720428045,
+              "dominant_axis_delta_deg": 0.0510515429741929
+            },
+            {
+              "cell_px": 4,
+              "sample_count": 915,
+              "signed_gradient_cosine": 0.9999964007203325,
+              "dominant_axis_delta_deg": 0.004448414600716433
+            },
+            {
+              "cell_px": 16,
+              "sample_count": 0,
+              "signed_gradient_cosine": null,
+              "dominant_axis_delta_deg": null
+            }
+          ]
+        }
+      },
+      "statistics": {
+        "mesh_iou": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "joint_known_fraction_of_ref_mesh": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "native_visible_known_fraction": {
+          "min": 1.0,
+          "mean": 1.0,
+          "max": 1.0
+        },
+        "mean_oklab_distance": {
+          "min": 4.3607138418446303e-07,
+          "mean": 1.8503002803283653e-05,
+          "max": 6.238527663134482e-05
+        }
+      },
+      "whole_gates": {
+        "whole_shape": true,
+        "common_known_area": true,
+        "visible_native_materials": true,
+        "whole_color": true,
+        "all_views_fully_framed": true
+      },
+      "markers": [
+        {
+          "marker": 1,
+          "status": "unobservable_in_frozen_top_view",
+          "depth_and_normal_px": 0,
+          "matched_known_px": 0,
+          "coverage": null,
+          "mean_oklab_distance": null,
+          "reference_mean_srgb8": null,
+          "reference_mean_srgb8_on_match": null,
+          "native_mean_srgb8_on_match": null,
+          "distinct_native_placements_on_match": 0,
+          "dominant_native_placement_fraction": null,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": null,
+          "color_pass": null
+        },
+        {
+          "marker": 2,
+          "status": "measured",
+          "depth_and_normal_px": 388,
+          "matched_known_px": 388,
+          "coverage": 1.0,
+          "mean_oklab_distance": 4.6758960912153523e-07,
+          "reference_mean_srgb8": [
+            108.33,
+            56.6,
+            44.0
+          ],
+          "reference_mean_srgb8_on_match": [
+            108.33,
+            56.6,
+            44.0
+          ],
+          "native_mean_srgb8_on_match": [
+            108.33,
+            56.6,
+            44.0
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": true
+        },
+        {
+          "marker": 3,
+          "status": "measured",
+          "depth_and_normal_px": 385,
+          "matched_known_px": 385,
+          "coverage": 1.0,
+          "mean_oklab_distance": 2.984059140370338e-07,
+          "reference_mean_srgb8": [
+            108.56,
+            56.65,
+            44.0
+          ],
+          "reference_mean_srgb8_on_match": [
+            108.56,
+            56.65,
+            44.0
+          ],
+          "native_mean_srgb8_on_match": [
+            108.56,
+            56.65,
+            44.0
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": true
+        },
+        {
+          "marker": 4,
+          "status": "measured",
+          "depth_and_normal_px": 384,
+          "matched_known_px": 384,
+          "coverage": 1.0,
+          "mean_oklab_distance": 4.223361530035034e-07,
+          "reference_mean_srgb8": [
+            74.72,
+            97.11,
+            118.72
+          ],
+          "reference_mean_srgb8_on_match": [
+            74.72,
+            97.11,
+            118.72
+          ],
+          "native_mean_srgb8_on_match": [
+            74.72,
+            97.11,
+            118.72
+          ],
+          "distinct_native_placements_on_match": 1,
+          "dominant_native_placement_fraction": 1.0,
+          "reference_coincident_px": 0,
+          "native_coincident_px": 0,
+          "coverage_pass": true,
+          "color_pass": true
+        }
+      ],
+      "all_marker_gates": null
+    }
+  },
+  "author_browser": {
+    "four_decoded_nonconstant_paired_views": true,
+    "chromium_version": "158.0.8127.0",
+    "renderer_bundle_sha256": "015fc3f7fb805c07f68fd092060d1d527116ffc70072921bf8e5bb2cab7b0271",
+    "pair_sha256": "2cbb47509e2f93bd06a599e38b3b6ac4d420a7a024829eb8f26993138efba540",
+    "frame_hashes": {
+      "front-overview": {
+        "reference": "4f8bbae9673776fc3a91f0b0c6c02be46a72fffeb478c22a2119a7a1470d6219",
+        "native": "8191a2eb2e19df70e1d79c5a8c826d8244715632da14ad55dc0957ea0d8300b7",
+        "pair": "17048fbe8063659f55b2efd7ae3b5c3924959a585433ef221d30c23d3ef0be79"
+      },
+      "reverse-overview": {
+        "reference": "eadeac441e9bf9901d0b34b3a614e1744b03309453191bda344eaa702a0e75f2",
+        "native": "0643e463f087cf0fe66cb5dd5dfbfa23f8cef30b8bcd88695647da373adb04f6",
+        "pair": "4d78d20046aebadb5fb25b7b01d635d7600bc44f7595eeaa5c6fdce2ecf9dcf2"
+      },
+      "whole-plan": {
+        "reference": "4bece5f44285d967f804c84996a7d1a2610881073045ee68e9ecf6c189897719",
+        "native": "702bfe1d0f12f3e5c24f4c757873927badedd11a65d79e92909bfcdf35686d8c",
+        "pair": "33df988bd5d315efb62856bd46251cd537b180da31c917b931e6746e4a7b2898"
+      },
+      "low-approach": {
+        "reference": "8c6e39720a1e709eccc9a7c87e18ecbcceeb7cc0d414448383513e493c839faa",
+        "native": "75e7eb6bc946583b0fc9e86c61019bd6d0544accbd3e34f6c8b090587a480544",
+        "pair": "39e6c5b21a70bd020c0f36be1588523f747a9ac64c4a488b3511441220961201"
+      }
+    }
+  },
+  "author_placed_objects": 20,
+  "author_pair_recomposed_byte_identical": true,
+  "author_replayed_checks": [
+    {
+      "id": "rear-screen-opening",
+      "status": "pass"
+    },
+    {
+      "id": "front-open-bay",
+      "status": "pass"
+    }
+  ],
+  "author_gates": {
+    "whole_shape": true,
+    "common_known_area": true,
+    "visible_native_materials": true,
+    "whole_color": true,
+    "all_views_fully_framed": true,
+    "four_local_marker_gates": null,
+    "native_budget_and_saved_pair": true,
+    "four_decoded_chromium_pairs": true
+  },
+  "author_all_gates_pass": false,
+  "client_status": "unverified",
+  "disclosure": "Numerical and digest evidence only; private source and review rasters are not distributed.",
+  "author_local_color_status": "incomplete: the first frozen top marker is fully occluded in the exact target"
+}

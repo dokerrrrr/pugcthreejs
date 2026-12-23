@@ -1,0 +1,22 @@
+[
+  {
+    "name": "bench-edit",
+    "id": "bench-n-2",
+    "dx_cm": 100,
+    "authored_at_cm": [
+      51700.0,
+      50810.0,
+      1063.0978659234374
+    ]
+  },
+  {
+    "name": "handoff-edit",
+    "id": "planter-s-0",
+    "dx_cm": -60,
+    "authored_at_cm": [
+      50940,
+      50370,
+      1063.6341876609376
+    ]
+  }
+]

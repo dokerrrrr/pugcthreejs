@@ -1,0 +1,169 @@
+{
+  "schema": 2,
+  "pugc_sha256": "b080e174964dc39815c003df2f40619852854f8ac7b38b204018e8d40375f5e2",
+  "instances": [
+    {
+      "id": "court-plinth",
+      "zone": "near",
+      "objectId": 16042,
+      "assembly": "Meridian Gallery",
+      "role": "paving"
+    },
+    {
+      "id": "wing-terrace",
+      "zone": "near",
+      "objectId": 16042,
+      "assembly": "Meridian Gallery",
+      "role": "paving"
+    },
+    {
+      "id": "connector-step-1",
+      "zone": "near",
+      "objectId": 16042,
+      "assembly": "Meridian Gallery",
+      "role": "three separate stair treads"
+    },
+    {
+      "id": "connector-step-2",
+      "zone": "near",
+      "objectId": 16042,
+      "assembly": "Meridian Gallery",
+      "role": "three separate stair treads"
+    },
+    {
+      "id": "connector-step-3",
+      "zone": "near",
+      "objectId": 16042,
+      "assembly": "Meridian Gallery",
+      "role": "three separate stair treads"
+    },
+    {
+      "id": "gallery-roof",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "Meridian Gallery",
+      "role": "graphite arcade roof"
+    },
+    {
+      "id": "west-wall",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "Meridian Gallery",
+      "role": "terracotta end wall"
+    },
+    {
+      "id": "front-pier-1",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "Meridian Gallery",
+      "role": "arcade masonry pier"
+    },
+    {
+      "id": "front-pier-2",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "Meridian Gallery",
+      "role": "arcade masonry pier"
+    },
+    {
+      "id": "front-pier-3",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "Meridian Gallery",
+      "role": "arcade masonry pier"
+    },
+    {
+      "id": "front-head",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "Meridian Gallery",
+      "role": "arcade spandrel"
+    },
+    {
+      "id": "rear-sill",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "Meridian Gallery",
+      "role": "three-slot screen sill"
+    },
+    {
+      "id": "rear-lintel",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "Meridian Gallery",
+      "role": "three-slot screen lintel"
+    },
+    {
+      "id": "rear-divider-1",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "Meridian Gallery",
+      "role": "three-slot screen divider"
+    },
+    {
+      "id": "rear-divider-2",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "Meridian Gallery",
+      "role": "three-slot screen divider"
+    },
+    {
+      "id": "rear-divider-3",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "Meridian Gallery",
+      "role": "three-slot screen divider"
+    },
+    {
+      "id": "rear-divider-4",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "Meridian Gallery",
+      "role": "three-slot screen divider"
+    },
+    {
+      "id": "wing-roof",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "Meridian Gallery",
+      "role": "sloped canopy"
+    },
+    {
+      "id": "wing-post-1",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "Meridian Gallery",
+      "role": "slender canopy post"
+    },
+    {
+      "id": "wing-post-2",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "Meridian Gallery",
+      "role": "slender canopy post"
+    },
+    {
+      "id": "wing-post-3",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "Meridian Gallery",
+      "role": "slender canopy post"
+    },
+    {
+      "id": "wing-post-4",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "Meridian Gallery",
+      "role": "slender canopy post"
+    },
+    {
+      "id": "wing-slate-skin",
+      "zone": "near",
+      "objectId": 13004,
+      "assembly": "Meridian Gallery",
+      "role": "continuous cool mineral canopy surface"
+    }
+  ],
+  "coordinate_space": "game-xyz-cm",
+  "approved_road": {}
+}

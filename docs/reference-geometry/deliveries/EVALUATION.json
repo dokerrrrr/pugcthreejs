@@ -1,0 +1,26 @@
+{
+  "A": {
+    "geometry_pass": true,
+    "mean_iou": 0.9954565684437146,
+    "mean_depth_close": 0.9986649013702745,
+    "independent_optical": "PASS"
+  },
+  "B": {
+    "geometry_pass": true,
+    "mean_iou": 0.9975360439052572,
+    "mean_depth_close": 0.9981917148288796,
+    "independent_optical": "PASS"
+  },
+  "C-first": {
+    "geometry_pass": false,
+    "mean_iou": 0.9708440092201776,
+    "mean_depth_close": 0.9903221776833618,
+    "independent_optical": "PASS"
+  },
+  "C": {
+    "geometry_pass": true,
+    "mean_iou": 0.9711695961973159,
+    "mean_depth_close": 0.9917215740057013,
+    "independent_optical": "PASS"
+  }
+}

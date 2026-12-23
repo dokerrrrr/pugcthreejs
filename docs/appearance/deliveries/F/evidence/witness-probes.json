@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "rays": [
+    {
+      "id": "south-canopy",
+      "start_cm": [
+        51000,
+        50860,
+        1500
+      ],
+      "axis": "-Z",
+      "length_cm": 250,
+      "expect": "surface",
+      "tolerance_cm": 0.01
+    },
+    {
+      "id": "north-canopy",
+      "start_cm": [
+        51000,
+        51155,
+        1500
+      ],
+      "axis": "-Z",
+      "length_cm": 250,
+      "expect": "surface",
+      "tolerance_cm": 0.01
+    },
+    {
+      "id": "unobstructed-front-to-rear-axis",
+      "start_cm": [
+        50910,
+        50690,
+        1280
+      ],
+      "axis": "+Y",
+      "length_cm": 700,
+      "expect": "clear"
+    },
+    {
+      "id": "rear-gap-at-lower-height",
+      "start_cm": [
+        50850,
+        51235,
+        1172
+      ],
+      "axis": "+Y",
+      "length_cm": 155,
+      "expect": "clear"
+    },
+    {
+      "id": "rear-gap-at-upper-height",
+      "start_cm": [
+        50940,
+        51235,
+        1238
+      ],
+      "axis": "+Y",
+      "length_cm": 155,
+      "expect": "clear"
+    },
+    {
+      "id": "gray-platform-top",
+      "start_cm": [
+        50980,
+        50845,
+        1170
+      ],
+      "axis": "-Z",
+      "length_cm": 100,
+      "expect": "surface",
+      "tolerance_cm": 0.01
+    },
+    {
+      "id": "landing-inner-top",
+      "start_cm": [
+        51570,
+        50950,
+        1170
+      ],
+      "axis": "-Z",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 0.01
+    },
+    {
+      "id": "landing-outer-top",
+      "start_cm": [
+        51770,
+        50872,
+        1170
+      ],
+      "axis": "-Z",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 0.01
+    },
+    {
+      "id": "step-high-top",
+      "start_cm": [
+        51875,
+        50850,
+        1170
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 0.01
+    },
+    {
+      "id": "step-middle-top",
+      "start_cm": [
+        51905,
+        50839,
+        1170
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 0.01
+    },
+    {
+      "id": "step-low-top",
+      "start_cm": [
+        51934,
+        50828,
+        1170
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 0.01
+    }
+  ]
+}

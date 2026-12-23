@@ -1,0 +1,24 @@
+newmtl slate_pavers
+Kd 1.0 1.0 1.0
+map_Kd textures/slate_pavers.png
+
+newmtl warm_brick
+Kd 1.0 1.0 1.0
+map_Kd textures/warm_brick.png
+
+newmtl verdigris_ribs
+Kd 1.0 1.0 1.0
+map_Kd textures/verdigris_ribs.png
+
+newmtl pale_concrete
+Kd 1.0 1.0 1.0
+map_Kd textures/pale_concrete.png
+
+newmtl charcoal_seam
+Kd 1.0 1.0 1.0
+map_Kd textures/charcoal_seam.png
+
+newmtl sandstone_tiles
+Kd 1.0 1.0 1.0
+map_Kd textures/sandstone_tiles.png
+

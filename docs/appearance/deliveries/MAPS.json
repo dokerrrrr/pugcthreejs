@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "maps": {
+    "D": {
+      "label_ru": "Открытый рынок и галерея",
+      "map": "Herring-Court.pugc",
+      "sidecar": "Herring-Court.pugc.json",
+      "base": "base.json",
+      "recipe": "Herring-Court.recipe.json",
+      "placed_objects": 110,
+      "budget": 140,
+      "map_sha256": "3124752eb6f804d845c18ac20d121f9d5971b5314c95f35d445d23484a62ef8f",
+      "sidecar_sha256": "028a4f22841802538ef5d6f1ec6717016087068307c40f90be8f6d007bc404a2",
+      "pair_sha256": "c685fa4978da9fba63e3f7bfb705673616f3d5900d83020187d85c89bdb8fd4d",
+      "pubg_client_status": "unverified",
+      "recipe_checks": 0
+    },
+    "E": {
+      "label_ru": "Выставочный павильон с настилом",
+      "map": "Tide-Loom.pugc",
+      "sidecar": "Tide-Loom.pugc.json",
+      "base": "base.json",
+      "recipe": "Tide-Loom.recipe.json",
+      "placed_objects": 155,
+      "budget": 155,
+      "map_sha256": "00da22ee817f6688908002e759734c7088a56afb5cdd4b6ce903781ec6ada8cc",
+      "sidecar_sha256": "a18783768b60da41e31bd89bb3213083a9ab24ff423f87fd2e9056c95b81d9ca",
+      "pair_sha256": "77bf082d028a63d3d973585e309a7927f6320844d662e0d7b97171b0c3e9716d",
+      "pubg_client_status": "unverified",
+      "recipe_checks": 0
+    },
+    "F": {
+      "label_ru": "Павильон из штатных деталей",
+      "map": "Sketch-Exchange.pugc",
+      "sidecar": "Sketch-Exchange.pugc.json",
+      "base": "base.json",
+      "recipe": "recipe.json",
+      "placed_objects": 20,
+      "budget": 30,
+      "map_sha256": "a08a7f3febdf38b6d8c31e1f20a334fa09adb63f17ce789dacae77a534eb6b2a",
+      "sidecar_sha256": "fe7557f67c1ed25048ed9463e1406427de693a4b866971f24c13f02e5ae3632f",
+      "pair_sha256": "2cbb47509e2f93bd06a599e38b3b6ac4d420a7a024829eb8f26993138efba540",
+      "pubg_client_status": "unverified",
+      "recipe_checks": 2
+    }
+  }
+}

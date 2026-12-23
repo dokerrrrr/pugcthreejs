@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "corpus": "pugc-dot-main-v2.1",
+  "repository": "dokerrrrr/pugcthreejs",
+  "revision": "393b4e7f8cb553cc362ac121915b057a2cf30c72",
+  "results_dir": "experiments/dot/results",
+  "foundation_revision": "feb73a573a252ffefa1b386964ec3141d5f21356",
+  "counts": {
+    "selections": 5,
+    "submissions": 40,
+    "pairs": 55,
+    "placements": 540,
+    "unique_map_sha": 52,
+    "frames": 15,
+    "historical_controls": 30
+  },
+  "files": {
+    "attempts.jsonl": "215bec24a495bddbafee73e7fac0d42ca20c837add35bc3d985612e76d2ef574",
+    "cross.json": "b1cb02ea7fc274940a344eb023a90eaa6bfd74a02ecaf2ff1d92e56b6a1629bd",
+    "frames.json": "d76d2e6581c3f39f8c6367942f57718102f6e3afb5524db309c4822f15e41fb0",
+    "native-pairs.zip": "2a1cdf484026e23343015c95f7148ce1648ed605974eae0c40624b3481673bb2",
+    "native-views.zip": "4516b0a5c67994ea2f93cde01d8b63fce137175969f1ae273f80ecc1e74e96d9",
+    "garden-controls.json": "b50c83ac89485e704b42d461f52c970802334e25b617debdbc0a4fd291f85404"
+  },
+  "geometry": {
+    "fixture_sha256": "ca0e1264d4f05220a9eef6c04a0b5aef36ebc19cfe5cd9b71a891825ac04e819",
+    "fixture_ids": [
+      12088,
+      13001,
+      12005,
+      16052,
+      16087,
+      13003,
+      16097,
+      12072,
+      13004,
+      15006,
+      16180,
+      16197
+    ],
+    "source_sha256": {
+      "ugc_meshes_all.zip": "fd0354e746b0f51c0479f4e9629277fd3e3abd6f4f90cff87aaf30346138e7a2",
+      "mod_main_level.glb": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+      "PUGC_Textures_Ready.zip": "9e282ec3eb9ac9d4935430d7c0b00c7990dce10dd232bf002e89a2736088a196"
+    }
+  },
+  "base_sha256": "d9d83d63f349bf203bf0c93ae80cb55e2fb4ce30991de13da4b6ee3da4c6d559"
+}

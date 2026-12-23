@@ -1,0 +1,20 @@
+newmtl pale_concrete
+Kd 1.0 1.0 1.0
+map_Kd textures/pale_concrete.png
+
+newmtl timber_boards
+Kd 1.0 1.0 1.0
+map_Kd textures/timber_boards.png
+
+newmtl ink_enamel
+Kd 1.0 1.0 1.0
+map_Kd textures/ink_enamel.png
+
+newmtl charcoal_seam
+Kd 1.0 1.0 1.0
+map_Kd textures/charcoal_seam.png
+
+newmtl sandstone_tiles
+Kd 1.0 1.0 1.0
+map_Kd textures/sandstone_tiles.png
+

@@ -1,0 +1,231 @@
+{
+  "case": "B",
+  "pass": "first",
+  "pair_sha256": "10dc81a3211f7517691b821aca62f9847779e192fe120f51adb8b7fbda87448b",
+  "geometric_status": "PASS",
+  "independent_optical_status": "PASS",
+  "scope": "ordinary textured Chromium views, island included",
+  "primary_views": [
+    "terrace-approach",
+    "frame-rhythm",
+    "accessible-eye"
+  ],
+  "optical_cues": [
+    {
+      "cue": "pale planes",
+      "status": "pass",
+      "evidence": "All three pale planes remain separable; the bright roof slab and travertine-like terrace courses reproduce the hierarchy."
+    },
+    {
+      "cue": "light-looking columns and distinct frames",
+      "status": "pass",
+      "evidence": "Bright main posts retain a slim continuous look; darker narrow secondary mullions clearly mark the open frame rhythm."
+    },
+    {
+      "cue": "unblocked, coherent frames and planes without conspicuous seams",
+      "status": "partial",
+      "evidence": "Clear open cantilever space, stepped runs, no solid wall substitute; a straight stock-panel joint cuts across the lower terrace and elevated floor, with subtle repeated roofing surface aliasing."
+    }
+  ],
+  "views": {
+    "terrace-approach": {
+      "image_sha256": "c51551a43a589227c4816566d8375963ca2e7c305b315b7d164e58a49975b6a1",
+      "capture_report_sha256": "e19d66ab192b266983895cb65492f1763141332df590516ea51365b630b2d272",
+      "pugc_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 5,
+        "textured": 5,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 5
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          49150.0,
+          47510.0,
+          2730.0
+        ],
+        "target_cm": [
+          51050.0,
+          50650.0,
+          1282.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "fov_deg": 28.0
+      },
+      "resolution": [
+        1000,
+        630
+      ],
+      "diagnostics": []
+    },
+    "frame-rhythm": {
+      "image_sha256": "6f5ca827400d71ca7234e1f9fd585f8814ec0dfc7f8e358a7c8e683572622949",
+      "capture_report_sha256": "37032344ff8fab2615cf81ff8a789feb17c51eac431943af4e38c03cfdca9e63",
+      "pugc_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 5,
+        "textured": 5,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 5
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          53530.0,
+          53850.0,
+          1940.0
+        ],
+        "target_cm": [
+          51075.0,
+          50928.0,
+          1325.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "fov_deg": 28.0
+      },
+      "resolution": [
+        1000,
+        630
+      ],
+      "diagnostics": []
+    },
+    "open-bays": {
+      "image_sha256": "1a64e61ada0016b548a7d60933321076a6858d528504d70068a329a1e75812b2",
+      "capture_report_sha256": "17675ecf54ac723a53d78025390aeb6978d06fcbebd3d96623305584180e8460",
+      "pugc_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 5,
+        "textured": 5,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 5
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [
+          "offset_lower_plane-course-01-1",
+          "lower_tread_0"
+        ],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          53320.0,
+          47260.0,
+          2190.0
+        ],
+        "target_cm": [
+          51110.0,
+          50650.0,
+          1274.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "fov_deg": 25.0
+      },
+      "resolution": [
+        1000,
+        630
+      ],
+      "diagnostics": [
+        {
+          "code": "camera_crops_placements",
+          "message": "Some placement bounds meet the frame edge.",
+          "action": "Increase framing margin or use --focus.",
+          "severity": "warning",
+          "path": null,
+          "field": null,
+          "instance_id": "offset_lower_plane-course-01-1",
+          "object_id": null
+        }
+      ]
+    },
+    "accessible-eye": {
+      "image_sha256": "13e870e6b8ac5e14c6028c7efcf2643faea549a79e32bf68160961215946faf6",
+      "capture_report_sha256": "c7aa20b36678cd0adca20bda38a6c7b1c6100c3003723b8bee6e35a979f69667",
+      "pugc_sha256": "74b542c5ea26d29ff2e8a88e9fe8e7c62bfb4eec60f77fea5e7096f04d6bf2f8",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 5,
+        "textured": 5,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 5
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          49280.0,
+          48555.0,
+          1505.0
+        ],
+        "target_cm": [
+          51030.0,
+          50776.0,
+          1257.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "fov_deg": 42.0
+      },
+      "resolution": [
+        1000,
+        630
+      ],
+      "diagnostics": []
+    }
+  },
+  "in_situ": "Both paired flights, slabs and clear underside are visible in the in-situ browser views; no complete seating or traversal test, and no PUBG PC client run. Supplemental open-bays crops a lower edge and one tread, so is not a primary framing view."
+}

@@ -1,0 +1,3 @@
+## Rasterizer implementation correction, before any author result was opened
+
+The initial display implementation had a one-term barycentric interpolation error: the second depth edge coefficient was multiplied by the first edge depth. The corrected expression is a[2] + u1*u[2] + v1*v[2]. Re-rendered the two author contact sheets. This removes false visibility artifacts. The source OBJ/MTL and GLB triangles, dimensions, site translation, four camera definitions per case, feature probes, and scoring thresholds are unchanged. The initial manifest remains as the initial time-stamped record; the second is the effective seal. This is a software correction, not a criterion adjustment. Both before/after PNGs and script were retained for comparison in the working trial history.

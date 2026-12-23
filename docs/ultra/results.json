@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "baseline_pr": 72,
+  "baseline_sha": "d06d8654ef0c64e482e27a224efb0ad2bc2328ed",
+  "version": "1.1.0+staticreview.3",
+  "wheel": {
+    "name": "pubg_ugc_toolkit-1.1.0+staticreview.3-py3-none-any.whl",
+    "bytes": 850624,
+    "sha256": "89bfc6c7d4aaa3dea0ac43282eb28c304685cb745e6d70d0196e24322c83e789",
+    "source_date_epoch": 1797975082,
+    "python": "3.12.16",
+    "build": "1.6.1",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0",
+    "rebuild_identical": true,
+    "source_payload_files_checked": 104,
+    "clean_install_pip_check": "pass"
+  },
+  "promenade_replay": {
+    "before": {
+      "sha256": "c17cee6d7d7bef2bf6ac26ba01ecd3fd883f536bac4414fae2743ce2e40fd21e",
+      "receipt_sha256": "53ca6e9b7e46272c4293eb336d86b5b69e872385817635131a572948e77ed1f9",
+      "native_checks": 12
+    },
+    "bench-edit": {
+      "sha256": "be68b061db634042b5672cb5306c5107db04d5e0b30f1fdd67d1ac292c868d76",
+      "receipt_sha256": "72a993cb935e12a58516c94d81bab78969c6170d66a893f2f255bccaa6fb3568",
+      "changed_id": "bench-n-2",
+      "index": 5,
+      "dx_cm": 100,
+      "other_records_identical": 9,
+      "native_checks": 12
+    },
+    "handoff-edit": {
+      "sha256": "29cc675c3be9019ec7e6244128918a9c7ea189c19a5eaee009a9039abbebfbd9",
+      "receipt_sha256": "8fedc1a0fc01ec3ffa81024c3d3837c00e8e0d9ba0a36369f285f966683dbe70",
+      "changed_id": "planter-s-0",
+      "index": 6,
+      "dx_cm": -60,
+      "other_records_identical": 9,
+      "native_checks": 12
+    }
+  },
+  "corpus": {
+    "status": "verified",
+    "revision": "393b4e7f8cb553cc362ac121915b057a2cf30c72",
+    "rebuilt_pairs": 55,
+    "recomposed_from_recorded_recipes": 30,
+    "paired_frames": 15,
+    "live_control_summary": {
+      "matched": 5,
+      "planned": 5
+    }
+  },
+  "edit_handoff": {
+    "order": "Only bench-s-2 +50 cm X",
+    "old_agent_mode": {
+      "calls": 11,
+      "stdout_bytes": 4035,
+      "extra_comparator_input_bytes": 26938
+    },
+    "new_agent_mode": {
+      "core": {
+        "calls": 6,
+        "stdout_bytes": 6141,
+        "stderr_bytes": 0
+      },
+      "pin": {
+        "calls": 12,
+        "stdout_bytes": 7676,
+        "stderr_bytes": 0
+      },
+      "negative": {
+        "calls": 5,
+        "stdout_bytes": 4187,
+        "stderr_bytes": 0
+      }
+    },
+    "fixture_creation_excluded": true,
+    "correct_wrong_drift_exits": [
+      0,
+      2,
+      2
+    ],
+    "ordinary_position_check_passes_on_all_three": true,
+    "inputs_unchanged": true,
+    "in_game": "not tested"
+  },
+  "garden": {
+    "placements": 20,
+    "recorded_base": "abb50cee916749a1dc6bd34cbad7a8f8683328f659922c0ad0c4321675432561",
+    "sites": {
+      "slope": {
+        "pugc_sha256": "3dafabdc5e747830f85857ef1c902d77adde4b11faee0292826f0e50919163df",
+        "receipt_sha256": "af3d09ccec08d13bf45a2c92f8a8697d0dd6338f8752308f3eacd2f3c95d4520",
+        "pair_sha256": "ebc275f98d1287b344c45a68cb3d092c50728f7658f80e5e4d3d4b6a4e76f7ec",
+        "check_status": {
+          "pass": 1
+        },
+        "sampled_max_relief_cm": 23.643439218750018,
+        "single_sample_count": 12,
+        "steps_count": 20
+      },
+      "flat": {
+        "pugc_sha256": "f3256d0bd7965c860e66899013b2c059fe31f76c8a6ba3579e3a3081eed75c40",
+        "receipt_sha256": "8cf86a129d00777294717fd903d0936cd9a07261a1e537e784251971ee5dae17",
+        "pair_sha256": "d88ff70694dc813a195cec55aafe50fb605c01a01b1be48254cb54b0612e5c73",
+        "check_status": {
+          "pass": 1
+        },
+        "sampled_max_relief_cm": 1.895931328125016,
+        "single_sample_count": 12,
+        "steps_count": 20
+      }
+    },
+    "rebuilds_from_author_base_exact": 2,
+    "snapshot": {
+      "file": "compass-garden.png",
+      "sha256": "0d40e36e8192505124e7510b02e6878317edb6503f384b3db63bc63527c60f6b",
+      "camera": "iso",
+      "size": [
+        960,
+        640
+      ],
+      "chromium": "151.0.7922.34",
+      "webgl2": true,
+      "geometry_coverage": "complete",
+      "material_coverage": "complete",
+      "alpha_cutouts": "unverified"
+    },
+    "pair_zip": {
+      "file": "Compass-Garden.zip",
+      "bytes": 3513,
+      "sha256": "d1c5fab3984eee19a3600ccf1d1fbfc14db2a0da7edc338b5d1dcae784009ec2"
+    }
+  },
+  "limits": [
+    "Local CLI, native files and Three.js only; no PUBG client.",
+    "Sampled lowest-vertex terrain relief is not a general support or collision certificate.",
+    "CLI traffic on named tasks, not universal model cost or speed."
+  ]
+}

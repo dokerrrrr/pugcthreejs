@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "rays": [
+    {
+      "id": "roof-512--5",
+      "start_cm": [
+        51510.051685,
+        50955.37626,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16
+    },
+    {
+      "id": "roof-512-12",
+      "start_cm": [
+        51500.811572,
+        51106.450786,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16
+    },
+    {
+      "id": "roof-512-31",
+      "start_cm": [
+        51438.869658,
+        51263.699494,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16
+    },
+    {
+      "id": "roof-805--5",
+      "start_cm": [
+        51801.936732,
+        50929.839627,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16
+    },
+    {
+      "id": "roof-805-12",
+      "start_cm": [
+        51787.408819,
+        51167.368911,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16
+    },
+    {
+      "id": "roof-805-31",
+      "start_cm": [
+        51690.019677,
+        51414.60565,
+        1620
+      ],
+      "axis": "-Z",
+      "length_cm": 450,
+      "expect": "surface",
+      "tolerance_cm": 16
+    },
+    {
+      "id": "slot--104.5",
+      "start_cm": [
+        50782.670156,
+        50159.647848,
+        1200
+      ],
+      "direction": [
+        0.2503800040544414,
+        0.9681476403781077,
+        0
+      ],
+      "length_cm": 124,
+      "expect": "clear"
+    },
+    {
+      "id": "slot--74.5",
+      "start_cm": [
+        51231.96291,
+        50163.568767,
+        1200
+      ],
+      "direction": [
+        -0.26723837607825696,
+        0.963630453208623,
+        0
+      ],
+      "length_cm": 124,
+      "expect": "clear"
+    },
+    {
+      "id": "slot--40",
+      "start_cm": [
+        51664.926577,
+        50442.060355,
+        1268.3720930232557
+      ],
+      "direction": [
+        -0.766044443118978,
+        0.6427876096865393,
+        0
+      ],
+      "length_cm": 124,
+      "expect": "clear"
+    }
+  ]
+}

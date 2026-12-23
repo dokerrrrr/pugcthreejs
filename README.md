@@ -1,12 +1,12 @@
 # PUGC Three.js Toolkit
 
-A local toolkit for creating, editing, and verifying static PUBG UGC maps.
-Python preserves native `spawnTransform` values and writes PUGC v3 files.
-Three.js opens drafts and saved maps. [Original Toolkit 1.0.1](https://github.com/sashakykyshka17-pixel/test-private-repository/tree/a660066f7133edaea76805338c05bec4d72cfd5b)
+**Создаёте карту? [Начните здесь](creator/START.ru.md)** · [Скачать авторский комплект (ZIP)](creator/Map-Creator.zip) · [установить готовый wheel](docs/appearance/downloads/pubg_ugc_toolkit-1.2.0%2Bappearance.1-py3-none-any.whl). Это путь для автора и другого ИИ: свой проект, правка готовой карты или ремейк по 3D и текстурам. Исходники инструмента, npm и история экспериментов для этого не нужны.
 
-Version 1.1 lets an agent describe a layout and its acceptance checks in
-one JSON request. `pugc compose` previews the resulting binary or publishes
-the map and receipt after checking them. [Download the previous version](#previous-version)
+Create, edit and verify static PUBG UGC maps using native prop IDs. New project: `pugc init`; saved map: `pugc import`; external textured model: [creator workflow](creator/START.ru.md). Deliver the saved map and companion together. Desktop evidence does not establish PUBG client compatibility.
+
+[Две проверенные карты и парные кадры](creator/review/README.ru.md).
+
+**Further reading:** [texture workflow and downloads](docs/appearance/README.ru.md) · [geometry and input formats](docs/reference-geometry/README.ru.md) · [paired views](docs/appearance/deliveries/GALLERY.md) · [combined integration build](docs/INTEGRATION.md) · [original Toolkit 1.0.1](https://github.com/sashakykyshka17-pixel/test-private-repository/tree/a660066f7133edaea76805338c05bec4d72cfd5b). The following setup is for working from the source checkout.
 
 ## Installation
 
@@ -240,3 +240,21 @@ git clone --single-branch --branch archive/before-agent-workflow-cbffb2b https:/
 For a ZIP download, extract the source and place the three asset downloads
 in its `assets/` directory, replacing the Git LFS pointers.
 [Source ZIP](https://github.com/dokerrrrr/pugcthreejs/archive/cbffb2beeadaea3757557f82d7c2f866696f474d.zip) · [Meshes](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/ugc_meshes_all.zip) · [Textures](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/PUGC_Textures_Ready.zip) · [Island](https://media.githubusercontent.com/media/dokerrrrr/pugcthreejs/cbffb2beeadaea3757557f82d7c2f866696f474d/assets/mod_main_level.glb)
+
+The historical AI V2 comparison has an [offline corpus verifier](docs/CORPUS_V2.md).
+[Compare independently resumable scene variants](docs/EXPLORE.md), with a
+headless shoreline fixture and optional fixed-camera comparison overview.
+
+For a foreign map without a receipt, start a separate authoring copy:
+
+```sh
+pugc --json import foreign.pugc work/base.json --ignore-receipt
+pugc --agent inspect work/base.json --list --limit 10
+pugc --agent compose work/base.json common.json --save-candidate work/common
+pugc --agent explore work/common variants.json --dir work/options
+```
+
+Use the imported IDs and new revision in `common.json`. In
+`variants.json`, set `"auto_camera":true` for one measured camera across the
+variants; add `--render --chromium "$CHROMIUM"` to render that comparison.
+Only the branch you copy is available to resume at the destination.

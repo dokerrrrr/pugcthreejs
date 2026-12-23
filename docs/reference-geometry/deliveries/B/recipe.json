@@ -1,0 +1,2911 @@
+{
+  "schema": 1,
+  "base_sha256": "3cfed4a0dfac5b74b34f271570c8d703d16d26e0af19b4bdb6d817afa7b4ef7f",
+  "operations": [
+    {
+      "op": "add",
+      "id": "upper_plane-course-01-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50599.2530731,
+          50655.0701194,
+          1204.4943291
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.51,
+          2.01,
+          2.01
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-01-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51558.2243987,
+          50657.0558209,
+          1204.4943291
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.51,
+          2.01,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-02-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50599.2530731,
+          50767.1938082,
+          1204.5393291
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.01
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-02-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51558.2243987,
+          50769.1696306,
+          1204.5393291
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-03-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50599.2530731,
+          50879.0329596,
+          1204.5843291
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.01
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-03-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51558.2243987,
+          50881.008782,
+          1204.5843291
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-04-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50599.2530731,
+          50990.872111,
+          1204.4943291
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.01
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-04-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51558.2243987,
+          50992.8479334,
+          1204.4943291
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-05-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50599.2530731,
+          51102.7112623,
+          1204.5393291
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.01
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-05-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51558.2243987,
+          51104.6870848,
+          1204.5393291
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-06-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50599.2530731,
+          51214.5504137,
+          1204.5843291
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.01
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-06-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51558.2243987,
+          51216.5262362,
+          1204.5843291
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-07-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50599.2530731,
+          51326.3895651,
+          1204.4943291
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.01
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-07-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51558.2243987,
+          51328.3653876,
+          1204.4943291
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-08-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50599.2530731,
+          51438.2287165,
+          1204.5393291
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.01
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_plane-course-08-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51558.2243987,
+          51440.2045389,
+          1204.5393291
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.51,
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-01-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50270.5657054,
+          49957.5315453,
+          1132.4271472
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.38,
+          1.77,
+          1.44
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-01-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50956.9117664,
+          49959.2801481,
+          1132.4271472
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.38,
+          1.77,
+          1.43
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-02-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50270.5657054,
+          50056.5091943,
+          1132.4721472
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.38,
+          1.77,
+          1.44
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-02-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50956.9117664,
+          50058.2577971,
+          1132.4721472
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.38,
+          1.77,
+          1.43
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-03-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50270.5657054,
+          50155.4868432,
+          1132.5171472
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.38,
+          1.77,
+          1.44
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-03-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50956.9117664,
+          50157.2354461,
+          1132.5171472
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.38,
+          1.77,
+          1.43
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-04-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50270.5657054,
+          50254.4644922,
+          1132.4271472
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.38,
+          1.77,
+          1.44
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-04-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50956.9117664,
+          50256.2130951,
+          1132.4271472
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.38,
+          1.77,
+          1.43
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-05-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50270.5657054,
+          50353.1674829,
+          1132.4721472
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.38,
+          1.76,
+          1.44
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-05-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50956.9117664,
+          50354.9062066,
+          1132.4721472
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.38,
+          1.76,
+          1.43
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-06-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50270.5657054,
+          50451.5859361,
+          1132.5171472
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.38,
+          1.76,
+          1.44
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-06-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50956.9117664,
+          50453.3246598,
+          1132.5171472
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.38,
+          1.76,
+          1.43
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-07-1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50270.5657054,
+          50550.0043893,
+          1132.4271472
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.38,
+          1.76,
+          1.44
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "offset_lower_plane-course-07-2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50956.9117664,
+          50551.743113,
+          1132.4271472
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.38,
+          1.76,
+          1.43
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "lower_tread_0",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50221.8118523,
+          49782.6838684,
+          1078.0183847
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.11,
+          0.64,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "lower_tread_1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50221.8118523,
+          49818.6838684,
+          1097.0183847
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.11,
+          0.64,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "lower_tread_2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50221.8118523,
+          49854.6838684,
+          1116.0183847
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.11,
+          0.64,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "lower_tread_3",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50221.8118523,
+          49890.6838684,
+          1135.0183847
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.11,
+          0.64,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_tread_0",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50356.4838966,
+          50415.1394124,
+          1149.6183847
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.11,
+          0.73,
+          0.81
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_tread_1",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50356.4838966,
+          50456.1394124,
+          1164.2183847
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.11,
+          0.73,
+          0.81
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_tread_2",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50356.4838966,
+          50497.1394124,
+          1178.8183847
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.11,
+          0.73,
+          0.81
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_tread_3",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50356.4838966,
+          50538.1394124,
+          1193.4183847
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.11,
+          0.73,
+          0.81
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "upper_tread_4",
+      "fields": {
+        "objectId": 12049,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50356.4838966,
+          50579.1394124,
+          1208.0183847
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.11,
+          0.73,
+          0.81
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "column_0_south",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50178.732897,
+          50576.9413014,
+          1259.4541603
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.53,
+          1.82
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "column_0_north",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50178.732897,
+          51499.9413014,
+          1259.4541603
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.53,
+          1.82
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "column_1_south",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50743.732897,
+          50576.9413014,
+          1259.4541603
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.53,
+          1.82
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "column_1_north",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50743.732897,
+          51499.9413014,
+          1259.4541603
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.53,
+          1.82
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "column_2_south",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51308.732897,
+          50576.9413014,
+          1259.4541603
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.53,
+          1.82
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "column_2_north",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51308.732897,
+          51499.9413014,
+          1259.4541603
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.53,
+          1.82
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "column_3_south",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51873.732897,
+          50576.9413014,
+          1259.4541603
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.53,
+          1.82
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "column_3_north",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51873.732897,
+          51499.9413014,
+          1259.4541603
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.53,
+          1.82
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "lower_post_0_south",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          49853.732897,
+          49902.1377333,
+          1086.8783187
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.46,
+          0.25
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "lower_post_west_north",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          49853.732897,
+          50591.1377333,
+          1086.8783187
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.46,
+          0.25
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "lower_post_1_south",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50178.732897,
+          49902.1377333,
+          1086.8783187
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.46,
+          0.25
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "lower_post_2_south",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50743.732897,
+          49902.1377333,
+          1086.8783187
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.46,
+          0.46,
+          0.25
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_0_south",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50569.9999991,
+          50613.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_0_north",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50569.9999991,
+          51480.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_1_south",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50839.9999991,
+          50613.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_1_north",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50839.9999991,
+          51480.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_2_south",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51109.9999991,
+          50613.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_2_north",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51109.9999991,
+          51480.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_3_south",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51379.9999991,
+          50613.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_3_north",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51379.9999991,
+          51480.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_4_south",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51649.9999991,
+          50613.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_4_north",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51649.9999991,
+          51480.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_5_south",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51919.9999991,
+          50613.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_5_north",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51919.9999991,
+          51480.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_6_south",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          52189.9999991,
+          50613.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "frame_6_north",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          52189.9999991,
+          51480.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "east_return_0",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          52189.9999991,
+          50901.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "east_return_1",
+      "fields": {
+        "objectId": 12039,
+        "assembly": "floating-planes",
+        "at_cm": [
+          52189.9999991,
+          51192.9999993,
+          1207.6166864
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.25,
+          0.3,
+          0.77
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-soffit-1",
+      "fields": {
+        "objectId": 16201,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51077.0,
+          50828.2999967,
+          1560.0000251
+        ],
+        "rotation_xyzw": [
+          0.7071068,
+          0.0,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          1.01,
+          0.97,
+          1.37
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-top-1",
+      "fields": {
+        "objectId": 16201,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51077.0,
+          50828.2999967,
+          1598.9999746
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          1.01,
+          0.98,
+          1.37
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-soffit-2",
+      "fields": {
+        "objectId": 16201,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51077.0,
+          51266.7000033,
+          1560.0000251
+        ],
+        "rotation_xyzw": [
+          0.7071068,
+          0.0,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          1.01,
+          0.97,
+          1.37
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-top-2",
+      "fields": {
+        "objectId": 16201,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51077.0,
+          51266.7000033,
+          1598.9999746
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          1.01,
+          0.98,
+          1.37
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-fascia-south-1",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50641.4168246,
+          50609.5602145,
+          1573.7706544
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.69,
+          0.22,
+          3.98
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-fascia-south-2",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51512.5831754,
+          50602.0397855,
+          1573.7706544
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.69,
+          0.22,
+          3.98
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-fascia-north-1",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          50641.4168246,
+          51492.9602145,
+          1573.7706544
+        ],
+        "rotation_xyzw": [
+          -0.7071068,
+          0.0,
+          0.7071068,
+          0.0
+        ],
+        "scale": [
+          0.69,
+          0.22,
+          3.98
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-fascia-north-2",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          51512.5831754,
+          51485.4397855,
+          1573.7706544
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7071068,
+          0.0,
+          0.7071068
+        ],
+        "scale": [
+          0.69,
+          0.22,
+          3.98
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-fascia-west-1",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          49902.527029,
+          50882.6259238,
+          1574.0306544
+        ],
+        "rotation_xyzw": [
+          -0.5,
+          -0.5,
+          0.5,
+          -0.5
+        ],
+        "scale": [
+          0.69,
+          0.25,
+          1.52
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-fascia-west-2",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          49911.072971,
+          51214.2382408,
+          1574.0306544
+        ],
+        "rotation_xyzw": [
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "scale": [
+          0.69,
+          0.25,
+          1.51
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-fascia-east-1",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          52242.927029,
+          50882.6259238,
+          1574.0306544
+        ],
+        "rotation_xyzw": [
+          -0.5,
+          -0.5,
+          0.5,
+          -0.5
+        ],
+        "scale": [
+          0.69,
+          0.25,
+          1.52
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "roof-fascia-east-2",
+      "fields": {
+        "objectId": 12005,
+        "assembly": "floating-planes",
+        "at_cm": [
+          52251.472971,
+          51214.2382408,
+          1574.0306544
+        ],
+        "rotation_xyzw": [
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "scale": [
+          0.69,
+          0.25,
+          1.51
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "bounds-upper_plane",
+      "type": "bounds",
+      "ids": [
+        "upper_plane-course-01-1",
+        "upper_plane-course-01-2",
+        "upper_plane-course-02-1",
+        "upper_plane-course-02-2",
+        "upper_plane-course-03-1",
+        "upper_plane-course-03-2",
+        "upper_plane-course-04-1",
+        "upper_plane-course-04-2",
+        "upper_plane-course-05-1",
+        "upper_plane-course-05-2",
+        "upper_plane-course-06-1",
+        "upper_plane-course-06-2",
+        "upper_plane-course-07-1",
+        "upper_plane-course-07-2",
+        "upper_plane-course-08-1",
+        "upper_plane-course-08-2"
+      ],
+      "expected_cm": [
+        [
+          49900.0,
+          50600.0,
+          1172.0
+        ],
+        [
+          52254.0,
+          51495.0,
+          1209.0
+        ]
+      ],
+      "tolerance_cm": 6.5
+    },
+    {
+      "id": "bounds-offset_lower_plane",
+      "type": "bounds",
+      "ids": [
+        "offset_lower_plane-course-01-1",
+        "offset_lower_plane-course-01-2",
+        "offset_lower_plane-course-02-1",
+        "offset_lower_plane-course-02-2",
+        "offset_lower_plane-course-03-1",
+        "offset_lower_plane-course-03-2",
+        "offset_lower_plane-course-04-1",
+        "offset_lower_plane-course-04-2",
+        "offset_lower_plane-course-05-1",
+        "offset_lower_plane-course-05-2",
+        "offset_lower_plane-course-06-1",
+        "offset_lower_plane-course-06-2",
+        "offset_lower_plane-course-07-1",
+        "offset_lower_plane-course-07-2"
+      ],
+      "expected_cm": [
+        [
+          49770.0,
+          49909.0,
+          1108.0
+        ],
+        [
+          51454.0,
+          50600.0,
+          1136.0
+        ]
+      ],
+      "tolerance_cm": 6.5
+    },
+    {
+      "id": "bounds-lower_tread_0",
+      "type": "bounds",
+      "ids": [
+        "lower_tread_0"
+      ],
+      "expected_cm": [
+        [
+          49955.0,
+          49765.0,
+          1071.0
+        ],
+        [
+          50405.0,
+          49801.0,
+          1079.0
+        ]
+      ],
+      "tolerance_cm": 4.3
+    },
+    {
+      "id": "bounds-lower_tread_1",
+      "type": "bounds",
+      "ids": [
+        "lower_tread_1"
+      ],
+      "expected_cm": [
+        [
+          49955.0,
+          49801.0,
+          1090.0
+        ],
+        [
+          50405.0,
+          49837.0,
+          1098.0
+        ]
+      ],
+      "tolerance_cm": 4.3
+    },
+    {
+      "id": "bounds-lower_tread_2",
+      "type": "bounds",
+      "ids": [
+        "lower_tread_2"
+      ],
+      "expected_cm": [
+        [
+          49955.0,
+          49837.0,
+          1109.0
+        ],
+        [
+          50405.0,
+          49873.0,
+          1117.0
+        ]
+      ],
+      "tolerance_cm": 4.3
+    },
+    {
+      "id": "bounds-lower_tread_3",
+      "type": "bounds",
+      "ids": [
+        "lower_tread_3"
+      ],
+      "expected_cm": [
+        [
+          49955.0,
+          49873.0,
+          1128.0
+        ],
+        [
+          50405.0,
+          49909.0,
+          1136.0
+        ]
+      ],
+      "tolerance_cm": 4.3
+    },
+    {
+      "id": "bounds-upper_tread_0",
+      "type": "bounds",
+      "ids": [
+        "upper_tread_0"
+      ],
+      "expected_cm": [
+        [
+          50075.0,
+          50395.0,
+          1142.6
+        ],
+        [
+          50550.0,
+          50436.0,
+          1150.6
+        ]
+      ],
+      "tolerance_cm": 4.3
+    },
+    {
+      "id": "bounds-upper_tread_1",
+      "type": "bounds",
+      "ids": [
+        "upper_tread_1"
+      ],
+      "expected_cm": [
+        [
+          50075.0,
+          50436.0,
+          1157.2
+        ],
+        [
+          50550.0,
+          50477.0,
+          1165.2
+        ]
+      ],
+      "tolerance_cm": 4.3
+    },
+    {
+      "id": "bounds-upper_tread_2",
+      "type": "bounds",
+      "ids": [
+        "upper_tread_2"
+      ],
+      "expected_cm": [
+        [
+          50075.0,
+          50477.0,
+          1171.8
+        ],
+        [
+          50550.0,
+          50518.0,
+          1179.8
+        ]
+      ],
+      "tolerance_cm": 4.3
+    },
+    {
+      "id": "bounds-upper_tread_3",
+      "type": "bounds",
+      "ids": [
+        "upper_tread_3"
+      ],
+      "expected_cm": [
+        [
+          50075.0,
+          50518.0,
+          1186.4
+        ],
+        [
+          50550.0,
+          50559.0,
+          1194.4
+        ]
+      ],
+      "tolerance_cm": 4.3
+    },
+    {
+      "id": "bounds-upper_tread_4",
+      "type": "bounds",
+      "ids": [
+        "upper_tread_4"
+      ],
+      "expected_cm": [
+        [
+          50075.0,
+          50559.0,
+          1201.0
+        ],
+        [
+          50550.0,
+          50600.0,
+          1209.0
+        ]
+      ],
+      "tolerance_cm": 4.3
+    },
+    {
+      "id": "bounds-column_0_south",
+      "type": "bounds",
+      "ids": [
+        "column_0_south"
+      ],
+      "expected_cm": [
+        [
+          50162.0,
+          50571.0,
+          1060.0
+        ],
+        [
+          50188.0,
+          50601.0,
+          1599.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-column_0_north",
+      "type": "bounds",
+      "ids": [
+        "column_0_north"
+      ],
+      "expected_cm": [
+        [
+          50162.0,
+          51494.0,
+          1060.0
+        ],
+        [
+          50188.0,
+          51524.0,
+          1599.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-column_1_south",
+      "type": "bounds",
+      "ids": [
+        "column_1_south"
+      ],
+      "expected_cm": [
+        [
+          50727.0,
+          50571.0,
+          1060.0
+        ],
+        [
+          50753.0,
+          50601.0,
+          1599.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-column_1_north",
+      "type": "bounds",
+      "ids": [
+        "column_1_north"
+      ],
+      "expected_cm": [
+        [
+          50727.0,
+          51494.0,
+          1060.0
+        ],
+        [
+          50753.0,
+          51524.0,
+          1599.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-column_2_south",
+      "type": "bounds",
+      "ids": [
+        "column_2_south"
+      ],
+      "expected_cm": [
+        [
+          51292.0,
+          50571.0,
+          1060.0
+        ],
+        [
+          51318.0,
+          50601.0,
+          1599.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-column_2_north",
+      "type": "bounds",
+      "ids": [
+        "column_2_north"
+      ],
+      "expected_cm": [
+        [
+          51292.0,
+          51494.0,
+          1060.0
+        ],
+        [
+          51318.0,
+          51524.0,
+          1599.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-column_3_south",
+      "type": "bounds",
+      "ids": [
+        "column_3_south"
+      ],
+      "expected_cm": [
+        [
+          51857.0,
+          50571.0,
+          1060.0
+        ],
+        [
+          51883.0,
+          50601.0,
+          1599.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-column_3_north",
+      "type": "bounds",
+      "ids": [
+        "column_3_north"
+      ],
+      "expected_cm": [
+        [
+          51857.0,
+          51494.0,
+          1060.0
+        ],
+        [
+          51883.0,
+          51524.0,
+          1599.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-lower_post_0_south",
+      "type": "bounds",
+      "ids": [
+        "lower_post_0_south"
+      ],
+      "expected_cm": [
+        [
+          49837.0,
+          49897.0,
+          1060.0
+        ],
+        [
+          49863.0,
+          49923.0,
+          1133.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-lower_post_west_north",
+      "type": "bounds",
+      "ids": [
+        "lower_post_west_north"
+      ],
+      "expected_cm": [
+        [
+          49837.0,
+          50586.0,
+          1060.0
+        ],
+        [
+          49863.0,
+          50612.0,
+          1133.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-lower_post_1_south",
+      "type": "bounds",
+      "ids": [
+        "lower_post_1_south"
+      ],
+      "expected_cm": [
+        [
+          50162.0,
+          49897.0,
+          1060.0
+        ],
+        [
+          50188.0,
+          49923.0,
+          1133.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-lower_post_2_south",
+      "type": "bounds",
+      "ids": [
+        "lower_post_2_south"
+      ],
+      "expected_cm": [
+        [
+          50727.0,
+          49897.0,
+          1060.0
+        ],
+        [
+          50753.0,
+          49923.0,
+          1133.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "bounds-frame_0_south",
+      "type": "bounds",
+      "ids": [
+        "frame_0_south"
+      ],
+      "expected_cm": [
+        [
+          50565.0,
+          50608.0,
+          1209.0
+        ],
+        [
+          50575.0,
+          50620.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_0_north",
+      "type": "bounds",
+      "ids": [
+        "frame_0_north"
+      ],
+      "expected_cm": [
+        [
+          50565.0,
+          51475.0,
+          1209.0
+        ],
+        [
+          50575.0,
+          51487.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_1_south",
+      "type": "bounds",
+      "ids": [
+        "frame_1_south"
+      ],
+      "expected_cm": [
+        [
+          50835.0,
+          50608.0,
+          1209.0
+        ],
+        [
+          50845.0,
+          50620.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_1_north",
+      "type": "bounds",
+      "ids": [
+        "frame_1_north"
+      ],
+      "expected_cm": [
+        [
+          50835.0,
+          51475.0,
+          1209.0
+        ],
+        [
+          50845.0,
+          51487.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_2_south",
+      "type": "bounds",
+      "ids": [
+        "frame_2_south"
+      ],
+      "expected_cm": [
+        [
+          51105.0,
+          50608.0,
+          1209.0
+        ],
+        [
+          51115.0,
+          50620.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_2_north",
+      "type": "bounds",
+      "ids": [
+        "frame_2_north"
+      ],
+      "expected_cm": [
+        [
+          51105.0,
+          51475.0,
+          1209.0
+        ],
+        [
+          51115.0,
+          51487.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_3_south",
+      "type": "bounds",
+      "ids": [
+        "frame_3_south"
+      ],
+      "expected_cm": [
+        [
+          51375.0,
+          50608.0,
+          1209.0
+        ],
+        [
+          51385.0,
+          50620.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_3_north",
+      "type": "bounds",
+      "ids": [
+        "frame_3_north"
+      ],
+      "expected_cm": [
+        [
+          51375.0,
+          51475.0,
+          1209.0
+        ],
+        [
+          51385.0,
+          51487.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_4_south",
+      "type": "bounds",
+      "ids": [
+        "frame_4_south"
+      ],
+      "expected_cm": [
+        [
+          51645.0,
+          50608.0,
+          1209.0
+        ],
+        [
+          51655.0,
+          50620.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_4_north",
+      "type": "bounds",
+      "ids": [
+        "frame_4_north"
+      ],
+      "expected_cm": [
+        [
+          51645.0,
+          51475.0,
+          1209.0
+        ],
+        [
+          51655.0,
+          51487.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_5_south",
+      "type": "bounds",
+      "ids": [
+        "frame_5_south"
+      ],
+      "expected_cm": [
+        [
+          51915.0,
+          50608.0,
+          1209.0
+        ],
+        [
+          51925.0,
+          50620.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_5_north",
+      "type": "bounds",
+      "ids": [
+        "frame_5_north"
+      ],
+      "expected_cm": [
+        [
+          51915.0,
+          51475.0,
+          1209.0
+        ],
+        [
+          51925.0,
+          51487.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_6_south",
+      "type": "bounds",
+      "ids": [
+        "frame_6_south"
+      ],
+      "expected_cm": [
+        [
+          52185.0,
+          50608.0,
+          1209.0
+        ],
+        [
+          52195.0,
+          50620.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-frame_6_north",
+      "type": "bounds",
+      "ids": [
+        "frame_6_north"
+      ],
+      "expected_cm": [
+        [
+          52185.0,
+          51475.0,
+          1209.0
+        ],
+        [
+          52195.0,
+          51487.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-east_return_0",
+      "type": "bounds",
+      "ids": [
+        "east_return_0"
+      ],
+      "expected_cm": [
+        [
+          52185.0,
+          50896.0,
+          1209.0
+        ],
+        [
+          52195.0,
+          50908.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-east_return_1",
+      "type": "bounds",
+      "ids": [
+        "east_return_1"
+      ],
+      "expected_cm": [
+        [
+          52185.0,
+          51187.0,
+          1209.0
+        ],
+        [
+          52195.0,
+          51199.0,
+          1560.0
+        ]
+      ],
+      "tolerance_cm": 3
+    },
+    {
+      "id": "bounds-roof_plane",
+      "type": "bounds",
+      "ids": [
+        "roof-soffit-1",
+        "roof-top-1",
+        "roof-soffit-2",
+        "roof-top-2",
+        "roof-fascia-south-1",
+        "roof-fascia-south-2",
+        "roof-fascia-north-1",
+        "roof-fascia-north-2",
+        "roof-fascia-west-1",
+        "roof-fascia-west-2",
+        "roof-fascia-east-1",
+        "roof-fascia-east-2"
+      ],
+      "expected_cm": [
+        [
+          49900.0,
+          50600.0,
+          1560.0
+        ],
+        [
+          52254.0,
+          51495.0,
+          1599.0
+        ]
+      ],
+      "tolerance_cm": 2.3
+    },
+    {
+      "id": "open-west-terrace",
+      "type": "clear_volume",
+      "min_cm": [
+        49935.0,
+        50623.0,
+        1221.0
+      ],
+      "max_cm": [
+        50550.0,
+        51470.0,
+        1545.0
+      ]
+    },
+    {
+      "id": "open-underside-upper",
+      "type": "clear_volume",
+      "min_cm": [
+        49910.0,
+        50630.0,
+        1072.0
+      ],
+      "max_cm": [
+        52238.0,
+        51470.0,
+        1164.0
+      ]
+    },
+    {
+      "id": "open-underside-lower",
+      "type": "clear_volume",
+      "min_cm": [
+        49885.0,
+        49950.0,
+        1069.0
+      ],
+      "max_cm": [
+        51435.0,
+        50560.0,
+        1101.0
+      ]
+    },
+    {
+      "id": "open-through-enclosure",
+      "type": "clear_volume",
+      "min_cm": [
+        50900.0,
+        50610.0,
+        1220.0
+      ],
+      "max_cm": [
+        51094.0,
+        51478.0,
+        1549.0
+      ]
+    },
+    {
+      "id": "empty-between-south-post-bays",
+      "type": "clear_volume",
+      "min_cm": [
+        50211.0,
+        50572.0,
+        1218.0
+      ],
+      "max_cm": [
+        50541.0,
+        50602.0,
+        1542.0
+      ]
+    },
+    {
+      "id": "open-lower-riser-1",
+      "type": "clear_volume",
+      "min_cm": [
+        49964.0,
+        49798.0,
+        1081.0
+      ],
+      "max_cm": [
+        50396.0,
+        49804.0,
+        1088.0
+      ]
+    },
+    {
+      "id": "open-lower-riser-2",
+      "type": "clear_volume",
+      "min_cm": [
+        49964.0,
+        49834.0,
+        1100.0
+      ],
+      "max_cm": [
+        50396.0,
+        49840.0,
+        1107.0
+      ]
+    },
+    {
+      "id": "open-lower-riser-3",
+      "type": "clear_volume",
+      "min_cm": [
+        49964.0,
+        49870.0,
+        1119.0
+      ],
+      "max_cm": [
+        50396.0,
+        49876.0,
+        1126.0
+      ]
+    },
+    {
+      "id": "open-upper-riser-1",
+      "type": "clear_volume",
+      "min_cm": [
+        50084.0,
+        50433.0,
+        1152.6
+      ],
+      "max_cm": [
+        50541.0,
+        50439.0,
+        1155.2
+      ]
+    },
+    {
+      "id": "open-upper-riser-2",
+      "type": "clear_volume",
+      "min_cm": [
+        50084.0,
+        50474.0,
+        1167.2
+      ],
+      "max_cm": [
+        50541.0,
+        50480.0,
+        1169.8
+      ]
+    },
+    {
+      "id": "open-upper-riser-3",
+      "type": "clear_volume",
+      "min_cm": [
+        50084.0,
+        50515.0,
+        1181.8
+      ],
+      "max_cm": [
+        50541.0,
+        50521.0,
+        1184.4
+      ]
+    },
+    {
+      "id": "open-upper-riser-4",
+      "type": "clear_volume",
+      "min_cm": [
+        50084.0,
+        50556.0,
+        1196.4
+      ],
+      "max_cm": [
+        50541.0,
+        50562.0,
+        1199.0
+      ]
+    }
+  ]
+}

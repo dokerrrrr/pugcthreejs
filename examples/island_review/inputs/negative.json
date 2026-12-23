@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "id": "position-bench-n-2",
+      "type": "position",
+      "instance": "bench-n-2",
+      "expected_cm": [
+        51700,
+        50810.0,
+        1063.0978659234374
+      ],
+      "tolerance_cm": 0.005
+    }
+  ]
+}

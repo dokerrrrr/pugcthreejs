@@ -295,6 +295,7 @@ def search_shapes(dims, limit, profiles, index, library=None, *, tolerance=None,
                   scale_limits=None, cache_meshes=False, **card_options):
     """Fit static prop bounds using right-angle rotations and optional local scale."""
     candidates = []
+    eligible = 0
     for oid, meta in profiles.items():
         if meta.get("type") != "Prop":
             continue
@@ -302,15 +303,22 @@ def search_shapes(dims, limit, profiles, index, library=None, *, tolerance=None,
         if max_weight is not None and (weight is None or weight > max_weight):
             continue
         object_id = int(oid)
+        eligible += 1
         if library is not None and object_id not in library.ids:
             continue
         candidates.append((oid, object_id, meta))
-    summaries = {}
-    if library is not None and cache_meshes:
-        from .mesh_bounds_cache import mesh_summaries
+    summaries, mesh_digest = {}, None
+    if library is not None:
+        if cache_meshes:
+            from .mesh_bounds_cache import mesh_summaries
 
-        summaries = mesh_summaries(library, [object_id for _, object_id, _ in candidates])
+            summaries, mesh_digest = mesh_summaries(
+                library, [object_id for _, object_id, _ in candidates], with_digest=True)
+        else:
+            with library.archive_snapshot() as mesh_digest:
+                summaries = {object_id: library.load(object_id, 1)[0] for _, object_id, _ in candidates}
     rows = []
+    measured = 0
     for oid, object_id, meta in candidates:
         geometry, bounds = _geometry(object_id, index.get(oid, {}), library, summaries.get(object_id))
         size = geometry[0]
@@ -318,6 +326,7 @@ def search_shapes(dims, limit, profiles, index, library=None, *, tolerance=None,
             size = [hi - lo for lo, hi in zip(*bounds, strict=True)]
         if not size or not any(size) or not all(isfinite(value) and value >= 0 for value in size):
             continue
+        measured += int(bounds is not None)
         match = _shape_fit(size, dims, tolerance, enterable_building(meta), scale_limits)
         if match is not None:
             score, axes, fit = match
@@ -326,13 +335,20 @@ def search_shapes(dims, limit, profiles, index, library=None, *, tolerance=None,
                 if not all(isfinite(value) for corner in transformed for value in corner):
                     continue
                 fit["bounds_cm"] = transformed
+                fit["bottom_offset_cm"] = transformed[0][2]
+            fit["coverage"] = "complete" if bounds is not None else "partial"
             rows.append((score, object_id, geometry, bounds, fit))
     results = []
     for _, object_id, geometry, bounds, fit in sorted(rows, key=lambda row: row[:2])[offset:offset + limit]:
         card = asset_card(object_id, profiles, index, library, geometry=geometry, bounds=bounds, **card_options)
         results.append({**card, "fit": fit})
     return {"query_status": "matched" if rows else "no_matches", "unsupported_terms": [], "results": results,
-            "total": len(rows), "next_offset": offset + limit if offset + limit < len(rows) else None}
+            "total": len(rows), "next_offset": offset + limit if offset + limit < len(rows) else None,
+            "geometry": {"coordinate_space": "game-xyz-cm", "dimension_units": "m", "bounds_units": "cm",
+                         "coverage": "complete" if library is not None and measured == eligible else "partial",
+                         "mesh_sha256": mesh_digest,
+                         "tolerance_m": tolerance, "eligible_count": eligible, "measured_count": measured,
+                         "details": "pugc fit OBJECT_ID --meshes PATH"}}
 
 
 def search_assets(purpose, dims, limit, profiles, index, library=None):

@@ -1,0 +1,414 @@
+"""User/agent entry point for static geometry references, not a mesh-to-PUGC codec."""
+
+import json
+from pathlib import Path
+from . import cli_protocol as cli
+from .resources import MESHES
+from .ugc_storage import atomic_write, output_paths
+
+
+def add_arguments(p):
+    actions = p.add_subparsers(dest="ref_action", required=True)
+    imp = actions.add_parser(
+        "import", help="Import local static triangles as a separate measured reference."
+    )
+    imp.add_argument(
+        "--mtl",
+        type=Path,
+        help="Explicit OBJ MTL for diffuse RGB hints; never resolves texture files.",
+    )
+    imp.add_argument("source", type=Path)
+    imp.add_argument("--out", type=Path, required=True)
+    imp.add_argument(
+        "--unit-cm",
+        type=float,
+        help="Centimeters per source unit; compulsory if the file does not declare units.",
+    )
+    imp.add_argument(
+        "--up",
+        choices=("X", "Y", "Z"),
+        help="Source up-axis; compulsory when not declared.",
+    )
+    imp.add_argument(
+        "--origin-cm", nargs=3, type=float, default=(0, 0, 0), metavar=("X", "Y", "Z")
+    )
+    imp.add_argument(
+        "--source-origin",
+        nargs=3,
+        type=float,
+        default=(0, 0, 0),
+        help="Source pivot, BEFORE units and basis conversion.",
+    )
+    imp.add_argument("--yaw-deg", type=float, default=0)
+    imp.add_argument("--mirror-x", action="store_true")
+    imp.add_argument(
+        "--keep-groups",
+        action="store_true",
+        help="Do not split each material group into edge-connected islands.",
+    )
+    show = actions.add_parser(
+        "show",
+        help="Page measured parts; inspect true oriented sizes, bounds relationships and materials.",
+    )
+    show.add_argument("reference", type=Path)
+    show.add_argument("--part")
+    show.add_argument(
+        "--region",
+        nargs=6,
+        type=float,
+        help="Intersecting AABBs: game min XYZ, max XYZ in cm.",
+    )
+    show.add_argument("--offset", type=int, default=0)
+    show.add_argument("--limit", type=int, default=12)
+    probe = actions.add_parser(
+        "probe", help="Intersect an axis-aligned line with actual reference triangles."
+    )
+    probe.add_argument("reference", type=Path)
+    probe.add_argument("--axis", choices=list("XYZ"), default="Z")
+    probe.add_argument(
+        "--at",
+        type=float,
+        required=True,
+        nargs=2,
+        help="The two OTHER coordinates in XYZ order, cm.",
+    )
+    sec = actions.add_parser(
+        "section",
+        help="Cut real triangles into metric paths, including openings and curved contours.",
+    )
+    sec.add_argument("reference", type=Path)
+    sec.add_argument("--axis", choices=list("XYZ"), default="Z")
+    sec.add_argument("--at-cm", type=float, required=True)
+    sec.add_argument("--part")
+    sec.add_argument("--simplify-cm", type=float, default=0.05)
+    sec.add_argument("--offset", type=int, default=0)
+    sec.add_argument("--limit", type=int, default=8)
+    sec.add_argument(
+        "--max-points",
+        type=int,
+        default=24,
+        help="Per contour in terminal output; full JSON can be saved.",
+    )
+    sec.add_argument(
+        "--out", type=Path, help="Optional JSON with every complete contour."
+    )
+    terrain = actions.add_parser(
+        "site",
+        help="Check a declared floor elevation against the actual island beneath the reference footprint.",
+    )
+    terrain.add_argument("reference", type=Path)
+    terrain.add_argument("--floor-cm", type=float, required=True)
+    terrain.add_argument("--part", action="append", default=[])
+    terrain.add_argument("--step-cm", type=float, default=150)
+    terrain.add_argument(
+        "--base-level", type=Path, help="Local native island GLB; never downloads."
+    )
+    witness = actions.add_parser(
+        "witness",
+        help="Compare declared surface and empty-space rays on reference and saved stock geometry.",
+    )
+    witness.add_argument("reference", type=Path)
+    witness.add_argument("pugc", type=Path)
+    witness.add_argument("checks", type=Path)
+    witness.add_argument("--meshes", type=Path, default=MESHES)
+    fit = actions.add_parser(
+        "fit",
+        help="Propose native static assets, transforms and measured tradeoffs for a source part.",
+    )
+    fit.add_argument("reference", type=Path)
+    fit.add_argument("--part", required=True)
+    fit.add_argument("--meshes", type=Path, default=MESHES)
+    fit.add_argument("--query")
+    fit.add_argument(
+        "--ids",
+        type=int,
+        nargs="+",
+        help="Explicit candidate object IDs (e.g. a reviewed palette).",
+    )
+    fit.add_argument("--limit", type=int, default=4)
+    view = actions.add_parser(
+        "view",
+        help="Render four orthographic views of the real input triangles (false-color).",
+    )
+    view.add_argument("reference", type=Path)
+    view.add_argument("--out", type=Path, required=True)
+    view.add_argument("--size", type=int, default=256)
+    comp = actions.add_parser(
+        "compare",
+        help="Compare against the saved native map/sidecar from fixed, common cameras.",
+    )
+    comp.add_argument("reference", type=Path)
+    comp.add_argument("pugc", type=Path)
+    comp.add_argument("--meshes", type=Path, default=MESHES)
+    comp.add_argument("--assembly")
+    comp.add_argument("--out", type=Path, help="Optional diagnostic sheet, PNG.")
+    comp.add_argument("--size", type=int, default=256)
+    comp.add_argument("--tolerance-cm", type=float, default=35)
+    comp.add_argument("--min-iou", type=float)
+    comp.add_argument("--min-close", type=float)
+    img = actions.add_parser(
+        "image",
+        help="Inspect a local plan/screenshot; tie calibrated plan pixels to game XY.",
+    )
+    img.add_argument("source", type=Path)
+    img.add_argument("--kind", choices=["plan", "screenshot"], required=True)
+    img.add_argument("--reference", type=Path)
+    img.add_argument(
+        "--tie",
+        type=float,
+        nargs=4,
+        action="append",
+        default=[],
+        metavar=("U", "V", "XCM", "YCM"),
+    )
+    img.add_argument("--pixel", type=float, nargs=2, action="append", default=[])
+    img.add_argument("--mirror-x", action="store_true")
+    img.add_argument(
+        "--out",
+        type=Path,
+        help="Optional measured image companion JSON; does not create geometry.",
+    )
+
+
+def run(args, sub):
+    from . import refscene
+
+    action = args.ref_action
+    artifacts = {}
+    code = 0
+    try:
+        if action == "import":
+            protected = (args.source, args.mtl)
+            if args.out.exists():
+                # Do not clobber source buffers, textures, game maps, LFS packs or other user files.
+                try:
+                    refscene.read_ref(args.out)
+                except (ValueError, OSError, UnicodeError) as exc:
+                    raise ValueError(
+                        "Existing import destination is not a reference IR. Choose a new .ref.json or .ref.json.gz."
+                    ) from exc
+            if args.out.suffix not in (".json", ".gz"):
+                raise ValueError("Reference output must be .json or .json.gz.")
+            ref = refscene.build(
+                args.source,
+                units_cm=args.unit_cm,
+                up_axis=args.up,
+                source_origin=args.source_origin,
+                origin_cm=args.origin_cm,
+                yaw_deg=args.yaw_deg,
+                mirror_x=args.mirror_x,
+                split=not args.keep_groups,
+                material_file=args.mtl,
+            )
+            refscene.write_ref(ref, args.out, inputs=protected)
+            data = refscene.summary(ref)
+            artifacts = {"reference": args.out}
+        elif action == "image":
+            from .refviews import image_guide
+
+            ref = refscene.read_ref(args.reference) if args.reference else None
+            data = image_guide(
+                args.source,
+                kind=args.kind,
+                controls=args.tie,
+                queries=args.pixel,
+                mirror=args.mirror_x,
+                ref=ref,
+            )
+            if args.out:
+                if args.out.suffix.lower() != ".json":
+                    raise ValueError("Choose a .json path for an image companion.")
+                (dest,) = output_paths([args.out], inputs=[args.source, args.reference])
+                atomic_write(dest, refscene.encoded(data))
+                artifacts = {"image_companion": dest}
+        else:
+            ref = refscene.read_ref(args.reference)
+            if action == "show":
+                data = refscene.browse(
+                    ref,
+                    part=args.part,
+                    region=args.region,
+                    offset=args.offset,
+                    limit=args.limit,
+                )
+            elif action == "probe":
+                data = refscene.probe(ref, args.at, args.axis)
+            elif action == "section":
+                from .refsection import section
+
+                data = section(
+                    ref,
+                    axis=args.axis,
+                    at_cm=args.at_cm,
+                    part_id=args.part,
+                    simplify_cm=args.simplify_cm,
+                )
+                if (
+                    not 0 <= args.offset
+                    or not 1 <= args.limit <= 100
+                    or not 2 <= args.max_points <= 1024
+                ):
+                    raise ValueError("offset >=0; limit 1–100; max-points 2–1024")
+                if args.out:
+                    if args.out.suffix.lower() != ".json":
+                        raise ValueError("Use a .json contour path.")
+                    (dest,) = output_paths((args.out,), inputs=(args.reference,))
+                    atomic_write(dest, refscene.encoded(data))
+                    artifacts = {"contours": dest}
+                rows = data["contours"]
+                idx = args.offset + args.limit
+                data = {
+                    **data,
+                    "total_contours": len(rows),
+                    "next_offset": idx if idx < len(rows) else None,
+                    "contours": [
+                        {
+                            **row,
+                            "point_count": len(row["points_cm"]),
+                            "points_truncated": len(row["points_cm"]) > args.max_points,
+                            "points_cm": row["points_cm"][: args.max_points],
+                        }
+                        for row in rows[args.offset : idx]
+                    ],
+                }
+            elif action == "site":
+                from .refsite import site
+
+                data = site(
+                    ref,
+                    args.floor_cm,
+                    base_level=args.base_level,
+                    step_cm=args.step_cm,
+                    parts=args.part,
+                )
+            elif action == "witness":
+                from .refwitness import check, load_spec
+
+                data = check(ref, args.pugc, args.meshes, load_spec(args.checks))
+                if not data["passed"]:
+                    code = cli.INVALID
+            elif action == "fit":
+                from .reffit import suggest
+
+                data = suggest(
+                    ref,
+                    args.part,
+                    args.meshes,
+                    query=args.query,
+                    object_ids=args.ids,
+                    limit=args.limit,
+                )
+            else:
+                from .refviews import sheets
+
+                if args.out and args.out.suffix.lower() != ".png":
+                    raise ValueError("Use a .png path for the diagnostic sheet.")
+                comp = action == "compare"
+                protected = [args.reference] + (
+                    [args.pugc, Path(str(args.pugc) + ".json"), args.meshes]
+                    if comp
+                    else []
+                )
+                data = sheets(
+                    ref,
+                    map_path=args.pugc if comp else None,
+                    meshes=args.meshes if comp else None,
+                    assembly=args.assembly if comp else None,
+                    size=args.size,
+                    out=args.out,
+                    tolerance=args.tolerance_cm if comp else 35,
+                    min_iou=args.min_iou if comp else None,
+                    min_close=args.min_close if comp else None,
+                    inputs=protected,
+                )
+                if args.out:
+                    artifacts = {"sheet": args.out}
+                if data["passed"] is False:
+                    code = cli.INVALID
+        diagnostics = (
+            []
+            if not code
+            else [
+                cli.diagnostic(
+                    "reference_gate_failed",
+                    "One or more declared geometric gates failed.",
+                    "Inspect the overlay and fix specific misses before publishing.",
+                )
+            ]
+        )
+        result = cli.response(
+            data, artifacts=artifacts, diagnostics=diagnostics, exit_code=code
+        )
+    except cli.INPUT_ERRORS as exc:
+        result = cli.from_error(exc, code="reference_invalid")
+    except ModuleNotFoundError as exc:
+        result = cli.from_error(
+            cli.CliError(
+                cli.RESOURCE,
+                "reference_dependencies_missing",
+                str(exc),
+                "Install pubg-ugc-toolkit[geometry].",
+            )
+        )
+    if args.json:
+        return result
+    print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+    return result["exit_code"]
+
+
+def agent_data(data):
+    if "total_matching" in data:
+
+        def part(p):
+            return {
+                "id": p["id"],
+                "name": p["name"],
+                "material": p["material"],
+                "center_cm": p["obb"]["center_cm"],
+                "size_cm": p["obb"]["size_cm"],
+                "yaw_deg": p["obb"]["yaw_deg"],
+                **({"appearance": p["appearance"]} if p.get("appearance") else {}),
+            }
+
+        return {**data, "parts": [part(p) for p in data["parts"]]}
+    if "witnesses" in data:
+        bad = [x for x in data["witnesses"] if x["status"] != "pass"]
+        return {
+            **{k: v for k, v in data.items() if k != "witnesses"},
+            "first_failures": bad[:12],
+            "more_failures": max(0, len(bad) - 12),
+        }
+    if "candidates" in data:
+        rows = []
+        for c in data["candidates"]:
+            fit = c["fit"]
+            rows.append(
+                {
+                    k: c[k]
+                    for k in (
+                        "objectId",
+                        "name",
+                        "weight",
+                        "confidence",
+                        "recommendation",
+                        "compose_add",
+                    )
+                }
+                | {
+                    k: fit.get(k)
+                    for k in (
+                        "mean_projection_iou",
+                        "worst_projection_iou",
+                        "projected_gap_block_risk",
+                    )
+                }
+                | {
+                    "material_hints": c["materials"].get("matched_hints", []),
+                    "notes": c.get("notes", []),
+                }
+            )
+        return {
+            **{k: v for k, v in data.items() if k != "candidates"},
+            "candidates": rows,
+        }
+    return data

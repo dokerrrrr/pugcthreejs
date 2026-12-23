@@ -1,0 +1,3 @@
+# Reference fixture license and provenance
+
+The reference geometry, original procedural PNG color patterns, exported OBJ/MTL/GLB, and study images in this directory were created specifically for this experiment. They do not include imagery, meshes, texture bytes or measurements copied from a game or a real site. The fixture assets are dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The generator source uses the repository's software license. Any remakes or screenshots showing stock game assets are separate and are not covered by this fixture dedication.

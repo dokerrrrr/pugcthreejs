@@ -1,0 +1,163 @@
+{
+  "case": "A",
+  "pass": "first",
+  "pair_sha256": "3005243fe335a0478c150385bd104c5d258ec69922b7726afdfc797cac15b9ef",
+  "geometric_status": "PASS",
+  "independent_optical_status": "PASS",
+  "scope": "no-island browser textured views",
+  "optical_cues": [
+    {
+      "cue": "warm walls versus pale base",
+      "status": "partial",
+      "evidence": "Sources do contrast, but base is cool gray/weathered rather than the light beige source."
+    },
+    {
+      "cue": "distinct cool/darker canopy",
+      "status": "pass",
+      "evidence": "Olive gray canopy reads as distinct above dark supports against warm masonry."
+    },
+    {
+      "cue": "openings, joints and visual stability",
+      "status": "pass",
+      "evidence": "Two clear unequal front portals, three separated rear apertures, four discreet roof supports; no major visual seam."
+    }
+  ],
+  "views": {
+    "front": {
+      "image_sha256": "a7dbdf48e8f6af83a115f3de7a163427b92c4a526ad6b453cdf3c51a32e1d45d",
+      "capture_report_sha256": "c83e5ebbcfa4df40af4afedc004f9bf4f25b6b88f7ff470bef79b78f7e8e2f6c",
+      "pugc_sha256": "b080e174964dc39815c003df2f40619852854f8ac7b38b204018e8d40375f5e2",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 7,
+        "textured": 7,
+        "alpha_required": 1,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 7
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          52650.0,
+          48600.0,
+          2500.0
+        ],
+        "target_cm": [
+          51055.0,
+          51105.0,
+          1190.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1320.0
+      },
+      "resolution": [
+        1240,
+        760
+      ]
+    },
+    "rear": {
+      "image_sha256": "25a631b0c7d1dd8053109a478cdb06d8409708d975f50763ac1ba370898bf1b2",
+      "capture_report_sha256": "371da5b9a1483acb39d5f6801bd243a78bee495fa7aaac2ea10388f4f0e5212c",
+      "pugc_sha256": "b080e174964dc39815c003df2f40619852854f8ac7b38b204018e8d40375f5e2",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 7,
+        "textured": 7,
+        "alpha_required": 1,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 7
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          49200.0,
+          53550.0,
+          2180.0
+        ],
+        "target_cm": [
+          51055.0,
+          51105.0,
+          1190.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1320.0
+      },
+      "resolution": [
+        1240,
+        760
+      ]
+    },
+    "site": {
+      "image_sha256": "79892208871a7dd31a4c14cdcddeb757c59466297e94f2b86948dcd4875591ea",
+      "capture_report_sha256": "561671d1c79e76ffe4b0fefff291b94093a469bb2ed53e44ac69ac3a94f15fac",
+      "pugc_sha256": "b080e174964dc39815c003df2f40619852854f8ac7b38b204018e8d40375f5e2",
+      "material_coverage": "complete",
+      "geometry_coverage": "complete",
+      "material_counts": {
+        "slots": 7,
+        "textured": 7,
+        "alpha_required": 1,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 7
+        },
+        "by_issue": {}
+      },
+      "alpha_cutouts": "unverified",
+      "camera_review": {
+        "outside_frame": [],
+        "cropped": [],
+        "eye_overlaps_bounds": []
+      },
+      "camera_pose": {
+        "eye_cm": [
+          52650.0,
+          48600.0,
+          2500.0
+        ],
+        "target_cm": [
+          51055.0,
+          51105.0,
+          1190.0
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          1.0,
+          300000.0
+        ],
+        "ortho_height_cm": 1320.0
+      },
+      "resolution": [
+        1240,
+        760
+      ]
+    }
+  },
+  "in_situ": "Not a site-fit pass: island hides the low courtyard paving at the mandatory reference location. Terrain Z samples 1057.312833 to 1064.843750 cm; reference plinth top Z=1060.000000 cm. Renderer only, no PUBG PC client run."
+}

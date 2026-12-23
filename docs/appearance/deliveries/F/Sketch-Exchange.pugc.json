@@ -1,0 +1,128 @@
+{
+  "schema": 2,
+  "pugc_sha256": "a08a7f3febdf38b6d8c31e1f20a334fa09adb63f17ce789dacae77a534eb6b2a",
+  "instances": [
+    {
+      "id": "canopy-south",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "step-low-middle",
+      "zone": "near",
+      "objectId": 13016,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "seat-east",
+      "zone": "near",
+      "objectId": 16052,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "accent-outer-blue",
+      "zone": "near",
+      "objectId": 16037,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "landing-outer",
+      "zone": "near",
+      "objectId": 13016,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "canopy-north",
+      "zone": "near",
+      "objectId": 16152,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "landing-inner",
+      "zone": "near",
+      "objectId": 13016,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "accent-rear-red",
+      "zone": "near",
+      "objectId": 16038,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "pillar-west-rear",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "step-high",
+      "zone": "near",
+      "objectId": 13016,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "accent-inner-blue",
+      "zone": "near",
+      "objectId": 16037,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "seat-west",
+      "zone": "near",
+      "objectId": 16052,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "pillar-east-rear",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "pillar-east-front",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "accent-front-red",
+      "zone": "near",
+      "objectId": 16038,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "platform",
+      "zone": "near",
+      "objectId": 13001,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "rear-screen-west",
+      "zone": "near",
+      "objectId": 12046,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "step-low",
+      "zone": "near",
+      "objectId": 13016,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "pillar-west-front",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "pavilion-F"
+    },
+    {
+      "id": "rear-screen-east",
+      "zone": "near",
+      "objectId": 12046,
+      "assembly": "pavilion-F"
+    }
+  ],
+  "coordinate_space": "game-xyz-cm",
+  "approved_road": {}
+}
