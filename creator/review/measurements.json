@@ -1,0 +1,95 @@
+{
+  "portico": {
+    "source_sha256": "46d027de3c19dfbe32a10f12ae511dcac28c535611bf483111f7388db9cc5563",
+    "cameras_sha256": "b4b0be718cc2f64070c463b38f0296b13da5234810ce07dc0371bb5be4d74419",
+    "pugc_sha256": "e7212edfd5a5590e330810fa91efa2ca3a1fbb18639c5615d3689e3020e211c3",
+    "receipt_sha256": "a93fe56d7a5eef16afcbbbd3510c503192bcd2084728fb1260d4b799a3fd7774",
+    "pair_sha256": "a1b17a1003ac3c58effe2ae61119d069b5c99c24b1b2ede37c8623d69cb7a543",
+    "native_objects": 13,
+    "native_object_ids": [
+      12005,
+      12059,
+      12067,
+      13002,
+      16200
+    ],
+    "checks": [
+      "walkway",
+      "roof-covered",
+      "route",
+      "contact-left-pier",
+      "contact-right-pier",
+      "contact-brick-wall",
+      "contact-timber-seat-0",
+      "contact-timber-seat-1",
+      "contact-timber-seat-2",
+      "landing-on-island",
+      "approach"
+    ],
+    "full_views": 4,
+    "measured_fraction": 0.9145045267333498,
+    "views": {
+      "arrival": {
+        "silhouette_iou": 0.9402450777915462,
+        "mean_oklab_on_supported_pixels": 0.10543210512907869
+      },
+      "reverse": {
+        "silhouette_iou": 0.9506475481492831,
+        "mean_oklab_on_supported_pixels": 0.10278492899411326
+      },
+      "front": {
+        "silhouette_iou": 0.9297093382807669,
+        "mean_oklab_on_supported_pixels": 0.089711030272627
+      },
+      "plan": {
+        "silhouette_iou": 1.0,
+        "mean_oklab_on_supported_pixels": 0.12971736084115593
+      }
+    },
+    "client_status": "unverified"
+  },
+  "gateway": {
+    "source_sha256": "d4f2650985ea1497632cb4f34dd3bc766f6886d067e580ac82dfbe3d9b9a99a7",
+    "cameras_sha256": "b4b0be718cc2f64070c463b38f0296b13da5234810ce07dc0371bb5be4d74419",
+    "pugc_sha256": "e9a989198a28ea9a9a1b60044e467f2f78552457e568c422e5bd2853ce9e9b03",
+    "receipt_sha256": "01b3ae5734d498b50f492370540d46c40fcfa170cea3419244d9b106dff40b0b",
+    "pair_sha256": "0851a49db30d26cab321b3c20b60380c06189ddbac2211cd64e5dfe7bdae1948",
+    "native_objects": 7,
+    "native_object_ids": [
+      12059,
+      13004,
+      13011,
+      16154,
+      16200
+    ],
+    "checks": [
+      "clear-entry",
+      "terrace-ground",
+      "step-ground",
+      "footing-on-terrace",
+      "marker-on-footing",
+      "low-clearance-route"
+    ],
+    "full_views": 4,
+    "measured_fraction": 0.9193195404162192,
+    "views": {
+      "arrival": {
+        "silhouette_iou": 0.9384703926333291,
+        "mean_oklab_on_supported_pixels": 0.1758579823633643
+      },
+      "reverse": {
+        "silhouette_iou": 0.9044948308646118,
+        "mean_oklab_on_supported_pixels": 0.14097658980941574
+      },
+      "front": {
+        "silhouette_iou": 0.9170770756834833,
+        "mean_oklab_on_supported_pixels": 0.13972682923061366
+      },
+      "plan": {
+        "silhouette_iou": 0.9712644852745815,
+        "mean_oklab_on_supported_pixels": 0.23886408022511357
+      }
+    },
+    "client_status": "unverified"
+  }
+}

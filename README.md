@@ -1,18 +1,12 @@
 # PUGC Three.js Toolkit
 
-**Texture-aware remakes (review build stacked on #74):** [Russian quick start, supported source materials and downloads](docs/appearance/README.ru.md) · [independent tests and limitations](docs/appearance/RESULTS.ru.md) · [paired map views](docs/appearance/deliveries/GALLERY.md). Foreign textures stay local; only native prop placements are saved.
+**Создаёте карту? [Начните здесь](creator/START.ru.md)** · [Скачать авторский комплект (ZIP)](creator/Map-Creator.zip) · [установить готовый wheel](docs/appearance/downloads/pubg_ugc_toolkit-1.2.0%2Bappearance.1-py3-none-any.whl). Это путь для автора и другого ИИ: свой проект, правка готовой карты или ремейк по 3D и текстурам. Исходники инструмента, npm и история экспериментов для этого не нужны.
 
-**Reference geometry preview (stacked, not merged):** [download, import formats and AI remake workflow](docs/reference-geometry/README.ru.md) · [independent trials, real maps and results](docs/reference-geometry/RESULTS.ru.md). Foreign geometry is read-only; maps contain native stock props.
+Create, edit and verify static PUBG UGC maps using native prop IDs. New project: `pugc init`; saved map: `pugc import`; external textured model: [creator workflow](creator/START.ru.md). Deliver the saved map and companion together. Desktop evidence does not establish PUBG client compatibility.
 
-**Integration review build (not merged):** [install and try the combined static-map authoring CLI](docs/INTEGRATION.md).
+[Две проверенные карты и парные кадры](creator/review/README.ru.md).
 
-A local toolkit for creating, editing, and verifying static PUBG UGC maps.
-Python preserves native `spawnTransform` values and writes PUGC v3 files.
-Three.js opens drafts and saved maps. [Original Toolkit 1.0.1](https://github.com/sashakykyshka17-pixel/test-private-repository/tree/a660066f7133edaea76805338c05bec4d72cfd5b)
-
-Version 1.1 lets an agent describe a layout and its acceptance checks in
-one JSON request. `pugc compose` previews the resulting binary or publishes
-the map and receipt after checking them. [Download the previous version](#previous-version)
+**Further reading:** [texture workflow and downloads](docs/appearance/README.ru.md) · [geometry and input formats](docs/reference-geometry/README.ru.md) · [paired views](docs/appearance/deliveries/GALLERY.md) · [combined integration build](docs/INTEGRATION.md) · [original Toolkit 1.0.1](https://github.com/sashakykyshka17-pixel/test-private-repository/tree/a660066f7133edaea76805338c05bec4d72cfd5b). The following setup is for working from the source checkout.
 
 ## Installation
 

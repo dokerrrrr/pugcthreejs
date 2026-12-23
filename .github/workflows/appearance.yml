@@ -32,6 +32,12 @@ jobs:
           P="$RUNNER_TEMP/appearance/bin"
           "$P/python" -B "$GITHUB_WORKSPACE/tools/check_appearance_dist.py" --pugc "$P/pugc" > appearance-validation.json
           cat appearance-validation.json
+      - name: Replay the final creator handoff through the installed wheel
+        run: |
+          cd "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/appearance/bin:$PATH"
+          python "$GITHUB_WORKSPACE/tools/build_creator_kit.py" --check
+          python "$GITHUB_WORKSPACE/benchmarks/creator_review/replay.py" "$RUNNER_TEMP/final-creator" --pairs-only
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
