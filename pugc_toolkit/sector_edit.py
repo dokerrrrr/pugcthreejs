@@ -45,6 +45,8 @@ def reviewed(plan, overrides):
         if key in allids:raise ValueError("Duplicate plan item.")
         allids.add(key);e=edit.get(key,{})
         if not isinstance(e,dict):raise ValueError("Item edit must be an object")
+        if r.get("owner")=="shared" and any(k in e for k in ("omit","replace","objectId")):
+            raise ValueError("Shared sector seams cannot be changed by local overrides. Amend the whole-map programme first.")
         if e.get("omit"):
             if not e.get("reason") or "replace" in e:raise ValueError("Omitting an item needs a reason and cannot also replace that item.")
             notes.append({"item":key,"omitted":e["reason"],"role":r["role"],"was_forced":bool(r.get("force"))});continue

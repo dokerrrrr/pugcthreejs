@@ -34,9 +34,11 @@ def recipe(plan, base, meshes, overrides=None):
     if not isinstance(palette,dict) or not isinstance(edits,dict):raise ValueError("Override materials/items must be objects.")
     existing=len(__import__("json").loads(Path(base).read_text())["instances"])
     if existing>plan["unspent_reserve"]:raise ValueError("Existing base records exceed the global reserve. Count them when planning.")
+    shared_contract = []
     for r in rows:
         key=r["id"]; e=edits.get(key,{})
-        override=e.get("objectId",palette.get(r["material"],r.get("asset")))
+        seam = r.get("owner")=="shared"
+        override=(r.get("asset") if seam else e.get("objectId",palette.get(r["material"],r.get("asset"))))
         oid=int(override or palette_default(r))
         mat=np.array([r[k] for k in ("u","v","n")],dtype=float).T
         if not np.allclose(mat.T@mat,np.eye(3),atol=.02) or np.linalg.det(mat)<.97:raise ValueError("Invalid candidate orientation.")
@@ -46,7 +48,7 @@ def recipe(plan, base, meshes, overrides=None):
             wanted[:2]+=.8 # small seam allowance, bounded in cm
             wanted[2]=max(4,min(16,.035*min(wanted[:2])))
         measured=None;basis_change=np.eye(3)
-        if wall and override is None and plan.get("refinement"):
+        if wall and not seam and override is None and plan.get("refinement"):
             from .sector_native_panel import choose
             measured=choose(r,wanted,oid,lib,face_cache)
             if measured:
@@ -74,6 +76,7 @@ def recipe(plan, base, meshes, overrides=None):
         pos=target-mat@((b[0]+b[1])/2*s)
         ops.append({"op":"add","id":key,"fields":{"objectId":oid,"assembly":"sector-"+r["role"],
             "at_cm":pos.round(5).tolist(),"rotation_xyzw":q.round(12).tolist(),"scale":s.round(2).tolist()}})
+        if seam:shared_contract.append(ops[-1])
         if np.max(np.abs(wanted-actual))>max(4,.07*max(wanted)):
             notes.append({"item":key,"native_dim_error_cm":np.round(actual-wanted,2).tolist()})
     base_hash=sha256(Path(base).read_bytes()).hexdigest()
@@ -85,5 +88,6 @@ def recipe(plan, base, meshes, overrides=None):
        "proposal_records":len(plan["items"]),"actual_records":len(ops),"existing":existing,
        "sector_cap":plan["sector_cap"],"global_reserve_remaining":plan["unspent_reserve"]-existing,
        "native_meshes_measured":len(bounds),"changes":notes,
+       "shared_native_transform_count":len(shared_contract),"shared_native_operations_sha256":sha256(__import__("json").dumps(sorted(shared_contract,key=lambda op:op["id"]),sort_keys=True,separators=(",",":")).encode()).hexdigest(),
        "measured_opaque_panel_stock":measured_selections,"unconfirmed_native_silhouette":unconfirmed,
        "limits":"Base/recipe only. Compose the binary pair, check sector geometry using that saved pair, then review fixed views."}

@@ -28,6 +28,15 @@ class Economy(unittest.TestCase):
     pt=np.array([[25,0,50],[160,0,80],[270,0,30.]])
     take,report=select([front,back],[False,False],pt,np.array([[0,-1,0]]*3),np.array([1,1,1]),np.ones(3),2)
     self.assertEqual(list(take),[0]);self.assertEqual(report['unused_sector_slots_no_positive_gain'],1)
+ def test_sparse_local_samples_do_not_remove_independently_surveyed_boundary(self):
+    import numpy as np
+    from pugc_toolkit.sector_refine_witness import select
+    front=self.wall('visible',0,600);back=self.wall('unseen',0,600,y=100);walk=self.wall('another-vetted-route',0,600,y=200)
+    for r in (front,back,walk):r['budget_cell']='0:0'
+    walk['seen']=2
+    pt=np.array([[25,0,50],[160,0,80],[270,0,30.]])
+    take,r=select([front,back,walk],[False]*3,pt,np.array([[0,-1,0]]*3),np.array([1]*3),np.ones(3),3)
+    self.assertEqual(list(take),[0,2]);self.assertEqual(r['unused_sector_slots_no_positive_gain'],1);self.assertEqual(r['global_evidence_beyond_local_eye_rays']['global_player_sight'],1)
  def test_many_coplanar_parts_become_one_not_a_filled_doorway(self):
     from pugc_toolkit.sector_economy import compact
     rows=[self.wall(f'w{i:02}',i*10,(i+1)*10) for i in range(30)]

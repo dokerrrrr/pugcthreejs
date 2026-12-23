@@ -121,5 +121,20 @@ def select(rows,protected,pt,N,kind,frequency,cap):
         chosen[j]=True;take(j)
     # A cap is not a quota to fill: no scenery or duplicate panel is reinstated
     # only to spend the last slot after all its measured beneficiaries are covered.
+    # Sparse local eye rays are not a proof that a filled floor or wall is
+    # irrelevant. Retain remaining original records only if independently
+    # supported by the global survey: designated structural minima, grounded
+    # continuous walls/floors, or distinct full-map visibility observations.
+    # An unnamed fallback with none of those properties still consumes no slot.
+    extra=0;reasons={"global_structural_minimum":0,"playable_surface":0,"global_player_sight":0}
+    for j,row in enumerate(rows):
+        if int(chosen.sum())>=cap:break
+        if chosen[j] or "budget_cell" not in row:continue
+        reason=None
+        if row.get("minimum"):reason="global_structural_minimum"
+        elif row.get("role") in ("wall","floor","solid") and (float(row.get("play_overlap_cm2",0))>0 or str(row.get("evidence","")).startswith("walkable_footprint")):reason="playable_surface"
+        elif row.get("seen",0)>0:reason="global_player_sight"
+        if reason:
+            chosen[j]=True;reasons[reason]+=1;extra+=1
     counts=lambda mask:[int(np.sum((kind==k)&mask)) for k in range(3)]
-    return np.flatnonzero(chosen),{"witness_categories":["known_walkable_support","near_body_walls","other_visible_depth"],"available":counts(np.ones(len(pt),bool)),"covered_by_proposal":counts(~left),"protected_records":already,"candidate_rows":len(rows),"unused_sector_slots_no_positive_gain":cap-int(chosen.sum()),"limits":"Training observations on an idealized stock envelope; not a test of saved stock meshes or client collision."}
+    return np.flatnonzero(chosen),{"witness_categories":["known_walkable_support","near_body_walls","other_visible_depth"],"available":counts(np.ones(len(pt),bool)),"covered_by_proposal":counts(~left),"protected_records":already,"candidate_rows":len(rows),"unused_sector_slots_no_positive_gain":cap-int(chosen.sum()),"global_evidence_beyond_local_eye_rays":reasons,"limits":"Training observations on an idealized stock envelope; not a test of saved stock meshes or client collision."}
