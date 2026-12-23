@@ -1,9 +1,9 @@
 {
   "base_commit": "3d46922307d6411c8d0b7f97c9e0f8becf40107d",
   "wheel": {
-    "name": "pubg_ugc_toolkit-1.3.0+sector.1-py3-none-any.whl",
-    "bytes": 1047198,
-    "sha256": "7d21a0dc512c81c6bfd5e09ac6032fb8d1aa859a5d892e8783554cf3c762350d",
+    "name": "pubg_ugc_toolkit-1.3.0+sector.2-py3-none-any.whl",
+    "bytes": 1052635,
+    "sha256": "be1584cc08e09c4a72c183cd1ce3661d5316ccb15e1fc32a211d6251d1a95381",
     "source_date_epoch": 1797976351,
     "python": "3.12.16",
     "build": "1.6.1",

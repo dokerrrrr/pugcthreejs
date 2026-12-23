@@ -12,7 +12,8 @@ import struct
 
 _MAX_MAP_BYTES = 32 * 1024 * 1024
 _MAX_BSP_BYTES = 160 * 1024 * 1024
-_MAX_BRUSH_SIDES = 96
+_MAX_BRUSH_SIDES = 512
+_SMALL_BRUSH_SIDES = 24
 _MAX_COORD = 10_000_000
 _MAX_TRIANGLES = 1_000_000
 _MAX_PARTS = 100_000
@@ -99,6 +100,20 @@ def read_level(path: Path, *, _raw: bytes | None = None, _surfaces: bool = False
                 _read_map(_Tokens(source), result)
             else:
                 level_evidence = _read_vmf(_Tokens(source), result, model_files)
+            if result.editor_counts:
+                level_evidence = level_evidence or {"format": "editor_map", "counts": {}, "omissions": {}}
+                level_evidence["counts"].update(result.editor_counts)
+                level_evidence["editor_brush_evidence"] = {
+                    "inactive_plane_examples": result.editor_examples,
+                    "bounded_clip_work": result.brush_clip_work,
+                }
+                inactive = (result.editor_counts.get("duplicate_planes", 0)
+                            + result.editor_counts.get("inactive_planes", 0))
+                if inactive:
+                    result.warnings.append(
+                        f"Editor import found {inactive} duplicate or inactive authored brush planes; "
+                        "they create no additional boundary surface. See level_evidence.editor_brush_evidence."
+                    )
             result.warnings.append(
                 "Editor solids are raw brush shells: overlapping and tool-material faces "
                 "are kept; UVs and compiled visibility are not reconstructed."
@@ -119,6 +134,9 @@ class _Geometry:
         self.warnings: list[str] = []
         self.triangles = 0
         self.brush_checks = 0
+        self.brush_clip_work = 0
+        self.editor_counts = Counter()
+        self.editor_examples = []
 
     def add(self, name, material, vertices, faces, *, surface_data=None):
         if not faces:
@@ -132,16 +150,49 @@ class _Geometry:
             **({"_level_surface": surface_data} if surface_data is not None else {}),
         })
 
-    def brush(self, name, sides):
-        self.brush_checks += math.comb(len(sides), 3)
-        if self.brush_checks > 5_000_000:
-            raise ValueError("level exceeds the brush plane-intersection budget")
+    def brush(self, name, sides, *, face_handler=None):
+        self.editor_counts["brushes_imported"] += 1
+        self.editor_counts["authored_brush_planes"] += len(sides)
+        self.editor_counts["maximum_brush_planes"] = max(
+            self.editor_counts["maximum_brush_planes"], len(sides))
         try:
-            polygons = _brush_polygons(sides)
+            polygons = None
+            if len(sides) <= _SMALL_BRUSH_SIDES:
+                self.brush_checks += math.comb(len(sides), 3)
+                if self.brush_checks > 5_000_000:
+                    raise ValueError("level exceeds the brush plane-intersection budget")
+                try:
+                    polygons = _brush_polygons(sides)
+                except ValueError as exc:
+                    if not any(k in str(exc) for k in ("empty or redundant", "closed convex", "duplicate brush plane")):
+                        raise
+            if polygons is None:
+                from .refeditor import clip, MAX_WORK
+
+                def charge(work):
+                    self.brush_clip_work += work
+                    if self.brush_clip_work > MAX_WORK:
+                        raise ValueError("level exceeds the convex clipping work budget")
+
+                polygons, duplicates, inactive = clip(sides, _MAX_COORD, charge)
+                self.editor_counts["bounded_clipped_brushes"] += 1
+                self.editor_counts["duplicate_planes"] += len(duplicates)
+                self.editor_counts["inactive_planes"] += len(inactive)
+                if duplicates or inactive:
+                    self.editor_counts["brushes_with_inactive_planes"] += 1
+                    if len(self.editor_examples) < 64:
+                        self.editor_examples.append({"brush": name, "duplicate_count": len(duplicates),
+                            "inactive_count": len(inactive), "duplicate_examples": duplicates[:16],
+                            "inactive_examples": inactive[:16]})
+            self.editor_counts["boundary_brush_faces"] += len(polygons)
         except ValueError as exc:
             raise ValueError(f"{name}: {exc}") from exc
         groups = defaultdict(list)
         for ids, material in polygons:
+            if face_handler is not None:
+                material = face_handler(ids, material)
+                if material is None:
+                    continue
             groups[material].append(ids)
         for material, windings in groups.items():
             vertices, faces = _mesh(windings)
@@ -308,8 +359,9 @@ def _vmf_kv(src, depth=0):
 
 
 def _vmf_brush(geometry, name, solid):
-    sides = []
-    displaced = 0
+    from .refvmfdisp import render_grid
+    sides, grids = [], {}
+    stats = Counter()
     for key, side in solid:
         if key != "side" or not isinstance(side, list):
             continue
@@ -320,12 +372,41 @@ def _vmf_brush(geometry, name, solid):
         planes = tuple(raw.vec() for _ in range(3))
         if raw.kind is not None:
             raw.fail("trailing data in VMF plane")
+        blocks = [v for k, v in side if k == "dispinfo"]
+        if blocks:
+            if len(blocks) != 1 or not isinstance(blocks[0], list):
+                raise ValueError(f"{name}: invalid or repeated VMF dispinfo")
+            material = (material, len(sides) + 1)
+            grids[material] = blocks[0]
         sides.append((planes, material))
-        displaced += sum(key == "dispinfo" for key, _ in side)
         if len(sides) > _MAX_BRUSH_SIDES:
             raise ValueError(f"{name}: VMF brush exceeds side limit")
-    geometry.brush(name, sides)
-    return displaced
+
+    processed = set()
+
+    def face(winding, key):
+        if key not in grids:
+            return key
+        processed.add(key)
+        material, side_number = key
+        try:
+            output, reason = render_grid(winding, grids[key])
+        except ValueError as exc:
+            raise ValueError(f"{name}/side:{side_number}: {exc}") from exc
+        if reason is not None:
+            stats["base_only/" + reason] += 1
+            return material
+        vertices, triangles, moved = output
+        geometry.add(f"{name}/side:{side_number}/displacement", material, vertices, triangles)
+        stats["grids"] += 1
+        stats["triangles"] += len(triangles)
+        stats["moved_vertices"] += moved
+        stats["nonflat_grids"] += int(moved > 0)
+        return None
+
+    geometry.brush(name, sides, face_handler=face if grids else None)
+    stats["inactive"] += len(grids.keys()-processed)
+    return stats
 
 
 def _read_vmf(src, geometry, model_files=None):
@@ -333,7 +414,8 @@ def _read_vmf(src, geometry, model_files=None):
     if src.kind is not None:
         src.fail("unexpected closing brace")
     world_count = 0
-    omitted_count = hidden = displaced = 0
+    omitted_count = hidden = 0
+    displaced = Counter()
     for i, (key, block) in enumerate(nodes, 1):
         if not isinstance(block, list):
             continue
@@ -350,7 +432,7 @@ def _read_vmf(src, geometry, model_files=None):
             if child == "hidden":
                 hidden += 1
             if child == "solid" and isinstance(solid, list):
-                displaced += _vmf_brush(geometry, f"{key}:{i}/solid:{j}", solid)
+                displaced.update(_vmf_brush(geometry, f"{key}:{i}/solid:{j}", solid))
     if world_count != 1:
         raise ValueError("VMF must contain one world block")
     if omitted_count or hidden:
@@ -358,10 +440,11 @@ def _read_vmf(src, geometry, model_files=None):
             f"VMF omitted brush geometry from {omitted_count} non-world entity block(s) and omitted "
             f"{hidden} hidden block(s)."
         )
-    if displaced:
-        geometry.warnings.append(
-            f"VMF kept flat base planes for {displaced} displacement(s), not the relief."
-        )
+    base_only = {key.removeprefix("base_only/"): count for key,count in displaced.items() if key.startswith("base_only/")}
+    if base_only:
+        geometry.warnings.append(f"VMF kept flat base planes for {sum(base_only.values())} unsupported displacement(s), not the relief: {base_only}.")
+    if displaced["grids"]:
+        geometry.warnings.append("VMF LOD0 measured displacement grids are included. Collision tags, rendering of blend alpha, LOD stitching and compiled BSP visibility are not reconstructed.")
     from .refvbsp import _entity_props, bind_models
     props, prop_omissions = _entity_props([block for key, block in nodes if key == "entity" and isinstance(block, list)])
     stats = bind_models(geometry, props, model_files)
@@ -371,13 +454,16 @@ def _read_vmf(src, geometry, model_files=None):
         )
     omissions = {key: value for key, value in {
         "non_world_entity_blocks_not_imported_as_brushes": omitted_count,
-        "hidden_blocks": hidden, "flat_displacement_base_planes": displaced,
+        "hidden_blocks": hidden, "flat_displacement_base_planes": sum(base_only.values()),
+        "displacements_on_inactive_brush_faces": displaced["inactive"],
         **prop_omissions,
     }.items() if value}
     return {
         "format": "source1_vmf", "static_props": props,
         "nominal_units": "Hammer source coordinates; caller must supply measured units",
-        "counts": {"static_prop_placements": len(props), "static_prop_geometry": stats},
+        "counts": {"static_prop_placements": len(props), "static_prop_geometry": stats,
+                   "displacement_render_grids": displaced["grids"], "displacement_render_triangles": displaced["triangles"],
+                   "displacement_nonflat_grids": displaced["nonflat_grids"], "displacement_moved_vertices": displaced["moved_vertices"]},
         "omissions": omissions,
     }
 
