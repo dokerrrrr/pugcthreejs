@@ -1,0 +1,938 @@
+{
+  "schema": 2,
+  "pugc_sha256": "00da22ee817f6688908002e759734c7088a56afb5cdd4b6ce903781ec6ada8cc",
+  "instances": [
+    {
+      "id": "arrival-00-00",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-00-01",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-01-00",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-01-01",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-01-02",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-02-00",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-02-01",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-02-02",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-03-00",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-03-01",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-03-02",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-04-00",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-04-01",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-05-00",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-05-01",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-06-00",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-06-01",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-07-00",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "arrival-07-01",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "arrival"
+    },
+    {
+      "id": "tread-0",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "stairs"
+    },
+    {
+      "id": "tread-1",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "stairs"
+    },
+    {
+      "id": "tread-2",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "stairs"
+    },
+    {
+      "id": "tread-3",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "stairs"
+    },
+    {
+      "id": "tread-4",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "stairs"
+    },
+    {
+      "id": "tread-5",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "stairs"
+    },
+    {
+      "id": "tread-6",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "stairs"
+    },
+    {
+      "id": "tread-7",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "stairs"
+    },
+    {
+      "id": "tread-8",
+      "zone": "near",
+      "objectId": 13013,
+      "assembly": "stairs"
+    },
+    {
+      "id": "apron-00-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "apron"
+    },
+    {
+      "id": "apron-01-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "apron"
+    },
+    {
+      "id": "apron-02-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "apron"
+    },
+    {
+      "id": "apron-03-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "apron"
+    },
+    {
+      "id": "apron-04-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "apron"
+    },
+    {
+      "id": "apron-05-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "apron"
+    },
+    {
+      "id": "apron-06-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "apron"
+    },
+    {
+      "id": "apron-07-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "apron"
+    },
+    {
+      "id": "apron-08-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "apron"
+    },
+    {
+      "id": "apron-09-00",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "apron"
+    },
+    {
+      "id": "main-soffit-00-00",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "main-soffit"
+    },
+    {
+      "id": "main-soffit-01-00",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "main-soffit"
+    },
+    {
+      "id": "main-soffit-02-00",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "main-soffit"
+    },
+    {
+      "id": "main-soffit-03-00",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "main-soffit"
+    },
+    {
+      "id": "main-soffit-04-00",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "main-soffit"
+    },
+    {
+      "id": "main-soffit-05-00",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "main-soffit"
+    },
+    {
+      "id": "branch-soffit-00-00",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "branch-soffit"
+    },
+    {
+      "id": "branch-soffit-01-00",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "branch-soffit"
+    },
+    {
+      "id": "branch-soffit-02-00",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "branch-soffit"
+    },
+    {
+      "id": "branch-soffit-03-00",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "branch-soffit"
+    },
+    {
+      "id": "branch-soffit-04-00",
+      "zone": "near",
+      "objectId": 12069,
+      "assembly": "branch-soffit"
+    },
+    {
+      "id": "main-deck-00-00",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-00-01",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-00-02",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-01-00",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-01-01",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-01-02",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-02-00",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-02-01",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-02-02",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-03-00",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-03-01",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-03-02",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-04-00",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-04-01",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-04-02",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-05-00",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-05-01",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "main-deck-05-02",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "main-deck"
+    },
+    {
+      "id": "side-deck-00-00",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "side-deck"
+    },
+    {
+      "id": "side-deck-00-01",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "side-deck"
+    },
+    {
+      "id": "side-deck-01-00",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "side-deck"
+    },
+    {
+      "id": "side-deck-01-01",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "side-deck"
+    },
+    {
+      "id": "side-deck-02-00",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "side-deck"
+    },
+    {
+      "id": "side-deck-02-01",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "side-deck"
+    },
+    {
+      "id": "side-deck-03-00",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "side-deck"
+    },
+    {
+      "id": "side-deck-03-01",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "side-deck"
+    },
+    {
+      "id": "side-deck-04-00",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "side-deck"
+    },
+    {
+      "id": "side-deck-04-01",
+      "zone": "near",
+      "objectId": 13012,
+      "assembly": "side-deck"
+    },
+    {
+      "id": "screen-core-14",
+      "zone": "near",
+      "objectId": 12017,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-14-0",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-14-1",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-14-2",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-core-15",
+      "zone": "near",
+      "objectId": 12017,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-15-0",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-15-1",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-15-2",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-core-16",
+      "zone": "near",
+      "objectId": 12017,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-16-0",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-16-1",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-16-2",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-core-17",
+      "zone": "near",
+      "objectId": 12017,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-17-0",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-17-1",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-17-2",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-core-18",
+      "zone": "near",
+      "objectId": 12017,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-18-0",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-18-1",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-18-2",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-core-19",
+      "zone": "near",
+      "objectId": 12017,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-19-0",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-19-1",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-19-2",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-core-20",
+      "zone": "near",
+      "objectId": 12017,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-20-0",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-20-1",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-20-2",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-core-21",
+      "zone": "near",
+      "objectId": 12017,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-21-0",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-21-1",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-21-2",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-core-22",
+      "zone": "near",
+      "objectId": 12017,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-22-0",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-22-1",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "screen-blue-22-2",
+      "zone": "near",
+      "objectId": 12066,
+      "assembly": "screen"
+    },
+    {
+      "id": "stone-23",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "seating"
+    },
+    {
+      "id": "stone-24",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "piers"
+    },
+    {
+      "id": "stone-25",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "piers"
+    },
+    {
+      "id": "stone-26",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "piers"
+    },
+    {
+      "id": "stone-27",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "piers"
+    },
+    {
+      "id": "stone-28",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "piers"
+    },
+    {
+      "id": "stone-29",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "piers"
+    },
+    {
+      "id": "stone-30",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "piers"
+    },
+    {
+      "id": "stone-31",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "piers"
+    },
+    {
+      "id": "stone-32",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "canopy-posts"
+    },
+    {
+      "id": "stone-33",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "canopy-posts"
+    },
+    {
+      "id": "stone-34",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "canopy-posts"
+    },
+    {
+      "id": "stone-35",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "canopy-posts"
+    },
+    {
+      "id": "stone-38",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "seating"
+    },
+    {
+      "id": "canopy-roof-0-0-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-0-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-1-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-1-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-2-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-2-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-3-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-3-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-tip-0-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-tip-0-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-tip-1-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-tip-1-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-tip-2-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-0-tip-2-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-0"
+    },
+    {
+      "id": "canopy-roof-1-0-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-0-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-1-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-1-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-2-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-2-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-3-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-3-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-tip-0-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-tip-0-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-tip-1-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-tip-1-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-tip-2-0",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    },
+    {
+      "id": "canopy-roof-1-tip-2-1",
+      "zone": "near",
+      "objectId": 16211,
+      "assembly": "canopy-roof-1"
+    }
+  ],
+  "coordinate_space": "game-xyz-cm",
+  "approved_road": {}
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 2,
+  "coordinate_space": "game-xyz-cm",
+  "game": {
+    "name": "Herring Court",
+    "dataVersion": 3,
+    "buildVersion": "2611.1.2",
+    "editFileData": {
+      "createAccountId": "",
+      "createTime": 1797980551,
+      "lastModifierAccountId": "",
+      "lastModifiedTime": 1797980551,
+      "editPlayers": [],
+      "lastHostPlayerData": null
+    },
+    "creatorData": {
+      "name": "Herring Court",
+      "description": "",
+      "mainTagId": "MainTag_None",
+      "subTagIds": [],
+      "versionMajor": 1,
+      "versionMinor": 0,
+      "ownerAccountId": "",
+      "ownerNickName": ""
+    },
+    "deviceEventList": [],
+    "userSelectableData": {
+      "modUserSelectPlayType": "NONE"
+    },
+    "roundRuleData": {},
+    "characterRuleData": {},
+    "gameRuleData": {}
+  },
+  "instances": []
+}

@@ -1,0 +1,2459 @@
+{
+  "schema": "pugc.appearance.sealed-trial-review/1",
+  "case": "E",
+  "phase": "diagnostic",
+  "seal_sha256": "2c9247e932285e47feb512c7cebbd8e7611ba6ea88d3f78eeec057b69ef75b6d",
+  "sealed_files": {
+    "PROTOCOL.md": "2fc035e704e691335ab0e1e219f9350d47b3f921f1c5daa2bbac5496c92690f6",
+    "evaluator.py": "9b14060608d796f0d0f971dcdb7a1e23ae0dcec39651f93d682eaa36c8b05fc8",
+    "source-controls.json": "5d1dbcd79731b6ab02116903b9dde898ce921b503c7a489ddb07ba2b4d8f937b",
+    "PUBLIC-PACKETS.sha256": "b3c22c90b8d072c97ad095ee4a7ea207bedc0a12d139ddc54e84c7f2bf90f139"
+  },
+  "source_packets": {
+    "examples/appearance-trials/D/BRIEF.md": "5f7526ae233ed4066d28df790e04c5a507022ffe128187e4acebf3806fcb9afa",
+    "examples/appearance-trials/D/LICENSE-SOURCE.md": "e20d107261a6da69129b180cbf0f15398bff246b97011cf92933c693eb45a367",
+    "examples/appearance-trials/D/cameras.json": "f6ea6e2b772e5175be1e729e4191965b07cbebc02daf492459bcc64a4c9179da",
+    "examples/appearance-trials/D/reference.glb": "e4b9a1402989b291896ad97801581c231c2d13496296f8931b85fdfd971e7dfa",
+    "examples/appearance-trials/D/reference.mtl": "d6ce0f2005b7853ce185126deaa1f9172254bf53e2174811a079ba5deb99ef1e",
+    "examples/appearance-trials/D/reference.obj": "4b4ca85f79a7423f00ef3b7ab09432ae4f9ca00ef2ee17e11469a3efab53544c",
+    "examples/appearance-trials/D/textures/charcoal_seam.png": "8c54fece8bd710ae144c58b2041fd73f127ebe17d6f9f1e90be5d50dfc41110e",
+    "examples/appearance-trials/D/textures/pale_concrete.png": "3f4369c33df43323d85e447c4af773b68ef7945bcd31be80ab9cef9610f3f203",
+    "examples/appearance-trials/D/textures/sandstone_tiles.png": "ff3aceb853fff9a45b0ee1d8a145203b5846a8ba883e685fee7a788a1036fe88",
+    "examples/appearance-trials/D/textures/slate_pavers.png": "c0faf90d0c698f68ea7bc80e856d9c4b5f852ffe4d8f7b91015fbec280d335aa",
+    "examples/appearance-trials/D/textures/verdigris_ribs.png": "da65badada689049fb210160edb416173a45134d5359faaf312cd8b6425331d9",
+    "examples/appearance-trials/D/textures/warm_brick.png": "84661126388620fa452dfc7af1e980794b4e8ee7963b8719cdd9f0adb3118e0b",
+    "examples/appearance-trials/D/whole-views.png": "a02e5fdc2e82328712039100f70e07c4fbb50e57727607bf42be101178e9e4c9",
+    "examples/appearance-trials/E/BRIEF.md": "f4f4de20183a46d9c6019fbe4eb065750e393e944eee936fd2e1c84851f03629",
+    "examples/appearance-trials/E/LICENSE-SOURCE.md": "e20d107261a6da69129b180cbf0f15398bff246b97011cf92933c693eb45a367",
+    "examples/appearance-trials/E/cameras.json": "84f1189a64a48425fad51a054b10b76d7215c3face2d581b056ea7924b9f0ac9",
+    "examples/appearance-trials/E/reference.glb": "fa7ab9f84b5560253180edcdb35832d9f65ebbd56607ef6f8da812147917f449",
+    "examples/appearance-trials/E/reference.mtl": "726aef0861fdf49182210f1c12d074a427f082f044018a28d61a0f66280fe200",
+    "examples/appearance-trials/E/reference.obj": "1dce9390bd4fb0bd62275eeefc683d5486dbb3687b371e3e38e72a1c4efe80ea",
+    "examples/appearance-trials/E/textures/charcoal_seam.png": "8c54fece8bd710ae144c58b2041fd73f127ebe17d6f9f1e90be5d50dfc41110e",
+    "examples/appearance-trials/E/textures/ink_enamel.png": "f1fe718fa6db96cad05988b2f85c886f76513422fd60c52629038f2c090db804",
+    "examples/appearance-trials/E/textures/pale_concrete.png": "3f4369c33df43323d85e447c4af773b68ef7945bcd31be80ab9cef9610f3f203",
+    "examples/appearance-trials/E/textures/sandstone_tiles.png": "ff3aceb853fff9a45b0ee1d8a145203b5846a8ba883e685fee7a788a1036fe88",
+    "examples/appearance-trials/E/textures/timber_boards.png": "bcef0d297f907f7f97ef43d406eb8948ff3b927d3187bbb2761c9bfda549066b",
+    "examples/appearance-trials/E/whole-views.png": "9b49f3e886eb6be80ede0be590ea8ec28258ba3d0b8c94e0ce32f1edd28a160d",
+    "examples/appearance-trials/README.md": "22f904d2094c885cfd613fc039d69e958a3a1c44e3884b6b57b57fd15d6ce556",
+    "examples/appearance-trials/build_reference.py": "046c5393059c27c4543c63ce6d92728f639bd2dd6d398624414263a23b34a6e0"
+  },
+  "thresholds": {
+    "BUDGET": {
+      "D": 140,
+      "E": 155
+    },
+    "GEOM": {
+      "min_iou": 0.62,
+      "mean_iou": 0.75,
+      "min_depth70": 0.62,
+      "mean_depth70": 0.76,
+      "bounds_margin": 90
+    },
+    "GLOBAL": {
+      "min_ref_supported": 0.78,
+      "mean_ref_supported": 0.86,
+      "min_candidate_known": 0.97,
+      "max_median_delta": 26,
+      "max_mean_median_delta": 22,
+      "min_mean_close35": 0.76,
+      "depth_cm": 45,
+      "normal_deg": 28
+    },
+    "PATCH": {
+      "min_ref_supported": 0.75,
+      "min_candidate_known": 0.95,
+      "max_median_delta": 27,
+      "max_angle": 28,
+      "strength_floor": 0.65,
+      "strength_scale": 0.22,
+      "anisotropy_floor": 0.1,
+      "anisotropy_scale": 0.32,
+      "pitch_ratio_min": 0.45,
+      "pitch_ratio_max": 2.2
+    }
+  },
+  "native": {
+    "identity": {
+      "pugc_sha256": "f150e1f3a2abb55a09a6d3c721baf7ee8376597223c86212fb04fe9ab0f84436",
+      "receipt_sha256": "f174e91c1b5565bad4f28ad2937efa990e15c2c47628410680358096a8a2b1f3",
+      "pair_sha256": "b89d261e0f9b6e8f8e4c04b4944d8ec67843574744cddbbde0f080e5e33e0fb6"
+    },
+    "validation": {
+      "name": "Tide Loom",
+      "dataVersion": 3,
+      "buildVersion": "2611.1.2",
+      "profile": "pugc-editor-3bd69a10",
+      "profile_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+      "sources": {
+        "catalog": "data/catalog/objects.json + data/catalog/devices.json",
+        "source": "PUBG_IDA fmodel clean catalog",
+        "budget": "data/catalog/placementBudget.json (manual-ingame-observed)",
+        "device_budget": "Toolkit limit; IDs 50–52 and their weights from the pugclogic catalog",
+        "repository": "https://github.com/PlzDntKilMeh/pugc-editor",
+        "scale": "docs/UGC_WORKFLOW_RU.md, policy of this toolkit"
+      },
+      "objects": 152,
+      "distinct_ids": 5,
+      "ids": {
+        "12005": 24,
+        "12066": 27,
+        "12069": 19,
+        "13013": 42,
+        "16211": 40
+      },
+      "devices": 0,
+      "deviceEvents": 0,
+      "scaleMinimum": 0.1,
+      "scaleMaximum": 18.01,
+      "budget": [
+        {
+          "key": "total",
+          "label": "Total",
+          "match": "all",
+          "count": 152,
+          "weight": 152,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 152
+          },
+          "remaining": null,
+          "available_after_road_and_shoulder": null,
+          "complete": true
+        },
+        {
+          "key": "prop",
+          "label": "Props",
+          "objectType": "Prop",
+          "limit": 3000,
+          "count": 152,
+          "weight": 152,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 152
+          },
+          "remaining": 2848,
+          "available_after_road_and_shoulder": 3000,
+          "complete": true
+        },
+        {
+          "key": "device",
+          "label": "Devices",
+          "objectType": "Device",
+          "limit": 1100,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 1100,
+          "available_after_road_and_shoulder": 1100,
+          "complete": true
+        },
+        {
+          "key": "LargeHouse",
+          "label": "Large House",
+          "subCategory": "LargeHouse",
+          "limit": 1,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 1,
+          "available_after_road_and_shoulder": 1,
+          "complete": true
+        },
+        {
+          "key": "MediumHouse",
+          "label": "Medium House",
+          "subCategory": "MediumHouse",
+          "limit": 5,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 5,
+          "available_after_road_and_shoulder": 5,
+          "complete": true
+        },
+        {
+          "key": "SmallHouse",
+          "label": "Small House",
+          "subCategory": "SmallHouse",
+          "limit": 40,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 40,
+          "available_after_road_and_shoulder": 40,
+          "complete": true
+        },
+        {
+          "key": "vehicle-spawn-device",
+          "label": "Vehicle Spawn Device",
+          "objectId": 25,
+          "limit": 25,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 25,
+          "available_after_road_and_shoulder": 25,
+          "complete": true
+        },
+        {
+          "key": "light-device",
+          "label": "Light Device",
+          "objectId": 33,
+          "limit": 100,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 100,
+          "available_after_road_and_shoulder": 100,
+          "complete": true
+        },
+        {
+          "key": "smoke-device",
+          "label": "Smoke Device",
+          "objectId": 36,
+          "limit": 30,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 30,
+          "available_after_road_and_shoulder": 30,
+          "complete": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "valid": true
+    },
+    "default_gameplay_settings": true,
+    "root_fields_are_default_schema": true,
+    "only_stock_static_props": true,
+    "placements": 152,
+    "placement_limit": 155,
+    "basic_native_pass": true,
+    "canonical_mesh_pack": true,
+    "canonical_texture_pack": true,
+    "native_geometry_triangles": 34424,
+    "native_gate_pass": true
+  },
+  "pinned_assets": {
+    "mesh_sha256": "fd0354e746b0f51c0479f4e9629277fd3e3abd6f4f90cff87aaf30346138e7a2",
+    "texture_sha256": "9e282ec3eb9ac9d4935430d7c0b00c7990dce10dd232bf002e89a2736088a196"
+  },
+  "native_appearance_binding_diagnostics": [],
+  "reference_geometry_sha256": "2d58bda8a87a120eaba87166c79c4f1a36e687b5f4e7b68318ff5be57b8fb0a8",
+  "reference_appearance_sha256": "635c5ab7e951f2b8b0fd22b29e3e77046ccbbb8bcd3a841130623edf0a58a6a0",
+  "fixed_origin_cm": [
+    51000,
+    51000,
+    1060
+  ],
+  "geometry": {
+    "bounds_reference_local_cm": [
+      [
+        -1189.999960000001,
+        -860.000039999999,
+        0.0
+      ],
+      [
+        1011.9999899999966,
+        847.0000300000029,
+        517.99998
+      ]
+    ],
+    "bounds_native_local_cm": [
+      [
+        -1188.0414429529992,
+        -864.6429487166097,
+        -0.5922191147883495
+      ],
+      [
+        1020.0865230557756,
+        852.6338845590726,
+        519.3928170876102
+      ]
+    ],
+    "exterior_bound_extension_cm": [
+      [
+        0.0,
+        4.642908716610691,
+        0.5922191147883495
+      ],
+      [
+        8.086533055779,
+        5.633854559069732,
+        1.3928370876101326
+      ]
+    ],
+    "bounds_pass": true,
+    "feature_groups": {
+      "arrival_ground_plane": {
+        "passed": 3,
+        "total": 3,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "height",
+              [
+                -1098,
+                -333,
+                119
+              ],
+              48,
+              19
+            ],
+            "pass": true,
+            "measured": 48.00999959789034
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -839,
+                -509,
+                119
+              ],
+              48,
+              19
+            ],
+            "pass": true,
+            "measured": 48.009999597890314
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -755,
+                295,
+                119
+              ],
+              48,
+              19
+            ],
+            "pass": true,
+            "measured": 48.00999959789034
+          }
+        ]
+      },
+      "stairs_distinct_rise": {
+        "passed": 9,
+        "total": 9,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "height",
+              [
+                -930,
+                0,
+                260
+              ],
+              68,
+              13
+            ],
+            "pass": true,
+            "measured": 68.00999984362852
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -886,
+                0,
+                260
+              ],
+              88,
+              13
+            ],
+            "pass": true,
+            "measured": 88.00999984362852
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -842,
+                0,
+                260
+              ],
+              108,
+              13
+            ],
+            "pass": true,
+            "measured": 108.00999984362852
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -798,
+                0,
+                260
+              ],
+              128,
+              13
+            ],
+            "pass": true,
+            "measured": 128.00999984362852
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -754,
+                0,
+                260
+              ],
+              148,
+              13
+            ],
+            "pass": true,
+            "measured": 148.00999984362852
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -710,
+                0,
+                260
+              ],
+              168,
+              13
+            ],
+            "pass": true,
+            "measured": 168.00999984362852
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -666,
+                0,
+                260
+              ],
+              188,
+              13
+            ],
+            "pass": true,
+            "measured": 188.00999984362852
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -622,
+                0,
+                260
+              ],
+              208,
+              13
+            ],
+            "pass": true,
+            "measured": 208.00999984362852
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -578,
+                0,
+                260
+              ],
+              228,
+              13
+            ],
+            "pass": true,
+            "measured": 228.00999984362852
+          }
+        ]
+      },
+      "main_upper_plane": {
+        "passed": 9,
+        "total": 9,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "height",
+              [
+                -422,
+                -645,
+                330
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 228.02859696285807
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -422,
+                183,
+                330
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 228.02859696285827
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -422,
+                710,
+                330
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 228.0285969628584
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -115,
+                -645,
+                330
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 228.04657047939372
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -115,
+                183,
+                330
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 228.04657047939395
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -115,
+                710,
+                330
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 228.0465704793941
+          },
+          {
+            "spec": [
+              "height",
+              [
+                132,
+                -645,
+                330
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 227.89998404680938
+          },
+          {
+            "spec": [
+              "height",
+              [
+                132,
+                183,
+                330
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 227.8999840468096
+          },
+          {
+            "spec": [
+              "height",
+              [
+                132,
+                710,
+                330
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 227.89998404680975
+          }
+        ]
+      },
+      "crosswise_upper_branch": {
+        "passed": 6,
+        "total": 6,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "height",
+              [
+                483,
+                -112,
+                344
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 227.9000172168093
+          },
+          {
+            "spec": [
+              "height",
+              [
+                483,
+                176,
+                344
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 227.90001721680932
+          },
+          {
+            "spec": [
+              "height",
+              [
+                729,
+                -112,
+                344
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 227.9000172168092
+          },
+          {
+            "spec": [
+              "height",
+              [
+                729,
+                176,
+                344
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 227.90001721680923
+          },
+          {
+            "spec": [
+              "height",
+              [
+                788,
+                -112,
+                344
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 227.90001721680918
+          },
+          {
+            "spec": [
+              "height",
+              [
+                788,
+                176,
+                344
+              ],
+              228,
+              18
+            ],
+            "pass": true,
+            "measured": 227.9000172168092
+          }
+        ]
+      },
+      "low_eastern_apron": {
+        "passed": 3,
+        "total": 3,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "height",
+              [
+                417,
+                -372,
+                124
+              ],
+              52,
+              18
+            ],
+            "pass": true,
+            "measured": 52.1166692249776
+          },
+          {
+            "spec": [
+              "height",
+              [
+                710,
+                -479,
+                124
+              ],
+              52,
+              18
+            ],
+            "pass": true,
+            "measured": 52.1166647292782
+          },
+          {
+            "spec": [
+              "height",
+              [
+                847,
+                -275,
+                124
+              ],
+              52,
+              18
+            ],
+            "pass": true,
+            "measured": 52.11666643255114
+          }
+        ]
+      },
+      "blue_opening_1": {
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "clear",
+              [
+                -375,
+                690,
+                337
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -375,
+                690,
+                389
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -324,
+                690,
+                337
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -324,
+                690,
+                389
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "blue_opening_2": {
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "clear",
+              [
+                -188,
+                690,
+                337
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -188,
+                690,
+                389
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -125,
+                690,
+                337
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -125,
+                690,
+                389
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "blue_opening_3": {
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "clear",
+              [
+                35,
+                690,
+                337
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                35,
+                690,
+                389
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                92,
+                690,
+                337
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                92,
+                690,
+                389
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              137
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "blue_strips_between_openings": {
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "near",
+              [
+                -450,
+                641,
+                383
+              ],
+              25
+            ],
+            "pass": true,
+            "measured": 8.544629019398874
+          },
+          {
+            "spec": [
+              "near",
+              [
+                -256,
+                641,
+                383
+              ],
+              25
+            ],
+            "pass": true,
+            "measured": 8.412712050148613
+          },
+          {
+            "spec": [
+              "near",
+              [
+                -56,
+                641,
+                383
+              ],
+              25
+            ],
+            "pass": true,
+            "measured": 8.265811880667167
+          },
+          {
+            "spec": [
+              "near",
+              [
+                206,
+                641,
+                383
+              ],
+              25
+            ],
+            "pass": true,
+            "measured": 14.371626383231925
+          }
+        ]
+      },
+      "open_underside": {
+        "passed": 3,
+        "total": 3,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "clear",
+              [
+                -249,
+                -749,
+                100
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              1532
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -65,
+                -749,
+                100
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              1532
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                41,
+                -749,
+                100
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              1532
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "distinct_gabled_roof_levels": {
+        "passed": 6,
+        "total": 6,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "height",
+              [
+                513,
+                -101,
+                690
+              ],
+              494.125,
+              19
+            ],
+            "pass": true,
+            "measured": 494.1764974329769
+          },
+          {
+            "spec": [
+              "height",
+              [
+                513,
+                91,
+                690
+              ],
+              517.875,
+              19
+            ],
+            "pass": true,
+            "measured": 518.1764974329768
+          },
+          {
+            "spec": [
+              "height",
+              [
+                513,
+                259,
+                690
+              ],
+              496.875,
+              19
+            ],
+            "pass": true,
+            "measured": 496.92649743322727
+          },
+          {
+            "spec": [
+              "height",
+              [
+                769,
+                -101,
+                690
+              ],
+              494.125,
+              19
+            ],
+            "pass": true,
+            "measured": 494.1764993951695
+          },
+          {
+            "spec": [
+              "height",
+              [
+                769,
+                91,
+                690
+              ],
+              517.875,
+              19
+            ],
+            "pass": true,
+            "measured": 518.1764993951696
+          },
+          {
+            "spec": [
+              "height",
+              [
+                769,
+                259,
+                690
+              ],
+              496.875,
+              19
+            ],
+            "pass": true,
+            "measured": 496.9264993954199
+          }
+        ]
+      },
+      "four_canopy_stanchions": {
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "near",
+              [
+                403,
+                -89,
+                355
+              ],
+              32
+            ],
+            "pass": true,
+            "measured": 18.273285137758204
+          },
+          {
+            "spec": [
+              "near",
+              [
+                400,
+                262,
+                355
+              ],
+              32
+            ],
+            "pass": true,
+            "measured": 18.273285137758204
+          },
+          {
+            "spec": [
+              "near",
+              [
+                865,
+                -89,
+                355
+              ],
+              32
+            ],
+            "pass": true,
+            "measured": 18.273285137758204
+          },
+          {
+            "spec": [
+              "near",
+              [
+                850,
+                260,
+                355
+              ],
+              32
+            ],
+            "pass": true,
+            "measured": 18.273285137758204
+          }
+        ]
+      }
+    },
+    "feature_pass": true,
+    "triangles": 34424
+  },
+  "whole": {
+    "views": {
+      "flight-overview": {
+        "camera": {
+          "name": "flight-overview",
+          "toward": [
+            -2972.1480938127424,
+            -3242.343375068449,
+            2377.718475050195
+          ],
+          "up": [
+            0.3213365866544242,
+            0.3505490036230093,
+            0.8796921018948614
+          ],
+          "target_cm": [
+            50940.0,
+            51060.0,
+            1320.0
+          ],
+          "width_cm": 3000.0,
+          "screen_basis": [
+            [
+              -0.7371541402007423,
+              0.6757246285173452,
+              0.0
+            ],
+            [
+              -0.3213365866544242,
+              -0.3505490036230093,
+              -0.8796921018948614
+            ],
+            [
+              -0.5944296187625479,
+              -0.6484686750136904,
+              0.4755436950100389
+            ]
+          ],
+          "depth_interval_cm": [
+            -3499.999999999999,
+            4990.000000000001
+          ],
+          "preview_pose": {
+            "eye_cm": [
+              47967.85190618726,
+              47817.65662493155,
+              3697.718475050195
+            ],
+            "target_cm": [
+              50940,
+              51060,
+              1320
+            ],
+            "roll_deg": 0,
+            "clip_cm": [
+              10,
+              8500
+            ],
+            "ortho_height_cm": 2000.0
+          },
+          "projection": "orthographic",
+          "resolution": [
+            690,
+            460
+          ],
+          "cm_per_px": 4.3478260869565215,
+          "basis_right_down_toward": [
+            [
+              -0.7371541402007423,
+              0.6757246285173452,
+              0.0
+            ],
+            [
+              -0.3213365866544242,
+              -0.3505490036230093,
+              -0.8796921018948614
+            ],
+            [
+              -0.5944296187625479,
+              -0.6484686750136904,
+              0.4755436950100389
+            ]
+          ]
+        },
+        "reference_framing": {
+          "triangles_total": 492,
+          "triangles_candidate_screen_footprints": 492,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 197,
+          "completely_framed": true
+        },
+        "native_framing": {
+          "triangles_total": 34424,
+          "triangles_candidate_screen_footprints": 13714,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 2582,
+          "completely_framed": true
+        },
+        "geometry": {
+          "mesh_silhouette_iou": 0.9533239038189534,
+          "shared_mesh_foreground_px": 85598,
+          "within_70cm_px": 84002,
+          "within_70cm_fraction_on_shared_foreground": 0.9813547045491717,
+          "reference_nominal_foreground_px": 87171,
+          "native_nominal_foreground_px": 88216,
+          "reference_only_nominal_px": 1573,
+          "native_only_nominal_px": 2618,
+          "median_shared_depth_delta_cm": 0.11272824069540377
+        },
+        "material": {
+          "reference_front_states": {
+            "background": 230229,
+            "supported": 87167,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 4
+          },
+          "native_front_states": {
+            "background": 229220,
+            "supported": 87096,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 1084
+          },
+          "missing_native_front_px": 1592,
+          "extra_native_front_px": 2601,
+          "depth_mismatch_px": 1981,
+          "normal_mismatch_after_depth_px": 5467,
+          "unresolved_after_alignment_px": 922,
+          "matched_known_px": 77209,
+          "reference_intended_foreground_px": 87171,
+          "reference_support": 0.8857188743963015,
+          "candidate_known": 0.9877069630301656,
+          "median_delta": 17.56234322939641,
+          "close_35": 1.0,
+          "support_pass": true,
+          "candidate_known_pass": true,
+          "color_pass": true
+        }
+      },
+      "canopy-overview": {
+        "camera": {
+          "name": "canopy-overview",
+          "toward": [
+            2766.02155814624,
+            3595.828025590112,
+            2102.176384191143
+          ],
+          "up": [
+            -0.2563439125290882,
+            -0.33324708628781335,
+            0.90732253250427
+          ],
+          "target_cm": [
+            50940.0,
+            51060.0,
+            1320.0
+          ],
+          "width_cm": 3000.0,
+          "screen_basis": [
+            [
+              0.792623989104599,
+              -0.609710760849694,
+              0.0
+            ],
+            [
+              0.2563439125290882,
+              0.33324708628781335,
+              -0.90732253250427
+            ],
+            [
+              0.5532043116292495,
+              0.7191656051180215,
+              0.42043527683822884
+            ]
+          ],
+          "depth_interval_cm": [
+            -3500.000000000002,
+            4989.999999999998
+          ],
+          "preview_pose": {
+            "eye_cm": [
+              53706.02155814624,
+              54655.82802559011,
+              3422.176384191143
+            ],
+            "target_cm": [
+              50940,
+              51060,
+              1320
+            ],
+            "roll_deg": 0,
+            "clip_cm": [
+              10,
+              8500
+            ],
+            "ortho_height_cm": 2000.0
+          },
+          "projection": "orthographic",
+          "resolution": [
+            690,
+            460
+          ],
+          "cm_per_px": 4.3478260869565215,
+          "basis_right_down_toward": [
+            [
+              0.792623989104599,
+              -0.609710760849694,
+              0.0
+            ],
+            [
+              0.2563439125290882,
+              0.33324708628781335,
+              -0.90732253250427
+            ],
+            [
+              0.5532043116292495,
+              0.7191656051180215,
+              0.42043527683822884
+            ]
+          ]
+        },
+        "reference_framing": {
+          "triangles_total": 492,
+          "triangles_candidate_screen_footprints": 492,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 153,
+          "completely_framed": true
+        },
+        "native_framing": {
+          "triangles_total": 34424,
+          "triangles_candidate_screen_footprints": 13496,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 2312,
+          "completely_framed": true
+        },
+        "geometry": {
+          "mesh_silhouette_iou": 0.9742793138970192,
+          "shared_mesh_foreground_px": 59584,
+          "within_70cm_px": 55796,
+          "within_70cm_fraction_on_shared_foreground": 0.9364258861439313,
+          "reference_nominal_foreground_px": 59729,
+          "native_nominal_foreground_px": 61012,
+          "reference_only_nominal_px": 145,
+          "native_only_nominal_px": 1428,
+          "median_shared_depth_delta_cm": 0.15677029300422873
+        },
+        "material": {
+          "reference_front_states": {
+            "background": 257671,
+            "supported": 59723,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 6
+          },
+          "native_front_states": {
+            "background": 256408,
+            "supported": 59961,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 1031
+          },
+          "missing_native_front_px": 156,
+          "extra_native_front_px": 1419,
+          "depth_mismatch_px": 4227,
+          "normal_mismatch_after_depth_px": 4275,
+          "unresolved_after_alignment_px": 912,
+          "matched_known_px": 50159,
+          "reference_intended_foreground_px": 59729,
+          "reference_support": 0.8397763230591505,
+          "candidate_known": 0.9830961437565582,
+          "median_delta": 24.668216774953603,
+          "close_35": 1.0,
+          "support_pass": true,
+          "candidate_known_pass": true,
+          "color_pass": true
+        }
+      },
+      "whole-plan": {
+        "camera": {
+          "name": "whole-plan",
+          "toward": [
+            0.0,
+            0.0,
+            5000.0
+          ],
+          "up": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "target_cm": [
+            50940.0,
+            51080.0,
+            1300.0
+          ],
+          "width_cm": 3060.0,
+          "screen_basis": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "depth_interval_cm": [
+            -3500.0,
+            4990.0
+          ],
+          "preview_pose": {
+            "eye_cm": [
+              50940.0,
+              51080.0,
+              6300.0
+            ],
+            "target_cm": [
+              50940,
+              51080,
+              1300
+            ],
+            "roll_deg": 0,
+            "clip_cm": [
+              10,
+              8500
+            ],
+            "ortho_height_cm": 2040.0
+          },
+          "projection": "orthographic",
+          "resolution": [
+            690,
+            460
+          ],
+          "cm_per_px": 4.434782608695652,
+          "basis_right_down_toward": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "reference_framing": {
+          "triangles_total": 492,
+          "triangles_candidate_screen_footprints": 170,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 59,
+          "completely_framed": true
+        },
+        "native_framing": {
+          "triangles_total": 34424,
+          "triangles_candidate_screen_footprints": 4865,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 792,
+          "completely_framed": true
+        },
+        "geometry": {
+          "mesh_silhouette_iou": 0.969355232416222,
+          "shared_mesh_foreground_px": 138991,
+          "within_70cm_px": 135277,
+          "within_70cm_fraction_on_shared_foreground": 0.9732788453928671,
+          "reference_nominal_foreground_px": 140997,
+          "native_nominal_foreground_px": 141379,
+          "reference_only_nominal_px": 2006,
+          "native_only_nominal_px": 2388,
+          "median_shared_depth_delta_cm": 0.050518579672857555
+        },
+        "material": {
+          "reference_front_states": {
+            "background": 176403,
+            "supported": 140997,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 0
+          },
+          "native_front_states": {
+            "background": 176408,
+            "supported": 138549,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 2443
+          },
+          "missing_native_front_px": 2391,
+          "extra_native_front_px": 2386,
+          "depth_mismatch_px": 3840,
+          "normal_mismatch_after_depth_px": 1602,
+          "unresolved_after_alignment_px": 2068,
+          "matched_known_px": 131096,
+          "reference_intended_foreground_px": 140997,
+          "reference_support": 0.9297786477726476,
+          "candidate_known": 0.9826727757603269,
+          "median_delta": 23.954434005815095,
+          "close_35": 1.0,
+          "support_pass": true,
+          "candidate_known_pass": true,
+          "color_pass": true
+        }
+      },
+      "open-underside": {
+        "camera": {
+          "name": "open-underside",
+          "toward": [
+            -687.5644073676449,
+            -4911.17433834033,
+            638.4526639842434
+          ],
+          "up": [
+            0.017704017139732867,
+            0.12645726528380696,
+            0.9918140591028426
+          ],
+          "target_cm": [
+            50940.0,
+            51060.0,
+            1300.0
+          ],
+          "width_cm": 2900.0,
+          "screen_basis": [
+            [
+              -0.9903417466743303,
+              0.1386478445344054,
+              0.0
+            ],
+            [
+              -0.017704017139732867,
+              -0.12645726528380696,
+              -0.9918140591028426
+            ],
+            [
+              -0.1375128814735285,
+              -0.9822348676680666,
+              0.12769053279684867
+            ]
+          ],
+          "depth_interval_cm": [
+            -3500.000000000002,
+            4989.999999999998
+          ],
+          "preview_pose": {
+            "eye_cm": [
+              50252.435592632355,
+              46148.82566165967,
+              1938.4526639842434
+            ],
+            "target_cm": [
+              50940,
+              51060,
+              1300
+            ],
+            "roll_deg": 0,
+            "clip_cm": [
+              10,
+              8500
+            ],
+            "ortho_height_cm": 1933.3333333333333
+          },
+          "projection": "orthographic",
+          "resolution": [
+            690,
+            460
+          ],
+          "cm_per_px": 4.202898550724638,
+          "basis_right_down_toward": [
+            [
+              -0.9903417466743303,
+              0.1386478445344054,
+              0.0
+            ],
+            [
+              -0.017704017139732867,
+              -0.12645726528380696,
+              -0.9918140591028426
+            ],
+            [
+              -0.1375128814735285,
+              -0.9822348676680666,
+              0.12769053279684867
+            ]
+          ]
+        },
+        "reference_framing": {
+          "triangles_total": 492,
+          "triangles_candidate_screen_footprints": 491,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 212,
+          "completely_framed": true
+        },
+        "native_framing": {
+          "triangles_total": 34424,
+          "triangles_candidate_screen_footprints": 11352,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 2447,
+          "completely_framed": true
+        },
+        "geometry": {
+          "mesh_silhouette_iou": 0.9275706695958215,
+          "shared_mesh_foreground_px": 41378,
+          "within_70cm_px": 40710,
+          "within_70cm_fraction_on_shared_foreground": 0.9838561554449224,
+          "reference_nominal_foreground_px": 43720,
+          "native_nominal_foreground_px": 42267,
+          "reference_only_nominal_px": 2342,
+          "native_only_nominal_px": 889,
+          "median_shared_depth_delta_cm": 0.44267247982395475
+        },
+        "material": {
+          "reference_front_states": {
+            "background": 273680,
+            "supported": 43720,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 0
+          },
+          "native_front_states": {
+            "background": 275150,
+            "supported": 41372,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 878
+          },
+          "missing_native_front_px": 2356,
+          "extra_native_front_px": 886,
+          "depth_mismatch_px": 981,
+          "normal_mismatch_after_depth_px": 3981,
+          "unresolved_after_alignment_px": 789,
+          "matched_known_px": 35613,
+          "reference_intended_foreground_px": 43720,
+          "reference_support": 0.8145699908508691,
+          "candidate_known": 0.9792189349112426,
+          "median_delta": 13.072829353752129,
+          "close_35": 1.0,
+          "support_pass": true,
+          "candidate_known_pass": true,
+          "color_pass": true
+        }
+      }
+    },
+    "summary": {
+      "all_whole_views_unclipped": true,
+      "mean_iou": 0.956132279932004,
+      "mean_depth70": 0.9687288978827232,
+      "mean_reference_support": 0.8674609590197422,
+      "mean_median_delta": 19.814455840979306,
+      "mean_close35": 1.0,
+      "all_candidate_known": true,
+      "whole_geometry_pass": true,
+      "whole_material_pass": true
+    }
+  },
+  "local": {
+    "windows": {
+      "mineral_arrival": {
+        "camera": {
+          "name": "mineral_arrival",
+          "toward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "target_cm": [
+            50130.0,
+            50621.0,
+            1108.0
+          ],
+          "width_cm": 433,
+          "screen_basis": null,
+          "depth_interval_cm": [
+            -52.0,
+            52.0
+          ],
+          "preview_pose": null,
+          "projection": "orthographic",
+          "resolution": [
+            440,
+            240
+          ],
+          "cm_per_px": 0.9840909090909091,
+          "basis_right_down_toward": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "role_substring": "sandstone arrival",
+        "resolved_source_roles": [
+          "r00001: sandstone arrival court/sandstone arrival court:0"
+        ],
+        "pattern_expected": false,
+        "reference_role_px": 105600,
+        "reference_front_states": {
+          "background": 0,
+          "supported": 105600,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "candidate_front_states": {
+          "background": 1967,
+          "supported": 103633,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "compared": 103633,
+        "reference_support": 0.981373106060606,
+        "candidate_known": 1.0,
+        "median_delta": 11.517570446950877,
+        "candidate_median_lab": [
+          61.83685969535465,
+          1.605607508612994,
+          19.79000252914318
+        ],
+        "color_pass": true,
+        "pass": true
+      },
+      "timber_main": {
+        "camera": {
+          "name": "timber_main",
+          "toward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "target_cm": [
+            50840.0,
+            50600.0,
+            1288.0
+          ],
+          "width_cm": 425,
+          "screen_basis": null,
+          "depth_interval_cm": [
+            -55.0,
+            55.0
+          ],
+          "preview_pose": null,
+          "projection": "orthographic",
+          "resolution": [
+            440,
+            240
+          ],
+          "cm_per_px": 0.9659090909090909,
+          "basis_right_down_toward": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "role_substring": "main open timber",
+        "resolved_source_roles": [
+          "r00012: main open timber deck lengthwise/main open timber deck lengthwise:0"
+        ],
+        "pattern_expected": true,
+        "reference_role_px": 105600,
+        "reference_front_states": {
+          "background": 0,
+          "supported": 105600,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "candidate_front_states": {
+          "background": 1440,
+          "supported": 104160,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "compared": 104160,
+        "reference_support": 0.9863636363636363,
+        "candidate_known": 1.0,
+        "median_delta": 27.059756094088222,
+        "candidate_median_lab": [
+          32.857310502545744,
+          1.8730826144909702,
+          9.251211793475317
+        ],
+        "color_pass": false,
+        "source_pattern": {
+          "defined": true,
+          "samples": 83720,
+          "strength_lstar": 1.8477897321928698,
+          "anisotropy": 0.8682428356997803,
+          "angle_deg": 177.4591120465152,
+          "pitch_cm": 36.697909067498735
+        },
+        "native_pattern": {
+          "defined": true,
+          "samples": 83720,
+          "strength_lstar": 3.236507276679588,
+          "anisotropy": 0.6074672654681348,
+          "angle_deg": 2.1279034553974427,
+          "pitch_cm": 36.697909067498735
+        },
+        "pattern_pass": true,
+        "angle_error": 4.668791408882271,
+        "pitch_ratio": 1.0,
+        "pass": false
+      },
+      "timber_branch": {
+        "camera": {
+          "name": "timber_branch",
+          "toward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "target_cm": [
+            51606.0,
+            51123.0,
+            1288.0
+          ],
+          "width_cm": 330,
+          "screen_basis": null,
+          "depth_interval_cm": [
+            -55.0,
+            55.0
+          ],
+          "preview_pose": null,
+          "projection": "orthographic",
+          "resolution": [
+            440,
+            240
+          ],
+          "cm_per_px": 0.75,
+          "basis_right_down_toward": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "role_substring": "side open timber",
+        "resolved_source_roles": [
+          "r00013: side open timber deck crosswise/side open timber deck crosswise:0"
+        ],
+        "pattern_expected": true,
+        "reference_role_px": 105600,
+        "reference_front_states": {
+          "background": 0,
+          "supported": 105600,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "candidate_front_states": {
+          "background": 1762,
+          "supported": 103838,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "compared": 103838,
+        "reference_support": 0.9833143939393939,
+        "candidate_known": 1.0,
+        "median_delta": 26.277336582837375,
+        "candidate_median_lab": [
+          33.16426110095335,
+          2.4416485178923306,
+          9.718833648464697
+        ],
+        "color_pass": true,
+        "source_pattern": {
+          "defined": true,
+          "samples": 82175,
+          "strength_lstar": 1.9627246505230131,
+          "anisotropy": 0.8536658747489371,
+          "angle_deg": 87.07618017387803,
+          "pitch_cm": 36.697909067498735
+        },
+        "native_pattern": {
+          "defined": true,
+          "samples": 82175,
+          "strength_lstar": 3.297982970080655,
+          "anisotropy": 0.5613278021878148,
+          "angle_deg": 90.40710075312745,
+          "pitch_cm": 36.697909067498735
+        },
+        "pattern_pass": true,
+        "angle_error": 3.3309205792494225,
+        "pitch_ratio": 1.0,
+        "pass": true
+      },
+      "blue_screen": {
+        "camera": {
+          "name": "blue_screen",
+          "toward": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "target_cm": [
+            50873.0,
+            51641.0,
+            1431.0
+          ],
+          "width_cm": 610,
+          "screen_basis": null,
+          "depth_interval_cm": [
+            -60.0,
+            60.0
+          ],
+          "preview_pose": null,
+          "projection": "orthographic",
+          "resolution": [
+            440,
+            240
+          ],
+          "cm_per_px": 1.3863636363636365,
+          "basis_right_down_toward": [
+            [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              0.0,
+              -1.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "role_substring": "blue",
+        "resolved_source_roles": [
+          "r00014: blue upright panel 0/blue upright panel 0:0",
+          "r00015: blue upright panel 1/blue upright panel 1:0",
+          "r00016: blue upright panel 2/blue upright panel 2:0",
+          "r00017: blue upright panel 3/blue upright panel 3:0",
+          "r00018: blue long panel sill/blue long panel sill:0",
+          "r00019: blue long panel lintel/blue long panel lintel:0",
+          "r00020: blue perpendicular return 0/blue perpendicular return 0:0",
+          "r00021: blue perpendicular return 1/blue perpendicular return 1:0",
+          "r00022: blue perpendicular high return/blue perpendicular high return:0"
+        ],
+        "pattern_expected": true,
+        "reference_role_px": 67760,
+        "reference_front_states": {
+          "background": 37840,
+          "supported": 67760,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "candidate_front_states": {
+          "background": 58235,
+          "supported": 47365,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "compared": 46857,
+        "reference_support": 0.6915141676505313,
+        "candidate_known": 1.0,
+        "median_delta": 11.233255201323477,
+        "candidate_median_lab": [
+          51.72347924972793,
+          -8.706071769374823,
+          -22.635168824145534
+        ],
+        "color_pass": false,
+        "source_pattern": {
+          "defined": true,
+          "samples": 35369,
+          "strength_lstar": 1.9201715360044636,
+          "anisotropy": 0.7750261289516921,
+          "angle_deg": 172.1320003782171,
+          "pitch_cm": 29.284223669808345
+        },
+        "native_pattern": {
+          "defined": true,
+          "samples": 35369,
+          "strength_lstar": 1.15097983583349,
+          "anisotropy": 0.4315428713589288,
+          "angle_deg": 0.2859604845403875,
+          "pitch_cm": 32.78215638646916
+        },
+        "pattern_pass": true,
+        "angle_error": 8.153960106323325,
+        "pitch_ratio": 1.119447684736377,
+        "pass": false
+      },
+      "dark_roof": {
+        "camera": {
+          "name": "dark_roof",
+          "toward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "target_cm": [
+            51609.0,
+            51086.0,
+            1569.0
+          ],
+          "width_cm": 347,
+          "screen_basis": null,
+          "depth_interval_cm": [
+            -63.0,
+            63.0
+          ],
+          "preview_pose": null,
+          "projection": "orthographic",
+          "resolution": [
+            440,
+            240
+          ],
+          "cm_per_px": 0.7886363636363637,
+          "basis_right_down_toward": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "role_substring": "dark gabled",
+        "resolved_source_roles": [
+          "r00036: dark gabled canopy half 0/dark gabled canopy half 0:0",
+          "r00037: dark gabled canopy half 1/dark gabled canopy half 1:0"
+        ],
+        "pattern_expected": true,
+        "reference_role_px": 105600,
+        "reference_front_states": {
+          "background": 0,
+          "supported": 105600,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "candidate_front_states": {
+          "background": 0,
+          "supported": 90729,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 14871
+        },
+        "compared": 90729,
+        "reference_support": 0.8591761363636363,
+        "candidate_known": 0.8591761363636363,
+        "median_delta": 6.617676650512525,
+        "candidate_median_lab": [
+          28.308899694092936,
+          -6.355978132699391e-06,
+          -0.018960869905904065
+        ],
+        "color_pass": false,
+        "source_pattern": {
+          "defined": true,
+          "samples": 72505,
+          "strength_lstar": 1.9362642544810416,
+          "anisotropy": 0.9288965033876505,
+          "angle_deg": 5.7147314813092995,
+          "pitch_cm": 26.159528550639326
+        },
+        "native_pattern": {
+          "defined": true,
+          "samples": 72505,
+          "strength_lstar": 1.0828834615399705,
+          "anisotropy": 0.013750444268278282,
+          "angle_deg": 40.84485342913409,
+          "pitch_cm": 18.647409385996287
+        },
+        "pattern_pass": false,
+        "angle_error": 35.13012194782479,
+        "pitch_ratio": 0.7128343062413697,
+        "pass": false
+      }
+    },
+    "relations": [
+      {
+        "a": "timber_main",
+        "b": "timber_branch",
+        "condition": "max",
+        "limit": 14,
+        "delta": 0.7975939164995552,
+        "pass": true
+      },
+      {
+        "a": "mineral_arrival",
+        "b": "timber_main",
+        "condition": "min",
+        "limit": 12,
+        "delta": 30.83750840325616,
+        "pass": true
+      },
+      {
+        "a": "blue_screen",
+        "b": "timber_main",
+        "condition": "min",
+        "limit": 18,
+        "delta": 38.53040487156354,
+        "pass": true
+      },
+      {
+        "a": "dark_roof",
+        "b": "timber_main",
+        "condition": "min",
+        "limit": 15,
+        "delta": 10.494408243566847,
+        "pass": false
+      }
+    ],
+    "local_material_pass": false
+  },
+  "gates": {
+    "native": true,
+    "geometry_triangles": true,
+    "whole_plot_unlit_material": true,
+    "local_semantics": false
+  },
+  "pass_automated_gates": false,
+  "PUBG_PC_client": "not_tested"
+}

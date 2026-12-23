@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "id": "rear-screen-opening",
+      "type": "clear_volume",
+      "min_cm": [
+        50789,
+        51253,
+        1130
+      ],
+      "max_cm": [
+        50956,
+        51310,
+        1270
+      ]
+    },
+    {
+      "id": "front-open-bay",
+      "type": "clear_volume",
+      "min_cm": [
+        50800,
+        50785,
+        1130
+      ],
+      "max_cm": [
+        51200,
+        50845,
+        1340
+      ]
+    }
+  ]
+}

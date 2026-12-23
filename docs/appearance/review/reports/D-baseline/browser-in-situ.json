@@ -1,0 +1,364 @@
+{
+  "schema": "pugc.appearance.browser/1",
+  "method": "actual Chromium/WebGL2 / Three.js; reference on left, native on right",
+  "state": "observed",
+  "pair_sha256": "d850953644a5bef3f80fd17598a24d51db55dad382abb14338d90544e8693781",
+  "pugc_sha256": "a8eeff17774a6e1e03507d7fea7430f8bf2282e50915c763c8935c35bf5e4807",
+  "receipt_sha256": "7ba0404f3b5548f3ed976fefc4d9bb120c615fbec42447664049268a358c4b69",
+  "reference_geometry_sha256": "7f523032177d0b10ff602e4e1aca682d88ccca4e015c718d3b859824a290e985",
+  "reference_appearance_sha256": "b05ee3bd4baf2be390e3b4a208c702d30f65d30678587de69cb9b86fb282ad9a",
+  "native_mesh_sha256": "fd0354e746b0f51c0479f4e9629277fd3e3abd6f4f90cff87aaf30346138e7a2",
+  "native_textures_sha256": "9e282ec3eb9ac9d4935430d7c0b00c7990dce10dd232bf002e89a2736088a196",
+  "renderer_bundle_sha256": "015fc3f7fb805c07f68fd092060d1d527116ffc70072921bf8e5bb2cab7b0271",
+  "chromium_version": "158.0.8127.0",
+  "reference_coverage": {
+    "triangle_status": {
+      "textured": 300
+    },
+    "unknown_visualization": "magenta checker; never numerical evidence",
+    "shading": "Shared standard roughness .85, metallic 0, diffuse base color and supported mask. No scene-specific PBR/normal/emissive, no per-vertex colors/BLEND; double-sided."
+  },
+  "native_materials": {
+    "material_counts": {
+      "slots": 6,
+      "textured": 6,
+      "alpha_required": 0,
+      "alpha_mask_missing": 0,
+      "by_binding": {
+        "source_alias": 6
+      },
+      "by_issue": {}
+    },
+    "bindings": {
+      "used": 0,
+      "unused": 0,
+      "shadowed": 0,
+      "unmatched": []
+    },
+    "source_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+    "material_sha256": "67c958a67cfde1e0f12a0c8d57a4b814062ab99544bdcefc0d6a0db925b517b4"
+  },
+  "native_material_diagnostics": [],
+  "missing_native_geometry": [],
+  "budget": [
+    {
+      "key": "total",
+      "label": "Total",
+      "match": "all",
+      "count": 117,
+      "weight": 117,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 117,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": null,
+      "available_after_road_and_shoulder": null,
+      "complete": true
+    },
+    {
+      "key": "prop",
+      "label": "Props",
+      "objectType": "Prop",
+      "limit": 3000,
+      "count": 117,
+      "weight": 117,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 117,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 2883,
+      "available_after_road_and_shoulder": 3000,
+      "complete": true
+    },
+    {
+      "key": "device",
+      "label": "Devices",
+      "objectType": "Device",
+      "limit": 1100,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 1100,
+      "available_after_road_and_shoulder": 1100,
+      "complete": true
+    },
+    {
+      "key": "LargeHouse",
+      "label": "Large House",
+      "subCategory": "LargeHouse",
+      "limit": 1,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 1,
+      "available_after_road_and_shoulder": 1,
+      "complete": true
+    },
+    {
+      "key": "MediumHouse",
+      "label": "Medium House",
+      "subCategory": "MediumHouse",
+      "limit": 5,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 5,
+      "available_after_road_and_shoulder": 5,
+      "complete": true
+    },
+    {
+      "key": "SmallHouse",
+      "label": "Small House",
+      "subCategory": "SmallHouse",
+      "limit": 40,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 40,
+      "available_after_road_and_shoulder": 40,
+      "complete": true
+    },
+    {
+      "key": "vehicle-spawn-device",
+      "label": "Vehicle Spawn Device",
+      "objectId": 25,
+      "limit": 25,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 25,
+      "available_after_road_and_shoulder": 25,
+      "complete": true
+    },
+    {
+      "key": "light-device",
+      "label": "Light Device",
+      "objectId": 33,
+      "limit": 100,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 100,
+      "available_after_road_and_shoulder": 100,
+      "complete": true
+    },
+    {
+      "key": "smoke-device",
+      "label": "Smoke Device",
+      "objectId": 36,
+      "limit": 30,
+      "count": 0,
+      "weight": 0,
+      "unpriced": 0,
+      "zones": {
+        "road": 0,
+        "shoulder": 0,
+        "near": 0,
+        "far": 0,
+        "unclassified": 0
+      },
+      "remaining": 30,
+      "available_after_road_and_shoulder": 30,
+      "complete": true
+    }
+  ],
+  "lighting": {
+    "style": "material-check"
+  },
+  "light_sha256": "4d245d0eb93e2ed675ef8b1b1ad980636a4170b96a58cb0bc0cb3a56c8f8c65c",
+  "cameras_sha256": "239c9dd9b1ba70833f89e0eb42d44312cefba232880ad3aec9a727e61d9956d9",
+  "size": [
+    690,
+    460
+  ],
+  "environment_island_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+  "views": [
+    {
+      "name": "courtyard-overview",
+      "camera": {
+        "eye_cm": [
+          53026.93417539637,
+          47176.13164920726,
+          3596.3767527411655
+        ],
+        "target_cm": [
+          51050,
+          51130,
+          1260
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          10,
+          8500
+        ],
+        "ortho_height_cm": 2000.0
+      },
+      "camera_sha256": "da7a2b7ba23476fa2f57402dc509bab043e7ec8797a7c7d0c922a4f14e4cb945",
+      "reference": {
+        "file": "courtyard-overview-reference.png",
+        "sha256": "d95a9805094a400f9ddb94f108e3a598143d1f9d8957639b86a6f9bc58185b69"
+      },
+      "native": {
+        "file": "courtyard-overview-native.png",
+        "sha256": "58860d591d74211b76093af02f46d3c06934065ba7cc5f45c1fd3ab31121f8f2"
+      },
+      "pair": {
+        "file": "courtyard-overview-pair.png",
+        "sha256": "f642255244593891c886b6c3aaec6f5993582a5c2b75055ec46b5b47e516f435"
+      }
+    },
+    {
+      "name": "rear-overview",
+      "camera": {
+        "eye_cm": [
+          48487.18980430939,
+          54820.446681794485,
+          3453.7655275111647
+        ],
+        "target_cm": [
+          51050,
+          51130,
+          1260
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          10,
+          8500
+        ],
+        "ortho_height_cm": 2000.0
+      },
+      "camera_sha256": "f777d78e083de4b772b430c85c6447ce463f2f908ea48d74d930f5bfaaf7094b",
+      "reference": {
+        "file": "rear-overview-reference.png",
+        "sha256": "7621f2fc7e5f9dd7a32599719878fa0e616456a0f78e327abf0766c4c234405f"
+      },
+      "native": {
+        "file": "rear-overview-native.png",
+        "sha256": "ee2e8371979a5ee3744ab35016012721852ab9bd60cb67d157a9e2917ac9e89f"
+      },
+      "pair": {
+        "file": "rear-overview-pair.png",
+        "sha256": "dc3aab21deeb77eba4bb73d17f02ce72099d68845e96460f8c2eedc4fa683119"
+      }
+    },
+    {
+      "name": "whole-plan",
+      "camera": {
+        "eye_cm": [
+          51040.0,
+          51160.0,
+          6210.0
+        ],
+        "target_cm": [
+          51040,
+          51160,
+          1210
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          10,
+          8500
+        ],
+        "ortho_height_cm": 1973.3333333333333
+      },
+      "camera_sha256": "efc61a7eb2084dfbd3f0debc35f17af45592dbce316e81799a7840e8a54ffdd6",
+      "reference": {
+        "file": "whole-plan-reference.png",
+        "sha256": "8a1dd515aa5358117b3b1a3e6ddf39fad35c6ca7d0939775f2f2a00b395827c1"
+      },
+      "native": {
+        "file": "whole-plan-native.png",
+        "sha256": "e8d55f0752e25d44c0ea0adff92238f3187d3684d71e74440cf18562d7798a89"
+      },
+      "pair": {
+        "file": "whole-plan-pair.png",
+        "sha256": "1cd35b04fe493842ebdf194a397445e7f5a3be3f20b7f919f4d3a5d89f71d3bf"
+      }
+    },
+    {
+      "name": "through-bays",
+      "camera": {
+        "eye_cm": [
+          51877.90497722623,
+          56045.68580228074,
+          1668.0804580747956
+        ],
+        "target_cm": [
+          51050,
+          51130,
+          1280
+        ],
+        "roll_deg": 0,
+        "clip_cm": [
+          10,
+          8500
+        ],
+        "ortho_height_cm": 1880.0
+      },
+      "camera_sha256": "27e5b2d8774a85e072c6e3eec0b56179ed4b9d50ce8cab1f79670686e5c6b311",
+      "reference": {
+        "file": "through-bays-reference.png",
+        "sha256": "1b8607b032334f7e1e51dfffdc86f87417fcc98493547e02ba1e258f9084046f"
+      },
+      "native": {
+        "file": "through-bays-native.png",
+        "sha256": "0346a67175075c5450c0e82bbc794ae21b6a15352de8a72283ae8da5731b2fa3"
+      },
+      "pair": {
+        "file": "through-bays-pair.png",
+        "sha256": "7f6a83d753e9c8697939466c3a8bdaa87c415e11872c8fd3a48e79eca5ec2c3b"
+      }
+    }
+  ],
+  "interpretation": "Screens are for optical review, not a shader/physics/client reproduction or a single quality score. Neutral on unknown native slots and magenta reference unknowns are not matches. Geometry, camera coverage and missing materials must be inspected separately."
+}

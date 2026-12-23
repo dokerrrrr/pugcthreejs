@@ -1,0 +1,8 @@
+{
+  "resolution": [690, 460],
+  "cameras": [
+    {"name":"screen-two-doors","eye_cm":[50540,54450,1830],"target_cm":[50540,51575,1250],"ortho_height_cm":955,"clip_cm":[10,8500]},
+    {"name":"open-return","eye_cm":[47610,50950,1540],"target_cm":[49990,51160,1225],"ortho_height_cm":755,"clip_cm":[10,8500]},
+    {"name":"gallery-connector","eye_cm":[52250,50030,1660],"target_cm":[51415,51175,1270],"ortho_height_cm":845,"clip_cm":[10,8500]}
+  ]
+}

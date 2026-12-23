@@ -1,0 +1,403 @@
+{
+  "pair_sha256": "77bf082d028a63d3d973585e309a7927f6320844d662e0d7b97171b0c3e9716d",
+  "island_sha256": "e72dbad55c8c1499ad899b9e50707a0c657952c60024b94a21043fd15d7540dd",
+  "samples": [
+    {
+      "feature": "arrival_ground_plane",
+      "xy_cm": [
+        49902,
+        50667
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1108,
+      "native_top_z_cm": 1108.0099995978903,
+      "native_top_minus_terrain_cm": 43.16624959789033
+    },
+    {
+      "feature": "arrival_ground_plane",
+      "xy_cm": [
+        50161,
+        50491
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1108,
+      "native_top_z_cm": 1108.0099995978903,
+      "native_top_minus_terrain_cm": 43.16624959789033
+    },
+    {
+      "feature": "arrival_ground_plane",
+      "xy_cm": [
+        50245,
+        51295
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1108,
+      "native_top_z_cm": 1108.0099995978903,
+      "native_top_minus_terrain_cm": 43.16624959789033
+    },
+    {
+      "feature": "stairs_distinct_rise",
+      "xy_cm": [
+        50070,
+        51000
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1128,
+      "native_top_z_cm": 1128.0099998436285,
+      "native_top_minus_terrain_cm": 63.16624984362852
+    },
+    {
+      "feature": "stairs_distinct_rise",
+      "xy_cm": [
+        50114,
+        51000
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1148,
+      "native_top_z_cm": 1148.0099998436285,
+      "native_top_minus_terrain_cm": 83.16624984362852
+    },
+    {
+      "feature": "stairs_distinct_rise",
+      "xy_cm": [
+        50158,
+        51000
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1168,
+      "native_top_z_cm": 1168.0099998436285,
+      "native_top_minus_terrain_cm": 103.16624984362852
+    },
+    {
+      "feature": "stairs_distinct_rise",
+      "xy_cm": [
+        50202,
+        51000
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1188,
+      "native_top_z_cm": 1188.0099998436285,
+      "native_top_minus_terrain_cm": 123.16624984362852
+    },
+    {
+      "feature": "stairs_distinct_rise",
+      "xy_cm": [
+        50246,
+        51000
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1208,
+      "native_top_z_cm": 1208.0099998436285,
+      "native_top_minus_terrain_cm": 143.16624984362852
+    },
+    {
+      "feature": "stairs_distinct_rise",
+      "xy_cm": [
+        50290,
+        51000
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1228,
+      "native_top_z_cm": 1228.0099998436285,
+      "native_top_minus_terrain_cm": 163.16624984362852
+    },
+    {
+      "feature": "stairs_distinct_rise",
+      "xy_cm": [
+        50334,
+        51000
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1248,
+      "native_top_z_cm": 1248.0099998436285,
+      "native_top_minus_terrain_cm": 183.16624984362852
+    },
+    {
+      "feature": "stairs_distinct_rise",
+      "xy_cm": [
+        50378,
+        51000
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1268,
+      "native_top_z_cm": 1268.0099998436285,
+      "native_top_minus_terrain_cm": 203.16624984362852
+    },
+    {
+      "feature": "stairs_distinct_rise",
+      "xy_cm": [
+        50422,
+        51000
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099998436285,
+      "native_top_minus_terrain_cm": 223.16624984362852
+    },
+    {
+      "feature": "main_upper_plane",
+      "xy_cm": [
+        50578,
+        50355
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 223.16624992109087
+    },
+    {
+      "feature": "main_upper_plane",
+      "xy_cm": [
+        50578,
+        51183
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 223.16624992109087
+    },
+    {
+      "feature": "main_upper_plane",
+      "xy_cm": [
+        50578,
+        51710
+      ],
+      "terrain_triangle_z_cm": 1064.84375,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 223.16624992109087
+    },
+    {
+      "feature": "main_upper_plane",
+      "xy_cm": [
+        50885,
+        50355
+      ],
+      "terrain_triangle_z_cm": 1064.51171875,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 223.49828117109087
+    },
+    {
+      "feature": "main_upper_plane",
+      "xy_cm": [
+        50885,
+        51183
+      ],
+      "terrain_triangle_z_cm": 1064.0625,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 223.94749992109087
+    },
+    {
+      "feature": "main_upper_plane",
+      "xy_cm": [
+        50885,
+        51710
+      ],
+      "terrain_triangle_z_cm": 1064.4921875,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 223.51781242109087
+    },
+    {
+      "feature": "main_upper_plane",
+      "xy_cm": [
+        51132,
+        50355
+      ],
+      "terrain_triangle_z_cm": 1064.0625,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 223.94749992109087
+    },
+    {
+      "feature": "main_upper_plane",
+      "xy_cm": [
+        51132,
+        51183
+      ],
+      "terrain_triangle_z_cm": 1063.61328125,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 224.39671867109087
+    },
+    {
+      "feature": "main_upper_plane",
+      "xy_cm": [
+        51132,
+        51710
+      ],
+      "terrain_triangle_z_cm": 1063.03125,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 224.97874992109087
+    },
+    {
+      "feature": "crosswise_upper_branch",
+      "xy_cm": [
+        51483,
+        50888
+      ],
+      "terrain_triangle_z_cm": 1062.95703125,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 225.05296867109087
+    },
+    {
+      "feature": "crosswise_upper_branch",
+      "xy_cm": [
+        51483,
+        51176
+      ],
+      "terrain_triangle_z_cm": 1062.26953125,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 225.74046867109087
+    },
+    {
+      "feature": "crosswise_upper_branch",
+      "xy_cm": [
+        51729,
+        50888
+      ],
+      "terrain_triangle_z_cm": 1061.99609375,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 226.01390617109087
+    },
+    {
+      "feature": "crosswise_upper_branch",
+      "xy_cm": [
+        51729,
+        51176
+      ],
+      "terrain_triangle_z_cm": 1060.8046875,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 227.20531242109087
+    },
+    {
+      "feature": "crosswise_upper_branch",
+      "xy_cm": [
+        51788,
+        50888
+      ],
+      "terrain_triangle_z_cm": 1061.765625,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 226.24437492109087
+    },
+    {
+      "feature": "crosswise_upper_branch",
+      "xy_cm": [
+        51788,
+        51176
+      ],
+      "terrain_triangle_z_cm": 1060.34375,
+      "reference_nominal_top_z_cm": 1288,
+      "native_top_z_cm": 1288.0099999210909,
+      "native_top_minus_terrain_cm": 227.66624992109087
+    },
+    {
+      "feature": "low_eastern_apron",
+      "xy_cm": [
+        51417,
+        50628
+      ],
+      "terrain_triangle_z_cm": 1063.88671875,
+      "reference_nominal_top_z_cm": 1112,
+      "native_top_z_cm": 1112.1166692249776,
+      "native_top_minus_terrain_cm": 48.22995047497761
+    },
+    {
+      "feature": "low_eastern_apron",
+      "xy_cm": [
+        51710,
+        50521
+      ],
+      "terrain_triangle_z_cm": 1062.8515625,
+      "reference_nominal_top_z_cm": 1112,
+      "native_top_z_cm": 1112.1166647292782,
+      "native_top_minus_terrain_cm": 49.26510222927823
+    },
+    {
+      "feature": "low_eastern_apron",
+      "xy_cm": [
+        51847,
+        50725
+      ],
+      "terrain_triangle_z_cm": 1061.64453125,
+      "reference_nominal_top_z_cm": 1112,
+      "native_top_z_cm": 1112.116666432551,
+      "native_top_minus_terrain_cm": 50.47213518255103
+    },
+    {
+      "feature": "distinct_gabled_roof_levels",
+      "xy_cm": [
+        51513,
+        50899
+      ],
+      "terrain_triangle_z_cm": 1062.83984375,
+      "reference_nominal_top_z_cm": 1554.125,
+      "native_top_z_cm": 1554.1764862948949,
+      "native_top_minus_terrain_cm": 491.33664254489486
+    },
+    {
+      "feature": "distinct_gabled_roof_levels",
+      "xy_cm": [
+        51513,
+        51091
+      ],
+      "terrain_triangle_z_cm": 1062.484375,
+      "reference_nominal_top_z_cm": 1577.875,
+      "native_top_z_cm": 1578.1764862948949,
+      "native_top_minus_terrain_cm": 515.6921112948949
+    },
+    {
+      "feature": "distinct_gabled_roof_levels",
+      "xy_cm": [
+        51513,
+        51259
+      ],
+      "terrain_triangle_z_cm": 1062.05859375,
+      "reference_nominal_top_z_cm": 1556.875,
+      "native_top_z_cm": 1556.9264862951452,
+      "native_top_minus_terrain_cm": 494.8678925451452
+    },
+    {
+      "feature": "distinct_gabled_roof_levels",
+      "xy_cm": [
+        51769,
+        50899
+      ],
+      "terrain_triangle_z_cm": 1061.83984375,
+      "reference_nominal_top_z_cm": 1554.125,
+      "native_top_z_cm": 1554.1764530944688,
+      "native_top_minus_terrain_cm": 492.3366093444688
+    },
+    {
+      "feature": "distinct_gabled_roof_levels",
+      "xy_cm": [
+        51769,
+        51091
+      ],
+      "terrain_triangle_z_cm": 1060.82421875,
+      "reference_nominal_top_z_cm": 1577.875,
+      "native_top_z_cm": 1578.1764530944688,
+      "native_top_minus_terrain_cm": 517.3522343444688
+    },
+    {
+      "feature": "distinct_gabled_roof_levels",
+      "xy_cm": [
+        51769,
+        51259
+      ],
+      "terrain_triangle_z_cm": 1060.2890625,
+      "reference_nominal_top_z_cm": 1556.875,
+      "native_top_z_cm": 1556.9264530947191,
+      "native_top_minus_terrain_cm": 496.63739059471914
+    }
+  ],
+  "interpretation": "Native above/below terrain at fixed height probes; not a foundation/collision proof."
+}

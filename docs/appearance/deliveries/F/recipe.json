@@ -1,0 +1,516 @@
+{
+  "schema": 1,
+  "base_sha256": "52c7e96c58e57dd0e795fe65dbe792567fd08d4b1d0913986642f9be0ab1c4fc",
+  "operations": [
+    {
+      "op": "add",
+      "id": "canopy-south",
+      "fields": {
+        "objectId": 16152,
+        "at_cm": [
+          50961.1185,
+          50871.7678,
+          1415.8794
+        ],
+        "rotation_xyzw": [
+          0.069756483,
+          -1e-08,
+          3e-09,
+          0.99756405
+        ],
+        "scale": [
+          14.2,
+          6.86,
+          1.46
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "step-low-middle",
+      "fields": {
+        "objectId": 13016,
+        "at_cm": [
+          51903.3199,
+          50832.5176,
+          1082.9778
+        ],
+        "rotation_xyzw": [
+          -4.6e-08,
+          -1.48e-07,
+          0.580702951,
+          0.814115521
+        ],
+        "scale": [
+          0.49,
+          0.16,
+          0.76
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "seat-east",
+      "fields": {
+        "objectId": 16052,
+        "at_cm": [
+          51261.6057,
+          51038.673,
+          1116.0
+        ],
+        "rotation_xyzw": [
+          -0.0,
+          3e-09,
+          0.573576435,
+          0.819152045
+        ],
+        "scale": [
+          0.91,
+          0.88,
+          0.93
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "accent-outer-blue",
+      "fields": {
+        "objectId": 16037,
+        "at_cm": [
+          51985.5115,
+          50957.5718,
+          1100.0
+        ],
+        "rotation_xyzw": [
+          2e-09,
+          1e-09,
+          0.469471534,
+          0.882947608
+        ],
+        "scale": [
+          0.94,
+          0.94,
+          0.84
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "landing-outer",
+      "fields": {
+        "objectId": 13016,
+        "at_cm": [
+          51760.5466,
+          50881.6784,
+          1106.9977
+        ],
+        "rotation_xyzw": [
+          1.52e-07,
+          1.36e-07,
+          0.58070296,
+          0.814115516
+        ],
+        "scale": [
+          0.8,
+          0.99,
+          0.98
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "canopy-north",
+      "fields": {
+        "objectId": 16152,
+        "at_cm": [
+          50961.1185,
+          51143.722,
+          1415.8106
+        ],
+        "rotation_xyzw": [
+          -0.069756475,
+          -1e-08,
+          4e-09,
+          0.99756405
+        ],
+        "scale": [
+          14.2,
+          6.86,
+          1.46
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "landing-inner",
+      "fields": {
+        "objectId": 13016,
+        "at_cm": [
+          51570.4974,
+          50947.1176,
+          1106.9977
+        ],
+        "rotation_xyzw": [
+          1.5e-08,
+          1.51e-07,
+          -0.165047609,
+          0.986285601
+        ],
+        "scale": [
+          0.52,
+          1.51,
+          0.98
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "accent-rear-red",
+      "fields": {
+        "objectId": 16038,
+        "at_cm": [
+          51750.4029,
+          51039.5838,
+          1100.0
+        ],
+        "rotation_xyzw": [
+          3e-09,
+          3e-09,
+          0.366501203,
+          0.930417577
+        ],
+        "scale": [
+          0.94,
+          0.94,
+          0.84
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "pillar-west-rear",
+      "fields": {
+        "objectId": 12005,
+        "at_cm": [
+          50562.1936,
+          51214.0612,
+          1223.2541
+        ],
+        "rotation_xyzw": [
+          -1e-09,
+          -3e-09,
+          1.6e-08,
+          1.0
+        ],
+        "scale": [
+          0.64,
+          0.64,
+          0.98
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "step-high",
+      "fields": {
+        "objectId": 13016,
+        "at_cm": [
+          51873.0633,
+          50842.9358,
+          1094.9778
+        ],
+        "rotation_xyzw": [
+          -1.22e-07,
+          -1.95e-07,
+          0.580702913,
+          0.814115549
+        ],
+        "scale": [
+          0.49,
+          0.16,
+          0.76
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "accent-inner-blue",
+      "fields": {
+        "objectId": 16037,
+        "at_cm": [
+          51332.5896,
+          50873.5656,
+          1100.0
+        ],
+        "rotation_xyzw": [
+          1e-09,
+          -0.0,
+          0.147809407,
+          0.989015864
+        ],
+        "scale": [
+          0.94,
+          0.94,
+          0.84
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "seat-west",
+      "fields": {
+        "objectId": 16052,
+        "at_cm": [
+          50758.5301,
+          51124.9677,
+          1116.0
+        ],
+        "rotation_xyzw": [
+          4e-09,
+          0.0,
+          -0.061048536,
+          0.998134799
+        ],
+        "scale": [
+          1.0,
+          0.99,
+          1.0
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "pillar-east-rear",
+      "fields": {
+        "objectId": 12005,
+        "at_cm": [
+          51370.1936,
+          51214.0612,
+          1223.2541
+        ],
+        "rotation_xyzw": [
+          -1e-09,
+          0.0,
+          -1.4e-08,
+          1.0
+        ],
+        "scale": [
+          0.64,
+          0.64,
+          0.98
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "pillar-east-front",
+      "fields": {
+        "objectId": 12005,
+        "at_cm": [
+          51370.1936,
+          50778.0612,
+          1223.2541
+        ],
+        "rotation_xyzw": [
+          -0.0,
+          0.0,
+          5e-08,
+          1.0
+        ],
+        "scale": [
+          0.64,
+          0.64,
+          0.98
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "accent-front-red",
+      "fields": {
+        "objectId": 16038,
+        "at_cm": [
+          51547.2223,
+          50799.6616,
+          1100.0
+        ],
+        "rotation_xyzw": [
+          -0.0,
+          1e-09,
+          0.258819025,
+          0.965925832
+        ],
+        "scale": [
+          0.94,
+          0.94,
+          0.84
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "platform",
+      "fields": {
+        "objectId": 13001,
+        "at_cm": [
+          50450.0,
+          51320.0,
+          1083.0
+        ],
+        "rotation_xyzw": [
+          -0.0,
+          -0.0,
+          -0.0,
+          1.0
+        ],
+        "scale": [
+          1.02,
+          0.61,
+          1.65
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "rear-screen-west",
+      "fields": {
+        "objectId": 12046,
+        "at_cm": [
+          50596.313,
+          51273.9143,
+          1162.0
+        ],
+        "rotation_xyzw": [
+          1e-09,
+          1e-09,
+          -1.4e-08,
+          1.0
+        ],
+        "scale": [
+          0.88,
+          0.78,
+          0.46
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "step-low",
+      "fields": {
+        "objectId": 13016,
+        "at_cm": [
+          51933.5765,
+          50822.0995,
+          1070.9778
+        ],
+        "rotation_xyzw": [
+          1.86e-07,
+          1.44e-07,
+          0.580702896,
+          0.814115561
+        ],
+        "scale": [
+          0.49,
+          0.16,
+          0.76
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "pillar-west-front",
+      "fields": {
+        "objectId": 12005,
+        "at_cm": [
+          50562.1936,
+          50778.0612,
+          1223.2541
+        ],
+        "rotation_xyzw": [
+          -0.0,
+          -3e-09,
+          8e-08,
+          1.0
+        ],
+        "scale": [
+          0.64,
+          0.64,
+          0.98
+        ],
+        "assembly": "pavilion-F"
+      }
+    },
+    {
+      "op": "add",
+      "id": "rear-screen-east",
+      "fields": {
+        "objectId": 12046,
+        "at_cm": [
+          50999.7146,
+          51273.9143,
+          1162.0
+        ],
+        "rotation_xyzw": [
+          1e-09,
+          2e-09,
+          -2e-09,
+          1.0
+        ],
+        "scale": [
+          1.37,
+          0.78,
+          0.46
+        ],
+        "assembly": "pavilion-F"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "rear-screen-opening",
+      "type": "clear_volume",
+      "min_cm": [
+        50789,
+        51253,
+        1130
+      ],
+      "max_cm": [
+        50956,
+        51310,
+        1270
+      ]
+    },
+    {
+      "id": "front-open-bay",
+      "type": "clear_volume",
+      "min_cm": [
+        50800,
+        50785,
+        1130
+      ],
+      "max_cm": [
+        51200,
+        50845,
+        1340
+      ]
+    }
+  ]
+}

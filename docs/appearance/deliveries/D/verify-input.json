@@ -1,0 +1,9 @@
+{
+ "schema": 1,
+ "checks": [
+   {"id":"through-screen-narrow","type":"clear_volume","min_cm":[50185,51545,1116],"max_cm":[50360,51608,1313]},
+   {"id":"through-screen-wide","type":"clear_volume","min_cm":[50808,51545,1116],"max_cm":[51018,51608,1313]},
+   {"id":"through-return","type":"clear_volume","min_cm":[49964,51034,1116],"max_cm":[50017,51157,1278]},
+   {"id":"clear-central-arcade","type":"clear_volume","min_cm":[51503,51299,1200],"max_cm":[51835,51360,1430]}
+ ]
+}

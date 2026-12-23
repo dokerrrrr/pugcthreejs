@@ -1,0 +1,5 @@
+{"resolution":[690,460],"cameras":[
+{"name":"screen-and-return","eye_cm":[50350,50200,1540],"target_cm":[50880,51610,1430],"ortho_height_cm":580,"clip_cm":[10,8500]},
+{"name":"grain-junction","eye_cm":[51125,50950,4300],"target_cm":[51125,50950,1250],"ortho_height_cm":850,"clip_cm":[10,8500]},
+{"name":"slope-and-dark-finish","eye_cm":[52360,50540,2520],"target_cm":[51630,51085,1470],"ortho_height_cm":750,"clip_cm":[10,8500]}
+]}

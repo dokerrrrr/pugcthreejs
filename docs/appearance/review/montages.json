@@ -1,0 +1,42 @@
+{
+  "D": {
+    "file": "D-final-in-situ.webp",
+    "sha256": "d149f49db3e8f63b1271edf138add444173ae34023fe950402233f900f22277f",
+    "pixel_size": [
+      1380,
+      920
+    ],
+    "composition": "Unmodified 690x460 Chromium frames, source left / native right; samples stacked top to bottom, losslessly encoded",
+    "input_pairs": [
+      {
+        "file": "courtyard-overview-pair.png",
+        "sha256": "f04ce83f364b656c5d81b3d7e5bf25b1389b074cd311675276ab21dcf89fa6b0"
+      },
+      {
+        "file": "through-bays-pair.png",
+        "sha256": "f51eb47430ec3b43e87f8705d1b8e3d28d98b39a814beddecbaa092012a6db7c"
+      }
+    ],
+    "native_pair_sha256": "c685fa4978da9fba63e3f7bfb705673616f3d5900d83020187d85c89bdb8fd4d"
+  },
+  "E": {
+    "file": "E-final-in-situ.webp",
+    "sha256": "91741b61453458187f6713053d85f52e0f0a031292b4fa241ccfd5db2b45bbb7",
+    "pixel_size": [
+      1380,
+      920
+    ],
+    "composition": "Unmodified 690x460 Chromium frames, source left / native right; samples stacked top to bottom, losslessly encoded",
+    "input_pairs": [
+      {
+        "file": "flight-overview-pair.png",
+        "sha256": "49e8f71ffa4ef064d8c6d4ef82b86a44d28d11491afd34dc7704443d714c3159"
+      },
+      {
+        "file": "open-underside-pair.png",
+        "sha256": "41e683d3a580bcfb3d89fba45463e3924f705f607b123ed697af71ad587c402e"
+      }
+    ],
+    "native_pair_sha256": "77bf082d028a63d3d973585e309a7927f6320844d662e0d7b97171b0c3e9716d"
+  }
+}

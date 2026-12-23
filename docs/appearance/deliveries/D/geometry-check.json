@@ -1,0 +1,107 @@
+{
+  "scope": "Sampled geometry from frozen map transforms and actual archived triangles only; no gameplay collision, shader or client validation",
+  "pair_sha256": "c685fa4978da9fba63e3f7bfb705673616f3d5900d83020187d85c89bdb8fd4d",
+  "placements": 110,
+  "opening_checks": {
+    "screen-narrow": {
+      "sampled_clear_width_cm": 187.0,
+      "lintel_bottom_at_mid_cm": 1318.0,
+      "nominal_clear_width_cm": 191,
+      "clear_height_above_court_surface_at_mid_cm": 209.0,
+      "central_aperture_grid_rays": 275,
+      "blocked_samples": 0
+    },
+    "screen-wide": {
+      "sampled_clear_width_cm": 222.0,
+      "lintel_bottom_at_mid_cm": 1318.0,
+      "nominal_clear_width_cm": 226,
+      "clear_height_above_court_surface_at_mid_cm": 209.0,
+      "central_aperture_grid_rays": 275,
+      "blocked_samples": 0
+    },
+    "open-return": {
+      "sampled_clear_width_cm": 135.0,
+      "lintel_bottom_at_mid_cm": 1283.0,
+      "nominal_clear_width_cm": 137,
+      "clear_height_above_court_surface_at_mid_cm": 174.0,
+      "central_aperture_grid_rays": 231,
+      "blocked_samples": 0
+    }
+  },
+  "connector_paths": [
+    {
+      "offset_cm": -65.0,
+      "start_height_cm": 1109.2242732393552,
+      "end_height_cm": 1195.008273239355,
+      "samples": 47,
+      "missing_samples": 0,
+      "min_step_cm": -0.3832922564670298,
+      "max_step_cm": 2.5682163848437085,
+      "measured_rise_cm": 85.78399999999988
+    },
+    {
+      "offset_cm": 0.0,
+      "start_height_cm": 1109.2242732393552,
+      "end_height_cm": 1195.0322732393552,
+      "samples": 47,
+      "missing_samples": 0,
+      "min_step_cm": -0.36369814073805173,
+      "max_step_cm": 2.592216384864969,
+      "measured_rise_cm": 85.80799999999999
+    },
+    {
+      "offset_cm": 65.0,
+      "start_height_cm": 1109.2482746965636,
+      "end_height_cm": 1195.0322732393552,
+      "samples": 47,
+      "missing_samples": 0,
+      "min_step_cm": -0.36810402500941564,
+      "max_step_cm": 2.592216384883386,
+      "measured_rise_cm": 85.78399854279155
+    }
+  ],
+  "roof": {
+    "interior_margin_cm": 16,
+    "xy_pitch_cm": 12,
+    "samples": 2208,
+    "missing": 0,
+    "skin_present": 2207,
+    "roof_top_residual_to_reference_cm": [
+      -12.818078193857673,
+      -1.0964014477201545
+    ],
+    "source_crossfall_deg": 5.994092943511666,
+    "contacts": [
+      {
+        "id": "pale_arcade_post_0",
+        "base_minus_deck_cm": -1.432221605062523,
+        "fascia_underside_minus_post_top_cm": -4.287227836887951
+      },
+      {
+        "id": "pale_arcade_post_1",
+        "base_minus_deck_cm": -0.20279267302521475,
+        "fascia_underside_minus_post_top_cm": -3.1544487735591247
+      },
+      {
+        "id": "pale_arcade_post_2",
+        "base_minus_deck_cm": -1.4802216050625248,
+        "fascia_underside_minus_post_top_cm": -4.3113521301456785
+      },
+      {
+        "id": "pale_arcade_post_3",
+        "base_minus_deck_cm": -0.2507926730252166,
+        "fascia_underside_minus_post_top_cm": -3.1785825104004743
+      },
+      {
+        "id": "pale_arcade_post_4",
+        "base_minus_deck_cm": -0.22622160506239197,
+        "fascia_underside_minus_post_top_cm": -3.2854858991017863
+      },
+      {
+        "id": "pale_arcade_post_5",
+        "base_minus_deck_cm": -0.4622926730251038,
+        "fascia_underside_minus_post_top_cm": -3.5702151697180398
+      }
+    ]
+  }
+}

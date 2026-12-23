@@ -1,0 +1,2211 @@
+{
+  "schema": "pugc.appearance.sealed-trial-review/1",
+  "case": "D",
+  "phase": "baseline",
+  "seal_sha256": "2c9247e932285e47feb512c7cebbd8e7611ba6ea88d3f78eeec057b69ef75b6d",
+  "sealed_files": {
+    "PROTOCOL.md": "2fc035e704e691335ab0e1e219f9350d47b3f921f1c5daa2bbac5496c92690f6",
+    "evaluator.py": "9b14060608d796f0d0f971dcdb7a1e23ae0dcec39651f93d682eaa36c8b05fc8",
+    "source-controls.json": "5d1dbcd79731b6ab02116903b9dde898ce921b503c7a489ddb07ba2b4d8f937b",
+    "PUBLIC-PACKETS.sha256": "b3c22c90b8d072c97ad095ee4a7ea207bedc0a12d139ddc54e84c7f2bf90f139"
+  },
+  "source_packets": {
+    "examples/appearance-trials/D/BRIEF.md": "5f7526ae233ed4066d28df790e04c5a507022ffe128187e4acebf3806fcb9afa",
+    "examples/appearance-trials/D/LICENSE-SOURCE.md": "e20d107261a6da69129b180cbf0f15398bff246b97011cf92933c693eb45a367",
+    "examples/appearance-trials/D/cameras.json": "f6ea6e2b772e5175be1e729e4191965b07cbebc02daf492459bcc64a4c9179da",
+    "examples/appearance-trials/D/reference.glb": "e4b9a1402989b291896ad97801581c231c2d13496296f8931b85fdfd971e7dfa",
+    "examples/appearance-trials/D/reference.mtl": "d6ce0f2005b7853ce185126deaa1f9172254bf53e2174811a079ba5deb99ef1e",
+    "examples/appearance-trials/D/reference.obj": "4b4ca85f79a7423f00ef3b7ab09432ae4f9ca00ef2ee17e11469a3efab53544c",
+    "examples/appearance-trials/D/textures/charcoal_seam.png": "8c54fece8bd710ae144c58b2041fd73f127ebe17d6f9f1e90be5d50dfc41110e",
+    "examples/appearance-trials/D/textures/pale_concrete.png": "3f4369c33df43323d85e447c4af773b68ef7945bcd31be80ab9cef9610f3f203",
+    "examples/appearance-trials/D/textures/sandstone_tiles.png": "ff3aceb853fff9a45b0ee1d8a145203b5846a8ba883e685fee7a788a1036fe88",
+    "examples/appearance-trials/D/textures/slate_pavers.png": "c0faf90d0c698f68ea7bc80e856d9c4b5f852ffe4d8f7b91015fbec280d335aa",
+    "examples/appearance-trials/D/textures/verdigris_ribs.png": "da65badada689049fb210160edb416173a45134d5359faaf312cd8b6425331d9",
+    "examples/appearance-trials/D/textures/warm_brick.png": "84661126388620fa452dfc7af1e980794b4e8ee7963b8719cdd9f0adb3118e0b",
+    "examples/appearance-trials/D/whole-views.png": "a02e5fdc2e82328712039100f70e07c4fbb50e57727607bf42be101178e9e4c9",
+    "examples/appearance-trials/E/BRIEF.md": "f4f4de20183a46d9c6019fbe4eb065750e393e944eee936fd2e1c84851f03629",
+    "examples/appearance-trials/E/LICENSE-SOURCE.md": "e20d107261a6da69129b180cbf0f15398bff246b97011cf92933c693eb45a367",
+    "examples/appearance-trials/E/cameras.json": "84f1189a64a48425fad51a054b10b76d7215c3face2d581b056ea7924b9f0ac9",
+    "examples/appearance-trials/E/reference.glb": "fa7ab9f84b5560253180edcdb35832d9f65ebbd56607ef6f8da812147917f449",
+    "examples/appearance-trials/E/reference.mtl": "726aef0861fdf49182210f1c12d074a427f082f044018a28d61a0f66280fe200",
+    "examples/appearance-trials/E/reference.obj": "1dce9390bd4fb0bd62275eeefc683d5486dbb3687b371e3e38e72a1c4efe80ea",
+    "examples/appearance-trials/E/textures/charcoal_seam.png": "8c54fece8bd710ae144c58b2041fd73f127ebe17d6f9f1e90be5d50dfc41110e",
+    "examples/appearance-trials/E/textures/ink_enamel.png": "f1fe718fa6db96cad05988b2f85c886f76513422fd60c52629038f2c090db804",
+    "examples/appearance-trials/E/textures/pale_concrete.png": "3f4369c33df43323d85e447c4af773b68ef7945bcd31be80ab9cef9610f3f203",
+    "examples/appearance-trials/E/textures/sandstone_tiles.png": "ff3aceb853fff9a45b0ee1d8a145203b5846a8ba883e685fee7a788a1036fe88",
+    "examples/appearance-trials/E/textures/timber_boards.png": "bcef0d297f907f7f97ef43d406eb8948ff3b927d3187bbb2761c9bfda549066b",
+    "examples/appearance-trials/E/whole-views.png": "9b49f3e886eb6be80ede0be590ea8ec28258ba3d0b8c94e0ce32f1edd28a160d",
+    "examples/appearance-trials/README.md": "22f904d2094c885cfd613fc039d69e958a3a1c44e3884b6b57b57fd15d6ce556",
+    "examples/appearance-trials/build_reference.py": "046c5393059c27c4543c63ce6d92728f639bd2dd6d398624414263a23b34a6e0"
+  },
+  "thresholds": {
+    "BUDGET": {
+      "D": 140,
+      "E": 155
+    },
+    "GEOM": {
+      "min_iou": 0.62,
+      "mean_iou": 0.75,
+      "min_depth70": 0.62,
+      "mean_depth70": 0.76,
+      "bounds_margin": 90
+    },
+    "GLOBAL": {
+      "min_ref_supported": 0.78,
+      "mean_ref_supported": 0.86,
+      "min_candidate_known": 0.97,
+      "max_median_delta": 26,
+      "max_mean_median_delta": 22,
+      "min_mean_close35": 0.76,
+      "depth_cm": 45,
+      "normal_deg": 28
+    },
+    "PATCH": {
+      "min_ref_supported": 0.75,
+      "min_candidate_known": 0.95,
+      "max_median_delta": 27,
+      "max_angle": 28,
+      "strength_floor": 0.65,
+      "strength_scale": 0.22,
+      "anisotropy_floor": 0.1,
+      "anisotropy_scale": 0.32,
+      "pitch_ratio_min": 0.45,
+      "pitch_ratio_max": 2.2
+    }
+  },
+  "native": {
+    "identity": {
+      "pugc_sha256": "a8eeff17774a6e1e03507d7fea7430f8bf2282e50915c763c8935c35bf5e4807",
+      "receipt_sha256": "7ba0404f3b5548f3ed976fefc4d9bb120c615fbec42447664049268a358c4b69",
+      "pair_sha256": "d850953644a5bef3f80fd17598a24d51db55dad382abb14338d90544e8693781"
+    },
+    "validation": {
+      "name": "Herring Court",
+      "dataVersion": 3,
+      "buildVersion": "2611.1.2",
+      "profile": "pugc-editor-3bd69a10",
+      "profile_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+      "sources": {
+        "catalog": "data/catalog/objects.json + data/catalog/devices.json",
+        "source": "PUBG_IDA fmodel clean catalog",
+        "budget": "data/catalog/placementBudget.json (manual-ingame-observed)",
+        "device_budget": "Toolkit limit; IDs 50–52 and their weights from the pugclogic catalog",
+        "repository": "https://github.com/PlzDntKilMeh/pugc-editor",
+        "scale": "docs/UGC_WORKFLOW_RU.md, policy of this toolkit"
+      },
+      "objects": 117,
+      "distinct_ids": 5,
+      "ids": {
+        "12005": 7,
+        "12025": 24,
+        "12052": 7,
+        "13001": 51,
+        "13002": 28
+      },
+      "devices": 0,
+      "deviceEvents": 0,
+      "scaleMinimum": 0.1,
+      "scaleMaximum": 3.9,
+      "budget": [
+        {
+          "key": "total",
+          "label": "Total",
+          "match": "all",
+          "count": 117,
+          "weight": 117,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 117
+          },
+          "remaining": null,
+          "available_after_road_and_shoulder": null,
+          "complete": true
+        },
+        {
+          "key": "prop",
+          "label": "Props",
+          "objectType": "Prop",
+          "limit": 3000,
+          "count": 117,
+          "weight": 117,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 117
+          },
+          "remaining": 2883,
+          "available_after_road_and_shoulder": 3000,
+          "complete": true
+        },
+        {
+          "key": "device",
+          "label": "Devices",
+          "objectType": "Device",
+          "limit": 1100,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 1100,
+          "available_after_road_and_shoulder": 1100,
+          "complete": true
+        },
+        {
+          "key": "LargeHouse",
+          "label": "Large House",
+          "subCategory": "LargeHouse",
+          "limit": 1,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 1,
+          "available_after_road_and_shoulder": 1,
+          "complete": true
+        },
+        {
+          "key": "MediumHouse",
+          "label": "Medium House",
+          "subCategory": "MediumHouse",
+          "limit": 5,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 5,
+          "available_after_road_and_shoulder": 5,
+          "complete": true
+        },
+        {
+          "key": "SmallHouse",
+          "label": "Small House",
+          "subCategory": "SmallHouse",
+          "limit": 40,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 40,
+          "available_after_road_and_shoulder": 40,
+          "complete": true
+        },
+        {
+          "key": "vehicle-spawn-device",
+          "label": "Vehicle Spawn Device",
+          "objectId": 25,
+          "limit": 25,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 25,
+          "available_after_road_and_shoulder": 25,
+          "complete": true
+        },
+        {
+          "key": "light-device",
+          "label": "Light Device",
+          "objectId": 33,
+          "limit": 100,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 100,
+          "available_after_road_and_shoulder": 100,
+          "complete": true
+        },
+        {
+          "key": "smoke-device",
+          "label": "Smoke Device",
+          "objectId": 36,
+          "limit": 30,
+          "count": 0,
+          "weight": 0,
+          "unpriced": 0,
+          "zones": {
+            "road": 0,
+            "shoulder": 0,
+            "near": 0,
+            "far": 0,
+            "unclassified": 0
+          },
+          "remaining": 30,
+          "available_after_road_and_shoulder": 30,
+          "complete": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "valid": true
+    },
+    "default_gameplay_settings": true,
+    "root_fields_are_default_schema": true,
+    "only_stock_static_props": true,
+    "placements": 117,
+    "placement_limit": 140,
+    "basic_native_pass": true,
+    "canonical_mesh_pack": true,
+    "canonical_texture_pack": true,
+    "native_geometry_triangles": 19796,
+    "native_gate_pass": true
+  },
+  "pinned_assets": {
+    "mesh_sha256": "fd0354e746b0f51c0479f4e9629277fd3e3abd6f4f90cff87aaf30346138e7a2",
+    "texture_sha256": "9e282ec3eb9ac9d4935430d7c0b00c7990dce10dd232bf002e89a2736088a196"
+  },
+  "native_appearance_binding_diagnostics": [],
+  "reference_geometry_sha256": "7f523032177d0b10ff602e4e1aca682d88ccca4e015c718d3b859824a290e985",
+  "reference_appearance_sha256": "b05ee3bd4baf2be390e3b4a208c702d30f65d30678587de69cb9b86fb282ad9a",
+  "fixed_origin_cm": [
+    51000,
+    51000,
+    1060
+  ],
+  "geometry": {
+    "bounds_reference_local_cm": [
+      [
+        -1185.000039999999,
+        -719.9999800000005,
+        20.0
+      ],
+      [
+        1136.306190000003,
+        779.0,
+        479.1550199999999
+      ]
+    ],
+    "bounds_native_local_cm": [
+      [
+        -1189.75,
+        -748.25,
+        20.0
+      ],
+      [
+        1143.9436071165983,
+        811.375,
+        478.41498004529717
+      ]
+    ],
+    "exterior_bound_extension_cm": [
+      [
+        4.7499600000010105,
+        28.250019999999495,
+        0.0
+      ],
+      [
+        7.637417116595316,
+        32.375,
+        0.0
+      ]
+    ],
+    "bounds_pass": true,
+    "feature_groups": {
+      "main_court_level": {
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "height",
+              [
+                -750,
+                -230,
+                190
+              ],
+              49,
+              19
+            ],
+            "pass": true,
+            "measured": 49.12000043213354
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -267,
+                130,
+                190
+              ],
+              49,
+              19
+            ],
+            "pass": true,
+            "measured": 49.000000432133675
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -380,
+                311,
+                190
+              ],
+              49,
+              19
+            ],
+            "pass": true,
+            "measured": 49.000000432133675
+          },
+          {
+            "spec": [
+              "height",
+              [
+                -171,
+                -377,
+                190
+              ],
+              49,
+              19
+            ],
+            "pass": true,
+            "measured": 49.000000432133675
+          }
+        ]
+      },
+      "wall_first_opening": {
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "clear",
+              [
+                -781,
+                657,
+                107
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              135
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -781,
+                657,
+                208
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              135
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -672,
+                657,
+                107
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              135
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -672,
+                657,
+                208
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              135
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "wall_second_opening": {
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "clear",
+              [
+                -160,
+                657,
+                107
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              135
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -160,
+                657,
+                208
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              135
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -14,
+                657,
+                107
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              135
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -14,
+                657,
+                208
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              135
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "screen_piers_lintel": {
+        "passed": 5,
+        "total": 5,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "near",
+              [
+                -973,
+                599,
+                130
+              ],
+              29
+            ],
+            "pass": true,
+            "measured": 3.2902237474918365
+          },
+          {
+            "spec": [
+              "near",
+              [
+                -423,
+                599,
+                130
+              ],
+              29
+            ],
+            "pass": true,
+            "measured": 3.2902237474918365
+          },
+          {
+            "spec": [
+              "near",
+              [
+                103,
+                599,
+                130
+              ],
+              29
+            ],
+            "pass": true,
+            "measured": 3.2902237474918365
+          },
+          {
+            "spec": [
+              "near",
+              [
+                -738,
+                599,
+                291
+              ],
+              32
+            ],
+            "pass": true,
+            "measured": 3.2902237474918365
+          },
+          {
+            "spec": [
+              "near",
+              [
+                -100,
+                599,
+                291
+              ],
+              32
+            ],
+            "pass": true,
+            "measured": 3.2902237474918365
+          }
+        ]
+      },
+      "cross_wall_clear": {
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "clear",
+              [
+                -1080,
+                60,
+                102
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              148
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -1080,
+                60,
+                182
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              148
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -1080,
+                132,
+                102
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              148
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                -1080,
+                132,
+                182
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              148
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      },
+      "rising_connection": {
+        "passed": 3,
+        "total": 3,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "height",
+              [
+                109.86666132663672,
+                15.178961670114255,
+                211
+              ],
+              64.18,
+              19
+            ],
+            "pass": true,
+            "measured": 64.23504017385872
+          },
+          {
+            "spec": [
+              "height",
+              [
+                163.29369138449155,
+                48.56387531680616,
+                211
+              ],
+              93.16,
+              19
+            ],
+            "pass": true,
+            "measured": 93.21504013210345
+          },
+          {
+            "spec": [
+              "height",
+              [
+                208.24024048078212,
+                76.64959632116603,
+                211
+              ],
+              117.54,
+              19
+            ],
+            "pass": true,
+            "measured": 117.59504009697525
+          }
+        ]
+      },
+      "raised_wing_level": {
+        "passed": 4,
+        "total": 4,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "height",
+              [
+                480.7596490060058,
+                12.28212023997861,
+                201
+              ],
+              135,
+              21
+            ],
+            "pass": true,
+            "measured": 130.25488031590453
+          },
+          {
+            "spec": [
+              "height",
+              [
+                268.79194331272384,
+                351.501358702549,
+                201
+              ],
+              135,
+              21
+            ],
+            "pass": true,
+            "measured": 130.2548803159046
+          },
+          {
+            "spec": [
+              "height",
+              [
+                894.6071199303417,
+                270.88272118578266,
+                201
+              ],
+              135,
+              21
+            ],
+            "pass": true,
+            "measured": 130.13488031590464
+          },
+          {
+            "spec": [
+              "height",
+              [
+                682.6394142370598,
+                610.101959648353,
+                201
+              ],
+              135,
+              21
+            ],
+            "pass": true,
+            "measured": 130.25488031590453
+          }
+        ]
+      },
+      "roof_low_strip": {
+        "passed": 3,
+        "total": 3,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "height",
+              [
+                506.840895022211,
+                68.67155724942378,
+                630
+              ],
+              439.675,
+              23
+            ],
+            "pass": true,
+            "measured": 436.92680701758394
+          },
+          {
+            "spec": [
+              "height",
+              [
+                690.8673318881555,
+                183.66403758802923,
+                630
+              ],
+              439.675,
+              23
+            ],
+            "pass": true,
+            "measured": 436.926806099174
+          },
+          {
+            "spec": [
+              "height",
+              [
+                935.9532316773625,
+                336.81070495142546,
+                630
+              ],
+              439.675,
+              23
+            ],
+            "pass": true,
+            "measured": 434.623243569735
+          }
+        ]
+      },
+      "roof_high_strip": {
+        "passed": 0,
+        "total": 3,
+        "pass": false,
+        "witnesses": [
+          {
+            "spec": [
+              "height",
+              [
+                331.9675378252534,
+                348.5274289810443,
+                630
+              ],
+              474.325,
+              23
+            ],
+            "pass": false,
+            "measured": 130.2548803159048
+          },
+          {
+            "spec": [
+              "height",
+              [
+                515.9939746911979,
+                463.51990931964974,
+                630
+              ],
+              474.325,
+              23
+            ],
+            "pass": false,
+            "measured": 130.2548803159048
+          },
+          {
+            "spec": [
+              "height",
+              [
+                761.0798744804049,
+                616.666576683046,
+                630
+              ],
+              474.325,
+              23
+            ],
+            "pass": false,
+            "measured": 130.25488031590464
+          }
+        ]
+      },
+      "six_pale_stanchions": {
+        "passed": 6,
+        "total": 6,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "near",
+              [
+                439.31251706087073,
+                -0.6459598000953122,
+                265
+              ],
+              33
+            ],
+            "pass": true,
+            "measured": 22.209066123127293
+          },
+          {
+            "spec": [
+              "near",
+              [
+                247.48174340845054,
+                306.3474510085309,
+                265
+              ],
+              33
+            ],
+            "pass": true,
+            "measured": 22.209068744372992
+          },
+          {
+            "spec": [
+              "near",
+              [
+                722.560581177117,
+                176.34707445379516,
+                265
+              ],
+              33
+            ],
+            "pass": true,
+            "measured": 22.209068127973033
+          },
+          {
+            "spec": [
+              "near",
+              [
+                530.7298075246968,
+                483.34048526242134,
+                265
+              ],
+              33
+            ],
+            "pass": true,
+            "measured": 22.20907017059618
+          },
+          {
+            "spec": [
+              "near",
+              [
+                997.7544042971684,
+                371.89082842351377,
+                265
+              ],
+              33
+            ],
+            "pass": true,
+            "measured": 22.20906639686598
+          },
+          {
+            "spec": [
+              "near",
+              [
+                820.2314507790447,
+                655.9869406359164,
+                265
+              ],
+              33
+            ],
+            "pass": true,
+            "measured": 22.209069821751918
+          }
+        ]
+      },
+      "air_between_arcade_posts": {
+        "passed": 3,
+        "total": 3,
+        "pass": true,
+        "witnesses": [
+          {
+            "spec": [
+              "clear",
+              [
+                385.8952370390972,
+                69.74291854780455,
+                280
+              ],
+              [
+                0.848048096156426,
+                0.5299192642332049,
+                0
+              ],
+              691
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                332.9033106157767,
+                154.54772816344715,
+                280
+              ],
+              [
+                0.848048096156426,
+                0.5299192642332049,
+                0
+              ],
+              691
+            ],
+            "pass": true,
+            "measured": null
+          },
+          {
+            "spec": [
+              "clear",
+              [
+                279.91138419245624,
+                239.35253777908974,
+                280
+              ],
+              [
+                0.848048096156426,
+                0.5299192642332049,
+                0
+              ],
+              691
+            ],
+            "pass": true,
+            "measured": null
+          }
+        ]
+      }
+    },
+    "feature_pass": false,
+    "triangles": 19796
+  },
+  "whole": {
+    "views": {
+      "courtyard-overview": {
+        "camera": {
+          "name": "courtyard-overview",
+          "toward": [
+            1976.9341753963672,
+            -3953.8683507927417,
+            2336.3767527411655
+          ],
+          "up": [
+            -0.20897188960717814,
+            0.4179437792143575,
+            0.8841118406457555
+          ],
+          "target_cm": [
+            51050.0,
+            51130.0,
+            1260.0
+          ],
+          "width_cm": 3000.0,
+          "screen_basis": [
+            [
+              -0.8944271909999164,
+              -0.44721359549995693,
+              0.0
+            ],
+            [
+              0.20897188960717814,
+              -0.4179437792143575,
+              -0.8841118406457555
+            ],
+            [
+              0.3953868350792733,
+              -0.7907736701585488,
+              0.4672753505482332
+            ]
+          ],
+          "depth_interval_cm": [
+            -3500.000000000002,
+            4989.999999999998
+          ],
+          "preview_pose": {
+            "eye_cm": [
+              53026.93417539637,
+              47176.13164920726,
+              3596.3767527411655
+            ],
+            "target_cm": [
+              51050,
+              51130,
+              1260
+            ],
+            "roll_deg": 0,
+            "clip_cm": [
+              10,
+              8500
+            ],
+            "ortho_height_cm": 2000.0
+          },
+          "projection": "orthographic",
+          "resolution": [
+            690,
+            460
+          ],
+          "cm_per_px": 4.3478260869565215,
+          "basis_right_down_toward": [
+            [
+              -0.8944271909999164,
+              -0.44721359549995693,
+              0.0
+            ],
+            [
+              0.20897188960717814,
+              -0.4179437792143575,
+              -0.8841118406457555
+            ],
+            [
+              0.3953868350792733,
+              -0.7907736701585488,
+              0.4672753505482332
+            ]
+          ]
+        },
+        "reference_framing": {
+          "triangles_total": 300,
+          "triangles_candidate_screen_footprints": 300,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 122,
+          "completely_framed": true
+        },
+        "native_framing": {
+          "triangles_total": 19796,
+          "triangles_candidate_screen_footprints": 17098,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 3457,
+          "completely_framed": true
+        },
+        "geometry": {
+          "mesh_silhouette_iou": 0.9649399873657613,
+          "shared_mesh_foreground_px": 82485,
+          "within_70cm_px": 82187,
+          "within_70cm_fraction_on_shared_foreground": 0.9963872219191369,
+          "reference_nominal_foreground_px": 83598,
+          "native_nominal_foreground_px": 84369,
+          "reference_only_nominal_px": 1113,
+          "native_only_nominal_px": 1884,
+          "median_shared_depth_delta_cm": 0.3431236659538399
+        },
+        "material": {
+          "reference_front_states": {
+            "background": 233802,
+            "supported": 83598,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 0
+          },
+          "native_front_states": {
+            "background": 233031,
+            "supported": 78550,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 5819
+          },
+          "missing_native_front_px": 1113,
+          "extra_native_front_px": 1884,
+          "depth_mismatch_px": 413,
+          "normal_mismatch_after_depth_px": 16435,
+          "unresolved_after_alignment_px": 5687,
+          "matched_known_px": 59950,
+          "reference_intended_foreground_px": 83598,
+          "reference_support": 0.7171224191966314,
+          "candidate_known": 0.9310291694816817,
+          "median_delta": 18.00337905916961,
+          "close_35": 0.8683569641367807,
+          "support_pass": false,
+          "candidate_known_pass": false,
+          "color_pass": true
+        }
+      },
+      "rear-overview": {
+        "camera": {
+          "name": "rear-overview",
+          "toward": [
+            -2562.8101956906103,
+            3690.446681794485,
+            2193.7655275111647
+          ],
+          "up": [
+            0.2502629327815419,
+            -0.360378623205421,
+            0.8986076520997062
+          ],
+          "target_cm": [
+            51050.0,
+            51130.0,
+            1260.0
+          ],
+          "width_cm": 3000.0,
+          "screen_basis": [
+            [
+              0.8213699656732962,
+              0.5703958094953435,
+              0.0
+            ],
+            [
+              -0.2502629327815419,
+              0.360378623205421,
+              -0.8986076520997062
+            ],
+            [
+              -0.5125620391381219,
+              0.738089336358897,
+              0.43875310550223273
+            ]
+          ],
+          "depth_interval_cm": [
+            -3499.999999999999,
+            4990.000000000001
+          ],
+          "preview_pose": {
+            "eye_cm": [
+              48487.18980430939,
+              54820.446681794485,
+              3453.7655275111647
+            ],
+            "target_cm": [
+              51050,
+              51130,
+              1260
+            ],
+            "roll_deg": 0,
+            "clip_cm": [
+              10,
+              8500
+            ],
+            "ortho_height_cm": 2000.0
+          },
+          "projection": "orthographic",
+          "resolution": [
+            690,
+            460
+          ],
+          "cm_per_px": 4.3478260869565215,
+          "basis_right_down_toward": [
+            [
+              0.8213699656732962,
+              0.5703958094953435,
+              0.0
+            ],
+            [
+              -0.2502629327815419,
+              0.360378623205421,
+              -0.8986076520997062
+            ],
+            [
+              -0.5125620391381219,
+              0.738089336358897,
+              0.43875310550223273
+            ]
+          ]
+        },
+        "reference_framing": {
+          "triangles_total": 300,
+          "triangles_candidate_screen_footprints": 290,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 104,
+          "completely_framed": true
+        },
+        "native_framing": {
+          "triangles_total": 19796,
+          "triangles_candidate_screen_footprints": 17192,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 3127,
+          "completely_framed": true
+        },
+        "geometry": {
+          "mesh_silhouette_iou": 0.9606204583566238,
+          "shared_mesh_foreground_px": 68742,
+          "within_70cm_px": 68004,
+          "within_70cm_fraction_on_shared_foreground": 0.9892642052893428,
+          "reference_nominal_foreground_px": 68795,
+          "native_nominal_foreground_px": 71507,
+          "reference_only_nominal_px": 53,
+          "native_only_nominal_px": 2765,
+          "median_shared_depth_delta_cm": 3.5939627083511922
+        },
+        "material": {
+          "reference_front_states": {
+            "background": 248605,
+            "supported": 68795,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 0
+          },
+          "native_front_states": {
+            "background": 245893,
+            "supported": 65467,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 6040
+          },
+          "missing_native_front_px": 53,
+          "extra_native_front_px": 2765,
+          "depth_mismatch_px": 753,
+          "normal_mismatch_after_depth_px": 13524,
+          "unresolved_after_alignment_px": 5876,
+          "matched_known_px": 48589,
+          "reference_intended_foreground_px": 68795,
+          "reference_support": 0.7062867940984083,
+          "candidate_known": 0.9155327450459395,
+          "median_delta": 22.947942915196414,
+          "close_35": 0.7808145876638746,
+          "support_pass": false,
+          "candidate_known_pass": false,
+          "color_pass": true
+        }
+      },
+      "whole-plan": {
+        "camera": {
+          "name": "whole-plan",
+          "toward": [
+            0.0,
+            0.0,
+            5000.0
+          ],
+          "up": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "target_cm": [
+            51040.0,
+            51160.0,
+            1210.0
+          ],
+          "width_cm": 2960.0,
+          "screen_basis": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "depth_interval_cm": [
+            -3500.0,
+            4990.0
+          ],
+          "preview_pose": {
+            "eye_cm": [
+              51040.0,
+              51160.0,
+              6210.0
+            ],
+            "target_cm": [
+              51040,
+              51160,
+              1210
+            ],
+            "roll_deg": 0,
+            "clip_cm": [
+              10,
+              8500
+            ],
+            "ortho_height_cm": 1973.3333333333333
+          },
+          "projection": "orthographic",
+          "resolution": [
+            690,
+            460
+          ],
+          "cm_per_px": 4.2898550724637685,
+          "basis_right_down_toward": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "reference_framing": {
+          "triangles_total": 300,
+          "triangles_candidate_screen_footprints": 104,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 39,
+          "completely_framed": true
+        },
+        "native_framing": {
+          "triangles_total": 19796,
+          "triangles_candidate_screen_footprints": 9392,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 4013,
+          "completely_framed": true
+        },
+        "geometry": {
+          "mesh_silhouette_iou": 0.9526766235945628,
+          "shared_mesh_foreground_px": 130571,
+          "within_70cm_px": 127504,
+          "within_70cm_fraction_on_shared_foreground": 0.976510863821216,
+          "reference_nominal_foreground_px": 130589,
+          "native_nominal_foreground_px": 137039,
+          "reference_only_nominal_px": 18,
+          "native_only_nominal_px": 6468,
+          "median_shared_depth_delta_cm": 0.12000043213356548
+        },
+        "material": {
+          "reference_front_states": {
+            "background": 186811,
+            "supported": 130589,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 0
+          },
+          "native_front_states": {
+            "background": 180361,
+            "supported": 120615,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 16424
+          },
+          "missing_native_front_px": 18,
+          "extra_native_front_px": 6468,
+          "depth_mismatch_px": 3262,
+          "normal_mismatch_after_depth_px": 16584,
+          "unresolved_after_alignment_px": 16021,
+          "matched_known_px": 94704,
+          "reference_intended_foreground_px": 130589,
+          "reference_support": 0.7252065641057057,
+          "candidate_known": 0.8801509059464824,
+          "median_delta": 17.71916711915764,
+          "close_35": 0.9093913667849299,
+          "support_pass": false,
+          "candidate_known_pass": false,
+          "color_pass": true
+        }
+      },
+      "through-bays": {
+        "camera": {
+          "name": "through-bays",
+          "toward": [
+            827.9049772262297,
+            4915.685802280743,
+            388.0804580747956
+          ],
+          "up": [
+            -0.012890636625170591,
+            -0.07653815496195053,
+            0.9969833209850696
+          ],
+          "target_cm": [
+            51050.0,
+            51130.0,
+            1280.0
+          ],
+          "width_cm": 2820.0,
+          "screen_basis": [
+            [
+              0.9861119436629694,
+              -0.16608201156428928,
+              0.0
+            ],
+            [
+              0.012890636625170591,
+              0.07653815496195053,
+              -0.9969833209850696
+            ],
+            [
+              0.16558099544524585,
+              0.9831371604561491,
+              0.0776160916149592
+            ]
+          ],
+          "depth_interval_cm": [
+            -3500.000000000002,
+            4989.999999999998
+          ],
+          "preview_pose": {
+            "eye_cm": [
+              51877.90497722623,
+              56045.68580228074,
+              1668.0804580747956
+            ],
+            "target_cm": [
+              51050,
+              51130,
+              1280
+            ],
+            "roll_deg": 0,
+            "clip_cm": [
+              10,
+              8500
+            ],
+            "ortho_height_cm": 1880.0
+          },
+          "projection": "orthographic",
+          "resolution": [
+            690,
+            460
+          ],
+          "cm_per_px": 4.086956521739131,
+          "basis_right_down_toward": [
+            [
+              0.9861119436629694,
+              -0.16608201156428928,
+              0.0
+            ],
+            [
+              0.012890636625170591,
+              0.07653815496195053,
+              -0.9969833209850696
+            ],
+            [
+              0.16558099544524585,
+              0.9831371604561491,
+              0.0776160916149592
+            ]
+          ]
+        },
+        "reference_framing": {
+          "triangles_total": 300,
+          "triangles_candidate_screen_footprints": 294,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 103,
+          "completely_framed": true
+        },
+        "native_framing": {
+          "triangles_total": 19796,
+          "triangles_candidate_screen_footprints": 14214,
+          "triangles_intersecting_or_outside_image_edge": 0,
+          "triangles_definitely_outside_image": 0,
+          "triangles_intersecting_or_outside_depth_clip": 0,
+          "triangles_definitely_outside_depth_clip": 0,
+          "one_sample_visible_triangles": 992,
+          "completely_framed": true
+        },
+        "geometry": {
+          "mesh_silhouette_iou": 0.9709844256786372,
+          "shared_mesh_foreground_px": 33230,
+          "within_70cm_px": 32649,
+          "within_70cm_fraction_on_shared_foreground": 0.9825157989768282,
+          "reference_nominal_foreground_px": 33831,
+          "native_nominal_foreground_px": 33622,
+          "reference_only_nominal_px": 601,
+          "native_only_nominal_px": 392,
+          "median_shared_depth_delta_cm": 3.3466375596725015
+        },
+        "material": {
+          "reference_front_states": {
+            "background": 283569,
+            "supported": 33831,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 0
+          },
+          "native_front_states": {
+            "background": 283778,
+            "supported": 32583,
+            "color_unknown": 0,
+            "alpha_or_sidedness_unknown": 0,
+            "nonopaque_blend": 0,
+            "conflicting_coincident": 1039
+          },
+          "missing_native_front_px": 601,
+          "extra_native_front_px": 392,
+          "depth_mismatch_px": 797,
+          "normal_mismatch_after_depth_px": 3888,
+          "unresolved_after_alignment_px": 976,
+          "matched_known_px": 27569,
+          "reference_intended_foreground_px": 33831,
+          "reference_support": 0.8149034908811446,
+          "candidate_known": 0.9690976146570698,
+          "median_delta": 32.73962929129202,
+          "close_35": 0.6396314701294933,
+          "support_pass": true,
+          "candidate_known_pass": false,
+          "color_pass": false
+        }
+      }
+    },
+    "summary": {
+      "all_whole_views_unclipped": true,
+      "mean_iou": 0.9623053737488964,
+      "mean_depth70": 0.9861695225016309,
+      "mean_reference_support": 0.7408798170704725,
+      "mean_median_delta": 22.852529596203922,
+      "mean_close35": 0.7995485971787696,
+      "all_candidate_known": false,
+      "whole_geometry_pass": true,
+      "whole_material_pass": false
+    }
+  },
+  "local": {
+    "windows": {
+      "slate_court": {
+        "camera": {
+          "name": "slate_court",
+          "toward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "target_cm": [
+            50473.0,
+            50810.0,
+            1109.0
+          ],
+          "width_cm": 455,
+          "screen_basis": null,
+          "depth_interval_cm": [
+            -44.0,
+            44.0
+          ],
+          "preview_pose": null,
+          "projection": "orthographic",
+          "resolution": [
+            440,
+            240
+          ],
+          "cm_per_px": 1.0340909090909092,
+          "basis_right_down_toward": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "role_substring": "courtyard slate",
+        "resolved_source_roles": [
+          "r00001: courtyard slate paving/courtyard slate paving:0"
+        ],
+        "pattern_expected": true,
+        "reference_role_px": 105600,
+        "reference_front_states": {
+          "background": 0,
+          "supported": 105600,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "candidate_front_states": {
+          "background": 0,
+          "supported": 105600,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "compared": 105600,
+        "reference_support": 1.0,
+        "candidate_known": 1.0,
+        "median_delta": 15.662181263046904,
+        "candidate_median_lab": [
+          41.00184960480311,
+          -0.6901585858916093,
+          3.600736965381479
+        ],
+        "color_pass": true,
+        "source_pattern": {
+          "defined": true,
+          "samples": 100224,
+          "strength_lstar": 3.5072292086603896,
+          "anisotropy": 0.5721072140769773,
+          "angle_deg": 84.41741268643712,
+          "pitch_cm": 14.880273050914132
+        },
+        "native_pattern": {
+          "defined": true,
+          "samples": 100224,
+          "strength_lstar": 5.805232593324739,
+          "anisotropy": 0.06318836365632603,
+          "angle_deg": 6.764333138527443,
+          "pitch_cm": 51.48168199283134
+        },
+        "pattern_pass": false,
+        "angle_error": 77.65307954790967,
+        "pitch_ratio": 3.4597269698400255,
+        "pass": false
+      },
+      "slate_wing": {
+        "camera": {
+          "name": "slate_wing",
+          "toward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "target_cm": [
+            51589.013835655016,
+            51314.58334596187,
+            1195.0
+          ],
+          "width_cm": 345,
+          "screen_basis": null,
+          "depth_interval_cm": [
+            -54.0,
+            54.0
+          ],
+          "preview_pose": null,
+          "projection": "orthographic",
+          "resolution": [
+            440,
+            240
+          ],
+          "cm_per_px": 0.7840909090909091,
+          "basis_right_down_toward": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "role_substring": "raised diagonal",
+        "resolved_source_roles": [
+          "r00014: raised diagonal slate gallery/raised diagonal slate gallery:0"
+        ],
+        "pattern_expected": true,
+        "reference_role_px": 105600,
+        "reference_front_states": {
+          "background": 0,
+          "supported": 105600,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "candidate_front_states": {
+          "background": 0,
+          "supported": 104163,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 1437
+        },
+        "compared": 104163,
+        "reference_support": 0.9863920454545455,
+        "candidate_known": 0.9863920454545455,
+        "median_delta": 16.751440573357144,
+        "candidate_median_lab": [
+          39.17422774249726,
+          -0.7546816726962113,
+          3.7437324904034064
+        ],
+        "color_pass": true,
+        "source_pattern": {
+          "defined": true,
+          "samples": 94170,
+          "strength_lstar": 3.561370519876591,
+          "anisotropy": 0.5561145137482107,
+          "angle_deg": 52.38661821820968,
+          "pitch_cm": 14.880273050914132
+        },
+        "native_pattern": {
+          "defined": true,
+          "samples": 94170,
+          "strength_lstar": 7.025456733655642,
+          "anisotropy": 0.7721931946989559,
+          "angle_deg": 57.74127360953274,
+          "pitch_cm": 16.657687215090927
+        },
+        "pattern_pass": true,
+        "angle_error": 5.354655391323064,
+        "pitch_ratio": 1.1194476847363768,
+        "pass": true
+      },
+      "warm_screen": {
+        "camera": {
+          "name": "warm_screen",
+          "toward": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "target_cm": [
+            50584.0,
+            51599.0,
+            1241.0
+          ],
+          "width_cm": 379,
+          "screen_basis": null,
+          "depth_interval_cm": [
+            -44.0,
+            44.0
+          ],
+          "preview_pose": null,
+          "projection": "orthographic",
+          "resolution": [
+            440,
+            240
+          ],
+          "cm_per_px": 0.8613636363636363,
+          "basis_right_down_toward": [
+            [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              0.0,
+              -1.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "role_substring": "warm brick screen",
+        "resolved_source_roles": [
+          "r00004: warm brick screen web 0/warm brick screen web 0:0",
+          "r00005: warm brick screen web 1/warm brick screen web 1:0",
+          "r00006: warm brick screen web 2/warm brick screen web 2:0",
+          "r00007: warm brick screen lintel/warm brick screen lintel:0"
+        ],
+        "pattern_expected": true,
+        "reference_role_px": 105600,
+        "reference_front_states": {
+          "background": 0,
+          "supported": 105600,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "candidate_front_states": {
+          "background": 494,
+          "supported": 105106,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "compared": 105106,
+        "reference_support": 0.9953219696969697,
+        "candidate_known": 1.0,
+        "median_delta": 39.32785463777086,
+        "candidate_median_lab": [
+          52.13124412309316,
+          -1.6569539886608087,
+          1.3955849428866296
+        ],
+        "color_pass": false,
+        "source_pattern": {
+          "defined": true,
+          "samples": 95367,
+          "strength_lstar": 3.8282928257309257,
+          "anisotropy": 0.5541815321211615,
+          "angle_deg": 93.0433572221349,
+          "pitch_cm": 10.607169116930528
+        },
+        "native_pattern": {
+          "defined": true,
+          "samples": 95367,
+          "strength_lstar": 3.2008795957342446,
+          "anisotropy": 0.4321216085176058,
+          "angle_deg": 89.85704277632065,
+          "pitch_cm": 29.284223669808345
+        },
+        "pattern_pass": false,
+        "angle_error": 3.186314445814247,
+        "pitch_ratio": 2.760795396678141,
+        "pass": false
+      },
+      "green_roof": {
+        "camera": {
+          "name": "green_roof",
+          "toward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "target_cm": [
+            51617.84747092434,
+            51332.60060094581,
+            1517.0
+          ],
+          "width_cm": 345,
+          "screen_basis": null,
+          "depth_interval_cm": [
+            -64.0,
+            64.0
+          ],
+          "preview_pose": null,
+          "projection": "orthographic",
+          "resolution": [
+            440,
+            240
+          ],
+          "cm_per_px": 0.7840909090909091,
+          "basis_right_down_toward": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "role_substring": "standing-seam",
+        "resolved_source_roles": [
+          "r00021: standing-seam arcade canopy/standing-seam arcade canopy:0"
+        ],
+        "pattern_expected": true,
+        "reference_role_px": 105600,
+        "reference_front_states": {
+          "background": 0,
+          "supported": 105600,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "candidate_front_states": {
+          "background": 9434,
+          "supported": 96166,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "compared": 96166,
+        "reference_support": 0.9106628787878788,
+        "candidate_known": 1.0,
+        "median_delta": 18.272909011379056,
+        "candidate_median_lab": [
+          45.39323812860715,
+          -2.1866026877128686,
+          6.839908090530223
+        ],
+        "color_pass": true,
+        "source_pattern": {
+          "defined": true,
+          "samples": 76909,
+          "strength_lstar": 1.7271465289201935,
+          "anisotropy": 0.8464642878372871,
+          "angle_deg": 154.56651396956096,
+          "pitch_cm": 18.647409385996287
+        },
+        "native_pattern": {
+          "defined": true,
+          "samples": 76909,
+          "strength_lstar": 4.913716498181957,
+          "anisotropy": 0.21233292627319805,
+          "angle_deg": 51.91989547470082,
+          "pitch_cm": 20.874799263484924
+        },
+        "pattern_pass": false,
+        "angle_error": 77.35338150513985,
+        "pitch_ratio": 1.1194476847363768,
+        "pass": false
+      },
+      "pale_entry": {
+        "camera": {
+          "name": "pale_entry",
+          "toward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "target_cm": [
+            50533.0,
+            50370.0,
+            1099.0
+          ],
+          "width_cm": 226,
+          "screen_basis": null,
+          "depth_interval_cm": [
+            -40.0,
+            40.0
+          ],
+          "preview_pose": null,
+          "projection": "orthographic",
+          "resolution": [
+            440,
+            240
+          ],
+          "cm_per_px": 0.5136363636363637,
+          "basis_right_down_toward": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "role_substring": "pale entry",
+        "resolved_source_roles": [
+          "r00002: pale entry apron/pale entry apron:0"
+        ],
+        "pattern_expected": false,
+        "reference_role_px": 105600,
+        "reference_front_states": {
+          "background": 0,
+          "supported": 105600,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 0
+        },
+        "candidate_front_states": {
+          "background": 0,
+          "supported": 75811,
+          "color_unknown": 0,
+          "alpha_or_sidedness_unknown": 0,
+          "nonopaque_blend": 0,
+          "conflicting_coincident": 29789
+        },
+        "compared": 75811,
+        "reference_support": 0.717907196969697,
+        "candidate_known": 0.717907196969697,
+        "median_delta": 33.53895304687283,
+        "candidate_median_lab": [
+          42.06989220231889,
+          -0.6809209793627313,
+          3.3746379546901295
+        ],
+        "color_pass": false,
+        "pass": false
+      }
+    },
+    "relations": [
+      {
+        "a": "slate_court",
+        "b": "slate_wing",
+        "condition": "max",
+        "limit": 15,
+        "delta": 1.834342558107784,
+        "pass": true
+      },
+      {
+        "a": "warm_screen",
+        "b": "slate_court",
+        "condition": "min",
+        "limit": 17,
+        "delta": 11.38687012031284,
+        "pass": false
+      },
+      {
+        "a": "warm_screen",
+        "b": "green_roof",
+        "condition": "min",
+        "limit": 18,
+        "delta": 8.678819450945202,
+        "pass": false
+      }
+    ],
+    "local_material_pass": false
+  },
+  "gates": {
+    "native": true,
+    "geometry_triangles": false,
+    "whole_plot_unlit_material": false,
+    "local_semantics": false
+  },
+  "pass_automated_gates": false,
+  "PUBG_PC_client": "not_tested"
+}

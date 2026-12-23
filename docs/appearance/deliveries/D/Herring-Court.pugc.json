@@ -1,0 +1,668 @@
+{
+  "schema": 2,
+  "pugc_sha256": "3124752eb6f804d845c18ac20d121f9d5971b5314c95f35d445d23484a62ef8f",
+  "instances": [
+    {
+      "id": "courtyard_slate_paving-00",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-01",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-02",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-03",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-04",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-05",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-06",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-07",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-08",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-09",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-10",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-11",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-12",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-13",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-14",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-15",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-16",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-17",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-18",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-19",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-20",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-21",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "courtyard_slate_paving-22",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "court"
+    },
+    {
+      "id": "pale_entry_apron-00",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "pale_entry_apron-01",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "pale_entry_apron-02",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "pale_entry_apron-03",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "pale_entry_apron-04",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "pale_entry_apron-05",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "pale_entry_apron-06",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "pale_entry_apron-07",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "pale_entry_apron-08",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "pale_entry_apron-09",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "pale_entry_apron-10",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "pale_entry_apron-11",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "north_sandstone_loading_strip-00",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "north_sandstone_loading_strip-01",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "north_sandstone_loading_strip-02",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "north_sandstone_loading_strip-03",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "north_sandstone_loading_strip-04",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "north_sandstone_loading_strip-05",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "north_sandstone_loading_strip-06",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "approach"
+    },
+    {
+      "id": "warm_brick_screen_web_0",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "masonry"
+    },
+    {
+      "id": "warm_brick_screen_web_1",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "masonry"
+    },
+    {
+      "id": "warm_brick_screen_web_2",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "masonry"
+    },
+    {
+      "id": "warm_brick_screen_lintel-0",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "masonry"
+    },
+    {
+      "id": "warm_brick_screen_lintel-1",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "masonry"
+    },
+    {
+      "id": "warm_brick_screen_lintel-2",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "masonry"
+    },
+    {
+      "id": "warm_brick_return_0",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "masonry"
+    },
+    {
+      "id": "warm_brick_return_1",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "masonry"
+    },
+    {
+      "id": "warm_brick_return_lintel-0",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "masonry"
+    },
+    {
+      "id": "warm_brick_return_lintel-1",
+      "zone": "near",
+      "objectId": 12059,
+      "assembly": "masonry"
+    },
+    {
+      "id": "detached_low_sandstone_bench",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "fixtures"
+    },
+    {
+      "id": "pale_niche_shelf",
+      "zone": "near",
+      "objectId": 13009,
+      "assembly": "fixtures"
+    },
+    {
+      "id": "diagonal_slit_transition_ramp",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "raised_diagonal_slate_gallery-00",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "raised_diagonal_slate_gallery-01",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "raised_diagonal_slate_gallery-02",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "raised_diagonal_slate_gallery-03",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "raised_diagonal_slate_gallery-04",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "raised_diagonal_slate_gallery-05",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "raised_diagonal_slate_gallery-06",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "raised_diagonal_slate_gallery-07",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "raised_diagonal_slate_gallery-08",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "raised_diagonal_slate_gallery-09",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "raised_diagonal_slate_gallery-10",
+      "zone": "near",
+      "objectId": 13003,
+      "assembly": "raised"
+    },
+    {
+      "id": "pale_arcade_post_0",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "arcade"
+    },
+    {
+      "id": "pale_arcade_post_1",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "arcade"
+    },
+    {
+      "id": "pale_arcade_post_2",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "arcade"
+    },
+    {
+      "id": "pale_arcade_post_3",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "arcade"
+    },
+    {
+      "id": "pale_arcade_post_4",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "arcade"
+    },
+    {
+      "id": "pale_arcade_post_5",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-00",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-01",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-02",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-03",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-04",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-05",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-06",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-07",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-08",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-09",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-10",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-11",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-12",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-13",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-14",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-15",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-16",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-17",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-18",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-19",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-20",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-21",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-22",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-23",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-24",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-25",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-26",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-27",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-fascia-28",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "arcade"
+    },
+    {
+      "id": "standing-seam_arcade_canopy-skin-29",
+      "zone": "near",
+      "objectId": 12065,
+      "assembly": "arcade"
+    },
+    {
+      "id": "small_shade_visor-0-0",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "fixtures"
+    },
+    {
+      "id": "small_shade_visor-1-0",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "fixtures"
+    },
+    {
+      "id": "small_shade_visor-1-1",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "fixtures"
+    },
+    {
+      "id": "small_shade_visor-2-0",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "fixtures"
+    },
+    {
+      "id": "small_shade_visor-2-1",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "fixtures"
+    },
+    {
+      "id": "small_shade_visor-3-0",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "fixtures"
+    },
+    {
+      "id": "small_shade_visor-3-1",
+      "zone": "near",
+      "objectId": 16200,
+      "assembly": "fixtures"
+    },
+    {
+      "id": "pale_small_visor_support",
+      "zone": "near",
+      "objectId": 12005,
+      "assembly": "fixtures"
+    }
+  ],
+  "coordinate_space": "game-xyz-cm",
+  "approved_road": {}
+}

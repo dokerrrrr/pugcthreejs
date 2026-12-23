@@ -1,0 +1,788 @@
+{
+  "schema": 1,
+  "rays": [
+    {
+      "id": "step-0",
+      "start_cm": [
+        50070.5,
+        51012,
+        1304
+      ],
+      "axis": "-Z",
+      "length_cm": 235,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "step-1",
+      "start_cm": [
+        50114.5,
+        51012,
+        1304
+      ],
+      "axis": "-Z",
+      "length_cm": 235,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "step-2",
+      "start_cm": [
+        50158.5,
+        51012,
+        1304
+      ],
+      "axis": "-Z",
+      "length_cm": 235,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "step-3",
+      "start_cm": [
+        50202.5,
+        51012,
+        1304
+      ],
+      "axis": "-Z",
+      "length_cm": 235,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "step-4",
+      "start_cm": [
+        50246.5,
+        51012,
+        1304
+      ],
+      "axis": "-Z",
+      "length_cm": 235,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "step-5",
+      "start_cm": [
+        50290.5,
+        51012,
+        1304
+      ],
+      "axis": "-Z",
+      "length_cm": 235,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "step-6",
+      "start_cm": [
+        50334.5,
+        51012,
+        1304
+      ],
+      "axis": "-Z",
+      "length_cm": 235,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "step-7",
+      "start_cm": [
+        50378.5,
+        51012,
+        1304
+      ],
+      "axis": "-Z",
+      "length_cm": 235,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "step-8",
+      "start_cm": [
+        50422.5,
+        51012,
+        1304
+      ],
+      "axis": "-Z",
+      "length_cm": 235,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "deck--418--655",
+      "start_cm": [
+        50582,
+        50345,
+        1375
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "deck--418-20",
+      "start_cm": [
+        50582,
+        51020,
+        1375
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "deck--418-561",
+      "start_cm": [
+        50582,
+        51561,
+        1375
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "deck--23--655",
+      "start_cm": [
+        50977,
+        50345,
+        1375
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "deck--23-20",
+      "start_cm": [
+        50977,
+        51020,
+        1375
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "deck--23-561",
+      "start_cm": [
+        50977,
+        51561,
+        1375
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "deck-255--655",
+      "start_cm": [
+        51255,
+        50345,
+        1375
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "deck-255-20",
+      "start_cm": [
+        51255,
+        51020,
+        1375
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "deck-255-561",
+      "start_cm": [
+        51255,
+        51561,
+        1375
+      ],
+      "axis": "-Z",
+      "length_cm": 150,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "branch-352--58",
+      "start_cm": [
+        51352,
+        50942,
+        1400
+      ],
+      "axis": "-Z",
+      "length_cm": 160,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "branch-450-47",
+      "start_cm": [
+        51450,
+        51047,
+        1400
+      ],
+      "axis": "-Z",
+      "length_cm": 160,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "branch-748-187",
+      "start_cm": [
+        51748,
+        51187,
+        1400
+      ],
+      "axis": "-Z",
+      "length_cm": 160,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "branch-977-115",
+      "start_cm": [
+        51977,
+        51115,
+        1400
+      ],
+      "axis": "-Z",
+      "length_cm": 160,
+      "expect": "surface",
+      "tolerance_cm": 2
+    },
+    {
+      "id": "low--1100--450",
+      "start_cm": [
+        49900,
+        50550,
+        1225
+      ],
+      "axis": "-Z",
+      "length_cm": 159,
+      "expect": "surface",
+      "tolerance_cm": 6
+    },
+    {
+      "id": "low--843--548",
+      "start_cm": [
+        50157,
+        50452,
+        1225
+      ],
+      "axis": "-Z",
+      "length_cm": 159,
+      "expect": "surface",
+      "tolerance_cm": 6
+    },
+    {
+      "id": "low--715-363",
+      "start_cm": [
+        50285,
+        51363,
+        1225
+      ],
+      "axis": "-Z",
+      "length_cm": 159,
+      "expect": "surface",
+      "tolerance_cm": 6
+    },
+    {
+      "id": "low-456--388",
+      "start_cm": [
+        51456,
+        50612,
+        1225
+      ],
+      "axis": "-Z",
+      "length_cm": 159,
+      "expect": "surface",
+      "tolerance_cm": 6
+    },
+    {
+      "id": "low-786--488",
+      "start_cm": [
+        51786,
+        50512,
+        1225
+      ],
+      "axis": "-Z",
+      "length_cm": 159,
+      "expect": "surface",
+      "tolerance_cm": 6
+    },
+    {
+      "id": "low-815--220",
+      "start_cm": [
+        51815,
+        50780,
+        1225
+      ],
+      "axis": "-Z",
+      "length_cm": 159,
+      "expect": "surface",
+      "tolerance_cm": 6
+    },
+    {
+      "id": "gable-480--122",
+      "start_cm": [
+        51480,
+        50878,
+        1680
+      ],
+      "axis": "-Z",
+      "length_cm": 171,
+      "expect": "surface",
+      "tolerance_cm": 7
+    },
+    {
+      "id": "gable-660--121",
+      "start_cm": [
+        51660,
+        50879,
+        1680
+      ],
+      "axis": "-Z",
+      "length_cm": 171,
+      "expect": "surface",
+      "tolerance_cm": 7
+    },
+    {
+      "id": "gable-843-54",
+      "start_cm": [
+        51843,
+        51054,
+        1680
+      ],
+      "axis": "-Z",
+      "length_cm": 171,
+      "expect": "surface",
+      "tolerance_cm": 7
+    },
+    {
+      "id": "gable-480-120",
+      "start_cm": [
+        51480,
+        51120,
+        1680
+      ],
+      "axis": "-Z",
+      "length_cm": 171,
+      "expect": "surface",
+      "tolerance_cm": 7
+    },
+    {
+      "id": "gable-675-252",
+      "start_cm": [
+        51675,
+        51252,
+        1680
+      ],
+      "axis": "-Z",
+      "length_cm": 171,
+      "expect": "surface",
+      "tolerance_cm": 7
+    },
+    {
+      "id": "gable-865-267",
+      "start_cm": [
+        51865,
+        51267,
+        1680
+      ],
+      "axis": "-Z",
+      "length_cm": 171,
+      "expect": "surface",
+      "tolerance_cm": 7
+    },
+    {
+      "id": "gable-939-28",
+      "start_cm": [
+        51939,
+        51028,
+        1680
+      ],
+      "axis": "-Z",
+      "length_cm": 171,
+      "expect": "surface",
+      "tolerance_cm": 7
+    },
+    {
+      "id": "gable-936-283",
+      "start_cm": [
+        51936,
+        51283,
+        1680
+      ],
+      "axis": "-Z",
+      "length_cm": 171,
+      "expect": "surface",
+      "tolerance_cm": 7
+    },
+    {
+      "id": "screen-aperture--350-325",
+      "start_cm": [
+        50650,
+        51545,
+        1385
+      ],
+      "axis": "+Y",
+      "length_cm": 130,
+      "expect": "clear"
+    },
+    {
+      "id": "screen-aperture--350-365",
+      "start_cm": [
+        50650,
+        51545,
+        1425
+      ],
+      "axis": "+Y",
+      "length_cm": 130,
+      "expect": "clear"
+    },
+    {
+      "id": "screen-aperture--350-405",
+      "start_cm": [
+        50650,
+        51545,
+        1465
+      ],
+      "axis": "+Y",
+      "length_cm": 130,
+      "expect": "clear"
+    },
+    {
+      "id": "screen-aperture--160-325",
+      "start_cm": [
+        50840,
+        51545,
+        1385
+      ],
+      "axis": "+Y",
+      "length_cm": 130,
+      "expect": "clear"
+    },
+    {
+      "id": "screen-aperture--160-365",
+      "start_cm": [
+        50840,
+        51545,
+        1425
+      ],
+      "axis": "+Y",
+      "length_cm": 130,
+      "expect": "clear"
+    },
+    {
+      "id": "screen-aperture--160-405",
+      "start_cm": [
+        50840,
+        51545,
+        1465
+      ],
+      "axis": "+Y",
+      "length_cm": 130,
+      "expect": "clear"
+    },
+    {
+      "id": "screen-aperture-60-325",
+      "start_cm": [
+        51060,
+        51545,
+        1385
+      ],
+      "axis": "+Y",
+      "length_cm": 130,
+      "expect": "clear"
+    },
+    {
+      "id": "screen-aperture-60-365",
+      "start_cm": [
+        51060,
+        51545,
+        1425
+      ],
+      "axis": "+Y",
+      "length_cm": 130,
+      "expect": "clear"
+    },
+    {
+      "id": "screen-aperture-60-405",
+      "start_cm": [
+        51060,
+        51545,
+        1465
+      ],
+      "axis": "+Y",
+      "length_cm": 130,
+      "expect": "clear"
+    },
+    {
+      "id": "return-aperture-257",
+      "start_cm": [
+        50458,
+        51525,
+        1317
+      ],
+      "axis": "+X",
+      "length_cm": 95,
+      "expect": "clear"
+    },
+    {
+      "id": "return-aperture-310",
+      "start_cm": [
+        50458,
+        51525,
+        1370
+      ],
+      "axis": "+X",
+      "length_cm": 95,
+      "expect": "clear"
+    },
+    {
+      "id": "return-aperture-369",
+      "start_cm": [
+        50458,
+        51525,
+        1429
+      ],
+      "axis": "+X",
+      "length_cm": 95,
+      "expect": "clear"
+    },
+    {
+      "id": "underside--500-63",
+      "start_cm": [
+        50455,
+        50500,
+        1123
+      ],
+      "axis": "+X",
+      "length_cm": 800,
+      "expect": "clear"
+    },
+    {
+      "id": "underside--500-145",
+      "start_cm": [
+        50455,
+        50500,
+        1205
+      ],
+      "axis": "+X",
+      "length_cm": 800,
+      "expect": "clear"
+    },
+    {
+      "id": "underside--500-185",
+      "start_cm": [
+        50455,
+        50500,
+        1245
+      ],
+      "axis": "+X",
+      "length_cm": 800,
+      "expect": "clear"
+    },
+    {
+      "id": "underside--45-63",
+      "start_cm": [
+        50455,
+        50955,
+        1123
+      ],
+      "axis": "+X",
+      "length_cm": 800,
+      "expect": "clear"
+    },
+    {
+      "id": "underside--45-145",
+      "start_cm": [
+        50455,
+        50955,
+        1205
+      ],
+      "axis": "+X",
+      "length_cm": 800,
+      "expect": "clear"
+    },
+    {
+      "id": "underside--45-185",
+      "start_cm": [
+        50455,
+        50955,
+        1245
+      ],
+      "axis": "+X",
+      "length_cm": 800,
+      "expect": "clear"
+    },
+    {
+      "id": "underside-137-63",
+      "start_cm": [
+        50455,
+        51137,
+        1123
+      ],
+      "axis": "+X",
+      "length_cm": 800,
+      "expect": "clear"
+    },
+    {
+      "id": "underside-137-145",
+      "start_cm": [
+        50455,
+        51137,
+        1205
+      ],
+      "axis": "+X",
+      "length_cm": 800,
+      "expect": "clear"
+    },
+    {
+      "id": "underside-137-185",
+      "start_cm": [
+        50455,
+        51137,
+        1245
+      ],
+      "axis": "+X",
+      "length_cm": 800,
+      "expect": "clear"
+    },
+    {
+      "id": "screen-divider--422",
+      "start_cm": [
+        50578,
+        51550,
+        1432
+      ],
+      "axis": "+Y",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 21
+    },
+    {
+      "id": "screen-divider--251",
+      "start_cm": [
+        50749,
+        51550,
+        1432
+      ],
+      "axis": "+Y",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 21
+    },
+    {
+      "id": "screen-divider--56",
+      "start_cm": [
+        50944,
+        51550,
+        1432
+      ],
+      "axis": "+Y",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 21
+    },
+    {
+      "id": "screen-divider-165",
+      "start_cm": [
+        51165,
+        51550,
+        1432
+      ],
+      "axis": "+Y",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 21
+    },
+    {
+      "id": "screen-rail--350-275",
+      "start_cm": [
+        50650,
+        51550,
+        1335
+      ],
+      "axis": "+Y",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 21
+    },
+    {
+      "id": "screen-rail--350-465",
+      "start_cm": [
+        50650,
+        51550,
+        1525
+      ],
+      "axis": "+Y",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 21
+    },
+    {
+      "id": "screen-rail--160-275",
+      "start_cm": [
+        50840,
+        51550,
+        1335
+      ],
+      "axis": "+Y",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 21
+    },
+    {
+      "id": "screen-rail--160-465",
+      "start_cm": [
+        50840,
+        51550,
+        1525
+      ],
+      "axis": "+Y",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 21
+    },
+    {
+      "id": "screen-rail-60-275",
+      "start_cm": [
+        51060,
+        51550,
+        1335
+      ],
+      "axis": "+Y",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 21
+    },
+    {
+      "id": "screen-rail-60-465",
+      "start_cm": [
+        51060,
+        51550,
+        1525
+      ],
+      "axis": "+Y",
+      "length_cm": 140,
+      "expect": "surface",
+      "tolerance_cm": 21
+    }
+  ]
+}
