@@ -220,7 +220,7 @@ def plan(ref, survey, *, budget=3000, reserve=90):
     expected=sum(map(len,selected.values()))
     if expected+reserve>budget:raise AssertionError("Global allocation invariant")
     return {"schema":"pugc.sector-plan/1","selection_basis":"fixed 1600cm XY map-wide cells; ROI assigned after global IDs selected","cell_allocation":dict(sorted(cell_cap.items())),
-        "global_selection_sha256":sha256(("\n".join(sorted(globally_selected))+"\n").encode()).hexdigest(),"geometry_sha256":ref["geometry_sha256"],"roi_cm":roi.tolist(),
+        "global_selection_sha256":sha256(("\n".join(sorted(globally_selected))+"\n").encode()).hexdigest(),"source_sha256":ref.get("source",{}).get("sha256"),"reference_alignment":ref.get("alignment"),"geometry_sha256":ref["geometry_sha256"],"roi_cm":roi.tolist(),
         "global_budget":budget,"unspent_reserve":reserve,"global_selected":expected,"unused_unallocated":budget-reserve-expected,
         "sector_cap":cap["target"]+cap["shared"],"map_allocation":cap,"source_demand":dict(demand),
         "structural_minimum_demand":dict(floor),"structural_minimum_infeasible":overflow,

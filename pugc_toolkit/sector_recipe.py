@@ -28,7 +28,7 @@ def recipe(plan, base, meshes, overrides=None):
         raise ValueError("Sector proposal exceeds its precommitted map-wide cap.")
     from .sector_edit import reviewed
     lib=MeshLibrary(meshes); bounds={}
-    overrides=overrides or {}; ops=[]
+    overrides=overrides or {}; ops=[]; face_cache={}; measured_selections={}; unconfirmed=[]
     rows,notes=reviewed(plan,overrides)
     palette=overrides.get("materials",{}); edits=overrides.get("items",{})
     if not isinstance(palette,dict) or not isinstance(edits,dict):raise ValueError("Override materials/items must be objects.")
@@ -45,6 +45,16 @@ def recipe(plan, base, meshes, overrides=None):
         if wall:
             wanted[:2]+=.8 # small seam allowance, bounded in cm
             wanted[2]=max(4,min(16,.035*min(wanted[:2])))
+        measured=None;basis_change=np.eye(3)
+        if wall and override is None and plan.get("refinement"):
+            from .sector_native_panel import choose
+            measured=choose(r,wanted,oid,lib,face_cache)
+            if measured:
+                oid,basis_change,report=measured
+                wanted=abs(basis_change).T@wanted
+                mat=mat@basis_change
+                measured_selections[oid]=measured_selections.get(oid,0)+1
+            else:unconfirmed.append(key)
         def pose(asset):
             if asset not in bounds:
                 g=lib.geometry(asset); a=np.asarray(g.vertices)*100
@@ -54,12 +64,12 @@ def recipe(plan, base, meshes, overrides=None):
             mult=np.maximum(.1,np.round(wanted/ext,2));actual=ext*mult
             return b,mult,actual
         b,s,actual=pose(oid)
-        if wall and override is None and np.any(actual[:2]-wanted[:2]>np.maximum(3.,.04*wanted[:2])):
+        if wall and override is None and measured is None and np.any(actual[:2]-wanted[:2]>np.maximum(3.,.04*wanted[:2])):
             oid=16200;b,s,actual=pose(oid)
         # Native 13016 has its textured flat face on local -Z. Preserve the
         # source normal and local handedness while exposing that face.
-        if wall and oid==13016:mat=mat@np.diag([1.,-1.,-1.])
-        target=loc-np.asarray(r["n"])*actual[2]/2 if wall else loc
+        if wall and oid==13016 and measured is None:mat=mat@np.diag([1.,-1.,-1.])
+        target=loc-np.asarray(r["n"])*(abs(basis_change)@actual)[2]/2 if wall else loc
         q=Rotation.from_matrix(mat).as_quat(canonical=True)
         pos=target-mat@((b[0]+b[1])/2*s)
         ops.append({"op":"add","id":key,"fields":{"objectId":oid,"assembly":"sector-"+r["role"],
@@ -75,4 +85,5 @@ def recipe(plan, base, meshes, overrides=None):
        "proposal_records":len(plan["items"]),"actual_records":len(ops),"existing":existing,
        "sector_cap":plan["sector_cap"],"global_reserve_remaining":plan["unspent_reserve"]-existing,
        "native_meshes_measured":len(bounds),"changes":notes,
+       "measured_opaque_panel_stock":measured_selections,"unconfirmed_native_silhouette":unconfirmed,
        "limits":"Base/recipe only. Compose the binary pair, check sector geometry using that saved pair, then review fixed views."}

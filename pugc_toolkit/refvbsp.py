@@ -281,10 +281,17 @@ _STREAM_ERRORS = (ValueError, RuntimeError, NotImplementedError, OSError, EOFErr
                   zipfile.BadZipFile, struct.error, zlib.error)
 
 
-def _selected_meshes(props, selections, archive, packing):
+_PACKED_DEFAULT_LIMITS = {"model_attempts":24,"aggregate_asset_bytes":24<<20,
+                           "added_triangles":120000,"added_parts":2000}
+_PACKED_EXPANDED_LIMITS = {"model_attempts":48,"aggregate_asset_bytes":36<<20,
+                            "added_triangles":180000,"added_parts":3000}
+
+
+def _selected_meshes(props, selections, archive, packing, limits=None):
     """Decode only selected models, all-or-none per label under global caps."""
     from .refstudio import render_parts
 
+    limits = limits or _PACKED_DEFAULT_LIMITS
     wanted = {k: [] for k in selections}
     for prop in props:
         key = _model_key(prop["model"])
@@ -313,7 +320,7 @@ def _selected_meshes(props, selections, archive, packing):
             row["status"] = "packed_model_component_exceeds_8_mib"
             continue
         size = sum(e.file_size for e in entries)
-        if acquired + size > (24 << 20):
+        if acquired + size > limits["aggregate_asset_bytes"]:
             row["status"] = "aggregate_packed_model_budget_exhausted"
             continue
         acquired += size
@@ -330,7 +337,7 @@ def _selected_meshes(props, selections, archive, packing):
                 evidence, parts, count = seen[skin]
                 use += count
                 use_parts += len(parts)
-                if use + triangle_total > 120_000 or use_parts + part_total > 2_000:
+                if use + triangle_total > limits["added_triangles"] or use_parts + part_total > limits["added_parts"]:
                     break
                 instances.append((prop["id"], (evidence, parts, evidence["provenance"])))
         except _STREAM_ERRORS as exc:
@@ -817,7 +824,162 @@ def _faces(bsp, geometry, entities):
     return face_lump, dict(sorted(counts.items())), omissions, material_evidence
 
 
-def read_vbsp(stream, size, geometry, model_files=None, packed_models=None):
+def _roi_meshes(props, options, model_files, archive, packing):
+    """Bounded spatial opt-in: header boxes *select* known meshes, never replace them."""
+    roi = options["bounds_cm"]
+    context = options["context_cm"]
+    low, high = roi[:3], roi[3:]
+    halo_lo = [x-context for x in low]; halo_hi = [x+context for x in high]
+    frame = options["matrix_cm"]; src = options["source_origin"]; dst = options["game_origin"]
+    middle = [(a+b)/2 for a,b in zip(low,high)]
+    diagonal = max(1.,math.dist(low,high))
+    preset=options.get("preset","standard")
+    limits=_PACKED_EXPANDED_LIMITS if preset=="expanded" else _PACKED_DEFAULT_LIMITS
+    # Fixed physical cells, bounded representative samples of large headers.
+    # These are a prioritization heuristic, not generated geometry.
+    def cells(bounds):
+        axes=[]
+        for a,b,c,d,step in zip(*bounds,halo_lo,halo_hi,(300.,300.,180.)):
+            lo=math.floor(max(a,c)/step);hi=math.floor(min(b,d)/step)
+            count=max(1,hi-lo+1)
+            take=min(4,count)
+            axes.append([lo if take==1 else lo+round(i*(count-1)/(take-1)) for i in range(take)])
+        return set(itertools.product(*axes))
+
+    def game(point):
+        return tuple(_dot(row,_sub_point(point,src))+o for row,o in zip(frame,dst))
+
+    def overlaps(bounds,lo,hi):
+        return all(a<=d+1e-6 and b>=c-1e-6 for a,b,c,d in zip(bounds[0],bounds[1],lo,hi))
+
+    header_cache={}
+    eligible=[]
+    groups={}
+    unknown_outside=0
+    outside=0
+    for prop in props:
+        key=_model_key(prop["model"])
+        if key not in header_cache:
+            evidence=None
+            entry=packing.get(key)
+            if entry is not None:
+                try:
+                    if (max(entry.file_size,entry.compress_size)<=_MODEL_CAP
+                            and entry.compress_type in _ZIP_MODEL_CODECS):
+                        with archive.open(entry) as stream:
+                            evidence=_mdl_bounds(stream.read(_MDL_HEADER),entry.file_size,"embedded_mdl_header")
+                except _STREAM_ERRORS:
+                    pass
+            header_cache[key]=evidence
+        evidence=header_cache[key]
+        try:
+            if evidence:
+                bounds=_bounds(game(_transformed(v,_matrix(prop["angles"]),prop["origin"],prop["scale"]))
+                               for v in itertools.product(*zip(*evidence["local_bounds"])))
+                basis="posed_declared_model_header_bounds"
+            else:
+                origin=game(prop["origin"])
+                bounds=[origin,origin]
+                basis="placement_origin_only"
+        except (ValueError,OverflowError):
+            origin=game(prop["origin"])
+            bounds=[origin,origin]
+            basis="placement_origin_only"
+        if not overlaps(bounds,halo_lo,halo_hi):
+            if basis=="placement_origin_only":unknown_outside+=1
+            else:outside+=1
+            continue
+        core=overlaps(bounds,low,high)
+        prop["packed_roi"]={"zone":"core" if core else "context","selection_basis":basis}
+        eligible.append(prop)
+        status=prop["packed_roi"]
+        if key in (model_files or {}):
+            status["status"]="explicit_model_input"
+        elif not all(_packed_entries(packing,key)):
+            status["status"]="missing_packed_studio_files"
+        else:
+            size=[max(0.,min(b,d)-max(a,c)) for a,b,c,d in zip(*bounds,halo_lo,halo_hi)]
+            vertical=max(size[1]*size[2],size[0]*size[2])
+            area=max(size[0]*size[1],1.8*vertical)
+            center=[(a+b)/2 for a,b in zip(*bounds)]
+            # Large enclosure surfaces and floor panels compete; solidity is
+            # only a relevance hint. Spatial novelty is applied model-wide below.
+            score=(math.sqrt(max(1.,min(area,1_500_000.)))*(1.4 if prop["solid"] else 1.)
+                   /(1+math.dist(center,middle)/diagonal))
+            # VTX bytes are a bounded directory-only approximation of the
+            # decoding/topology cost, not a count of triangles. Penalize high
+            # cost against measured header extent. Only exceptionally expensive
+            # non-solid assets without a PHY companion receive an additional
+            # resource penalty (cheap visual-only windows/trim compete normally).
+            vtx_cost=_packed_entries(packing,key)[2].file_size
+            score /= 1+.7*vtx_cost/65536
+            if not prop["solid"] and key.removesuffix(".mdl")+".phy" not in packing and vtx_cost>163840:
+                score /= 1+(vtx_cost-163840)/65536
+            status["vtx_asset_bytes_cost_hint"]=vtx_cost
+            # Origin-only candidates can be probed if assets exist, but never
+            # outrank a known model of comparable geometric relevance.
+            rank=(int(core),score if evidence else 0.)
+            previous=groups.get(key)
+            if previous is None:
+                groups[key]=[rank,prop["model"],cells(bounds)]
+            else:
+                if rank>previous[0]:previous[0]=rank
+                if len(previous[2])<256:previous[2].update(cells(bounds))
+            status["status"]="candidate"
+    qualified=sorted(groups,key=lambda k:(-groups[k][0][0],-groups[k][0][1],k))
+    # Bounded proposal pool: keep the strongest candidate per coarse cell,
+    # then highest base scores. Prevent arbitrary name count from dominating.
+    # The 50,000-placement global cap precedes this smaller greedy pool.
+    best_by_cell={}
+    for k in qualified:
+        for cell in groups[k][2]:
+            best_by_cell.setdefault(cell,k)
+    winners=set(best_by_cell.values())
+    pool=( [k for k in qualified if k in winners][:512] +
+           [k for k in qualified if k not in winners][:512] )
+    remaining=set(pool)
+    covered=set()
+    chosen=[]
+    while remaining and len(chosen)<limits["model_attempts"]:
+        def priority(k):
+            base,_,foot=groups[k]
+            novelty=len(foot-covered)/max(1,len(foot))
+            return (-base[0],-base[1]*(.18+.82*novelty),-base[1],k)
+        pick=min(remaining,key=priority)
+        chosen.append(pick);remaining.remove(pick);covered.update(groups[pick][2])
+    selections={k:groups[k][1] for k in chosen}
+    decoded, report=_selected_meshes(eligible,selections,archive,packing,limits)
+    outcomes={_model_key(row["model"]):row["status"] for row in report}
+    for prop in eligible:
+        status=prop["packed_roi"]
+        if status["status"]=="candidate":
+            key=_model_key(prop["model"])
+            status["status"]=outcomes.get(key,"packed_roi_model_attempt_cap")
+    breakdown=Counter((p["packed_roi"]["zone"],p["packed_roi"]["status"]) for p in eligible)
+    return decoded, report, {
+        "bounds_cm":roi,"context_cm":context,
+        "selection_order":"core before context; vertical face-area prioritized over footprint, solidity hint, distance, VTX directory byte cost and greedy new 3D-cell coverage; exact-label tie-break",
+        "visibility":"spatial size/proximity ranking only; no camera-visibility or collision claim",
+        "cost_policy":"VTX directory size estimates work; especially costly non-solid assets lacking PHY are deprioritized, never removed by name or by lack of PHY alone",
+        "preset":preset,"limits":dict(limits,per_asset_bytes=_MODEL_CAP,placements_per_model=64),
+        "spatial_priority":{"cell_cm":[300,300,180],"ranked_pool_cap":1024,"eligible_pool_labels":len(pool),
+                            "selected_cells_before_decode":len(covered)},
+        "matching_contract":"all eligible static placements of each selected model, or none; full render meshes not spatially cropped",
+        "bounds_semantics":"header-bound overlaps are conservative; unknown-size external placements tested by origin only, so off-ROI origin cannot prove no overlap",
+        "models_with_complete_packed_companions_in_scope":len(groups),"model_attempt_cap":limits["model_attempts"],
+        "models_attempted":len(chosen),"models_not_attempted":len(qualified)-len(chosen),
+        "matching_static_placements":len(eligible),"placed_render_mesh_instances":len(decoded),
+        "known_header_bounds_outside_scope":outside,"unknown_size_origins_outside_scope":unknown_outside,
+        "status_counts_by_zone":{zone:{status:n for (z,status),n in sorted(breakdown.items()) if z==zone}
+                                 for zone in ("core","context")},
+    }
+
+
+def _sub_point(a,b):
+    return tuple(x-y for x,y in zip(a,b))
+
+
+def read_vbsp(stream, size, geometry, model_files=None, packed_models=None, packed_roi=None):
     bsp = _Bsp(stream, size)
     if bsp.lumps[0][1] > (8 << 20):
         _fail("entity lump exceeds 8 MiB")
@@ -827,16 +989,35 @@ def read_vbsp(stream, size, geometry, model_files=None, packed_models=None):
     entity_props, ent_omissions = _entity_props(entities)
     props += entity_props
     omissions.update(ent_omissions)
-    archive, packing, pak_status = _pak_index(bsp) if props or packed_models else (None, {}, "not_needed")
-    selected, selection_report = _selected_meshes(props, packed_models, archive, packing) if packed_models else ({}, [])
+    archive, packing, pak_status = _pak_index(bsp) if props or packed_models or packed_roi is not None else (None, {}, "not_needed")
+    roi_report = None
+    if packed_roi is not None:
+        selected, selection_report, roi_report = _roi_meshes(props, packed_roi, model_files, archive, packing)
+    else:
+        selected, selection_report = _selected_meshes(props, packed_models, archive, packing) if packed_models else ({}, [])
     stats = bind_models(geometry, props, model_files, archive, packing, selected_parts=selected)
+    if roi_report is not None:
+        by_zone = {zone: Counter(p["geometry_status"] for p in props
+                    if p.get("packed_roi", {}).get("zone") == zone)
+                   for zone in ("core", "context")}
+        roi_report["final_geometry_status_by_zone"] = {zone:dict(sorted(counts.items()))
+                                                       for zone,counts in by_zone.items()}
+        roi_report["eligible_render_mesh_instances"] = sum(
+            counts.get("packed_render_mesh", 0)+counts.get("supplied_mesh", 0) for counts in by_zone.values())
+        roi_report["eligible_unresolved_geometry_instances"] = (
+            roi_report["matching_static_placements"] - roi_report["eligible_render_mesh_instances"])
+        geometry.warnings.append(
+            f"Packed ROI selected {roi_report['placed_render_mesh_instances']} real static render mesh placement(s); "
+            f"{roi_report['eligible_unresolved_geometry_instances']} in-scope static placements remain unresolved "
+            "as geometry, according to header bounds or available origins. See packed_roi_selection."
+        )
     if selection_report:
         geometry.warnings.append(
             "Selected packed model geometry is included only as a private source-reference measurement, "
             "not as a transferable game asset or proof of collision."
         )
         if any(row["status"] != "placed_render_mesh" for row in selection_report):
-            geometry.warnings.append("One or more explicitly selected packed models lack usable triangles; see packed_model_selection.")
+            geometry.warnings.append("One or more selected packed models lack usable triangles; see packed_model_selection.")
     counts.update(static_prop_placements=len(props), static_prop_geometry=stats)
     if any(omissions.values()):
         geometry.warnings.append("VBSP omitted or simplified: " + ", ".join(f"{k}={v}" for k, v in sorted(omissions.items()) if v) + ".")
@@ -857,7 +1038,8 @@ def read_vbsp(stream, size, geometry, model_files=None, packed_models=None):
         "nominal_units": "Hammer units, 2.54 cm/HU world-scale convention; can be calibrated by caller",
         "counts": counts, "static_prop_lump": static, "static_props": props,
         "materials": material_evidence,
-        **({"packed_model_selection": selection_report} if selection_report else {}),
+        **({"packed_model_selection": selection_report} if selection_report or packed_roi is not None else {}),
+        **({"packed_roi_selection": dict(roi_report, model_results=selection_report)} if roi_report is not None else {}),
         "pak_model_directory": {"status": pak_status, "mdl_entries": sum(k.endswith(".mdl") for k in packing)},
         "omissions": {k: v for k, v in sorted(omissions.items()) if v},
         "io": {"file_bytes": size, "adapter_bytes_read": bsp.touched, "selected_lumps": sorted(bsp.requested)},

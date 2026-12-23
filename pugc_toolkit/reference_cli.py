@@ -24,6 +24,12 @@ def add_arguments(p):
         help=("Opt in to actual packed static render triangles of the exact models/...mdl label (VBSP21 only; "
               "repeat up to 12). Uses compiled placements; private reference only, not a collision mesh or PUGC asset."),
     )
+    imp.add_argument("--packed-roi", nargs=6, type=float, metavar=("MINX","MINY","MINZ","MAXX","MAXY","MAXZ"),
+        help="Automatically select actual packed static meshes overlapping these aligned game-centimeter bounds (VBSP21, private reference only).")
+    imp.add_argument("--packed-roi-context-cm", type=float,
+        help="Expand packed ROI by this context on every side (default 250 cm, maximum 1500).")
+    imp.add_argument("--packed-roi-preset",choices=("standard","expanded"),
+        help="Bounded model import: standard 24 labels / 120k tris / 24 MiB; expanded 48 labels / 180k tris / 36 MiB.")
     imp.add_argument("source", type=Path)
     imp.add_argument("--out", type=Path, required=True)
     imp.add_argument(
@@ -55,6 +61,8 @@ def add_arguments(p):
     )
     from .sector_survey_args import add_arguments as add_sector_survey
     add_sector_survey(actions.add_parser("sector-survey",help="Measure the full playable survey from a local NAV or explicit navigable mesh surfaces."))
+    from .sector_refine_args import add_parser as add_refinement
+    add_refinement(actions)
     planner=actions.add_parser("sector-plan",help="Carve a fair sector cap from a measured full-map reference and playable survey.")
     planner.add_argument("reference",type=Path)
     planner.add_argument("survey",type=Path)
@@ -225,15 +233,26 @@ def run(args, sub):
                 split=not args.keep_groups,
                 material_file=args.mtl,model_files=model_files,
                 packed_models=args.packed_model,
+                packed_roi=args.packed_roi, packed_roi_context_cm=args.packed_roi_context_cm,
+                packed_roi_preset=args.packed_roi_preset,
             )
             refscene.write_ref(ref, args.out, inputs=protected)
             data = refscene.summary(ref)
             if args.packed_model:
                 data["packed_model_selection"] = ref["level_evidence"]["packed_model_selection"]
+            if args.packed_roi is not None:
+                data["packed_roi_selection"] = ref["level_evidence"]["packed_roi_selection"]
             artifacts = {"reference": args.out}
         elif action=="sector-survey":
             from .sector_survey import run as make_survey
             data=make_survey(args);artifacts={"sector-survey":args.out}
+        elif action=="sector-refine":
+            from .sector_refine import refine
+            if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
+            (dest,)=output_paths([args.out],inputs=[args.plan,args.reference,args.survey,args.base_reference])
+            full=refine(json.loads(args.plan.read_text(encoding="utf8")),refscene.read_ref(args.reference),json.loads(args.survey.read_text(encoding="utf8")),
+                        core=refscene.read_ref(args.base_reference) if args.base_reference else None,max_eyes=args.eyes)
+            atomic_write(dest,refscene.encoded(full));data={k:v for k,v in full["refinement"].items() if not k.endswith("_ids")};artifacts={action:dest}
         elif action in ("sector-plan","sector-recipe"):
             if args.out.suffix.lower()!=".json" or args.out.exists():
                 raise ValueError("Choose a new .json output; existing files are never replaced.")

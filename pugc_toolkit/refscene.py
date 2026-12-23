@@ -199,6 +199,31 @@ def _attach_mtl(data, path, *, raw=None):
     return {"name": path.name, "sha256": sha, "kind": "explicit_mtl"}
 
 
+def _alignment_frame(scale, up, source_origin, origin_cm, yaw_deg, mirror_x):
+    np = numpy()
+    orig, dst = (
+        _finite_vec(source_origin, 3, "source origin"),
+        _finite_vec(origin_cm, 3, "game origin"),
+    )
+    angle = math.radians(float(yaw_deg))
+    if not math.isfinite(angle):
+        raise ValueError("yaw must be finite")
+    # Proper rotations to Z up. Y maps (x,y,z)->(x,-z,y); X maps (x,y,z)->(y,z,x).
+    mat = np.array(
+        {
+            "Z": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+            "Y": [[1, 0, 0], [0, 0, -1], [0, 1, 0]],
+            "X": [[0, 1, 0], [0, 0, 1], [1, 0, 0]],
+        }[up],
+        dtype=float,
+    )
+    if mirror_x:
+        mat[0] *= -1
+    c, s = math.cos(angle), math.sin(angle)
+    mat = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]) @ mat * scale
+    return orig, dst, mat
+
+
 def build(
     path,
     *,
@@ -212,6 +237,9 @@ def build(
     material_file=None,
     model_files=None,
     packed_models=None,
+    packed_roi=None,
+    packed_roi_context_cm=None,
+    packed_roi_preset=None,
     _adapter_data=None,
     _source_digest=None,
     _surface_hook=None,
@@ -234,11 +262,32 @@ def build(
         from .refmesh import read_mesh as reader
     if model_files and ext not in (".vmf",".bsp"):
         raise ValueError("Explicit Source model evidence files are for VMF and supported VBSP only.")
-    if packed_models and (ext != ".bsp" or _adapter_data is not None):
+    if (packed_models or packed_roi is not None) and (ext != ".bsp" or _adapter_data is not None):
         raise ValueError("Packed model selection requires a direct Source 1 VBSP21 input.")
+    if packed_roi is not None and packed_models:
+        raise ValueError("Choose either exact packed model names or a packed ROI, not both.")
+    if (packed_roi_context_cm is not None or packed_roi_preset is not None) and packed_roi is None:
+        raise ValueError("Packed ROI context/preset requires a packed ROI.")
+    if packed_roi_preset not in (None,"standard","expanded"):
+        raise ValueError("Packed ROI preset must be standard or expanded.")
+    roi_options = None
+    if packed_roi is not None:
+        from .refvbsp import HU_CM
+        roi = _finite_vec(packed_roi, 6, "packed ROI in game centimeters")
+        context = 250. if packed_roi_context_cm is None else float(packed_roi_context_cm)
+        if not math.isfinite(context) or not 0 <= context <= 1500 or not np.all(roi[:3]<roi[3:]):
+            raise ValueError("Packed ROI must have positive extents; context must be 0..1500 cm.")
+        scale = HU_CM if units_cm is None else units_cm
+        up = "Z" if up_axis is None else up_axis
+        if not math.isfinite(scale) or scale <= 0 or up not in ("X","Y","Z"):
+            raise ValueError("Invalid packed ROI source scale or up-axis.")
+        orig, dst, mat = _alignment_frame(scale, up, source_origin, origin_cm, yaw_deg, mirror_x)
+        roi_options = {"bounds_cm": roi.tolist(), "context_cm": context, "preset":packed_roi_preset or "standard",
+                       "source_origin": orig.tolist(), "game_origin": dst.tolist(),
+                       "matrix_cm": mat.tolist()}
     data = (_adapter_data if _adapter_data is not None else
-            reader(path, model_files=model_files, packed_models=packed_models)
-            if model_files or packed_models else reader(path))
+            reader(path, model_files=model_files, packed_models=packed_models, packed_roi=roi_options)
+            if model_files or packed_models or roi_options else reader(path))
     dependencies = []
     if material_file is not None:
         if ext != ".obj":
@@ -254,26 +303,7 @@ def build(
         raise ValueError(
             "Unknown up axis; supply --up X, Y or Z after checking the source."
         )
-    orig, dst = (
-        _finite_vec(source_origin, 3, "source origin"),
-        _finite_vec(origin_cm, 3, "game origin"),
-    )
-    angle = math.radians(float(yaw_deg))
-    if not math.isfinite(angle):
-        raise ValueError("yaw must be finite")
-    # Proper rotations to Z up. Y maps (x,y,z)->(x,-z,y); X maps (x,y,z)->(y,z,x).
-    mat = np.array(
-        {
-            "Z": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
-            "Y": [[1, 0, 0], [0, 0, -1], [0, 1, 0]],
-            "X": [[0, 1, 0], [0, 0, 1], [1, 0, 0]],
-        }[up],
-        dtype=float,
-    )
-    if mirror_x:
-        mat[0] *= -1
-    c, s = math.cos(angle), math.sin(angle)
-    mat = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]) @ mat * scale
+    orig, dst, mat = _alignment_frame(scale, up, source_origin, origin_cm, yaw_deg, mirror_x)
     rows, vcount, fcount, dropped = [], 0, 0, 0
     for i, part in enumerate(data["parts"]):
         raw_v = np.asarray(part["vertices"], dtype=float)

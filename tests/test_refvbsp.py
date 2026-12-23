@@ -32,13 +32,18 @@ def _mdl_minimal(*, version=49):
     return bytes(raw)
 
 
-def _studio():
-    # A tetrahedron, one static bodypart/model/mesh, one material.
+def _studio(positions=None, faces=None):
+    # A tetrahedron by default, one static bodypart/model/mesh, one material.
+    positions = positions or [(0.,0.,0.),(2.,0.,0.),(0.,3.,0.),(0.,0.,4.)]
+    faces = faces or [(0,2,1),(0,1,3),(1,2,3),(0,3,2)]
+    assert len(positions)==4
+    indices_list = [j for face in faces for j in face]
+    nindices = len(indices_list)
     body, model, mesh, texture, string = 240, 256, 404, 520, 584
     mdl = bytearray(string + 7)
     struct.pack_into("<4s2I", mdl, 0, b"IDST", 49, 151)
     struct.pack_into("<I", mdl, 76, len(mdl))
-    struct.pack_into("<6fI", mdl, 128, 0., 0., 0., 2., 3., 4., 0x10)
+    struct.pack_into("<6fI", mdl, 128, *(min(x) for x in zip(*positions)), *(max(x) for x in zip(*positions)), 0x10)
     struct.pack_into("<2i", mdl, 204, 1, texture)
     struct.pack_into("<2i", mdl, 232, 1, body)
     struct.pack_into("<4i", mdl, body, 0, 1, 1, model-body)
@@ -47,24 +52,23 @@ def _studio():
     struct.pack_into("<i", mdl, texture, string-texture)
     mdl[string:] = b"clay01\0"
 
-    positions = [(0., 0., 0.), (2., 0., 0.), (0., 3., 0.), (0., 0., 4.)]
     vvd = struct.pack("<4s15I", b"IDSV", 4, 151, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 64, 64, 0)
     vvd += _pack("<16x3f20x", *positions)
 
     # VTX v7/MDL49 group and strip retain the two extra topology integers.
     body, model, lod, mesh, group, strip, vertices, indices = (36, 44, 52, 64, 73, 106, 141, 177)
-    vtx = bytearray(201)
+    vtx = bytearray(indices + 2*nindices)
     struct.pack_into("<i", vtx, 0, 7)
     struct.pack_into("<5I", vtx, 16, 151, 1, 0, 1, body)
     struct.pack_into("<2i", vtx, body, 1, model-body)
     struct.pack_into("<2i", vtx, model, 1, lod-model)
     struct.pack_into("<2if", vtx, lod, 1, mesh-lod, 0.)
     struct.pack_into("<2iB", vtx, mesh, 1, group-mesh, 0)
-    struct.pack_into("<6iB2i", vtx, group, 4, vertices-group, 12, indices-group, 1, strip-group, 0, 0, 0)
-    struct.pack_into("<4ihB4i", vtx, strip, 12, 0, 4, 0, 0, 1, 0, 0, 0, 0)
+    struct.pack_into("<6iB2i", vtx, group, 4, vertices-group, nindices, indices-group, 1, strip-group, 0, 0, 0)
+    struct.pack_into("<4ihB4i", vtx, strip, nindices, 0, 4, 0, 0, 1, 0, 0, 0, 0)
     for i in range(4):
         struct.pack_into("<H", vtx, vertices + i*9 + 4, i)
-    struct.pack_into("<12H", vtx, indices, 0, 2, 1, 0, 1, 3, 1, 2, 3, 0, 3, 2)
+    struct.pack_into(f"<{nindices}H", vtx, indices, *indices_list)
     return bytes(mdl), vvd, bytes(vtx)
 
 
@@ -74,20 +78,24 @@ def _lzma(data):
     return struct.pack("<4sIIBI", b"LZMA", len(data), len(raw), 0x5d, 4096) + raw
 
 
-def _sprp():
-    models = _pack("<128s", (NAME.encode(),), (OUTSIDE.encode(),))
+def _sprp(placements=None):
+    placements = placements or [(NAME,(10.,20.,30.),90.,1.5),(OUTSIDE,(5.,5.,5.),0.,2.)]
+    labels=list(dict.fromkeys(row[0] for row in placements))
+    models = _pack("<128s", *((label.encode(),) for label in labels))
     leafs = struct.pack("<IH", 1, 0)
     props = []
-    for i, origin, yaw, scale in ((0, (10., 20., 30.), 90., 1.5), (1, (5., 5., 5.), 0., 2.)):
+    for label, origin, yaw, scale, *solid_hint in placements:
+        i=labels.index(label)
         row = bytearray(80)
-        struct.pack_into("<6f3H2Bi", row, 0, *origin, 0., yaw, 0., i, 0, 1, 6, 1, 0)
+        solid=solid_hint[0] if solid_hint else 6
+        struct.pack_into("<6f3H2Bi", row, 0, *origin, 0., yaw, 0., i, 0, 1, solid, 1, 0)
         struct.pack_into("<f", row, 76, scale)
         props.append(row)
-    return struct.pack("<I", 2) + models + leafs + struct.pack("<I", len(props)) + b"".join(props)
+    return struct.pack("<I", len(labels)) + models + leafs + struct.pack("<I", len(props)) + b"".join(props)
 
 
 def _fixture(*, compression=False, compressed_props=False, version=11, bad_disp=False,
-             light=7, with_pak=True):
+             light=7, with_pak=True, placements=None, assets=None, without_phy=()):
     positions = [(0., 0., 0.), (0., 4., 0.), (4., 4., 0.), (4., 0., 0.)]
     face = lambda tex, disp: (0, 0, 1, 0, 4, tex, disp, -1, 255, 255, 255, 255, -1, 16.,
                               0, 0, 15, 15, -1, 0, 0, 1)
@@ -99,11 +107,12 @@ def _fixture(*, compression=False, compressed_props=False, version=11, bad_disp=
     tex_axes = (1., 0., 0., 0., 0., 1., 0., 0.) + (0.,)*8
     pak_data = BytesIO()
     with zipfile.ZipFile(pak_data, "w", zipfile.ZIP_DEFLATED) as pak:
-        mdl, vvd, vtx = _studio()
-        pak.writestr(NAME, mdl)
-        pak.writestr(NAME[:-4] + ".vvd", vvd)
-        pak.writestr(NAME[:-4] + ".dx90.vtx", vtx)
-        pak.writestr(NAME[:-4] + ".phy", b"not parsed")
+        for label, (mdl, vvd, vtx) in (assets or {NAME:_studio()}).items():
+            pak.writestr(label, mdl)
+            if vvd is not None:pak.writestr(label[:-4] + ".vvd", vvd)
+            if vtx is not None:pak.writestr(label[:-4] + ".dx90.vtx", vtx)
+            if label not in without_phy:
+                pak.writestr(label[:-4] + ".phy", b"not parsed")
     lumps = {
         0: entity,
         1: struct.pack("<4fi", 0., 0., 1., 0., 2),
@@ -129,7 +138,7 @@ def _fixture(*, compression=False, compressed_props=False, version=11, bad_disp=
     for number in sorted({*lumps, 35}):
         offset, declared = 1036 + len(body), 0
         if number == 35:
-            props = _sprp()
+            props = _sprp(placements)
             raw = _lzma(props) if compressed_props else props
             data = struct.pack("<I4sHHII", 1, b"prps", int(compressed_props), version,
                                offset + 20, len(props) if compressed_props else len(raw)) + raw
@@ -296,6 +305,100 @@ class VbspTests(unittest.TestCase):
         original, = [p for p in selected["parts"] if p["name"] == "sprp:0/mesh:0"]
         self.assertEqual(original["bounds_cm"], [[41.58,174.6,376.2],[49.2,186.03,391.44]])
         self.assertEqual(sorted(x.suffix for x in self.path.parent.iterdir()), [".bsp",".gz",".gz"])
+
+    def test_packed_roi_is_aligned_and_uses_real_render_mesh(self):
+        from pugc_toolkit.refscene import build
+        self.path.write_bytes(_fixture())
+        r=build(self.path, origin_cm=(100,200,300),mirror_x=True,yaw_deg=90,
+                packed_roi=(40,170,370,50,188,393),packed_roi_context_cm=0)
+        e=r["level_evidence"]
+        self.assertEqual(e["static_props"][0]["geometry_status"],"packed_render_mesh")
+        self.assertEqual(e["static_props"][1]["geometry_status"],"placement_only")
+        self.assertEqual(e["packed_roi_selection"]["placed_render_mesh_instances"],1)
+        self.assertEqual(e["packed_roi_selection"]["unknown_size_origins_outside_scope"],1)
+        with self.assertRaisesRegex(ValueError,"either"):
+            build(self.path,packed_roi=(0,0,0,20,20,20),packed_models=[NAME])
+        with self.assertRaisesRegex(ValueError,"positive extents"):
+            build(self.path,packed_roi=(3,0,0,2,20,20))
+
+    def test_roi_doors_windows_floor_context_and_partial_assets(self):
+        from pugc_toolkit.refscene import build
+        labels=["models/test/"+s+".mdl" for s in ("door","window","floor","partial","external")]
+        door,window,floor,partial,external=labels
+        face=[(0,1,2),(0,2,3)]
+        assets={
+            door:_studio([(0,0,0),(20,0,0),(20,0,120),(0,0,120)],face),
+            window:_studio([(-40,0,0),(0,0,0),(0,0,30),(-40,0,30)],face),
+            floor:_studio([(0,0,0),(50,0,0),(50,50,0),(0,50,0)],face),
+            partial:(_studio()[0],None,None),
+        }
+        placements=[(door,(20,10,0),0,1),(window,(120,40,100),0,1),
+                    (floor,(0,0,0),0,1),(floor,(150,0,0),0,1),(floor,(500,0,0),0,1),
+                    (partial,(20,20,0),0,1),(external,(25,20,0),0,1)]
+        self.path.write_bytes(_fixture(placements=placements,assets=assets))
+        r=build(self.path,units_cm=1,packed_roi=(0,0,0,100,100,200),packed_roi_context_cm=60)
+        e=r["level_evidence"];props=e["static_props"]
+        self.assertEqual([p["geometry_status"] for p in props],
+            ["packed_render_mesh"]*4+["declared_bounds_only","declared_bounds_only","placement_only"])
+        self.assertEqual(props[1]["packed_roi"]["zone"],"core") # origin outside, real header intersects
+        self.assertEqual(props[3]["packed_roi"]["zone"],"context")
+        self.assertNotIn("packed_roi",props[4])
+        self.assertEqual(e["packed_roi_selection"]["status_counts_by_zone"]["core"]["missing_packed_studio_files"],2)
+        posed=[p for p in r["parts"] if p["name"].startswith("sprp:")]
+        self.assertEqual(len(posed),4)
+        self.assertTrue(all(len(p["faces"])==2 for p in posed)) # not 12-triangle box proxies
+        self.assertEqual(e["packed_roi_selection"]["known_header_bounds_outside_scope"],1)
+        self.assertEqual(e["packed_roi_selection"]["eligible_render_mesh_instances"],4)
+        self.assertEqual(e["packed_roi_selection"]["eligible_unresolved_geometry_instances"],2)
+        self.assertEqual(e["packed_roi_selection"]["final_geometry_status_by_zone"]["core"],
+                         {"packed_render_mesh":3,"declared_bounds_only":1,"placement_only":1})
+
+    def test_packed_roi_candidate_cap_is_deterministic(self):
+        from pugc_toolkit.refscene import build
+        labels=[f"models/test/p{j:02d}.mdl" for j in reversed(range(26))]
+        assets={label:_studio() for label in labels}
+        placements=[(label,(10.,10.,10.),0.,1.) for label in labels]
+        self.path.write_bytes(_fixture(placements=placements,assets=assets))
+        r=build(self.path,units_cm=1,packed_roi=(0,0,0,20,20,20),packed_roi_context_cm=0)
+        roi=r["level_evidence"]["packed_roi_selection"]
+        self.assertEqual(roi["placed_render_mesh_instances"],24)
+        self.assertEqual(roi["models_not_attempted"],2)
+        self.assertEqual(roi["status_counts_by_zone"]["core"]["packed_roi_model_attempt_cap"],2)
+        self.assertEqual([p["model"] for p in roi["model_results"]],sorted(labels)[:24])
+
+    def test_packed_roi_spatial_diversity_and_expanded_preset(self):
+        from pugc_toolkit.refscene import build
+        labels=[f"models/test/a{j:02d}.mdl" for j in range(26)]
+        different="models/test/zzotherwall.mdl"
+        all_labels=labels+[different]
+        assets={label:_studio() for label in all_labels}
+        poses=[(label,(20.,20.,20.),0.,1.) for label in labels]+[(different,(475.,475.,475.),0.,1.)]
+        self.path.write_bytes(_fixture(placements=poses,assets=assets))
+        opts=dict(units_cm=1,packed_roi=(0,0,0,500,500,500),packed_roi_context_cm=0)
+        r=build(self.path,**opts)
+        receipt=r["level_evidence"]["packed_roi_selection"]
+        self.assertEqual(receipt["placed_render_mesh_instances"],24)
+        self.assertIn(different,[row["model"] for row in receipt["model_results"]])
+        self.assertGreaterEqual(receipt["spatial_priority"]["selected_cells_before_decode"],2)
+        expanded=build(self.path,**opts,packed_roi_preset="expanded")["level_evidence"]["packed_roi_selection"]
+        self.assertEqual(expanded["placed_render_mesh_instances"],27)
+        self.assertEqual(expanded["limits"]["added_triangles"],180000)
+        self.assertEqual(expanded["models_not_attempted"],0)
+
+    def test_roi_cost_prioritizes_cheap_visual_mesh_without_blacklisting(self):
+        from pugc_toolkit.refscene import build
+        a,b="models/test/a.mdl","models/test/z.mdl"
+        mdl,vvd,vtx=_studio()
+        # Same geometry, distinct archive sizes. The costly valid asset
+        # remains renderable; the priority uses directory bytes not its name.
+        assets={a:(mdl,vvd,vtx+bytes(320000)),b:(mdl,vvd,vtx)}
+        poses=[(a,(10,10,10),0,1,0),(b,(10,10,10),0,1,0)]
+        self.path.write_bytes(_fixture(placements=poses,assets=assets,without_phy=(a,b)))
+        r=build(self.path,units_cm=1,packed_roi=(0,0,0,20,20,20),packed_roi_context_cm=0)
+        result=r["level_evidence"]["packed_roi_selection"]
+        self.assertEqual(result["placed_render_mesh_instances"],2)
+        self.assertEqual([row["model"] for row in result["model_results"]],[b,a])
+        self.assertTrue(all(p["geometry_status"]=="packed_render_mesh" for p in r["level_evidence"]["static_props"]))
 
     def test_studio_rejects_wrong_asset_checksum(self):
         mdl, vvd, vtx = _studio()

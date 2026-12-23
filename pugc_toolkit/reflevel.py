@@ -36,7 +36,7 @@ def is_vbsp(path: Path) -> bool:
 
 
 def read_level(path: Path, *, _raw: bytes | None = None, _surfaces: bool = False,
-               model_files=None, packed_models=None) -> dict:
+               model_files=None, packed_models=None, packed_roi=None) -> dict:
     """Read static editor/compiled geometry in original coordinates.
 
     Source 1 VBSP21 uses the nominal architectural 2.54 cm/HU convention.
@@ -61,6 +61,8 @@ def read_level(path: Path, *, _raw: bytes | None = None, _surfaces: bool = False
             raise ValueError("packed model selection is only supported for Source 1 VBSP21")
         if set(model_files or {}).intersection(packed_models):
             raise ValueError("cannot supply an explicit local file and select the same packed model")
+    if packed_roi is not None and (packed_models or suffix != ".bsp"):
+        raise ValueError("Packed ROI requires Source 1 VBSP21 and no explicit packed model labels.")
     limit = _MAX_BSP_BYTES if suffix == ".bsp" else _MAX_MAP_BYTES
     result = _Geometry(surfaces=_surfaces)
     level_evidence, units = None, None
@@ -70,13 +72,13 @@ def read_level(path: Path, *, _raw: bytes | None = None, _surfaces: bool = False
         from .refvbsp import HU_CM, read_vbsp, stream_size
         if data is None:
             with path.open("rb") as stream:
-                level_evidence = read_vbsp(stream, stream_size(stream), result, model_files, packed_models)
+                level_evidence = read_vbsp(stream, stream_size(stream), result, model_files, packed_models, packed_roi)
         else:
             from io import BytesIO
-            level_evidence = read_vbsp(BytesIO(data), len(data), result, model_files, packed_models)
+            level_evidence = read_vbsp(BytesIO(data), len(data), result, model_files, packed_models, packed_roi)
         units = HU_CM
     else:
-        if packed_models:
+        if packed_models or packed_roi is not None:
             raise ValueError("packed model selection is only supported for Source 1 VBSP21")
         if data is None:
             with path.open("rb") as stream:
