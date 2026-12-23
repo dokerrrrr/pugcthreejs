@@ -6,11 +6,13 @@
 
 | Вход | Первое действие |
 |---|---|
-| Описание новой карты | `pugc --agent init base.json --name "Моя карта"`; дальше «Как ставить детали». |
-| Сохранённая карта | `pugc --agent import old.pugc base.json`, затем `pugc --agent inspect base.json --list --limit 12`. Сохраняйте изменённую пару под новым именем. |
+| Описание новой карты | `pugc --agent init work/base.json --name "Моя карта"`; дальше «Как ставить детали». |
+| Сохранённая карта | `pugc --agent import old.pugc work/base.json`, затем `pugc --agent inspect work/base.json --list --limit 12`. Сохраняйте изменённую пару под новым именем. |
 | GLB, glTF или OBJ с материалами | Начните с одного вызова ниже. Это измерения, а не автоматический ремейк. |
 | Фото без 3D | Используйте `pugc appearance board --help`: общий ракурс, видимые ориентиры, качественное сравнение, без выдуманной глубины. |
 | Другой 3D-формат или сложная привязка | `pugc reference import --help`; геометрия и доступность сведений об отделке проверяются отдельно. |
+
+Для новой или импортируемой карты создайте пустой каталог `work`. Для `remake.py start` наоборот: передайте **ещё не существующий** каталог, чтобы не затереть чужую работу. После неудачного запуска выберите новое имя или осмотрите оставленный неполный каталог.
 
 **Если CLI ещё не установлен:** скачайте [готовый wheel](https://github.com/dokerrrrr/pugcthreejs/raw/refs/heads/feat/appearance-aware-remakes/docs/appearance/downloads/pubg_ugc_toolkit-1.2.0%2Bappearance.1-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.2.0+appearance.1-py3-none-any.whl[render]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно. `PUGCTHREEJS_ASSET_DIR` должен указывать на разрешённые физические файлы `ugc_meshes_all.zip`, `PUGC_Textures_Ready.zip`, `mod_main_level.glb`; wheel их не содержит. [Каталог штатных пакетов в репозитории](https://github.com/dokerrrrr/pugcthreejs/tree/feat/appearance-aware-remakes/assets) использует Git LFS: нужны сами архивы, а не текстовые указатели. На Linux/macOS: `export PUGCTHREEJS_ASSET_DIR=/путь/к/пакетам`; PowerShell: `$env:PUGCTHREEJS_ASSET_DIR='C:\Maps\packs'`. Проверка: `pugc --json doctor --all --offline`.
 
@@ -30,7 +32,7 @@ python remake.py rank work r00001 --limit 3
 pugc --agent reference fit work/geometry.json --part r00001 --limit 3
 ```
 
-Подставьте настоящий ID из `parts.json`. **r00001** называет часть исходника; **objectId** это тип штатной модели; **id** в рецепте это ваше уникальное имя поставленной детали. `reference fit` даёт варианты `compose_add` с учётом pivot, но не доказывает качество. `rank` не ставит объекты. Если `unavailable` или `manual_only`, ищите по форме `pugc --agent search --shape 4 2 0.2 --limit 5` (аргументы поиска здесь в **метрах**) или по назначению `pugc --agent search bench --limit 5`; сравните кандидатов для этой поверхности через `rank … --ids ID1 ID2` либо `pugc appearance finishes --help`. Для большого участка можно собрать несколько деталей. Похожий цвет каталога не превращает забор с прорехами в крышу.
+Подставьте настоящий ID из `parts.json`. **r00001** называет часть исходника; **objectId** это тип штатной модели; **id** в рецепте это ваше уникальное имя поставленной детали. `reference fit` даёт варианты `compose_add` с учётом pivot, но не доказывает качество. `rank` не ставит объекты. При `unavailable` помощник сам показывает до трёх геометрических альтернатив в `geometry_only_alternative`: это **не** подтверждение отделки и не автоподстановка. Если они не подходят или помечены `manual_only`, ищите по форме `pugc --agent search --shape 4 2 0.2 --limit 5` (аргументы поиска здесь в **метрах**) или по назначению `pugc --agent search bench --limit 5`; сравните кандидатов для этой поверхности через `rank … --ids ID1 ID2` либо `pugc appearance finishes --help`. Для большого участка можно собрать несколько деталей. Похожий цвет каталога не превращает забор с прорехами в крышу.
 
 ## Как ставить детали
 

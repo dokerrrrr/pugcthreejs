@@ -162,6 +162,16 @@ def main(argv=None):
                 src,opts=evidence(s,w)
                 ids=["--ids",*a.ids] if a.ids else []
                 result=run("appearance","rank",src,*opts,"--part",a.part,*ids,"--limit",a.limit)
+                if result.get("status")=="unavailable" and not result.get("candidates"):
+                    # Never turn an unknown surface into a measured colour match.
+                    fallback=run("reference","fit",w/"geometry.json","--part",a.part,*ids,
+                                 "--limit",min(3,a.limit))
+                    result["geometry_only_alternative"]={
+                        "appearance":"not_matched","status":fallback.get("status"),
+                        "candidates":[{k:v for k,v in row.items() if k in (
+                            "objectId","name","confidence","recommendation","compose_add","worst_projection_iou")}
+                            for row in fallback.get("candidates",[])],
+                        "next":"Manual geometric options only. Review native visible faces with appearance finishes/preview; split the part if none is suitable."}
             else:
                 result=check(a,w,s)
         print(json.dumps(result,ensure_ascii=False))

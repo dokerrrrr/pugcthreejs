@@ -4,6 +4,8 @@
 
 Create, edit and verify static PUBG UGC maps using native prop IDs. New project: `pugc init`; saved map: `pugc import`; external textured model: [creator workflow](creator/START.ru.md). Deliver the saved map and companion together. Desktop evidence does not establish PUBG client compatibility.
 
+[Две проверенные карты и парные кадры](creator/review/README.ru.md).
+
 **Further reading:** [texture workflow and downloads](docs/appearance/README.ru.md) · [geometry and input formats](docs/reference-geometry/README.ru.md) · [paired views](docs/appearance/deliveries/GALLERY.md) · [combined integration build](docs/INTEGRATION.md) · [original Toolkit 1.0.1](https://github.com/sashakykyshka17-pixel/test-private-repository/tree/a660066f7133edaea76805338c05bec4d72cfd5b). The following setup is for working from the source checkout.
 
 ## Installation

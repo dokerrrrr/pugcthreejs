@@ -52,6 +52,12 @@ class CreatorFrontDoor(unittest.TestCase):
         self.assertEqual(json.loads((w/"recipe.json").read_text())["operations"],[])
         self.assertFalse(list(w.glob("*.pugc")))
         self.assertNotEqual(self.call("start",src,"work","--origin-cm",0,0,0).returncode,0)
+        pair=ROOT/"docs/appearance/deliveries/D/Herring-Court.pugc"
+        cameras=ROOT/"examples/appearance-trials/D/cameras.json"
+        mismatch=self.call("check","work",pair,"--cameras",cameras,"--size",100,100,"--out","wrong-size")
+        self.assertNotEqual(mismatch.returncode,0)
+        self.assertIn("Frozen cameras require --size",mismatch.stderr)
+        self.assertFalse((self.d/"wrong-size").exists())
         shutil.copyfile(ROOT/"examples/appearance-trials/E/reference.glb",src)
         self.assertNotEqual(self.call("rank","work",rows[0]["id"],"--ids",13004).returncode,0)
         self.assertNotEqual(self.call("check","work","not-a-map.pugc","--out","checks").returncode,0)
