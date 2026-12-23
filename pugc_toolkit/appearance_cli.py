@@ -33,6 +33,12 @@ def add_arguments(p):
     f.add_argument("--limit",type=int,default=6)
     f.add_argument("--native-scale",nargs=3,type=float,default=(1,1,1))
     f.add_argument("--native-yaw-deg",type=float,default=0.)
+    i=xs.add_parser("identify",help="Recover a stock-origin group with corresponding full triangles; abstain on foreign/ambiguous shapes.")
+    i.add_argument("--part",action="append",help="One original retained group (repeatable). Defaults to bounded whole source.")
+    i.add_argument("--ids",type=int,nargs="+",help="Optional bounded stock candidate list; never relaxes correspondence.")
+    i.add_argument("--geometry-only",action="store_true",help="Use only the pinned mesh archive. Equal-shape finish alternatives remain ambiguous.")
+    i.add_argument("--max-vertex-error-cm",type=float,default=.02,help="Whole corresponding-vertex residual tolerance in cm.")
+    i.add_argument("--out",type=Path,help="New .json file for the complete candidate and support evidence.")
     photo=xs.add_parser("board",help="Compare a photo/screenshot to a real native preview qualitatively. No inferred 3D or score.")
     photo.add_argument("source",type=Path)
     photo.add_argument("pugc",type=Path)
@@ -48,12 +54,18 @@ def add_arguments(p):
     c.add_argument("--min-supported-px",type=int,default=32)
     c.add_argument("--min-support-fraction",type=float,default=.25)
     c.add_argument("--require-views",type=int,default=0,help="Fail if fewer complete views have enough registered color support. Not an appearance score.")
+    t=xs.add_parser("tradeoff",help="Compare two saved alternatives on exactly the same known reference pixels, separately from geometry.")
+    t.add_argument("--depth-tolerance-cm",type=float,default=45.)
+    t.add_argument("--normal-tolerance-deg",type=float,default=28.)
+    t.add_argument("--expect-before-pair-sha256")
+    t.add_argument("--expect-after-pair-sha256")
+    t.add_argument("--out",type=Path,help="New .json file for complete per-view numbers.")
     b=xs.add_parser("preview",help="Real Three.js/WebGL shaded reference and native, signed cameras, optional island.")
     b.add_argument("--chromium",type=Path)
     b.add_argument("--base-level",type=Path,help="Include the verified native island in both frames; default isolates project objects.")
     b.add_argument("--style",choices=("material-check","diagnostic","presentation"),default="material-check")
     b.add_argument("--render-profile",type=Path,help="Shared light/exposure settings JSON, not inferred from input screenshots.")
-    for cmd in (a,v,r,f,c,b):
+    for cmd in (a,v,r,f,i,c,b,t):
         cmd.add_argument("source",type=Path,help="Original reference file. Appearance resources never become game assets.")
         cmd.add_argument("--bundle-root",type=Path,help="Explicit approved local root for buffers/images/MTLs. Embedded GLB needs none.")
         cmd.add_argument("--texture-file",nargs=2,metavar=("RESOURCE","LOCAL_PATH"),action="append",default=[])
@@ -67,17 +79,22 @@ def add_arguments(p):
         cmd.add_argument("--mirror-x",action="store_true")
         cmd.add_argument("--keep-groups",action="store_true")
         cmd.add_argument("--expect-geometry-sha256",help="Require the exact normalized geometry from reference import.")
+    i.set_defaults(keep_groups=True)
     for cmd in (c,b):
         cmd.add_argument("pugc",type=Path,help="Saved .pugc with its matching sidecar.")
         cmd.add_argument("--expect-pair-sha256",help="Refuse a different binary or companion.")
+    t.add_argument("before",type=Path,help="Baseline .pugc with its saved companion.")
+    t.add_argument("after",type=Path,help="Alternative .pugc with its saved companion.")
     for cmd in (v,c,b):
         cmd.add_argument("--out",required=True,type=Path,help="New directory, never an existing output or source.")
+    for cmd in (v,c,b,t):
         cmd.add_argument("--size",nargs=2,type=int,default=(480,360),metavar=("W","H"))
         cmd.add_argument("--cameras",type=Path,help="Frozen list of {name,eye_cm,target_cm,ortho_height_cm} in game XYZ/cm.")
-    for cmd in (r,f,c,b,photo):
+    for cmd in (r,f,i,c,b,t,photo):
         cmd.add_argument("--meshes",type=Path,default=MESHES)
         cmd.add_argument("--textures",type=Path,default=TEXTURES)
-        cmd.add_argument("--bindings",type=Path,help="Optional explicit reviewed native material binding decision.")
+        if cmd is not i:
+            cmd.add_argument("--bindings",type=Path,help="Optional explicit reviewed native material binding decision.")
 
 
 def reference_from_args(args):
@@ -140,6 +157,25 @@ def run(args):
                     width=args.size[0],height=args.size[1],camera_path=args.camera_file,island=args.base_level,chromium=args.chromium,
                     expected_pair=args.expect_pair_sha256)
             artifacts={"board":args.out/"board.png","native_frame":args.out/"native.png","report":args.out/"board.json"}
+        elif action=="tradeoff":
+            from .appearance_tradeoff import compare_alternatives
+            width,height=args.size
+            cameras=fresh_cameras(s,args.cameras,width=width,height=height)
+            before=native_pair(args.before,args.expect_before_pair_sha256)
+            after=native_pair(args.after,args.expect_after_pair_sha256)
+            data=compare_alternatives(s,args.before,args.after,meshes=args.meshes,textures=args.textures,
+                bindings=args.bindings,cameras=cameras,width=width,height=height,depth_tolerance_cm=args.depth_tolerance_cm,
+                normal_tolerance_deg=args.normal_tolerance_deg,expected_before=before["pair_sha256"],expected_after=after["pair_sha256"])
+            if native_pair(args.before)!=before or native_pair(args.after)!=after:
+                raise ValueError("A native pair changed during the comparison; no report published.")
+            if args.out:
+                _new_json(args.out,data);artifacts["same_pixel_comparison"]=args.out
+        elif action=="identify":
+            from .appearance_identify import identify_stock_scene
+            data=identify_stock_scene(s,meshes=args.meshes,textures=None if args.geometry_only else args.textures,
+                        role_keys=args.part,candidate_ids=args.ids,max_vertex_error_cm=args.max_vertex_error_cm)
+            if args.out:
+                _new_json(args.out,data);artifacts["stock_correspondence"]=args.out
         elif action=="finishes":
             from .appearance_palette import compare_piece_finishes
             data=compare_piece_finishes(s,args.part,meshes=args.meshes,textures=args.textures,bindings=args.bindings,
@@ -206,21 +242,42 @@ def run(args):
     return result["exit_code"]
 
 
+def _finish_brief(row, keys):
+    comp=row.get("appearance_comparison",{})
+    # Direction and scale can oppose the palette ordering. Keep them visible to
+    # the author even in compact mode; absent measurements must remain null.
+    return {**{k:row.get(k) for k in keys},
+            "palette_loss":comp.get("palette_loss"),"detail_loss":comp.get("detail_loss"),
+            "directional_loss":comp.get("directional_detail_loss"),
+            "measured_lags_cm":[lag["lag_cm"] for lag in comp.get("matched_detail_lags",[])],
+            "known_area":row.get("finish",{}).get("supported_area_fraction"),
+            **({"unavailable_reason":comp["reason"]} if comp.get("reason") else {})}
+
+
 def agent_data(d):
     """A small action-oriented view; complete measurements always remain in the report."""
+    if d.get("schema")=="pugc-appearance-tradeoff/1":
+        return {"summary":d["summary"],"views":{n:{"status":r["status"],"common_support":r["common_support"],
+            "before_iou":r["before"]["geometry_only"]["projected_mesh_silhouette_iou"],
+            "after_iou":r["after"]["geometry_only"]["projected_mesh_silhouette_iou"],"color":r["color"]}
+            for n,r in d["views"].items()},"note":"Only identical reference pixels. Lost or hidden area is not credited. Check full visual/geometry reports."}
+    if "roles" in d and "schema" in d and "identify" in d["schema"]:
+        return {"scope":d["scope"],"stock_ids_considered":d["stock_ids_considered"],"roles":{name:{"status":r["status"],"reason":r.get("reason"),
+            "geometry_matches":r.get("geometry_match_count"),"selected":r.get("selected")}
+            for name,r in d["roles"].items()},"note":"Ordered stock-origin mesh correspondence only. Confirm openings, whole map, budget and receipt."}
     if d.get("schema")=="pugc.appearance.image-board/1":
         return {k:d[k] for k in ("method","pair_sha256","source_sha256","camera_source","similarity_score","observation_prompts")}
     if d.get("schema")=="pugc.appearance-finishes/1":
         return {"status":d["status"],"part":d["part_id"],"geometry_scope":d.get("geometry_scope"),
-                "native_test_pose":d.get("native_test_pose"),"candidates":[{k:r.get(k) for k in (
-                "objectId","name","appearance_score","weight","recommendation","budget")} for r in d["candidates"]],
+                "native_test_pose":d.get("native_test_pose"),"candidates":[_finish_brief(r,(
+                "objectId","name","appearance_score","weight","recommendation","budget")) for r in d["candidates"]],
                 "note":"Finish only; check size, repetition, all geometry constraints and allocated whole-project cost separately."}
     if d.get("schema")=="pugc.appearance-rank/1":
         return {"status":d["status"],"part":d["part_id"],"facing":d["facing"],"eligibility":{
             k:d["eligibility"].get(k) for k in ("geometry_candidate_pool","shortlisted_geometry_count",
             "observed_appearance_candidate_count","remaining_budget")},
-            "candidates":[{k:r.get(k) for k in ("objectId","name","geometry_score","appearance_score","recommendation",
-                          "compose_add","weight")} for r in d["candidates"]],"notes":d["limitations"][:2]}
+            "candidates":[_finish_brief(r,("objectId","name","geometry_score","appearance_score","recommendation",
+                          "compose_add","weight")) for r in d["candidates"]],"notes":d["limitations"][:2]}
     if "coverage" in d and "roles" in d:
         return {k:d.get(k) for k in ("geometry_sha256","appearance_sha256","triangle_count","coverage","role_count","roles","next_offset","notes")}
     if "views" in d and isinstance(d["views"],dict):

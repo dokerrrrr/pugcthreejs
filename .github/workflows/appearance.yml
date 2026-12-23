@@ -1,0 +1,60 @@
+name: Appearance distribution
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  downloadable-wheel:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify committed wheel payload and frozen previous wheels
+        run: python -B tools/check_static_review_dist.py
+      - name: Install the exact downloadable wheel
+        run: |
+          python -m venv "$RUNNER_TEMP/appearance"
+          P="$RUNNER_TEMP/appearance/bin"
+          mapfile -t wheels < <(find "$GITHUB_WORKSPACE/docs/appearance/downloads" -maxdepth 1 -name '*.whl' -type f)
+          test "${#wheels[@]}" -eq 1
+          "$P/python" -m pip install "${wheels[0]}[render]"
+      - name: Validate and replay archive; run installed-wheel controls without stock assets or Chromium
+        run: |
+          cd "$RUNNER_TEMP"
+          P="$RUNNER_TEMP/appearance/bin"
+          "$P/python" -B "$GITHUB_WORKSPACE/tools/check_appearance_dist.py" --pugc "$P/pugc" > appearance-validation.json
+          cat appearance-validation.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check reproducible viewer sources against the bundled editor
+        run: |
+          npm --prefix web ci
+          npm --prefix web run build -- --check
+      - name: Install Chromium for browser-only acceptance
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/appearance-browsers
+        run: '"$RUNNER_TEMP/appearance/bin/python" -m playwright install --with-deps chromium'
+      - name: Decode genuine paired previews and qualitative image board
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/appearance-browsers
+        run: |
+          cd "$RUNNER_TEMP"
+          P="$RUNNER_TEMP/appearance/bin"
+          "$P/python" -B "$GITHUB_WORKSPACE/tools/check_appearance_dist.py" --pugc "$P/pugc" --controls-only --browser > appearance-browser.json
+          cat appearance-browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: appearance-wheel-acceptance
+          path: |
+            ${{ runner.temp }}/appearance-validation.json
+            ${{ runner.temp }}/appearance-browser.json

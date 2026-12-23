@@ -18,6 +18,18 @@ def cli(*args):
     return cp.returncode,json.loads(cp.stdout)
 
 class Workflow(unittest.TestCase):
+    def test_agent_preserves_finish_tradeoffs_and_unknown_direction(self):
+        from pugc_toolkit.appearance_cli import agent_data
+        screen=agent_data({"schema":"pugc.appearance-finishes/1","status":"observed","part_id":"r",
+            "candidates":[{"objectId":1,"finish":{"supported_area_fraction":.91},
+                "appearance_comparison":{"palette_loss":.01,"detail_loss":.4,"directional_detail_loss":None,
+                    "matched_detail_lags":[{"lag_cm":4,"loss":.4}]}},
+                {"objectId":2,"appearance_comparison":{"reason":"unavailable"}}]})
+        a,b=screen["candidates"]
+        self.assertEqual((.01,.4,None,[4],.91),(a["palette_loss"],a["detail_loss"],a["directional_loss"],a["measured_lags_cm"],a["known_area"]))
+        self.assertIsNone(b["palette_loss"])
+        self.assertEqual("unavailable",b["unavailable_reason"])
+
     def test_public_inspect_and_original_registration(self):
         code,d=cli("inspect",D,"--origin-cm",51000,51000,1060,"--limit",2)
         self.assertEqual(code,0,d)

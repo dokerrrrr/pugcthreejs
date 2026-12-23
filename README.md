@@ -1,5 +1,7 @@
 # PUGC Three.js Toolkit
 
+**Texture-aware remakes (review build stacked on #74):** [Russian quick start, supported source materials and downloads](docs/appearance/README.ru.md) · [independent tests and limitations](docs/appearance/RESULTS.ru.md) · [paired map views](docs/appearance/deliveries/GALLERY.md). Foreign textures stay local; only native prop placements are saved.
+
 **Reference geometry preview (stacked, not merged):** [download, import formats and AI remake workflow](docs/reference-geometry/README.ru.md) · [independent trials, real maps and results](docs/reference-geometry/RESULTS.ru.md). Foreign geometry is read-only; maps contain native stock props.
 
 **Integration review build (not merged):** [install and try the combined static-map authoring CLI](docs/INTEGRATION.md).

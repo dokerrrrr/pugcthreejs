@@ -1,0 +1,18 @@
+{
+  "base_commit": "30da2be499fc4170877402928083b9ccf4c2eb5f",
+  "wheel": {
+    "name": "pubg_ugc_toolkit-1.2.0+appearance.1-py3-none-any.whl",
+    "bytes": 976157,
+    "sha256": "0e1e02ea2eed629ab772cebde43922cb4bce3a7613c77e4c9dd59ef68ace7a15",
+    "source_date_epoch": 1797976351,
+    "python": "3.12.16",
+    "build": "1.6.1",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "maps": {
+    "name": "Appearance-Remakes.zip",
+    "bytes": 22112,
+    "sha256": "b7c894bbbaf0260a18738d55ff0ad5f984a1f4b6551db2bc9077efd70bc26955"
+  }
+}
