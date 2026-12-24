@@ -133,7 +133,7 @@ def _apportion(cap, weights, floors, demand):
             if out[k]<demand[k] and sum(out.values())<cap:out[k]+=1
     return out,infeasible
 
-def plan(ref, survey, *, budget=3000, reserve=90):
+def plan(ref, survey, *, budget=3000, reserve=90, retain_context=False):
     if not isinstance(budget,int) or not 1<=budget<=MAX_RECORDS or not 0<=reserve<budget:
         raise ValueError("Budget must be 1..3000 and reserve smaller than budget.")
     roi=numbers(survey["roi_cm"],(6,),"roi_cm")
@@ -230,6 +230,7 @@ def plan(ref, survey, *, budget=3000, reserve=90):
             "bounds_cm":[walk.lo.tolist(),walk.hi.tolist()],"evidence":survey.get("evidence")},
         "ignored":dict(ignored),"measured":stats,"evidence_kinds":dict(evidence),"candidate_count":len(rows),
         "sector_roles":dict(Counter(r["role"] for r in chosen)),"items":chosen,
+        **({"outside_context":selected["rest"]} if retain_context else {}),
         "notes":["Globally select from the full survey before cropping. Shared straddler IDs occur in each overlapping preview but count only once in the full map; union IDs when assembling adjacent previews.",
                  "The unspent reserve is global, not free detail for the tested sector.",
                  "Unseen means occluded or out of range for sampled eye rays, not invisible everywhere.",

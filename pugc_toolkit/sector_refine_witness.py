@@ -93,8 +93,8 @@ def select(rows,protected,pt,N,kind,frequency,cap):
     tree=cKDTree(pt); matches=[incidence(r,pt,N,tree,kind) for r in rows]
     # Equalize spatial influence within each category; lower floors and actual
     # short-range structure may not be discarded for a distant broad facade.
-    weights=np.ones(len(pt),float);totals={};target=(.39,.28,.33)
-    for k in range(3):
+    weights=np.ones(len(pt),float);totals={};target=(.32,.255,.245,.18) if np.any(kind==3) else (.39,.28,.33)
+    for k in range(len(target)):
         valid=kind==k
         if valid.any(): weights[valid]=frequency[valid]/frequency[valid].sum()*target[k]
         totals[k]=int(valid.sum())
@@ -136,5 +136,5 @@ def select(rows,protected,pt,N,kind,frequency,cap):
         elif row.get("seen",0)>0:reason="global_player_sight"
         if reason:
             chosen[j]=True;reasons[reason]+=1;extra+=1
-    counts=lambda mask:[int(np.sum((kind==k)&mask)) for k in range(3)]
-    return np.flatnonzero(chosen),{"witness_categories":["known_walkable_support","near_body_walls","other_visible_depth"],"available":counts(np.ones(len(pt),bool)),"covered_by_proposal":counts(~left),"protected_records":already,"candidate_rows":len(rows),"unused_sector_slots_no_positive_gain":cap-int(chosen.sum()),"global_evidence_beyond_local_eye_rays":reasons,"limits":"Training observations on an idealized stock envelope; not a test of saved stock meshes or client collision."}
+    counts=lambda mask:[int(np.sum((kind==k)&mask)) for k in range(len(target))]
+    return np.flatnonzero(chosen),{"witness_categories":["known_walkable_support","near_body_walls","other_visible_depth"]+(["visible_continuous_area"] if len(target)>3 else []),"available":counts(np.ones(len(pt),bool)),"covered_by_proposal":counts(~left),"protected_records":already,"candidate_rows":len(rows),"unused_sector_slots_no_positive_gain":cap-int(chosen.sum()),"global_evidence_beyond_local_eye_rays":reasons,"limits":"Training observations on an idealized stock envelope; not a test of saved stock meshes or client collision."}

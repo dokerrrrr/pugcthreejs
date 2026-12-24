@@ -380,6 +380,7 @@ def _perspective_rows(source, saved, src_index, dst_index, frame, cameras, unkno
             masked |= allowed & box_cross & (box_enter <= a)  # same scorable camera rays for every candidate
         comparable = allowed & ~masked
         ah, bh, delta, both, near, added, same, missing, excess = _visual_state(a, b, comparable, tolerance)
+        from .sector_holes import regions
         lengths = np.abs(delta[both])
         view = {
             "id": key, "eye_game_cm": eye_game.tolist(), "target_game_cm": target_game.tolist(), "horizontal_fov_deg": fov,
@@ -390,6 +391,8 @@ def _perspective_rows(source, saved, src_index, dst_index, frame, cameras, unkno
             "known_geometry_only_diagnostic_including_masked_rays": _ratio(int((ah & bh & allowed & (np.abs(delta) <= tolerance)).sum()), int(((ah | bh) & allowed).sum())),
             "known_mesh_near_eye_35cm_rays": {"source": int((ah & allowed & (a < 35)).sum()), "native": int((bh & allowed & (b < 35)).sum())},
             "native_first_hit_farther_by_tolerance_rays": int((missing & both).sum()), "native_first_hit_nearer_by_tolerance_rays": int((excess & both).sum()),
+            "connected_reference_missing_or_farther": regions(missing, w, h),
+            "connected_native_added_or_nearer": regions(excess, w, h),
             "reference_surface_depth_recall": _ratio(int(same.sum()), int((ah & comparable).sum())),
             "visible_hit_depth_agreement": _ratio(int(same.sum()), int(((ah | bh) & comparable).sum())),
             "depth_delta_median_cm_paired": round(float(np.median(lengths)), 4) if len(lengths) else None,

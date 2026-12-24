@@ -83,12 +83,16 @@ def add_arguments(p):
     planner.add_argument("--budget",type=int,default=3000)
     planner.add_argument("--reserve",type=int,default=90)
     planner.add_argument("--out",type=Path,required=True)
+    planner.add_argument("--retain-context",action="store_true",help="Also retain already-budgeted exterior placements for an optional whole-context preview; does not expand the sector cap.")
     build=actions.add_parser("sector-recipe",help="Convert a budgeted sector proposal to a pivot-correct native compose recipe.")
     build.add_argument("plan",type=Path)
     build.add_argument("base",type=Path)
     build.add_argument("--meshes",type=Path,default=MESHES)
     build.add_argument("--overrides",type=Path)
     build.add_argument("--out",type=Path,required=True)
+    world=actions.add_parser("sector-context",help="Compose a whole-context preview from an untouched retained exterior and a bounded exact-seam local recipe.")
+    for name in ("world","base","sector_recipe"):world.add_argument(name,type=Path)
+    world.add_argument("--meshes",type=Path,default=MESHES);world.add_argument("--out",type=Path,required=True)
     from .sector_audit_args import add_arguments as add_sector_audit
     add_sector_audit(actions.add_parser("sector-audit",help="Audit actual saved native surfaces, covers, walls and open spaces inside a sector."))
     show = actions.add_parser(
@@ -268,7 +272,7 @@ def run(args, sub):
             if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
             (dest,)=output_paths([args.out],inputs=[args.plan,args.reference,args.survey,args.base_reference])
             full=refine(json.loads(args.plan.read_text(encoding="utf8")),refscene.read_ref(args.reference),json.loads(args.survey.read_text(encoding="utf8")),
-                        core=refscene.read_ref(args.base_reference) if args.base_reference else None,max_eyes=args.eyes)
+                        core=refscene.read_ref(args.base_reference) if args.base_reference else None,max_eyes=args.eyes,continuous=args.continuous_surfaces)
             atomic_write(dest,refscene.encoded(full));data={k:v for k,v in full["refinement"].items() if not k.endswith("_ids")};artifacts={action:dest}
         elif action in ("sector-plan","sector-recipe"):
             if args.out.suffix.lower()!=".json" or args.out.exists():
@@ -276,8 +280,8 @@ def run(args, sub):
             if action=="sector-plan":
                 from .sector_plan import plan
                 (dest,)=output_paths([args.out],inputs=[args.reference,args.survey])
-                full=plan(refscene.read_ref(args.reference),json.loads(args.survey.read_text(encoding="utf8")),budget=args.budget,reserve=args.reserve)
-                data={k:v for k,v in full.items() if k!="items"}
+                full=plan(refscene.read_ref(args.reference),json.loads(args.survey.read_text(encoding="utf8")),budget=args.budget,reserve=args.reserve,retain_context=args.retain_context)
+                data={k:v for k,v in full.items() if k not in ("items","outside_context")}
             else:
                 from .sector_recipe import recipe
                 (dest,)=output_paths([args.out],inputs=[args.plan,args.base,args.meshes,args.overrides])
@@ -285,6 +289,12 @@ def run(args, sub):
                     json.loads(args.overrides.read_text(encoding="utf8")) if args.overrides else None)
             atomic_write(dest,refscene.encoded(full))
             artifacts={action:dest}
+        elif action=="sector-context":
+            from .sector_context import assemble
+            if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
+            (dest,)=output_paths([args.out],inputs=[args.world,args.base,args.sector_recipe,args.meshes])
+            full,data=assemble(json.loads(args.world.read_bytes()),json.loads(args.sector_recipe.read_bytes()),args.base,args.meshes)
+            atomic_write(dest,refscene.encoded(full));artifacts={action:dest}
         elif action=="sector-review":
             from .sector_gate import run as compare_drafts
             data=compare_drafts(args);artifacts={action:args.out}
