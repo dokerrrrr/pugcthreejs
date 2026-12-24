@@ -1,6 +1,6 @@
 # PUGC Three.js Toolkit
 
-**Создаёте карту? [Начните здесь](creator/START.ru.md)** · [Скачать авторский комплект (ZIP)](creator/Map-Creator.zip) · [установить готовый wheel](docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.7-py3-none-any.whl). Это путь для автора и другого ИИ: свой проект, правка готовой карты или ремейк по 3D и текстурам. Исходники инструмента, npm и история экспериментов для этого не нужны.
+**Создаёте карту? [Начните здесь](creator/START.ru.md)** · [Скачать авторский комплект (ZIP)](creator/Map-Creator.zip) · [установить готовый wheel](docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.8-py3-none-any.whl). Это путь для автора и другого ИИ: свой проект, правка готовой карты или ремейк по 3D и текстурам. Исходники инструмента, npm и история экспериментов для этого не нужны.
 
 Create, edit and verify static PUBG UGC maps using native prop IDs. New project: `pugc init`; saved map: `pugc import`; external textured model: [creator workflow](creator/START.ru.md). Deliver the saved map and companion together. Desktop evidence does not establish PUBG client compatibility.
 

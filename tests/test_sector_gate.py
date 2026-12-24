@@ -23,6 +23,20 @@ class SectorReleaseGate(unittest.TestCase):
             return r.returncode,json.loads(r.stdout)
         success,note=cli(base,'same.json');self.assertEqual(success,0,note)
         self.assertEqual(note['data']['decision'],'no_material_regression_observed')
+        # A hidden rear panel can project differently outside the play floor without
+        # changing any first visible intersection: don't punish back-of-house work.
+        import numpy as np,gzip
+        from zipfile import ZipFile
+        from test_sector_audit import wall_y,mesh_bytes
+        hidden={**x.fixtures,'unseen-behind-rear':wall_y(804,60,840,35,220)}
+        hpair,hzip=x.save('candidate-hidden-tail',hidden)
+        # Give both maps a single complete asset catalog; old placements keep their object IDs.
+        with ZipFile(mesh,'a') as z:z.writestr(f'bp-mesh/{13001+len(x.fixtures)}.bin.gz',gzip.compress(mesh_bytes(hidden['unseen-behind-rear'])))
+        plan['sector_cap']+=1;plan['map_allocation']['target']+=1;plan['map_allocation']['rest']-=1
+        (x.p/'plan.json').write_text(json.dumps(plan))
+        code,h=cli(hpair,'hidden.json');self.assertEqual(code,0,h)
+        hr=json.loads((x.p/'hidden.json').read_bytes())
+        self.assertTrue(all(m['regressed']==0 and m['improved']==0 for m in hr['known_unmasked'].values()))
         code,note=cli(damaged,'lost.json');self.assertNotEqual(code,0,note);report=json.loads((x.p/'lost.json').read_text())
         self.assertEqual(report['decision'],'keep_baseline');self.assertIn('cover_id:central-crate',[v['family'] for v in report['failures']]);self.assertGreater(report['known_unmasked']['cover_landmarks']['regressed'],2)
         self.assertNotEqual(cli(damaged,'stale.json','1'*64)[0],0);self.assertFalse((x.p/'stale.json').exists())

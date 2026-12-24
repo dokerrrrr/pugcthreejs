@@ -71,9 +71,34 @@ def _thresholds(results, independent_unknown):
         if pre-post>allowance:fail.append({"family":k,"lost_net":pre-post,"permitted_net":allowance,"cases":n,"evidence":independent_unknown})
     return fail,included
 
-def review(plan,survey,ref,baseline,candidate,meshes,basepin,candpin):
+def _existing_contract(plan, base, expected_sha, before, after):
+    """Only preexisting, identity-pinned, unmodified native rows can draw from the reserve."""
+    if (base is None) != (expected_sha is None):
+        raise ValueError("Supply original --base and its --expected-base-sha256 together.")
+    if base is None:
+        return {}, []
+    from .ugc_project import game_records
+    raw=Path(base).read_bytes()
+    if sha256(raw).hexdigest()!=expected_sha:
+        raise ValueError("Base digest differs from the original compose recipe.")
+    project=json.loads(raw); rows=project.get("instances")
+    if not isinstance(rows,list) or len(rows)>plan["unspent_reserve"]:
+        raise ValueError("The original base is invalid or exceeds the preallocated reserve.")
+    expected={m["id"]:r for m,r in zip(rows,game_records(project)["objects"],strict=True)}
+    if len(expected)!=len(rows) or set(expected)&{r["id"] for r in plan["items"]}:
+        raise ValueError("Base IDs must be unique and disjoint from proposed sector placements.")
+    if any(before.get(k)!=r for k,r in expected.items()):
+        raise ValueError("The baseline does not preserve the original base; choose the correct base and saved pair.")
+    changed=sorted(k for k,r in expected.items() if after.get(k)!=r)
+    return expected, changed
+
+
+def review(plan,survey,ref,baseline,candidate,meshes,basepin,candpin,*,base=None,expected_base_sha256=None):
     roi,cap,shared=_contract(plan,survey,ref);frame=make_frame(ref,roi,"game")
     br,bi=_records(baseline,basepin);cr,ci=_records(candidate,candpin)
+    existing,changed_base=_existing_contract(plan,base,expected_base_sha256,br,cr)
+    unchanged_base_count=len(existing)-len(changed_base)
+    charged_records=len(cr)-unchanged_base_count
     missing=sorted(k for k in shared if k not in br or not (k in cr and cr[k]==br[k]))
     rb=Surfaces.build(_source(ref,frame,set(),set()));surf=[];ident=[]
     for p,pin in ((baseline,basepin),(candidate,candpin)):
@@ -148,14 +173,16 @@ def review(plan,survey,ref,baseline,candidate,meshes,basepin,candpin):
     failures,n=_thresholds(sets[0],"source_rays_not_crossing_declared_unknown_bounds")
     diagnostic,_=_thresholds(sets[1],"known_surfaces_only_including_uncertain_rays")
     insufficient=(n<3 or not any(o['cases']>=8 for k,o in sets[0].items() if k.startswith('visible_')) or any(ii['unknown_native_mesh_count_unlocalized'] for ii in ident))
-    if len(cr)>cap:failures.append({'family':'sector_budget','candidate_records':len(cr),'cap':cap})
+    if changed_base:failures.append({'family':'inherited_base_records','changed_or_missing_ids':changed_base})
+    if charged_records>cap:failures.append({'family':'sector_budget','candidate_records':len(cr),'charged_sector_records':charged_records,'cap':cap})
     if missing:failures.append({'family':'common_seams','different_from_baseline':missing})
     if paired_coverage[1]-paired_coverage[0]>max(2,int(.01*eye_source_near)):diagnostic.append({'family':'new_known_mesh_inside_playable_eye_space','source_rays':eye_source_near,'baseline':paired_coverage[0],'candidate':paired_coverage[1]})
     result='keep_baseline' if failures else 'manual_review_do_not_promote' if insufficient or diagnostic else 'no_material_regression_observed'
-    return {'schema':'pugc.sector-regression-gate/1','decision':result,'baseline':bi,'candidate':ci,'materials_or_client_physics_verified':False,'sector_cap':cap,'candidate_records':len(cr),'seams_compared':len(shared),'survey_anchors':len(anchors),'player_anchors_sha256':sha256(np.round(anchors,3).astype('<f8').tobytes()).hexdigest(),'covered_landmark_ids_known_mesh_only':len(positive),'failures':failures,'uncertain_or_diagnostic_regressions':diagnostic,'insufficient_unmasked_evidence':bool(insufficient),'known_unmasked':sets[0],'known_mesh_only_including_masked':sets[1],'near_body_examples':views[:12],'examples_of_new_losses':examples,'source_geometry_sha256':ref['geometry_sha256'],'known_mesh_pack_sha256':ident[0]['meshes_sha256'],'unknown_source_instances_in_sector':info['unresolved_pose_origins_inside_sector'],'limits':'Relative, finite geometric observations (cm), not an absolute quality score, in-game collision, materials, or a claim about areas behind the first visible surface. Unknown/occluded source shapes are not certified. Even a non-regression still needs independent viewing and authorized client checks.'}
+    return {'schema':'pugc.sector-regression-gate/1','decision':result,'baseline':bi,'candidate':ci,'materials_or_client_physics_verified':False,'sector_cap':cap,'candidate_records':len(cr),'charged_sector_records':charged_records,'unchanged_base_records':unchanged_base_count,'base_sha256':expected_base_sha256,'seams_compared':len(shared),'survey_anchors':len(anchors),'player_anchors_sha256':sha256(np.round(anchors,3).astype('<f8').tobytes()).hexdigest(),'covered_landmark_ids_known_mesh_only':len(positive),'failures':failures,'uncertain_or_diagnostic_regressions':diagnostic,'insufficient_unmasked_evidence':bool(insufficient),'known_unmasked':sets[0],'known_mesh_only_including_masked':sets[1],'near_body_examples':views[:12],'examples_of_new_losses':examples,'source_geometry_sha256':ref['geometry_sha256'],'known_mesh_pack_sha256':ident[0]['meshes_sha256'],'unknown_source_instances_in_sector':info['unresolved_pose_origins_inside_sector'],'limits':'Relative, finite geometric observations (cm), not an absolute quality score, in-game collision, materials, or a claim about areas behind the first visible surface. Unknown/occluded source shapes are not certified. Even a non-regression still needs independent viewing and authorized client checks.'}
 
 def run(args):
     if args.out.suffix!='.json' or args.out.exists():raise ValueError("Choose a new .json report path.")
-    (dest,)=output_paths([args.out],inputs=[args.plan,args.reference,args.survey,args.baseline,args.candidate,Path(str(args.baseline)+'.json'),Path(str(args.candidate)+'.json'),args.meshes])
-    result=review(json.loads(args.plan.read_text()),json.loads(args.survey.read_text()),refscene.read_ref(args.reference),args.baseline,args.candidate,args.meshes,args.baseline_pair,args.candidate_pair)
-    atomic_write(dest,refscene.encoded(result));return {k:(result[k][:8] if k in ('failures','uncertain_or_diagnostic_regressions') else result[k]) for k in ('decision','baseline','candidate','sector_cap','candidate_records','seams_compared','survey_anchors','failures','uncertain_or_diagnostic_regressions','insufficient_unmasked_evidence','limits')}
+    base=getattr(args,'base',None)
+    (dest,)=output_paths([args.out],inputs=[args.plan,args.reference,args.survey,args.baseline,args.candidate,Path(str(args.baseline)+'.json'),Path(str(args.candidate)+'.json'),args.meshes,*([base] if base is not None else [])])
+    result=review(json.loads(args.plan.read_text()),json.loads(args.survey.read_text()),refscene.read_ref(args.reference),args.baseline,args.candidate,args.meshes,args.baseline_pair,args.candidate_pair,base=base,expected_base_sha256=getattr(args,'expected_base_sha256',None))
+    atomic_write(dest,refscene.encoded(result));return {k:(result[k][:8] if k in ('failures','uncertain_or_diagnostic_regressions') else result[k]) for k in ('decision','baseline','candidate','sector_cap','candidate_records','charged_sector_records','unchanged_base_records','base_sha256','seams_compared','survey_anchors','failures','uncertain_or_diagnostic_regressions','insufficient_unmasked_evidence','limits')}

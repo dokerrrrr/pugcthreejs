@@ -74,6 +74,8 @@ def add_arguments(p):
     gate=actions.add_parser("sector-review",help="Compare two exact saved sector drafts from actual playable ground in all directions; never trade lost walls for better floors.")
     for field in ("reference","survey","plan","baseline","candidate"):gate.add_argument(field,type=Path)
     gate.add_argument("--baseline-pair",required=True);gate.add_argument("--candidate-pair",required=True)
+    gate.add_argument("--base",type=Path,help="Original compose BASE.json; verified existing records can use the preallocated reserve, never the sector cap.")
+    gate.add_argument("--expected-base-sha256",help="Exact base_sha256 from the original compose recipe, required with --base.")
     gate.add_argument("--meshes",type=Path,default=MESHES);gate.add_argument("--out",type=Path,required=True)
     planner=actions.add_parser("sector-plan",help="Carve a fair sector cap from a measured full-map reference and playable survey.")
     planner.add_argument("reference",type=Path)
