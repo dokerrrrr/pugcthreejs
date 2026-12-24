@@ -340,6 +340,9 @@ def run(args, sub):
         elif action=="visual-pick":
             from .visual_author import pick
             data=pick(args)
+        elif action=="visual-match":
+            from .visual_match import run as visual_match
+            data=visual_match(args);artifacts={action:args.out/"MATCH.html","measurements":args.out/"MATCH.json"}
         elif action=="visual-swatch":
             from .visual_swatch import swatches
             data=swatches(args);artifacts={action:args.out/"bindings.json"}

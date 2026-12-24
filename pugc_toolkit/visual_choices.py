@@ -9,7 +9,7 @@ from .visual_book import read,save,fresh,capture
 from .visual_author import select
 from .visual_fitting import geometry,panels,object_fit,native_operation,finite
 
-KEYS={'id','ids','key','view','at','stock','mode','reason','analogue_reason','depth_cm','max_objects','min_width_cm','normal_game','yaw_deg','size_cm','bulk_scale','shift_game_cm','native_front','bays','trim_stock','trim_width_cm','nonplayable_verified','unknown_placement','observed_height_cm','repeats','photo','point_on_object','flatten_cm','if_unsupported','stock_parts','anchor','position_game_cm','orientation','rotate_deg','protect_walk'}
+KEYS={'id','ids','key','view','at','stock','mode','reason','analogue_reason','depth_cm','max_objects','min_width_cm','normal_game','yaw_deg','size_cm','bulk_scale','shift_game_cm','native_front','bays','trim_stock','trim_width_cm','nonplayable_verified','unknown_placement','observed_height_cm','repeats','photo','point_on_object','flatten_cm','if_unsupported','stock_parts','anchor','position_game_cm','orientation','rotate_deg','protect_walk','split_long','anchor_only','disjoint_fronts'}
 def validate(b,base,q):
     if not isinstance(q,dict) or set(q)-KEYS:raise ValueError('Unknown choice fields: '+str(sorted(set(q)-KEYS)) if isinstance(q,dict) else 'Each choice is an object.')
     q=dict(q);view=q.get('view',1)
@@ -44,8 +44,9 @@ def compose(b,book,choices,mesh,stock,paths,*,cost=False):
             if mode=='omit':log.append({'key':key,'status':'author_omission','reason':q.get('reason')});continue
             oid=q['stock'];item=stock.get(str(oid),{})
             if item.get('type')!='Prop':raise ValueError('Chosen catalog ID is not a native placeable prop.')
-            types={d['original_visual_type'] for d in defs if d.get('original_visual_type')};tp=kind(item.get('name'))
-            if mode=='object' and types and (tp not in types or len(types)>1) and not str(q.get('analogue_reason','')).strip():raise ValueError('The source is '+', '.join(sorted(types))+' but this is '+str(tp or item.get('name'))+'. Choose the same recognizable type or provide an explicit visual analogue_reason.')
+            from .visual_identity import stock_type,identity_evidence
+            types={d['original_visual_type'] for d in defs if d.get('original_visual_type')};tp=stock_type(item.get('name'))
+            proof=identity_evidence(types,tp,q) if mode in ('object','place') else None
             if mode=='landmark':
                 if not q.get('reason') or not q.get('photo'):raise ValueError('An unresolved model needs an original photograph and explicit visual rationale, not an inferred solid.')
                 src=next(x for x in b['original_missing'] if x['id']==q['unknown_placement']);sz=finite(q.get('size_cm'),(3,),'explicit approximate landmark dimensions')
@@ -92,7 +93,7 @@ def compose(b,book,choices,mesh,stock,paths,*,cost=False):
                     if not avoids_walking_body(np.array(fit['native_oBB_center_cm']),R,np.array(fit['visible_basis_extent_cm']),paths):raise ValueError('Elected native placement intersects a measured original standing body. Move, resize, or sink it.')
                     fit['original_nav_standing_overlap']='none observed'
                 ops.append(op);opkeys.append(op['id']);fits.append(fit);native[op['id']]=key
-            log.append({'key':key,'mode':mode,'original_features':q['ids'],'source_visual_type':sorted(types),'stock_id':oid,'stock_name':item['name'],'stock_visual_type':tp,'reason':q.get('reason'),'elected_analogue_reason':q.get('analogue_reason'),'native_instances':opkeys,'geometry_measurements':a,'native_fits':fits})
+            log.append({'key':key,'mode':mode,'original_features':q['ids'],'source_visual_type':sorted(types),'stock_id':oid,'stock_name':item['name'],'stock_visual_type':tp,'reason':q.get('reason'),'identity_evidence':proof,'elected_analogue_reason':q.get('analogue_reason'),'native_instances':opkeys,'geometry_measurements':a,'native_fits':fits})
     if not ops:raise ValueError('No retained native choices. Inspect the original with visual-pick or the offline book, then elect a stock item.')
     return ops,log,native
 

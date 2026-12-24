@@ -1,0 +1,336 @@
+{
+  "kind": "transparent engineering controls; not a new independent author",
+  "client_tested": false,
+  "original_clean_author_version": ".12 retained and unmodified",
+  "single_prompt_cold_authors_for_this_release": 0,
+  "inputs": {
+    "GLB": {
+      "original_geometry_sha256": "2b0edbea60c5dbbfee4c3239142a374b44a42bb65d2229fc5a897b090fbac096",
+      "original_appearance_evidence": "registered source render with authored original diffuse, includes lighting",
+      "physical_pattern_evidence": {
+        "metric_span_cm": [
+          856,
+          1380.08
+        ],
+        "status": "selected registered, non-occluded pixel samples; physically measured plane, includes source lighting",
+        "supported_sample_fraction": 0.9055,
+        "unique_original_pixels": 2174
+      },
+      "source_subject": "unknown",
+      "allowed_named_stock_classes": [],
+      "offers": [
+        {
+          "stock": 13016,
+          "side": "-z@90",
+          "native_object_cost": 5,
+          "world_tangent_stretch_p90": 1.175,
+          "physical_pattern": {
+            "detail_loss": 0.099608,
+            "directional_loss": 0.09849,
+            "physical_lags_cm": [
+              64
+            ],
+            "status": "source and native actual world-scale lags; unregistered photo remains palette authority"
+          },
+          "actual_native_materials": [
+            "Church_Wood_Mat_Proxy"
+          ]
+        },
+        {
+          "stock": 13016,
+          "side": "-z",
+          "native_object_cost": 10,
+          "world_tangent_stretch_p90": 1.5291,
+          "physical_pattern": {
+            "detail_loss": 0.090399,
+            "directional_loss": 0.09926,
+            "physical_lags_cm": [
+              16,
+              64
+            ],
+            "status": "source and native actual world-scale lags; unregistered photo remains palette authority"
+          },
+          "actual_native_materials": [
+            "Church_Wood_Mat_Proxy"
+          ]
+        },
+        {
+          "stock": 13004,
+          "side": "-z@90",
+          "native_object_cost": 5,
+          "world_tangent_stretch_p90": 1.6174,
+          "physical_pattern": {
+            "detail_loss": 0.00337,
+            "directional_loss": 0.003929,
+            "physical_lags_cm": [
+              64
+            ],
+            "status": "source and native actual world-scale lags; unregistered photo remains palette authority"
+          },
+          "actual_native_materials": [
+            "MI_Baltic_ShootingRange_Floor_01_Proxy"
+          ]
+        },
+        {
+          "stock": 13003,
+          "side": "-z",
+          "native_object_cost": 5,
+          "world_tangent_stretch_p90": 1.1619,
+          "physical_pattern": {
+            "detail_loss": 0.005072,
+            "directional_loss": 0.005231,
+            "physical_lags_cm": [
+              64
+            ],
+            "status": "source and native actual world-scale lags; unregistered photo remains palette authority"
+          },
+          "actual_native_materials": [
+            "MI_Bootcamp_Plates_Proxy"
+          ]
+        },
+        {
+          "stock": 13004,
+          "side": "+z",
+          "native_object_cost": 10,
+          "world_tangent_stretch_p90": 2.1127,
+          "physical_pattern": {
+            "detail_loss": 0.005798,
+            "directional_loss": 0.004805,
+            "physical_lags_cm": [
+              16,
+              64
+            ],
+            "status": "source and native actual world-scale lags; unregistered photo remains palette authority"
+          },
+          "actual_native_materials": [
+            "MI_Baltic_ShootingRange_Floor_01_Proxy"
+          ]
+        }
+      ],
+      "rejected_stock": [],
+      "exported_choice_native_pair_sha256": "8af752d03f8a80600e2aeea411b4a66a6cacd4cd8f10d69b509f6560b47776c2",
+      "rendered_matching_cameras": 4,
+      "native_objects": 5
+    },
+    "OBJ-MTL": {
+      "original_geometry_sha256": "a8ff122d444f627f517d06d3dc496e73870a77ba56f1533b0f7858047cf415b2",
+      "original_appearance_evidence": "registered source render with authored original diffuse, includes lighting",
+      "physical_pattern_evidence": {
+        "metric_span_cm": [
+          1148.96,
+          1184
+        ],
+        "status": "selected registered, non-occluded pixel samples; physically measured plane, includes source lighting",
+        "supported_sample_fraction": 0.8067,
+        "unique_original_pixels": 1937
+      },
+      "source_subject": "unknown",
+      "allowed_named_stock_classes": [],
+      "offers": [
+        {
+          "stock": 13003,
+          "side": "-z",
+          "native_object_cost": 3,
+          "world_tangent_stretch_p90": 1.8194,
+          "physical_pattern": {
+            "detail_loss": 0.011921,
+            "directional_loss": 0.015198,
+            "physical_lags_cm": [
+              64
+            ],
+            "status": "source and native actual world-scale lags; unregistered photo remains palette authority"
+          },
+          "actual_native_materials": [
+            "MI_Bootcamp_Plates_Proxy"
+          ]
+        },
+        {
+          "stock": 13011,
+          "side": "+z",
+          "native_object_cost": 3,
+          "world_tangent_stretch_p90": 1.0781,
+          "physical_pattern": {
+            "detail_loss": 0.026949,
+            "directional_loss": 0.022777,
+            "physical_lags_cm": [
+              64
+            ],
+            "status": "source and native actual world-scale lags; unregistered photo remains palette authority"
+          },
+          "actual_native_materials": [
+            "MI_NE_Sidewalk_04_Proxy"
+          ]
+        },
+        {
+          "stock": 13005,
+          "side": "-z",
+          "native_object_cost": 3,
+          "world_tangent_stretch_p90": 1.3396,
+          "physical_pattern": {
+            "detail_loss": 0.015346,
+            "directional_loss": 0.017316,
+            "physical_lags_cm": [
+              64
+            ],
+            "status": "source and native actual world-scale lags; unregistered photo remains palette authority"
+          },
+          "actual_native_materials": [
+            "MI_Baltic_ShootingRange_Floor_01_Proxy"
+          ]
+        },
+        {
+          "stock": 13004,
+          "side": "+z@90",
+          "native_object_cost": 3,
+          "world_tangent_stretch_p90": 2.5253,
+          "physical_pattern": {
+            "detail_loss": 0.014772,
+            "directional_loss": 0.016952,
+            "physical_lags_cm": [
+              64
+            ],
+            "status": "source and native actual world-scale lags; unregistered photo remains palette authority"
+          },
+          "actual_native_materials": [
+            "MI_Baltic_ShootingRange_Floor_01_Proxy"
+          ]
+        },
+        {
+          "stock": 13003,
+          "side": "+z@90",
+          "native_object_cost": 6,
+          "world_tangent_stretch_p90": 1.0386,
+          "physical_pattern": {
+            "detail_loss": 0.009656,
+            "directional_loss": 0.012269,
+            "physical_lags_cm": [
+              64
+            ],
+            "status": "source and native actual world-scale lags; unregistered photo remains palette authority"
+          },
+          "actual_native_materials": [
+            "MI_Bootcamp_Plates_Proxy"
+          ]
+        }
+      ],
+      "rejected_stock": [],
+      "exported_choice_native_pair_sha256": "3de4e68e085eb9eff4907610e825bb552f1d92e42ef09171ba58922a36ccff64",
+      "rendered_matching_cameras": 3,
+      "native_objects": 3
+    },
+    "registered_basket": {
+      "original_geometry_sha256": "82cb8754843165adc92bc8d865441cb343dff3bd27b11c0cb265146b9eef79fd",
+      "original_appearance_evidence": "diagnostic view only; proxy, missing original appearance, or insufficient visible samples -- NOT used to rank colour",
+      "physical_pattern_evidence": {
+        "status": "not a structural face"
+      },
+      "source_subject": "unknown",
+      "allowed_named_stock_classes": [
+        "basket"
+      ],
+      "offers": [
+        {
+          "stock": 16140,
+          "side": "+y",
+          "native_object_cost": 1,
+          "world_tangent_stretch_p90": 3.792,
+          "physical_pattern": null,
+          "actual_native_materials": [
+            "MI_Savage_FishBaskets_01_Proxy"
+          ]
+        }
+      ],
+      "rejected_stock": [
+        16038,
+        16085,
+        16145
+      ]
+    },
+    "photographed_single_with_declared_analogue": {
+      "original_geometry_sha256": "82cb8754843165adc92bc8d865441cb343dff3bd27b11c0cb265146b9eef79fd",
+      "original_appearance_evidence": "author-linked supplied original photograph; not a registered renderer pose",
+      "physical_pattern_evidence": {
+        "status": "not a structural face"
+      },
+      "source_subject": "single",
+      "allowed_named_stock_classes": [
+        "barrel",
+        "sack"
+      ],
+      "offers": [
+        {
+          "stock": 16109,
+          "side": "+y",
+          "native_object_cost": 1,
+          "world_tangent_stretch_p90": 1.1237,
+          "physical_pattern": null,
+          "actual_native_materials": [
+            "MI_Tiger_PlasticBarrel0_Proxy"
+          ]
+        },
+        {
+          "stock": 16037,
+          "side": "+x",
+          "native_object_cost": 1,
+          "world_tangent_stretch_p90": 1.0475,
+          "physical_pattern": null,
+          "actual_native_materials": [
+            "MI_Baltic_SM_MetalBarrel_blue_Proxy"
+          ]
+        },
+        {
+          "stock": 16038,
+          "side": "+x",
+          "native_object_cost": 1,
+          "world_tangent_stretch_p90": 1.0475,
+          "physical_pattern": null,
+          "actual_native_materials": [
+            "MI_Baltic_SM_MetalBarrel_red_Proxy"
+          ]
+        }
+      ],
+      "rejected_stock": [
+        16145,
+        16085
+      ]
+    }
+  },
+  "limitations": [
+    "Largest offered structural rectangle is the card preview. Reopen all real candidate surfaces and openings in the saved native revision.",
+    "No inferred color from proxy/unknown paint. An unregistered photo has no authoritative metric scale or matching camera.",
+    "No client shader or collision verification. Smaller candidate set than complete available native library; no globally best match claim.",
+    "Semantic class and first-ranked heuristic do not certify an exact visual counterpart."
+  ],
+  "ordinary_no_stock_regression": {
+    "first_shortlist": "Failed: complete houses crowded out simple surfaces; zero viable native offers for an uploaded timber deck.",
+    "fix": "Rank visible tangent sizes, reserve ordinary floor and wall options, never infer an exposed material from an unseen part of a house. Author-selected whole houses remain legal.",
+    "control": "Actual original-book GUI clicked floor and marked the wood crop on the supplied illustration; no object IDs or engine plan provided. Four choices from two distinct native stocks, with and without a genuinely elected long-axis subdivision. Initial file:// JSON navigation was not a verified download and was replaced by byte-identical embedded JSON downloads.",
+    "client_shader_verified": false
+  },
+  "open_long_wall_control": {
+    "kind": "Source/Public camera 9, ordinary engineering investigation, not a private held-out view, not a changed author map",
+    "original_measured_face_cm": [
+      1341.12,
+      60.96
+    ],
+    "original_author_frozen_stock": 13003,
+    "original_visible_triangle_stretch_ratio": 40.368,
+    "new_native_front_option": {
+      "stock": 12016,
+      "side": "-x@90",
+      "objects": 1,
+      "world_bounding_face_cm": [
+        1341.66,
+        61.06
+      ],
+      "backing_depth_cm": 133.32,
+      "permitted_backing_cm": 135,
+      "cm_per_bound_base_color_texel_p90": [
+        1.0707,
+        1.00748
+      ],
+      "visible_triangle_stretch_ratio_p90": 1.4488
+    },
+    "limits": "Old ratio refers to an actual visible native triangle; candidate reports its estimated visible-face p90. The extra 108 cm of native backing is permitted by the operator, not certified clear in the PUBG client. Original paint was a proxy and not used to rank colour."
+  }
+}

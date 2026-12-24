@@ -101,8 +101,19 @@ def panels(tri,eye,q,paths):
             result=cover(poly,min_width=float(q.get('min_width_cm',6)),min_area=45.)
             if result is None:continue
             c,s,rs,stat=result;R=U@np.array([[c,-s,0],[s,c,0],[0,0,1]])
+            if q.get('disjoint_fronts') is True:
+                from .visual_front_partition import partition
+                previous=len(rs);rs=partition(rs);stat={**stat,'previous_cover_panel_count':previous,'previous_overlap_area_cm2':stat.get('overlap_area_cm2'),'panel_count':len(rs),'overlap_area_cm2':0.,'fronts_partitioned_without_closing_openings':True,'minimum_for_eligible_grid_proven':False}
             for l,b,r,t in rs:rect(l,b,r,t,depth,R=R)
             audit.append(stat)
+    segments=q.get('split_long',1)
+    if type(segments)is not int or not 1<=segments<=4 or segments>1 and mode!='surface':raise ValueError('Choose 1..4 subdivisions of an elected surface only.')
+    if segments>1:
+        sub=[]
+        for ctr,R,sz,oid in planes:
+            axis=int(np.argmax(sz[:2]));dim=sz.copy();dim[axis]/=segments
+            for i in range(segments):sub.append((ctr+R[:,axis]*((i+.5)*dim[axis]-sz[axis]/2),R,dim.copy(),oid))
+        planes=sub;audit.append({'kind':'author_elected_long_axis_subdivision','per_measured_rectangle':segments,'reason':'Reduce visible native UV stretch; no aperture closed.'})
     if not planes:raise ValueError('No measurable funded rectangle. Select another view or choose a stock object explicitly.')
     if len(planes)>max_n:raise ValueError('Chosen representation exceeds its own cost. Elect a simpler shape; no silent truncation or borrowing.')
     return planes,audit
@@ -134,8 +145,9 @@ def native_operation(lib,oid,center,R,wanted,q,key,slot,panel):
             cache=getattr(lib,'_visual_faces',{})
             if oid not in cache:cache[oid]=max(alts,key=params)
             lib._visual_faces=cache;orientation=cache[oid]
-        elif face in ('xy','xz','reverse_xy'):orientation={'xy':XY,'xz':XZ,'reverse_xy':FLIP}[face]
-        else:raise ValueError('native_front must be auto, xy, xz, or reverse_xy.')
+        else:
+            from .visual_faces import orientation as choose_side
+            orientation=choose_side(face)
     target=np.array(wanted,float);size_override=q.get('bulk_scale')
     if size_override is not None:
         sc=finite(size_override,(3,),'native bulk multiplier')

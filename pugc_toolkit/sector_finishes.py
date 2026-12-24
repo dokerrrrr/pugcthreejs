@@ -93,19 +93,21 @@ def explicit(path,targets):
         else:raise ValueError("A finish observation needs a photo + measured window, or measured_srgb, not a guessed shader.")
         if declared is not None:targets[mat]['declared_original_finish_class']=declared
 
-def face_descriptor(native,oid,Q,require_rect=True):
+def face_descriptor(native,oid,Q,require_rect=True,resolution=(37,37),min_known=None):
     mesh=native.geometry(oid);uv=native.uv_for_geometry(mesh);v=np.array(mesh.vertices)@Q.T;span=np.ptp(v,axis=0)
     if min(span)<=0:return None
-    t=((v-v.min(0))/span)[mesh.triangles];axis=(np.arange(37)+.5)/37.;z=np.full((37,37),-np.inf);ids=np.full((37,37),-1,int);bary=np.zeros((37,37,3))
+    width,height=resolution
+    if not 8<=min(width,height)<=max(width,height)<=384:raise ValueError('Bounded visible-face resolution required.')
+    t=((v-v.min(0))/span)[mesh.triangles];ax=(np.arange(width)+.5)/width;ay=(np.arange(height)+.5)/height;z=np.full((height,width),-np.inf);ids=np.full((height,width),-1,int);bary=np.zeros((height,width,3))
     for i,tri in enumerate(t):
         a,b,c=tri;u=b-a;v0=c-a;den=u[0]*v0[1]-u[1]*v0[0]
         if abs(den)<1e-13:continue
-        x,y=np.searchsorted(axis,tri[:,:2].min(0)-1e-9);X,Y=np.searchsorted(axis,tri[:,:2].max(0)+1e-9,side='right')
+        lo=tri[:,:2].min(0)-1e-9;hi=tri[:,:2].max(0)+1e-9;x=np.searchsorted(ax,lo[0]);y=np.searchsorted(ay,lo[1]);X=np.searchsorted(ax,hi[0],side='right');Y=np.searchsorted(ay,hi[1],side='right')
         if x==X or y==Y:continue
-        dx,dy=np.meshgrid(axis[x:X]-a[0],axis[y:Y]-a[1]);h=(dx*v0[1]-dy*v0[0])/den;k=(u[0]*dy-u[1]*dx)/den;zz=a[2]+h*u[2]+k*v0[2]
+        dx,dy=np.meshgrid(ax[x:X]-a[0],ay[y:Y]-a[1]);h=(dx*v0[1]-dy*v0[0])/den;k=(u[0]*dy-u[1]*dx)/den;zz=a[2]+h*u[2]+k*v0[2]
         zzok=(h>=-1e-8)&(k>=-1e-8)&(h+k<=1+1e-8)&(zz>z[y:Y,x:X])
         z[y:Y,x:X][zzok]=zz[zzok];ids[y:Y,x:X][zzok]=i;bary[y:Y,x:X][zzok]=np.stack((1-h-k,h,k),axis=-1)[zzok]
-    colors=np.zeros((37,37,3));known=np.zeros((37,37),bool);materials=native.materials(oid); visible_names={}
+    colors=np.zeros((height,width,3));known=np.zeros((height,width),bool);materials=native.materials(oid); visible_names={}
     for section in mesh.sections:
         mat=materials.get(section.material)
         if not mat or mat.status!='textured' or mat.texture is None:continue
@@ -113,11 +115,11 @@ def face_descriptor(native,oid,Q,require_rect=True):
         if not sel.any():continue
         idx=ids[sel];q=bary[sel];g=_Faces(t,uv,section.material,mat.texture,'textured',alpha_mode=mat.alpha_mode,cutoff=mat.alpha_cutoff)
         lab,visible=_sample(g,idx,q);colors[sel]=lab;known[sel]=visible;visible_names[section.material.rsplit('/',1)[-1]]=int(visible.sum())
-    if known.mean()<(.982 if require_rect else .42):return None
+    if known.mean()<((.982 if require_rect else .42) if min_known is None else min_known):return None
     L=colors[known];q=np.quantile(L[:,0],[.1,.9]);med=np.median(L,axis=0)
     dx=known[:,1:]&known[:,:-1];dy=known[1:,:]&known[:-1,:];ex=float(np.mean(np.linalg.norm(np.diff(colors,axis=1),axis=2)[dx]));ey=float(np.mean(np.linalg.norm(np.diff(colors,axis=0),axis=2)[dy]))
     from .sector_pattern import structure
-    return {'_outer_lab':colors,'_outer_known':known,'image_pattern':structure(colors,known),'visible_materials':{k:round(v/max(1,int(known.sum())),5) for k,v in visible_names.items() if v},'oklab_med':med.tolist(),'light_range':float(q[1]-q[0]),'directional_change_xy':[ex,ey],'opaque_covered_fraction':float(known.mean())}
+    return {'_outer_lab':colors,'_outer_known':known,'_triangle_indices':ids,'image_pattern':structure(colors,known),'visible_materials':{k:round(v/max(1,int(known.sum())),5) for k,v in visible_names.items() if v},'oklab_med':med.tolist(),'light_range':float(q[1]-q[0]),'directional_change_xy':[ex,ey],'opaque_covered_fraction':float(known.mean())}
 
 def family(name):
     m=name.casefold()
