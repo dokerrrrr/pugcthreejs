@@ -83,7 +83,7 @@ def projected_unknown(q,size,items):
         x=(v[:,0]*n/d-l)/(r-l);y=1-(v[:,1]*n/d-b)/(t-b)
     return [{'id':items[j]['id'],'model':items[j]['model'],'u':round(float(x[j]),5),'v':round(float(y[j]),5),'depth_cm':round(float(d[j]*100),1)} for j in np.flatnonzero(ok&(x>=0)&(x<1)&(y>=0)&(y<1))]
 
-def capture(scene,dest,cams,size,chromium,source=True):
+def capture(scene,dest,cams,size,chromium,source=True,*,native_pick=False):
     from .rendering import renderer
     from .preview_tools import render_profile
     result=[];stem='source' if source else 'native';w,h=size
@@ -91,12 +91,12 @@ def capture(scene,dest,cams,size,chromium,source=True):
     with renderer(scene,chromium=chromium,profile=render_profile('material-check',{'background_color':'#9fb0bd'})) as (engine,(url,)):
         version=engine.page.context.browser.version
         for j,q in enumerate(cams):
-            name='%02d-%s.png'%(j+1,stem);pose=camera(q,size);png,stats,pix=engine.capture(url,dest/name,resolution=size,camera=pose,preset='iso',ids=None,island=False,pick=source)
+            name='%02d-%s.png'%(j+1,stem);pose=camera(q,size);png,stats,pix=engine.capture(url,dest/name,resolution=size,camera=pose,preset='iso',ids=None,island=False,pick=(source or native_pick))
             atomic_write(dest/name,png);rec={**q,'file':name,'sha256':sha256(png).hexdigest(),'camera_sha256':sha256(json.dumps(pose,sort_keys=True).encode()).hexdigest()}
-            if source:
+            if source or native_pick:
                 d=zlib.decompressobj();raw=d.decompress(pix,w*h*3+1)
                 if len(raw)!=w*h*3 or not d.eof or d.unused_data:raise ValueError('Bad original-pick buffer.')
-                ids=np.frombuffer(raw,np.uint8).reshape(h,w,3);name2='%02d-original-IDs.png'%(j+1);Image.fromarray(ids).save(dest/name2);rec['id_file']=name2
+                ids=np.frombuffer(raw,np.uint8).reshape(h,w,3);name2=('%02d-original-IDs.png' if source else '%02d-native-IDs.png')%(j+1);Image.fromarray(ids).save(dest/name2);rec['id_file']=name2
             result.append(rec)
     return result,version
 

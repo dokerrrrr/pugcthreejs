@@ -343,6 +343,9 @@ def run(args, sub):
         elif action=="visual-match":
             from .visual_match import run as visual_match
             data=visual_match(args);artifacts={action:args.out/"MATCH.html","measurements":args.out/"MATCH.json"}
+        elif action=="visual-audition":
+            from .visual_audition import run as visual_audition
+            data=visual_audition(args);artifacts={action:args.out/"AUDITION.html","verified-options":args.out/"AUDITION.json","contact-sheet":args.out/"AUDITION.jpg"}
         elif action=="visual-swatch":
             from .visual_swatch import swatches
             data=swatches(args);artifacts={action:args.out/"bindings.json"}
