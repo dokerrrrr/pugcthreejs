@@ -287,7 +287,7 @@ _PACKED_EXPANDED_LIMITS = {"model_attempts":48,"aggregate_asset_bytes":36<<20,
                             "added_triangles":180000,"added_parts":3000}
 
 
-def _selected_meshes(props, selections, archive, packing, limits=None):
+def _selected_meshes(props, selections, archive, packing, limits=None, *, with_uv=False):
     """Decode only selected models, all-or-none per label under global caps."""
     from .refstudio import render_parts
 
@@ -332,7 +332,7 @@ def _selected_meshes(props, selections, archive, packing, limits=None):
                 if skin not in seen:
                     if len(seen) >= 8:
                         raise ValueError("more than eight actual skins for this selected label")
-                    evidence, parts = render_parts(*raw, skin=skin)
+                    evidence, parts = render_parts(*raw, skin=skin, with_uv=with_uv)
                     seen[skin] = evidence, parts, sum(len(p["faces"]) for p in parts)
                 evidence, parts, count = seen[skin]
                 use += count
@@ -447,7 +447,7 @@ def bind_models(geometry, props, model_files, archive=None, packing=None, *, sel
                         label = part["material"]
                         vertices = [_transformed(v, matrix, origin, scale) for v in part["vertices"]]
                         bounds += _bounds(vertices[j] for f in part["faces"] for j in f)
-                        surface = {"mode": "vbsp21", "index": f"{key}:{label}", "uv": None,
+                        surface = {"mode": "vbsp21", "index": f"{key}:{label}", "uv": part.get("uv"),
                                    "kind": "packed_prop_mesh" if packed else "explicit_prop_mesh",
                                    "surface_flags": 0}
                         geometry.add(name, label, vertices, part["faces"],
@@ -802,9 +802,20 @@ def _faces(bsp, geometry, entities):
                 s, t = info[:4], info[4:8]
                 uv = [((_dot(s, v) + s[3]) / dims[0], (_dot(t, v) + t[3]) / dims[1])
                       for v in uv_basis]
+            if disp >= 0:
+                # Valve's CCoreDispSurface::CalcLuxelCoords numbers the authored start corner as (0,0)
+                # and spans the *declared displacement grid* in U/V. Using brush texinfo here rotates
+                # rectangular displacement shadows. SDK source: github.com/ValveSoftware/source-sdk-2013
+                # /blob/master/src/public/builddisp.cpp (CalcLuxelCoords and GenerateDispSurf).
+                side=math.isqrt(len(uv_basis))
+                if side<2 or side*side!=len(uv_basis):_fail("invalid displacement lightmap grid")
+                light_uv=[[face[14]+(j%side)*face[16]/(side-1),face[15]+(j//side)*face[17]/(side-1)] for j in range(len(uv_basis))]
+            else:
+                light_uv=[[_dot(info[8:12],v)+info[11],_dot(info[12:16],v)+info[15]] for v in uv_basis]
             surface = {"mode": "vbsp21", "index": mat, "uv": uv, "surface_flags": flags,
                        "texinfo_index": tex, "texture_dimensions": dims, "kind": kind,
-                       "source_reflectivity_rgb": reflectivity}
+                       "source_reflectivity_rgb": reflectivity, "face_index":i,
+                       "lightmap_texinfo":light_uv,"light_uv_method":"source_displacement_grid" if disp>=0 else "brush_texinfo"}
         name = "world" if model == 0 else f"brushmodel:{model}/{source_classes[model]}"
         geometry.add(f"{name}/{kind}:{i}", material, vs, fs, surface_data=surface)
         counts["compiled_face_parts"] += 1
@@ -824,7 +835,7 @@ def _faces(bsp, geometry, entities):
     return face_lump, dict(sorted(counts.items())), omissions, material_evidence
 
 
-def _roi_meshes(props, options, model_files, archive, packing):
+def _roi_meshes(props, options, model_files, archive, packing, *, with_uv=False):
     """Bounded spatial opt-in: header boxes *select* known meshes, never replace them."""
     roi = options["bounds_cm"]
     context = options["context_cm"]
@@ -834,7 +845,7 @@ def _roi_meshes(props, options, model_files, archive, packing):
     middle = [(a+b)/2 for a,b in zip(low,high)]
     diagonal = max(1.,math.dist(low,high))
     preset=options.get("preset","standard")
-    limits=_PACKED_EXPANDED_LIMITS if preset=="expanded" else _PACKED_DEFAULT_LIMITS
+    limits=({"model_attempts":240,"aggregate_asset_bytes":160<<20,"added_triangles":525000,"added_parts":4600} if preset=="creator-views" else {"model_attempts":120,"aggregate_asset_bytes":72<<20,"added_triangles":280000,"added_parts":3600} if preset=="creator" else _PACKED_EXPANDED_LIMITS if preset=="expanded" else _PACKED_DEFAULT_LIMITS)
     # Fixed physical cells, bounded representative samples of large headers.
     # These are a prioritization heuristic, not generated geometry.
     def cells(bounds):
@@ -948,7 +959,7 @@ def _roi_meshes(props, options, model_files, archive, packing):
         pick=min(remaining,key=priority)
         chosen.append(pick);remaining.remove(pick);covered.update(groups[pick][2])
     selections={k:groups[k][1] for k in chosen}
-    decoded, report=_selected_meshes(eligible,selections,archive,packing,limits)
+    decoded, report=_selected_meshes(eligible,selections,archive,packing,limits,with_uv=with_uv)
     outcomes={_model_key(row["model"]):row["status"] for row in report}
     for prop in eligible:
         status=prop["packed_roi"]
@@ -992,9 +1003,9 @@ def read_vbsp(stream, size, geometry, model_files=None, packed_models=None, pack
     archive, packing, pak_status = _pak_index(bsp) if props or packed_models or packed_roi is not None else (None, {}, "not_needed")
     roi_report = None
     if packed_roi is not None:
-        selected, selection_report, roi_report = _roi_meshes(props, packed_roi, model_files, archive, packing)
+        selected, selection_report, roi_report = _roi_meshes(props, packed_roi, model_files, archive, packing, with_uv=geometry.surfaces)
     else:
-        selected, selection_report = _selected_meshes(props, packed_models, archive, packing) if packed_models else ({}, [])
+        selected, selection_report = _selected_meshes(props, packed_models, archive, packing, with_uv=geometry.surfaces) if packed_models else ({}, [])
     stats = bind_models(geometry, props, model_files, archive, packing, selected_parts=selected)
     if roi_report is not None:
         by_zone = {zone: Counter(p["geometry_status"] for p in props

@@ -42,7 +42,7 @@ def _eyes(survey,tri,n,roi,k):
     if not len(g):return np.empty((0,3))
     return _spread(g,min(k,len(g)))+[0.,0.,survey.get('eye_height_cm',150.)]
 
-def offers(detail,survey,roi,slots,existing,paid_pair=None,meshes=None,paid_pin=None):
+def offers(detail,survey,roi,slots,existing,paid_pair=None,meshes=None,paid_pin=None,consider_local_occlusion=False):
     from .sector_refine_sheets import collect
     from .sector_audit_geometry import packet_hits
     from .triangle_index import TriangleIndex
@@ -50,16 +50,19 @@ def offers(detail,survey,roi,slots,existing,paid_pair=None,meshes=None,paid_pin=
     # Distinguish a boundary wall required by the playable space from a distant
     # skyline belonging to another sector. Do not spend any local slot outside it.
     distance=min(650.,max(320.,.15*float(min(roi[1,:2]-roi[0,:2]))));vertical=min(670.,max(300.,.31*float(roi[1,2]-roi[0,2])));band=np.array([roi[0]-[distance,distance,vertical],roi[1]+[distance,distance,vertical]])
+    # Segment from an original player eye to a near boundary is contained in
+    # their convex enclosing band. Do not load distant skyline never chargeable here.
+    bounds=np.array([band[0]-[90.,90.,90.],band[1]+[90.,90.,90.]])
     paid=None;paid_blocked=0;distant=0
     if paid_pair is not None:
         from .sector_audit import _native
         from .sector_audit_geometry import make_frame
         if not paid_pin or meshes is None:raise ValueError("Funded exterior needs the exact saved context identity and same native meshes.")
         fr=make_frame(detail,bounds,'game');subset={r['id'] for r in existing}
-        paid_geometry,identity=_native(paid_pair,meshes,fr,paid_pin,include_only=subset)
+        paid_geometry,identity=_native(paid_pair,meshes,fr,paid_pin,include_only=None if consider_local_occlusion else subset)
         if identity['unknown_native_mesh_count_unlocalized']:raise ValueError("Cannot debit an unverified outside programme with missing native meshes.")
         paid=paid_geometry.index()
-    t,n,a,o,names,mats=collect(detail,bounds);valid=np.array([not appearance_only(m) and not any(f in m.casefold() for f in ('glass','grate','fence','rail','branch','leaf','water','chainlink','decal','banner','netting')) for m in mats])[o]
+    t,n,a,o,names,mats=collect(detail,bounds,maximum_triangles=480000);valid=np.array([not appearance_only(m) and not any(f in m.casefold() for f in ('glass','grate','fence','rail','branch','leaf','water','chainlink','decal','banner','netting')) for m in mats])[o]
     t,n,a,o=t[valid],n[valid],a[valid],o[valid];eye=_eyes(survey,t,n,roi,24)
     if len(eye)==0:return [],{'known_play_eyes':0}
     tree=TriangleIndex(t.reshape(-1,3),np.arange(3*len(t)).reshape((-1,3)));pts=[];inds=[]
@@ -74,7 +77,7 @@ def offers(detail,survey,roi,slots,existing,paid_pair=None,meshes=None,paid_pin=
             ii=np.flatnonzero(valid)[outside];dd=d[ii];pd,pi=packet_hits(paid,e,ray[ii],np.ones(len(ii)),dd+28.,np.ones(len(ii),bool))
             old=(pi>=0)&(pd<=dd+28.);paid_blocked+=int(old.sum());outside[np.flatnonzero(outside)[old]]=False
         pts.extend(q[outside]);inds.extend(h[outside])
-    if not len(inds):return [],{'known_play_eyes':len(eye),'outside_facade_hits':0,'distant_scenery_not_debited_to_sector':distant,'observations_already_satisfied_or_occluded_by_paid_native_exterior':paid_blocked}
+    if not len(inds):return [],{'known_play_eyes':len(eye),'outside_facade_hits':0,'distant_scenery_not_debited_to_sector':distant,'excluded_unchargeable_distant_world':True,'already_paid_local_occlusion_examined':bool(consider_local_occlusion),'observations_already_satisfied_or_occluded_by_paid_native_exterior':paid_blocked}
     pts=np.asarray(pts);inds=np.asarray(inds);cen=roi.mean(0);nt=n.copy();maj=np.argmax(abs(nt),axis=1);nt*=np.where(nt[np.arange(len(n)),maj]<0,-1,1)[:,None]
     ya=np.arctan2(nt[:,1],nt[:,0]);yb=np.rint(ya/np.deg2rad(2)).astype(int);vb=np.rint(nt[:,2]/.04).astype(int)
     zz=np.clip(vb*.04,-1.,1.);ang=yb*np.deg2rad(2);nn=np.c_[np.sqrt(1-zz**2)*np.cos(ang),np.sqrt(1-zz**2)*np.sin(ang),zz]

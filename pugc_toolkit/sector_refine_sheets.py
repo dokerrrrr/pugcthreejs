@@ -29,7 +29,9 @@ def interior_rect(uv,center,U,V,roi):
     if not poly.is_valid:poly=make_valid(poly)
     return [r for p in polygons(poly) if p.area>=400 for r in covered_rectangles(p)]
 
-def collect(ref,roi,context=0.):
+def collect(ref,roi,context=0.,maximum_triangles=None):
+    if maximum_triangles is None:maximum_triangles=480000 if ((ref.get('level_evidence') or {}).get('packed_roi_selection') or {}).get('preset')=='creator-views' else 300000
+    if not 1<=maximum_triangles<=500000:raise ValueError('At most 500,000 local measured triangles.')
     bounds=np.array([roi[0]-[context,context,180 if context else 0],roi[1]+[context,context,180 if context else 0]],float)
     tris=[];who=[];names=[];mats=[]
     for p in ref["parts"]:
@@ -39,7 +41,7 @@ def collect(ref,roi,context=0.):
         good=np.all(t.max(1)>=bounds[0]-150,axis=1)&np.all(t.min(1)<=bounds[1]+150,axis=1)
         t=t[good]
         if not len(t):continue
-        if sum(map(len,tris))+len(t)>300000:raise ValueError("Refinement exceeds 300,000 local triangles; use smaller sectors or a measured LOD.")
+        if sum(map(len,tris))+len(t)>maximum_triangles:raise ValueError(f"Refinement exceeds {maximum_triangles:,} local triangles; use smaller sectors or a measured LOD.")
         who.append(np.full(len(t),len(names),np.int32));tris.append(t);names.append(p["id"]);mats.append(str(p["material"]))
     if not tris:raise ValueError("No known reference geometry in this sector.")
     tri=np.concatenate(tris); owner=np.concatenate(who)

@@ -151,7 +151,7 @@ def fixed_exterior_contract(selected, discarded, ceiling, total):
     deleted={g:[r for r in pools[g] if r['id'] not in ids] for g in pools}
     return new,deleted
 
-def plan(ref, survey, *, budget=3000, reserve=90, retain_context=False, outside_allocation=None):
+def plan(ref, survey, *, budget=3000, reserve=90, retain_context=False, outside_allocation=None, whole_supplied_scene=False):
     if not isinstance(budget,int) or not 1<=budget<=MAX_RECORDS or not 0<=reserve<budget:
         raise ValueError("Budget must be 1..3000 and reserve smaller than budget.")
     roi=numbers(survey["roi_cm"],(6,),"roi_cm")
@@ -159,6 +159,9 @@ def plan(ref, survey, *, budget=3000, reserve=90, retain_context=False, outside_
     for key,lo,hi in (("edge_cm",1,50),("plane_tolerance_cm",.2,40),("eye_height_cm",20,240)):
         v=float(survey.get(key,{"edge_cm":3,"plane_tolerance_cm":9,"eye_height_cm":150}[key]))
         if not math.isfinite(v) or not lo<=v<=hi: raise ValueError(f"{key} outside [{lo}, {hi}]")
+    if whole_supplied_scene:
+        bounds=np.asarray(ref.get('bounds_cm'),float)
+        if outside_allocation is not None or bounds.shape!=(2,3) or np.any(bounds[0]<roi[:3]-1.) or np.any(bounds[1]>roi[3:]+1.):raise ValueError("Whole supplied-scene mode requires the complete supplied reference bounds and cannot spend a separate exterior allocation.")
     walk=Walk(survey)
     rows,stats=extract(ref,survey,walk.eligible,float(survey.get("plane_tolerance_cm",9)))
     from .sector_support import Support
@@ -209,7 +212,7 @@ def plan(ref, survey, *, budget=3000, reserve=90, retain_context=False, outside_
         grouped[group].append(r);demand[group]+=1;floor[group]+=hard
         weights[group]+=min(14,.5+score)**.72
     for k in ("target","shared","rest"):demand[k]+=0
-    if not demand["rest"] or not (demand["target"]+demand["shared"]):
+    if (not demand["rest"] and not whole_supplied_scene) or not (demand["target"]+demand["shared"]):
         raise ValueError("Cannot establish a proportional sector cap: measured play evidence must cover both the requested ROI and the rest of the map.")
     # The ROI is *not* an allocation zone. Build one whole-map programme in
     # a stable geometry grid. Adjacent crops therefore see the same global IDs;
@@ -236,13 +239,13 @@ def plan(ref, survey, *, budget=3000, reserve=90, retain_context=False, outside_
         cell_cap=Counter(r['budget_cell'] for v in selected.values() for r in v)
     cap={k:len(v) for k,v in selected.items()}
     omitted={k:dict(Counter(r["role"] for r in v)) for k,v in discarded.items()}
-    if not cap["rest"] or (not cap["target"] and not cap["shared"]):
+    if (not cap["rest"] and not whole_supplied_scene) or (not cap["target"] and not cap["shared"]):
         raise ValueError("No global allocation in this crop or its complement at this budget.")
     chosen=selected["target"]+selected["shared"]
     included=[r for v in selected.values() for r in v]
     expected=sum(map(len,selected.values()))
     if expected+reserve>budget:raise AssertionError("Global allocation invariant")
-    return {"schema":"pugc.sector-plan/1","selection_basis":("fixed 1600cm XY map-wide cells; ROI assigned after global IDs selected" if outside_allocation is None else "creator declared separate exterior allowance for this fresh project; global preferences preserved within the two budgets"),"cell_allocation":dict(sorted(cell_cap.items())),
+    return {"schema":"pugc.sector-plan/1",**({"budget_scope":"whole supplied scene only; no larger map or exterior claimed"} if whole_supplied_scene else {}),"selection_basis":("fixed 1600cm XY map-wide cells; ROI assigned after global IDs selected" if outside_allocation is None else "creator declared separate exterior allowance for this fresh project; global preferences preserved within the two budgets"),"cell_allocation":dict(sorted(cell_cap.items())),
         **({"explicit_outside_allocation":outside_allocation,"local_allocation_ceiling":budget-reserve-outside_allocation,"prior_global_cell_allocation":frozen_cell_caps} if outside_allocation is not None else {}),
         "global_selection_sha256":sha256(("\n".join(sorted(globally_selected))+"\n").encode()).hexdigest(),"source_sha256":ref.get("source",{}).get("sha256"),"reference_alignment":ref.get("alignment"),"geometry_sha256":ref["geometry_sha256"],"roi_cm":roi.tolist(),
         "global_budget":budget,"unspent_reserve":reserve,"global_selected":expected,"unused_unallocated":budget-reserve-expected,

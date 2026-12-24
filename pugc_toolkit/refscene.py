@@ -268,8 +268,8 @@ def build(
         raise ValueError("Choose either exact packed model names or a packed ROI, not both.")
     if (packed_roi_context_cm is not None or packed_roi_preset is not None) and packed_roi is None:
         raise ValueError("Packed ROI context/preset requires a packed ROI.")
-    if packed_roi_preset not in (None,"standard","expanded"):
-        raise ValueError("Packed ROI preset must be standard or expanded.")
+    if packed_roi_preset not in (None,"standard","expanded","creator","creator-views"):
+        raise ValueError("Packed ROI preset must be standard, expanded, creator, or creator-views.")
     roi_options = None
     if packed_roi is not None:
         from .refvbsp import HU_CM
@@ -286,7 +286,7 @@ def build(
                        "source_origin": orig.tolist(), "game_origin": dst.tolist(),
                        "matrix_cm": mat.tolist()}
     data = (_adapter_data if _adapter_data is not None else
-            reader(path, model_files=model_files, packed_models=packed_models, packed_roi=roi_options)
+            reader(path, model_files=model_files, packed_models=packed_models, packed_roi=roi_options, _surfaces=_surface_hook is not None)
             if model_files or packed_models or roi_options else reader(path))
     dependencies = []
     if material_file is not None:

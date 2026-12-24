@@ -1,0 +1,19 @@
+"""CLI declarations: do not import optional render/geometry packages on basic commands."""
+from pathlib import Path
+
+def add(actions):
+    from .resources import MESHES,TEXTURES
+    s=actions.add_parser('visual-start',help='Start from actual textured original renders and original photographs. Produces a clickable private source book, NOT a mesh-driven candidate map.')
+    s.add_argument('source',type=Path);s.add_argument('--out',type=Path,required=True);s.add_argument('--nav',type=Path);s.add_argument('--place',action='append');s.add_argument('--region',type=float,nargs=6);s.add_argument('--unit-cm',type=float);s.add_argument('--up',choices=('X','Y','Z'));s.add_argument('--origin-cm',type=float,nargs=3,default=[51000,51000,1600]);s.add_argument('--source-origin',type=float,nargs=3,default=[0,0,0]);s.add_argument('--yaw-deg',type=float,default=0.);s.add_argument('--mirror-x',action='store_true');s.add_argument('--limit',type=int,default=3000);s.add_argument('--budget',type=int,default=3000);s.add_argument('--outside-allocation',type=int,default=0);s.add_argument('--reserve',type=int,default=0);s.add_argument('--reference-bundle',type=Path);s.add_argument('--reference-photo',type=Path,action='append',default=[]);s.add_argument('--diffuse',type=Path,help='Explicit original or proxy material bindings JSON. Source images are never fetched.');s.add_argument('--bundle-root',type=Path);s.add_argument('--mtl',type=Path);s.add_argument('--obj-color-space',choices=('linear','srgb'));s.add_argument('--views',type=int,default=24,help='Maximum source camera count (1..32); full source book is preferred.');s.add_argument('--width',type=int,default=720)
+    s.add_argument('--source-assets',action='append',type=Path,default=[],help='Optional authorized local Source materials directory or pak01_dir.vpk with sibling chunks. Look up exact static VMT/VTF only, without network access or redistribution.')
+    for action in (s,):action.add_argument('--textures',type=Path,default=TEXTURES);action.add_argument('--chromium',type=Path)
+    p=actions.add_parser('visual-pick',help='Measure the source element visible at a pixel or query its previously elected stable ID.')
+    p.add_argument('--unknown-near',action='store_true',help='List projected nearby registered pivots with missing geometry, not inferred solids or proof they are visible.');p.add_argument('book',type=Path);p.add_argument('--view',type=int,default=1);p.add_argument('--at',nargs=2,type=float,metavar=('U','V'));p.add_argument('--id');p.add_argument('--listed',type=int,default=12,help='If no pixel/ID, return largest visible whole elements in the selected view.')
+    sw=actions.add_parser('visual-swatch',help='Link a crop from an actual supplied photo to the finish on a clicked source feature. Outputs explicit local photo proxies, never original diffuse.')
+    sw.add_argument('book',type=Path);sw.add_argument('observations',type=Path);sw.add_argument('--out',type=Path,required=True)
+    b=actions.add_parser('visual-brush',help='Preview a visual selection: original visible pixels, material, ownership and cost. Does not place any object.')
+    b.add_argument('book',type=Path);b.add_argument('selection',type=Path)
+    e=actions.add_parser('visual-edit',aliases=['visual-cost'],help='Apply deliberate visual choices to whole measured features, then render the saved native pair at the original cameras. Previous revisions remain intact.')
+    e.add_argument('book',type=Path);e.add_argument('choices',type=Path);e.add_argument('--previous',type=Path,help='Optional earlier native revision, whose decisions are preserved unless changed.');e.add_argument('--out',required=True,type=Path);e.add_argument('--meshes',type=Path,default=MESHES);e.add_argument('--textures',type=Path,default=TEXTURES);e.add_argument('--chromium',type=Path)
+    e.add_argument('--views',type=int,help='Optional maximum number of original cameras to replay (default all).')
+    e.add_argument('--name')

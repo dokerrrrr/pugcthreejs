@@ -37,6 +37,7 @@ def add_source_surfaces(scene,selected,targets):
         q=np.array(d['palette_oklab_quantiles'])[:3]
         targets[name]={'mode':'surface_uv_base_color','oklab_med':np.quantile(q,.5,axis=1).tolist(),
             'light_range':float(np.quantile(q[0],.9)-np.quantile(q[0],.1)),'evidence_part':r['id']}
+        targets[name]['source_metric']=d
         report[name]={'mode':'surface_uv_base_color','source_part':r['id'],'fraction':d['supported_area_fraction']}
     return report
 
@@ -55,7 +56,10 @@ def _photo(patch):
             xy=tuple((rect*np.array([w,h,w,h])).round().astype(int))
             if min(xy[2]-xy[0],xy[3]-xy[1])<12:raise ValueError("Use at least 12 measured photo pixels per dimension.")
             q=np.asarray(im.crop(xy).convert('RGB').resize((32,32))).reshape(-1,3)
-    lab=_lab(SRGB[q]);return {'mode':'photo_display_swatch_uncalibrated','oklab_med':np.median(lab,axis=0).tolist(),'light_range':float(np.quantile(lab[:,0],.9)-np.quantile(lab[:,0],.1)),'source_photo_sha256':sha256(path.read_bytes()).hexdigest(),'photo_median_srgb':np.median(q,axis=0).tolist()}
+    from .sector_pattern import structure,metric
+    lab=_lab(SRGB[q]);a=lab.reshape(32,32,3);pat=structure(a,np.ones((32,32),bool));metric_hint={} if 'span_cm' not in patch else {'source_metric':metric(a,np.ones((32,32),bool),patch['span_cm'],patch['tangent_axes_game'])}
+    from .sector_prop_appearance import side_signature
+    return {**metric_hint,'side_signature':side_signature(a,np.ones((32,32),bool)),'image_pattern':pat,'mode':'photo_display_swatch_uncalibrated','oklab_med':np.median(lab,axis=0).tolist(),'light_range':float(np.quantile(lab[:,0],.9)-np.quantile(lab[:,0],.1)),'source_photo_sha256':sha256(path.read_bytes()).hexdigest(),'photo_median_srgb':np.median(q,axis=0).tolist()}
 
 def explicit(path,targets):
     if path is None:return
@@ -65,19 +69,31 @@ def explicit(path,targets):
     if spec.get('schema')!='pugc.finish-observations/1' or set(spec)-{'schema','materials'} or not isinstance(spec.get('materials'),dict) or len(spec['materials'])>128:raise ValueError("Expected up to 128 exact named materials and explicit observations.")
     for mat,e in spec['materials'].items():
         if not isinstance(mat,str) or not isinstance(e,dict):raise ValueError("Use exact source material names.")
-        if set(e)=={'photo','xyxy_fraction'}:
+        e=dict(e);declared=e.pop('finish_class',None)
+        if declared is not None and declared not in ('asphalt','paving','plaster','masonry','concrete','wood','metal','earth','tile','graphic'):raise ValueError("Choose an observed broad original finish class, not a stock ID or an invented shader.")
+        base={'photo','xyxy_fraction'};side={'visible_side_xyxy_fraction'};cal={'span_cm','tangent_axes_game'};obj={'visual_form','allow_stock_analogues'}
+        if set(e) in (base,base|cal,base|obj,base|cal|obj,base|obj|side,base|obj|cal|side):
+            if cal<=set(e):
+                span=np.asarray(e['span_cm'],float);B=np.asarray(e['tangent_axes_game'],float)
+                if span.shape!=(2,) or not np.isfinite(span).all() or min(span)<1 or max(span)>1500 or B.shape!=(2,3) or not np.allclose(B@B.T,np.eye(2),atol=.002):raise ValueError("Rectified photo evidence needs both measured spans and orthonormal world tangent axes, increasing right/down.")
+            if obj<=set(e):
+                aa=e['allow_stock_analogues']
+                if e['visual_form']!='single_upright_closed_container' or not isinstance(aa,list) or not 1<=len(aa)<=3 or any(k not in ('barrel','sack','gas_cylinder') for k in aa):raise ValueError("Elected visual analogues require a source photographed single closed upright container and named related stock types.")
             pt=Path(e['photo'])
             if pt.is_absolute() or '..' in pt.parts:raise ValueError("Choose a local companion photo within the explicitly provided evidence directory.")
             file=(path.parent/pt).resolve()
             if not file.is_relative_to(path.parent.resolve()):raise ValueError("Photo escapes supplied evidence directory.")
-            targets[mat]=_photo({'file':file,'xyxy_fraction':e['xyxy_fraction']})
+            targets[mat]=_photo({'file':file,'xyxy_fraction':e['xyxy_fraction'],**{k:e[k] for k in cal if k in e}})
+            if obj<=set(e):targets[mat].update(visual_form=e['visual_form'],allow_stock_analogues=e['allow_stock_analogues'])
+            if side<=set(e):targets[mat]['representative_visible_prop_side']=_photo({'file':file,'xyxy_fraction':e['visible_side_xyxy_fraction']})['side_signature']
         elif set(e)=={'measured_srgb'}:
             rgb=np.asarray(e['measured_srgb'])
             if rgb.shape!=(3,) or rgb.dtype.kind not in 'ui' or min(rgb)<0 or max(rgb)>255:raise ValueError("Expected measured sRGB bytes [R,G,B].")
             targets[mat]={'mode':'author_measured_srgb','oklab_med':_lab(SRGB[rgb]).tolist()}
         else:raise ValueError("A finish observation needs a photo + measured window, or measured_srgb, not a guessed shader.")
+        if declared is not None:targets[mat]['declared_original_finish_class']=declared
 
-def face_descriptor(native,oid,Q):
+def face_descriptor(native,oid,Q,require_rect=True):
     mesh=native.geometry(oid);uv=native.uv_for_geometry(mesh);v=np.array(mesh.vertices)@Q.T;span=np.ptp(v,axis=0)
     if min(span)<=0:return None
     t=((v-v.min(0))/span)[mesh.triangles];axis=(np.arange(37)+.5)/37.;z=np.full((37,37),-np.inf);ids=np.full((37,37),-1,int);bary=np.zeros((37,37,3))
@@ -97,13 +113,15 @@ def face_descriptor(native,oid,Q):
         if not sel.any():continue
         idx=ids[sel];q=bary[sel];g=_Faces(t,uv,section.material,mat.texture,'textured',alpha_mode=mat.alpha_mode,cutoff=mat.alpha_cutoff)
         lab,visible=_sample(g,idx,q);colors[sel]=lab;known[sel]=visible;visible_names[section.material.rsplit('/',1)[-1]]=int(visible.sum())
-    if known.mean()<.982:return None
+    if known.mean()<(.982 if require_rect else .42):return None
     L=colors[known];q=np.quantile(L[:,0],[.1,.9]);med=np.median(L,axis=0)
     dx=known[:,1:]&known[:,:-1];dy=known[1:,:]&known[:-1,:];ex=float(np.mean(np.linalg.norm(np.diff(colors,axis=1),axis=2)[dx]));ey=float(np.mean(np.linalg.norm(np.diff(colors,axis=0),axis=2)[dy]))
-    return {'visible_materials':{k:round(v/max(1,int(known.sum())),5) for k,v in visible_names.items() if v},'oklab_med':med.tolist(),'light_range':float(q[1]-q[0]),'directional_change_xy':[ex,ey],'opaque_covered_fraction':float(known.mean())}
+    from .sector_pattern import structure
+    return {'_outer_lab':colors,'_outer_known':known,'image_pattern':structure(colors,known),'visible_materials':{k:round(v/max(1,int(known.sum())),5) for k,v in visible_names.items() if v},'oklab_med':med.tolist(),'light_range':float(q[1]-q[0]),'directional_change_xy':[ex,ey],'opaque_covered_fraction':float(known.mean())}
 
 def family(name):
     m=name.casefold()
+    if m in ('asphalt','paving','plaster','masonry','concrete','wood','metal','earth','tile','graphic'):return m
     if any(k in m for k in ('billboard','advert','signage','chevron','paintline','signtext','racetrack','decal','targetboard')):return 'graphic'
     if any(k in m for k in ('asphalt','road','tarmac','bitumen','tarpath')):return 'asphalt'
     if any(k in m for k in ('sidewalk','pavement','paving','paver','cobble','flagstone','sett_')):return 'paving'
@@ -136,11 +154,12 @@ def fit_family(source,seen):
 
 class Match:
     def __init__(self,native,hints):
-        self.native=native;self.hints=hints;self.cache={};self.rows=[];self.stock_pool={};self.raw_stock=None
+        from .sector_floor_finish import canon
+        self.native=native;self.hints=hints;self.aliases={canon(k):v for k,v in hints.items()};self.cache={};self.rows=[];self.stock_pool={};self.raw_stock=None
         self.collecting=False;self.offers={};self.dictionary={};self.exercise_catalogue=True
     def candidates(self,row,wanted):
         if not self.exercise_catalogue:return []
-        key=(family(row['material']),tuple(np.round(np.log2(np.maximum(wanted[:2],4))*2).astype(int)),bool(row.get('check_backing_depth')))
+        observed=(self.hint(row['material']) or {}).get('declared_original_finish_class');source_name=observed or row['material'];key=(observed or family(source_name),tuple(np.round(np.log2(np.maximum(wanted[:2],4))*2).astype(int)),bool(row.get('check_backing_depth')))
         if key in self.stock_pool:return self.stock_pool[key]
         if self.raw_stock is None:
             from .resources import CATALOG,PROFILE
@@ -156,7 +175,7 @@ class Match:
         for oid,dims,materials in self.raw_stock:
             # Metadata narrows a search; only the actual visible sampled outer
             # pixels and an independently measured fit can authorize placement.
-            familyrank=min((fit_family(row['material'],{m:1.})[0] for m in materials),default=1.)
+            familyrank=min((fit_family(source_name,{m:1.})[0] for m in materials),default=1.)
             if familyrank>.22:continue
             for i in range(3):
                 e0=np.eye(3)[(i+1)%3]
@@ -203,23 +222,31 @@ class Match:
         if not expected:return 0.
         return .052*(1.-proof['visible_native_material_fractions'].get(expected,0.))
 
-    def active(self,row):return row['material'] in self.hints
+    def hint(self,name):
+        from .sector_floor_finish import canon
+        return self.hints.get(name) or self.aliases.get(canon(name))
+    def active(self,row):return bool(self.hint(row['material']))
     def score(self,oid,Q,scl,data,wanted,row):
-        key=(oid,tuple(Q[2]))
+        key=(oid,tuple(Q.ravel()))
         if key not in self.cache:self.cache[key]=face_descriptor(self.native,oid,Q)
         d=self.cache[key]
         if d is None:return None
-        g=self.hints[row['material']];mode=g['mode'];target=np.asarray(g['oklab_med']) if 'oklab_med' in g else _lab(np.asarray(g['linear_rgb']))
+        g=self.hint(row['material']);mode=g['mode'];target=np.asarray(g['oklab_med']) if 'oklab_med' in g else _lab(np.asarray(g['linear_rgb']))
         h=np.array(d['oklab_med']);delta=h-target
         # A photograph describes display/shading, and BSP reflectivity is not a
         # texture. Use wider luminance tolerance for these weak observations.
         lum=1.0 if mode in ('surface_uv_base_color','measured_constant_linear_base_color','author_measured_srgb') else .62 if mode.startswith('photo') else .32
         color=np.linalg.norm(delta*np.array([lum,1.5,1.5]));detail=.25*abs(d['light_range']-g['light_range']) if 'light_range' in g else .06*max(.0,d['light_range']-.16)
         tangent=abs(Q[:2])@scl;stretch=abs(np.log(tangent[0]/tangent[1]));scale=max(0,float(np.log(max(tangent)))-1.5, float(-np.log(min(tangent)))-1.5)
-        semantic,source_family=fit_family(row['material'],d['visible_materials'])
+        semantic,source_family=fit_family(g.get('declared_original_finish_class') or row['material'],d['visible_materials'])
         # When original texture is unavailable, tiny colour differences cannot turn
         # a sign, pallet or corrugated sheet into the right architectural finish.
         if semantic>.36:return None
         semantic_weight=1.35 if mode=='compiled_reflectivity_hint_not_albedo' else .93
-        score=float(semantic*semantic_weight+color+detail+.003*stretch+.009*scale+.01*max(0,1.-data['edge_coverage']))
-        return score,{'mode':mode,'visible_stock_median_oklab':d['oklab_med'],'visible_stock_light_range':round(d['light_range'],4),'source_hint_median_oklab':target.tolist(),'scored_visible_fraction':round(d['opaque_covered_fraction'],5),'candidate_score':round(score,5),'source_finish_family':source_family,'visible_native_material_fractions':d['visible_materials'],'semantic_mismatch_cost':round(semantic,5)}
+        from .sector_pattern import compare as compare_pattern
+        measured,spatial=compare_pattern(g,d,wanted,row)
+        # A matching median cannot make a bright rough plaster wall into asphalt.
+        # Prefer the measured original surface class where legal native geometry exists.
+        asphalt_penalty=.27*(1.-sum(fr for m,fr in d['visible_materials'].items() if family(m)=='asphalt')) if source_family=='asphalt' else 0.
+        score=float(asphalt_penalty+measured+semantic*semantic_weight+color+detail+.003*stretch+.009*scale+.01*max(0,1.-data['edge_coverage']))
+        return score,{'mode':mode,'texture_structure':spatial,'visible_stock_median_oklab':d['oklab_med'],'visible_stock_light_range':round(d['light_range'],4),'source_hint_median_oklab':target.tolist(),'scored_visible_fraction':round(d['opaque_covered_fraction'],5),'candidate_score':round(score,5),'source_finish_family':source_family,'visible_native_material_fractions':d['visible_materials'],'semantic_mismatch_cost':round(semantic,5)}

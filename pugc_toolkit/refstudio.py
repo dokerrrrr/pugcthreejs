@@ -52,7 +52,7 @@ def _bounds(points):
     return [lo, hi]
 
 
-def _vvd(raw, checksum):
+def _vvd(raw, checksum, *, with_uv=False):
     magic, version, actual, lod_count, *arr = _at(raw, "<4s15I", 0)
     lod_sizes, (fix_count, fix_start, verts_start, tangents) = arr[:8], arr[8:]
     count = lod_sizes[0]
@@ -67,6 +67,10 @@ def _vvd(raw, checksum):
     vertices = [(_position(fields[:3]), _position(fields[3:]))
                 for off in _range(raw, verts_start, count, 48)
                 for fields in [_at(raw, "<6f", off + 16)]]
+    if with_uv:
+        uv = [_at(raw, "<2f", off + 40) for off in _range(raw, verts_start, count, 48)]
+        _need(all(math.isfinite(x) and abs(x) < 1e7 for p in uv for x in p), "invalid compiled VVD texture coordinates")
+        vertices = [(*p, u) for p, u in zip(vertices, uv)]
     if not fix_count:
         return vertices
     _need(64 <= fix_start <= verts_start - fix_count * 12, "invalid VVD fixup table")
@@ -246,12 +250,12 @@ def _components(vertices, faces, max_components):
     }
 
 
-def _decode(mdl, vvd, vtx, skin):
+def _decode(mdl, vvd, vtx, skin, *, with_uv=False):
     magic, version, checksum = _at(mdl, "<4s2I", 0)
     _need(magic == b"IDST" and version in {48, 49} and _at(mdl, "<I", 76)[0] == len(mdl)
           and _at(mdl, "<I", 152)[0] & 0x10, "requires supported static MDL48/49")
     _need(type(skin) is int and 0 <= skin <= 4095, "invalid skin index")
-    vertices = _vvd(vvd, checksum)
+    vertices = _vvd(vvd, checksum, with_uv=with_uv)
     faces = _mesh_triangles(mdl, vtx, version, checksum, len(vertices), skin)
     provenance = dict(mdl_version=version, lod=0, skin=skin, body_selection="default_only",
                       asset_sha256={k: hashlib.sha256(v).hexdigest()
@@ -259,9 +263,9 @@ def _decode(mdl, vvd, vtx, skin):
     return vertices, faces, provenance
 
 
-def render_parts(mdl, vvd, vtx, *, skin=0):
+def render_parts(mdl, vvd, vtx, *, skin=0, with_uv=False):
     """Return used root-LOD triangle positions, split on authored materials."""
-    vertices, faces, evidence = _decode(mdl, vvd, vtx, skin)
+    vertices, faces, evidence = _decode(mdl, vvd, vtx, skin, with_uv=with_uv)
     by_material = {}
     orientation = Counter()
     for tri, label in faces:
@@ -292,6 +296,10 @@ def render_parts(mdl, vvd, vtx, *, skin=0):
     _need(bool(by_material), "no nondegenerate packed triangles")
     parts = [{"material": label, "vertices": vv, "faces": fs}
              for label, (_, vv, fs) in by_material.items()]
+    if with_uv:
+        for p in parts:
+            indices = by_material[p["material"]][0]
+            p["uv"] = [vertices[i][2] for i in indices]  # original studio indices, including UV seams
     evidence.update(kind="packed_lod0_mesh_vertex_bounds", provenance="explicit_embedded_static_studio_mesh",
                     local_bounds=_bounds(v for part in parts for v in part["vertices"]),
                     geometry_semantics="render triangles; not collision or animation",

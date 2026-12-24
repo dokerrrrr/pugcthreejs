@@ -38,7 +38,7 @@ class Model:
     triangles: np.ndarray
 
 
-def model(vertices, triangles, uv, sections=(), normals=None):
+def model(vertices, triangles, uv, sections=(), normals=None, *, light_uv=None):
     """Pack little-endian XYZ, the triangle indices and UVs in triangle corner order."""
     points = np.ascontiguousarray(vertices, dtype="<f4")
     faces = np.ascontiguousarray(triangles, dtype="<u4")
@@ -54,6 +54,10 @@ def model(vertices, triangles, uv, sections=(), normals=None):
     data = points.tobytes() + faces.tobytes() + texcoords.tobytes()
     if normals is not None:
         data += normals.tobytes()
+    if light_uv is not None:
+        lv=np.ascontiguousarray(light_uv,dtype="<f4")
+        if lv.shape!=texcoords.shape or not np.isfinite(lv).all():raise ValueError("Expected finite per-corner original lightmap UVs.")
+        data+=lv.tobytes()
     digest = sha256(data).hexdigest()
     # Section layout affects materials even when geometry is shared.
     sections = list(sections)
@@ -61,7 +65,7 @@ def model(vertices, triangles, uv, sections=(), normals=None):
     minimum, maximum = points.min(0).tolist(), points.max(0).tolist()
     asset = {"url": f"/blobs/{digest}.bin", "sha256": digest, "vertices": len(points),
              "triangles": len(faces), "bounds": [minimum, maximum], "sections": sections,
-             "normals": normals is not None}
+             "normals": normals is not None, **({"light_uv":True} if light_uv is not None else {})}
     return Model(key, asset, data, points, faces)
 
 

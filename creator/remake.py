@@ -129,6 +129,9 @@ def check(a,w,s):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in {"visual-start","visual-pick","visual-edit","visual-cost","visual-brush","visual-swatch"}:
+        return subprocess.call([sys.executable, "-m", "pugc_toolkit", "--agent", "reference", *argv])
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest="action",required=True)
     st=sub.add_parser("start",help="Measure an external source and create an empty native recipe.")

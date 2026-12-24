@@ -28,8 +28,8 @@ def add_arguments(p):
         help="Automatically select actual packed static meshes overlapping these aligned game-centimeter bounds (VBSP21, private reference only).")
     imp.add_argument("--packed-roi-context-cm", type=float,
         help="Expand packed ROI by this context on every side (default 250 cm, maximum 1500).")
-    imp.add_argument("--packed-roi-preset",choices=("standard","expanded"),
-        help="Bounded model import: standard 24 labels / 120k tris / 24 MiB; expanded 48 labels / 180k tris / 36 MiB.")
+    imp.add_argument("--packed-roi-preset",choices=("standard","expanded","creator","creator-views"),
+        help="Bounded model import: standard 24 labels / 120k tris / 24 MiB; expanded 48 labels / 180k tris / 36 MiB; creator 120 labels / 280k tris / 72 MiB.")
     imp.add_argument("source", type=Path)
     imp.add_argument("--out", type=Path, required=True)
     imp.add_argument(
@@ -59,6 +59,8 @@ def add_arguments(p):
         action="store_true",
         help="Do not split each material group into edge-connected islands.",
     )
+    from .visual_args import add as add_visual_author
+    add_visual_author(actions)
     from .sector_survey_args import add_arguments as add_sector_survey
     add_sector_survey(actions.add_parser("sector-survey",help="Measure the full playable survey from a local NAV or explicit navigable mesh surfaces."))
     cams=actions.add_parser("sector-cameras",help="Freeze editable source-only player cameras before comparing saved sectors. No map or model author used.")
@@ -82,7 +84,7 @@ def add_arguments(p):
     quick.add_argument("--outside-allocation",type=int,help="For a new layout with an explicit owner's division, reserve this many of the global objects for everything outside. Do not borrow unused exterior slots. The local --limit remains a separate ceiling.")
     quick.add_argument("--visible-boundaries",action="store_true",help="Also test an elective same-budget variant with source-confirmed nearby boundary facades. Never charge distant or already-funded exterior.")
     quick.add_argument("--confirm-landmark-type",action="append",default=[],metavar="TYPE:HEIGHT_CM",help="Creator confirms a known source type, e.g. palm:650. Height is the approximate native analogue height, NOT exact original dimensions.")
-    quick.add_argument("--reference-photo",action="append",default=[],type=Path,help="Local photo corroborating the explicitly confirmed appearance type; never redistributed.")
+    quick.add_argument("--reference-photo",action="append",default=[],type=Path,help="Local original photo for the private selectable element board and, where elected, an author-confirmed landmark type. Never redistributed.")
     quick.add_argument("--with-context",action="store_true",help="Also compose the already budgeted exterior for wide views. Does not expand the elected sector cap.")
     quick.add_argument("--name");quick.add_argument("--meshes",type=Path,default=MESHES)
     from .resources import TEXTURES
@@ -332,6 +334,22 @@ def run(args, sub):
         elif action=="sector-visual-review":
             from .sector_visual_compare import run as visual_review
             data=visual_review(args);artifacts={action:args.out}
+        elif action=="visual-start":
+            from .visual_author import start
+            data=start(args);artifacts={action:args.out/"START-HERE.html","original-views":args.out/"images"/"CONTACT.jpg"}
+        elif action=="visual-pick":
+            from .visual_author import pick
+            data=pick(args)
+        elif action=="visual-swatch":
+            from .visual_swatch import swatches
+            data=swatches(args);artifacts={action:args.out/"bindings.json"}
+        elif action=="visual-brush":
+            from .visual_book import read
+            from .visual_brush import region
+            data={"selected":region(read(args.book/"book.json"),args.book,read(args.selection))}
+        elif action in ("visual-edit","visual-cost"):
+            from .visual_choices import edit
+            data=edit(args);artifacts=({action:args.out/"COST.json"} if action=="visual-cost" else {action:args.out/"map.pugc","comparison":args.out/"COMPARE.jpg"})
         elif action=="sector-draft":
             from .sector_draft import run as draft
             data=draft(args);artifacts={action:args.out/"RESULT.json","baseline":args.out/"baseline.pugc","structures":args.out/"structures.pugc","visual-defects":args.out/"visible-defects.json"}

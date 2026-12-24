@@ -13,7 +13,8 @@ from .mesh_library import MeshLibrary
 def palette_default(r):
     m=str(r.get("material","")).lower()
     if r["kind"]=="box":
-        return 16070 if any(s in m for s in ("wood","crate","box","tarp")) or r["role"]=="cover" else 16200
+        from .sector_prop_identity import stock
+        return stock(r)
     # These panel models use local XY as their face. Crenellated masonry may
     # have a matching tint but is deliberately not accepted as a closed wall.
     if any(s in m for s in ("wood","timber","plank")): return 13016

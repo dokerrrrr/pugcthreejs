@@ -33,7 +33,8 @@ function geometry(resource, data) {
   const positionEnd = resource.vertices * 3 * 4;
   const indicesEnd = positionEnd + resource.triangles * 3 * 4;
   const uvEnd = indicesEnd + resource.triangles * 3 * 2 * 4;
-  if (data.byteLength !== uvEnd + (resource.normals ? resource.vertices * 3 * 4 : 0)) {
+  const normalEnd = uvEnd + (resource.normals ? resource.vertices * 3 * 4 : 0);
+  if (data.byteLength !== normalEnd + (resource.light_uv ? resource.triangles * 6 * 4 : 0)) {
     throw new Error('Binary buffer size does not match the manifest');
   }
   const vertices = new Float32Array(data, 0, resource.vertices * 3);
@@ -47,11 +48,12 @@ function geometry(resource, data) {
   result.setAttribute('position', new THREE.BufferAttribute(expanded, 3));
   result.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(data, indicesEnd, resource.triangles * 6), 2));
   if (resource.normals) {
-    const native = new Float32Array(data, uvEnd);
+    const native = new Float32Array(data, uvEnd, resource.vertices * 3);
     const normals = new Float32Array(expanded.length);
     for (let i = 0; i < indices.length; i++) normals.set(native.subarray(indices[i] * 3, indices[i] * 3 + 3), i * 3);
     result.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
   } else result.computeVertexNormals();
+  if (resource.light_uv) result.setAttribute('uv1', new THREE.BufferAttribute(new Float32Array(data, normalEnd, resource.triangles * 6), 2));
   result.boundingBox = box(resource.bounds);
   return result;
 }
@@ -121,19 +123,27 @@ export class Viewer {
       const model = manifest.models[key];
       const [data, images] = await Promise.all([
         loadOnce(meshRequests, model.url, meshBuffer),
-        Promise.all((model.materials ?? []).map(({ url, mask_url }) => Promise.all(
-          [url, mask_url].map(path => path ? loadOnce(imageRequests, path, key => imageLoader.loadAsync(key)) : null)))),
+        Promise.all((model.materials ?? []).map(({ url, mask_url, reference_light_url }) => Promise.all(
+          [url, mask_url, reference_light_url].map(path => path ? loadOnce(imageRequests, path, key => imageLoader.loadAsync(key)) : null)))),
       ]);
       return { key, model, data, images };
     }));
+    const referenceBindings = new Map();
+    const lightTextures = new Map();
     for (const { key, model, data, images } of resources) {
       const meshGeometry = geometry(model, data);
       this.geometries.set(key, meshGeometry);
       if (images.some(([image]) => image)) {
         const bindings = new Map();
         const materials = model.materials.map((material, index) => {
-          const [image, mask] = images[index];
+          const [image, mask, baked] = images[index];
           if (!image) return this.neutral;
+          const cacheKey = material.reference_surface ? JSON.stringify(material) : null;
+          if (cacheKey && referenceBindings.has(cacheKey)) {
+            bindings.set(material.material,index+1);
+            return referenceBindings.get(cacheKey);
+          }
+          const saveReference = result => {if(cacheKey) referenceBindings.set(cacheKey,result); return result;};
           const tex = new THREE.Texture(image);
           tex.colorSpace = THREE.SRGBColorSpace;
           // Native archive convention is unchanged. Reference UVs are top-left,
@@ -157,11 +167,18 @@ export class Viewer {
             alphaMap.needsUpdate = true;
           }
           bindings.set(material.material, index + 1);
-          return new THREE.MeshStandardMaterial({
+          if (material.reference_surface && baked && model.light_uv) {
+            const lightMap = lightTextures.get(baked) ?? new THREE.Texture(baked);
+            lightTextures.set(baked,lightMap);
+            lightMap.flipY = false; lightMap.channel = 1; lightMap.colorSpace = THREE.NoColorSpace;
+            lightMap.generateMipmaps = false; lightMap.minFilter = THREE.LinearFilter; lightMap.magFilter = THREE.LinearFilter; lightMap.needsUpdate = true;
+            return saveReference(new THREE.MeshBasicMaterial({map: tex, lightMap, lightMapIntensity: material.reference_light_intensity ?? 1, color: new THREE.Color().fromArray(material.color_factor_linear ?? [1,1,1]), side: THREE.DoubleSide, alphaTest:material.alpha_test ?? 0}));
+          }
+          return saveReference(new THREE.MeshStandardMaterial({
             color: material.color_factor_linear ? new THREE.Color().fromArray(material.color_factor_linear) : 0xffffff,
             opacity: material.color_factor_linear?.[3] ?? 1,
             map: tex, alphaMap, alphaTest: material.alpha_test ?? 0, roughness: 0.85, side: THREE.DoubleSide,
-          });
+          }));
         });
         const materialAt = new Uint32Array(model.triangles);
         for (const section of model.sections) {
@@ -314,6 +331,7 @@ export class Viewer {
 
   applyProfile(profile) {
     const presentation = profile.style === 'presentation';
+    this.scene.background.set(profile.background_color ?? '#202b3b');
     const shadows = profile.shadows ?? presentation;
     this.neutral.color.set(profile.style === 'material-check' ? '#aa6759' : '#a8b5c5');
     this.renderer.toneMapping = presentation || profile.exposure != null ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;

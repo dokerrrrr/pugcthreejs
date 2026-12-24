@@ -108,20 +108,42 @@ def run(a):
             polys=[q for q,m in data if normalize(m.get('place')) in asked];origin='source_named_places'
         else:polys=[q for q,m in data];origin='bounds_of_the_whole_supplied_walk_floor'
         allpts=np.vstack(polys);lo=allpts.min(0)-[a.padding_cm,a.padding_cm,160.];hi=allpts.max(0)+[a.padding_cm,a.padding_cm,820.];roi=np.r_[lo,hi].tolist()
+    whole=not a.place and a.region is None and a.outside_allocation is None
+    if whole:
+        bounds=np.asarray(core['bounds_cm'],float);r=np.array(roi).reshape(2,3);roi=np.r_[np.minimum(r[0],bounds[0]-.5),np.maximum(r[1],bounds[1]+.5)].tolist();origin='complete_supplied_geometry_and_floor_bounds_not_a_larger_map'
     marks,mark_report=marks_from_file(a.landmarks,core,a.allow_nominal_landmarks)
     sur=build_survey(core,region=roi,region_id=', '.join(a.place or ()) or 'author-focus',nav=nav,walkable_parts=a.floor_part or (),selection=sfile or (),landmarks=marks)
     if provisional:sur['survey_provenance']['kind']='provisional_content_author_labelled_upward_surface';sur['limitations'].append('Floor names and upward actual faces were selected automatically. This is a provisional walking hypothesis, not navigation, underpass clearance, or game collision.')
-    _save(private/'survey.json',sur);world=plan(core,sur,budget=a.budget,reserve=a.reserve,retain_context=True,outside_allocation=a.outside_allocation);_save(private/'whole-plan.json',world)
-    detail=core
-    if (core.get('level_evidence') or {}).get('format')=='source1_vbsp21':detail=build(source,**kwargs,packed_roi=roi,packed_roi_preset='expanded');write_ref(detail,private/'detail.ref.json.gz',inputs=[source])
+    _save(private/'survey.json',sur);world=plan(core,sur,budget=a.budget,reserve=a.reserve,retain_context=True,outside_allocation=a.outside_allocation,whole_supplied_scene=whole);_save(private/'whole-plan.json',world)
+    detail=visual=core
+    detail_basis='whole_input'
+    if (core.get('level_evidence') or {}).get('format')=='source1_vbsp21':
+        from .sector_refine_sheets import collect
+        visual=build(source,**kwargs,packed_roi=roi,packed_roi_context_cm=650.,packed_roi_preset='creator-views');detail=visual;detail_basis='complete_available_visual_roi_with_separate_architecture_and_placed_program'
+        try:collect(detail,np.array(roi).reshape(2,3),context=700.)
+        except ValueError as e:
+            if 'local triangles' not in str(e):raise
+            detail=build(source,**kwargs,packed_roi=roi,packed_roi_context_cm=650.,packed_roi_preset='creator');detail_basis='bounded_planning_fallback_separate_from_full_original_view'
+            try:collect(detail,np.array(roi).reshape(2,3),context=700.)
+            except ValueError as f:
+                if 'local triangles' not in str(f):raise
+                detail=build(source,**kwargs,packed_roi=roi,packed_roi_preset='expanded')
+            write_ref(detail,private/'bounded-planning.ref.json.gz',inputs=[source])
+        write_ref(visual,private/'detail.ref.json.gz',inputs=[source])
     cap=min(a.limit or world['sector_cap'],world['sector_cap']);base=dest/'base.json';_cli('init',base,'--name',a.name or source.stem)
     first={**world};locked=[r for r in first['items'] if r.get('force') or r['owner']=='shared' or r['role']=='cover'];protected={r['id'] for r in locked}
     if len(locked)>cap:raise ValueError("Your local object ceiling is below the already-committed seams and landmarks; no unsafe truncation.")
     keep=protected|{r['id'] for r in [x for x in first['items'] if x['id'] not in protected][:cap-len(locked)]};first['items']=[r for r in first['items'] if r['id'] in keep]
-    opts=dict(core=core,continuous=True,structural_spans=True,solid_backings=True,solid_source=source if detail is not core else None,max_eyes=48,selection_cap=cap)
+    from .sector_functional_covers import discover
+    from .sector_prop_identity import tag,bridge_plan
+    from .sector_prop_select import choose as choose_prop
+    from .sector_simple_walls import propose as cheap_walls
+    offers,feature_report=discover(visual,world,sur);offers=[{**r,'origin_geometry_sha256':visual['geometry_sha256']} for r in offers];pool={}
+    opts=dict(separate_placed=True,important_placed=offers,evidence_sink=pool,core=core,continuous=True,structural_spans=True,solid_backings=True,solid_source=source if detail is not core else None,max_eyes=48,selection_cap=cap)
     refined=refine(world,detail,sur,**opts);_save(private/'structural-plan.json',refined)
     if a.limit is not None and len(refined['items'])>a.limit:raise AssertionError("Elective local object limit exceeded.")
-    variants=[('baseline',first),('structures',refined)];ids={};matched={}
+    refined=bridge_plan(refined,detail,visual);pool['rows']=bridge_plan({'items':pool['rows']},detail,visual)['items'];planning_source=detail;detail=visual
+    refined,found=tag(refined,detail);first,_=tag(bridge_plan(first,core,detail),detail);ids={};matched={}
     from .sector_finishes import Match,material_hints,add_source_surfaces,explicit
     from .appearance_palette import NativeAppearance
     hints=material_hints(detail,{r['material'] for r in refined['items']})
@@ -130,13 +152,45 @@ def run(a):
         scene=load_surface_scene(source,bundle_root=a.bundle_root,obj_color_space=a.obj_color_space,**kwargs)
         add_source_surfaces(scene,{r['material'] for r in refined['items']},hints)
     explicit(a.finish_evidence,hints)
+    before=len(refined['items']);refined,walls,domains=cheap_walls(refined,detail,sur,hints)
+    with NativeAppearance(a.meshes,a.textures) as na:refined,prop_report=choose_prop(refined,found,na,hints)
+    _save(private/'elected-structure-plan.json',refined)
+    program={'origin_import':detail_basis,'visual_reference_geometry_sha256':visual['geometry_sha256'],'planner_geometry_sha256':planning_source['geometry_sha256'],'visible_original_packed_by_zone':((visual.get('level_evidence') or {}).get('packed_roi_selection') or {}).get('final_geometry_status_by_zone'),'original_placed_components':feature_report,'source_program_records_before_economy':before,'simplified_nonplayable_walls':walls,'stock_identity_elections':prop_report,'limits':'Uses actual loaded geometry, visible stock UVs and explicit original photo observations when supplied. Missing original meshes are not geometry. Source type, gameplay purpose and substituted visual category are distinct.'}
+    variants=[('baseline',first),('structures',refined)]
     for label,proposal in variants:
         if label=='structures' and hints:
             with NativeAppearance(a.meshes,a.textures) as na:rec,rr=recipe(proposal,base,a.meshes,finish=Match(na,hints))
         else:rec,rr=recipe(proposal,base,a.meshes)
         path=dest/(label+'.pugc');_save(dest/(label+'.recipe.json'),rec);_save(private/(label+'-fit.json'),rr);_cli('compose',base,dest/(label+'.recipe.json'),'--meshes',a.meshes,'--out',path)
         ids[label]=_pin(path);matched[label]=rr.get('visible_finish_matches',0)
-    spec=cameras(detail,sur,min(4,max(1,len(sur['walkable']))),2,a.seed);_save(dest/'player-cameras.json',spec)
+    # Budget any recovered slots against the first *actual saved* work, including
+    # the already-paid rest of the original programme. Never buy its distant scenery.
+    if len(refined['items'])<cap:
+        from .sector_context import assemble
+        from .sector_residual_budget import invest
+        from .sector_boundary_budget import add as add_boundary
+        seedrec=_read(dest/'structures.recipe.json');current_rec=seedrec;current_plan=refined
+        def paid_native(rec,tag):
+            cr,_=assemble(world,rec,base,a.meshes);crpath=private/(tag+'.recipe.json');_save(crpath,cr);paid=private/(tag+'.pugc');_cli('compose',base,crpath,'--meshes',a.meshes,'--out',paid);return paid
+        def append_measured(before,after,prev,tag):
+            old={r['id'] for r in before['items']};new=[r for r in after['items'] if r['id'] not in old]
+            if not new:return prev
+            more=material_hints(detail,{r['material'] for r in new});more.update(hints)
+            with NativeAppearance(a.meshes,a.textures) as na:delta,rr=recipe({**after,'items':new},base,a.meshes,finish=Match(na,more))
+            _save(private/(tag+'-fit.json'),rr);return {**prev,'operations':prev['operations']+delta['operations']}
+        paid=paid_native(seedrec,'already-funded-first');actual,stocktake=invest(refined,detail,world,pool,paid,_pin(paid),a.meshes,cap,domains);program['reinvestment']=stocktake
+        current_rec=append_measured(refined,actual,seedrec,'interior-additions');current_plan=actual
+        if a.visible_boundaries and len(actual['items'])<cap:
+            if stocktake['purchased']:paid=paid_native(current_rec,'already-funded-after-interior')
+            seen,br=add_boundary(actual,detail,sur,world,paid,_pin(paid),a.meshes,cap);program['free_slots_for_confirmed_boundary_only']=br
+            current_rec=append_measured(actual,seen,current_rec,'boundary-additions');current_plan=seen
+        if len(current_rec['operations'])>len(seedrec['operations']):
+            rp=dest/'elements.recipe.json';out=dest/'elements.pugc';_save(rp,current_rec);_cli('compose',base,rp,'--meshes',a.meshes,'--out',out);_save(private/'elements-plan.json',current_plan)
+            program['pre_investment_pair_sha256']=ids['structures'];program['elements_pair_sha256']=_pin(out);program['first_structure_remains_available']='structures.pugc';program['verified_source_ordered_spend']=len(current_rec['operations']);program['published_elective_file']='elements.pugc'
+            if a.with_context or a.visible_boundaries or confirmed:
+                cr,_=assemble(world,current_rec,base,a.meshes);p=private/'elements-context.recipe.json';_save(p,cr);full=dest/'elements-with-context.pugc';_cli('compose',base,p,'--meshes',a.meshes,'--out',full);program['elements_with_context_pair_sha256']=_pin(full)
+    _save(dest/'elements-budget.json',program)
+    spec=cameras(planning_source,sur,min(4,max(1,len(sur['walkable']))),2,a.seed);_save(dest/'player-cameras.json',spec)
     view_data=[]
     res=compare(detail,spec,dest/'baseline.pugc',dest/'structures.pugc',a.meshes,[ids['baseline'],ids['structures']],6,view_data);_save(dest/'visible-defects.json',res)
     choices=[(tag,dest/(tag+'.pugc')) for tag,_ in variants];out_context={};boundary_result=None;reviewing=bool(a.visible_boundaries or confirmed)
@@ -167,5 +221,10 @@ def run(a):
             sheet=publish(bd,[('baseline',src),('structures',dst)],spec,bdata,a.meshes,a.textures,_cli,a.chromium,not a.no_preview,('Strict local','Charged boundary'));_save(bd/'views.json',sheet)
             boundary_result={'native':'boundary.pugc','budget_report':'boundary-budget.json','known_inner_comparison':'boundary-defects.json','actual_views':'boundary-review','native_records':len(rec['operations']),'new_known_inner_connected_errors':len(audit['new_known_losses']),'limits':'Separate elective artist choice; original/candidate outside ROI must be visually reviewed. Local crop audit alone cannot approve surroundings or photographic similarity.'}
         else:boundary_result={'budget_report':'boundary-budget.json','native':None,'reason':'No safely funded, useful nearby support or approved analogue; no duplicate alternative emitted.'}
-    results={'optional_boundary_alternative':boundary_result,'landmark_evidence':mark_report,'previews':{'geometry':images['geometry_sheet'],'textured':images['texture_sheet'],'skipped_reason':images['texture_skip_reason']},'funded_exterior_context':out_context,'stage':'editable_native_alternatives_not_a_visual_approval','source':source.name,'region_cm':roi,'region_basis':origin,'provisional_floor_annotation':provisional,'original_map_cap':world['sector_cap'],'committed_global_budget':world['global_budget'],'unused_global_reserve':world['unspent_reserve'],'elected_local_limit':cap,'records':res['records'],'exact_pair_sha256':ids,'appearance_observed_placements':matched,'visual_review':res['decision'],'new_connected_errors':len(res['new_known_losses']),'client':'not_tested','scope':'Two real editable native alternatives. The relative visual report does not approve either one. Preserve baseline, inspect actual textures/landmarks and routes. Never distribute private source/intermediates.'}
+    if program.get('published_elective_file'):
+        ed=dest/'elements-review';ed.mkdir();bdata=[];prev=dest/'structures.pugc';cand=dest/'elements.pugc';a2=compare(detail,spec,prev,cand,a.meshes,[ids['structures'],program['elements_pair_sha256']],6,bdata);_save(ed/'absolute-geometry.json',a2);p1=dest/'structures-with-context.pugc' if a.with_context else prev;p2=dest/'elements-with-context.pugc' if a.with_context else cand
+        vs=publish(ed,[('baseline',p1),('structures',p2)],spec,bdata,a.meshes,a.textures,_cli,a.chromium,not a.no_preview,('Before new structure','After new structure'));_save(ed/'views.json',vs)
+    from .sector_source_picker import publish as source_picker
+    picker_report=source_picker(private,detail,spec,a.reference_photo,current_plan if len(refined['items'])<cap else refined,prop_report)
+    results={'editable_first_file_for_review':program.get('published_elective_file','structures.pugc'),'private_source_picker':picker_report,'element_program':'elements-budget.json','private_selectable_original':'local-reference-do-not-distribute/source-picker.html','optional_boundary_alternative':boundary_result,'landmark_evidence':mark_report,'previews':{'geometry':images['geometry_sheet'],'textured':images['texture_sheet'],'skipped_reason':images['texture_skip_reason']},'funded_exterior_context':out_context,'stage':'editable_native_alternatives_not_a_visual_approval','source':source.name,'region_cm':roi,'region_basis':origin,'provisional_floor_annotation':provisional,'original_map_cap':world['sector_cap'],'committed_global_budget':world['global_budget'],'unused_global_reserve':world['unspent_reserve'],'elected_local_limit':cap,'records':res['records'],'exact_pair_sha256':ids,'appearance_observed_placements':matched,'visual_review':res['decision'],'new_connected_errors':len(res['new_known_losses']),'client':'not_tested','scope':'Two real editable native alternatives. The relative visual report does not approve either one. Preserve baseline, inspect actual textures/landmarks and routes. Never distribute private source/intermediates.'}
     _save(dest/'RESULT.json',results);return results

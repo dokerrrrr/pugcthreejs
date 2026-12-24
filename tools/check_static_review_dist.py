@@ -9,6 +9,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = (
     "docs/sectors/distribution.json",
+    "docs/sectors/distribution-sector11.json",
     "docs/sectors/distribution-sector8.json",
     "docs/sectors/distribution-sector9.json",
     "docs/sectors/distribution-sector7.json",

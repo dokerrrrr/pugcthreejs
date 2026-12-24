@@ -20,7 +20,7 @@ def signature(row):
     raw=[row["kind"],[coord(x) for key in ("c","u","v","n","size") for x in row[key]],row.get("material","")]
     return sha256(json.dumps(raw,separators=(",",":")).encode()).hexdigest()
 
-def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_backings=False,solid_source=None,structural_spans=False,selection_cap=None,recessed_paving=False):
+def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_backings=False,solid_source=None,structural_spans=False,selection_cap=None,recessed_paving=False,evidence_sink=None,important_placed=(),separate_placed=False):
     if base.get("schema")!="pugc.sector-plan/1":raise ValueError("Expected the original whole-map sector plan.")
     if type(max_eyes) is not int or not 8<=max_eyes<=96:raise ValueError("Choose between 8 and 96 sampled player positions.")
     roi=np.asarray(base["roi_cm"],float).reshape(2,3)
@@ -47,6 +47,14 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
         nonstructural=np.array([appearance_only(m) for m in mats])[owner]
         omitted_cards=int(nonstructural.sum());use=~nonstructural
         tri,N,sizes,owner=tri[use],N[use],sizes[use],owner[use]
+    measured=(tri,N,sizes,owner);excluded_parts={};split_report={}
+    if separate_placed:
+        from .sector_prop_identity import structural_parts
+        from collections import Counter as Tally
+        keep,excluded_parts=structural_parts(detail,names);mask=keep[owner]
+        split_report={'separate_discrete_original_props':dict(Tally(excluded_parts.values())),'discrete_or_thin_prop_triangles_excluded_from_architectural_proposals':int((~mask).sum()),'kept_in_original_player_view_evidence':True}
+        tri,N,sizes,owner=tri[mask],N[mask],sizes[mask],owner[mask]
+        if not len(tri):raise ValueError("No structural source faces remain after separating positioned props. Supply level geometry and a real floor.")
     options,ng=proxy_sheets(tri,N,sizes,owner,names,mats,roi)
     relief,bad_relief=relief_sheets(tri,N,sizes,owner,names,mats,roi);options.extend(relief)
     continuity=None
@@ -66,7 +74,7 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
     cert=[];volumes=[];solid_report=None
     if solid_backings:
         from .sector_backing import propose as volume_proposals,convex_mesh_solids,bsp_solids
-        volumes=list(convex_mesh_solids(detail,roi))
+        volumes=list(convex_mesh_solids({**detail,'parts':[p for p in detail['parts'] if p['id'] not in excluded_parts]},roi))
         if solid_source is not None:volumes+=bsp_solids(solid_source,detail,roi)
         cuboids,cert=volume_proposals(volumes,roi)
         from .sector_backing import filter_visible_boxes
@@ -75,6 +83,10 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
         continuity["solid_backings"]=solid_report
     rows=[dict(r) for r in base["items"]]
     if not 0<len(rows)<=base["sector_cap"] or len({r["id"] for r in rows})!=len(rows):raise ValueError("Incomplete or duplicate base placements.")
+    # Proven source prop identities compete before optional scenery; never use unknown pivots as a solid.
+    free=cap-sum(bool(r.get("force")) or r.get("owner")=="shared" or r.get("role")=="cover" for r in rows)
+    if any(r.get("origin_family")!="placed_prop_render" or not r.get("source_instance") or r.get("role")!="cover" for r in important_placed):raise ValueError("A priority cover must be a confirmed source component, not a generic role.")
+    options=list(important_placed[:min(max(0,free),max(1,cap//12))])+options
     existing={signature(r):j for j,r in enumerate(rows)}
     for r in options:
         k=signature(r)
@@ -86,6 +98,7 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
             continue
         existing[k]=len(rows);r.update(id="rr-"+k[:24],owner="target",minimum=False,force=False);rows.append(r)
     if len({r["id"] for r in rows})!=len(rows):raise AssertionError("Local candidate identity collision.")
+    tri,N,sizes,owner=measured
     see_through=np.array([any(x in m.lower() for x in ("glass","grate","transparent","chainlink","fence","rail")) for m in mats])
     opaque=~see_through[owner]
     pt,norm,kind,freq,eye_count=witnesses(tri[opaque],N[opaque],survey,roi,max_eyes=max_eyes,context_cm=700.)
@@ -116,6 +129,7 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
     if continuity is not None:
         continuity["selected_new_ids"]=sum(str(rows[i].get("evidence","")).startswith("large inscribed") for i in selected)
         report["continuous_surfaces"]=continuity
+    if evidence_sink is not None:evidence_sink.update(rows=rows,points=pt,normals=norm,kinds=kind,frequency=freq)
     chosen=[rows[i] for i in selected]
     if structural_spans:
         from .sector_floor_extend import extend
@@ -132,7 +146,7 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
     if locked_seam!=final_seam or len(chosen)>cap:raise AssertionError("Refinement changed the shared seam or quota.")
     from collections import Counter
     cuts=[r["id"] for r in base["items"] if r["id"] not in {c["id"] for c in chosen}]
-    report.update({"parent_plan_selection_sha256":base["global_selection_sha256"],"detail_geometry_sha256":detail["geometry_sha256"],"source_triangles_examined":len(tri),"source_plane_clusters":ng,"omitted_optional_relief_components_due_to_topology":bad_relief,"sampled_play_eyes":eye_count,"interior_replacements":len(cuts),"unchanged_shared_ids":locked_seam,"released_original_ids":cuts,"measured_local_native_ids_sha256":sha256(("\n".join(sorted(r["id"] for r in chosen))+"\n").encode()).hexdigest(),
+    report.update({**split_report,"parent_plan_selection_sha256":base["global_selection_sha256"],"detail_geometry_sha256":detail["geometry_sha256"],"source_triangles_examined":len(tri),"source_plane_clusters":ng,"omitted_optional_relief_components_due_to_topology":bad_relief,"sampled_play_eyes":eye_count,"interior_replacements":len(cuts),"unchanged_shared_ids":locked_seam,"released_original_ids":cuts,"measured_local_native_ids_sha256":sha256(("\n".join(sorted(r["id"] for r in chosen))+"\n").encode()).hexdigest(),
     "meaning":"Original world programme determines the cap and original seam IDs. This local interior edit is not a reallocation of other sectors; its own selected-ID hash is separate."})
     hints={}
     if structural_spans:
