@@ -34,7 +34,7 @@ def recipe(plan, base, meshes, overrides=None):
     if not isinstance(palette,dict) or not isinstance(edits,dict):raise ValueError("Override materials/items must be objects.")
     existing=len(__import__("json").loads(Path(base).read_text())["instances"])
     if existing>plan["unspent_reserve"]:raise ValueError("Existing base records exceed the global reserve. Count them when planning.")
-    shared_contract = []
+    shared_contract = [];solid_choices={};sunk=[]
     for r in rows:
         key=r["id"]; e=edits.get(key,{})
         seam = r.get("owner")=="shared"
@@ -53,6 +53,9 @@ def recipe(plan, base, meshes, overrides=None):
             measured=choose(r,wanted,oid,lib,face_cache)
             if measured:
                 oid,basis_change,report=measured
+                if report.get("hidden_native_depth_cm") is not None:
+                    wanted[2]=report["hidden_native_depth_cm"]
+                    if r.get("backing_certificate"):sunk.append({"id":key,"certificate":r["backing_certificate"],"actual_depth_cm":round(float(wanted[2]),3),"allowance_cm":r["backing_allowance_cm"]})
                 wanted=abs(basis_change).T@wanted
                 mat=mat@basis_change
                 measured_selections[oid]=measured_selections.get(oid,0)+1
@@ -65,7 +68,13 @@ def recipe(plan, base, meshes, overrides=None):
             if min(ext)<=0:raise ValueError("Degenerate native stock shape")
             mult=np.maximum(.1,np.round(wanted/ext,2));actual=ext*mult
             return b,mult,actual
-        b,s,actual=pose(oid)
+        if not wall and r.get("certified_solid") and not seam and override is None:
+            from .sector_native_backing import cuboid_native
+            oid,orient,b,s,in_world_axes=cuboid_native(r,lib,face_cache);mat=mat@orient;actual=(b[1]-b[0])*s;wanted=abs(orient).T@wanted
+            solid_choices[oid]=solid_choices.get(oid,0)+1
+        else:b,s,actual=pose(oid)
+        if wall and r.get("check_backing_depth") and not seam and override is None and measured is None:
+            raise ValueError("No registered stock silhouette has allowed exposed and buried depth; do not pad unknown space.")
         if wall and override is None and measured is None and np.any(actual[:2]-wanted[:2]>np.maximum(3.,.04*wanted[:2])):
             oid=16200;b,s,actual=pose(oid)
         # Native 13016 has its textured flat face on local -Z. Preserve the
@@ -89,5 +98,5 @@ def recipe(plan, base, meshes, overrides=None):
        "sector_cap":plan["sector_cap"],"global_reserve_remaining":plan["unspent_reserve"]-existing,
        "native_meshes_measured":len(bounds),"changes":notes,
        "shared_native_transform_count":len(shared_contract),"shared_native_operations_sha256":sha256(__import__("json").dumps(sorted(shared_contract,key=lambda op:op["id"]),sort_keys=True,separators=(",",":")).encode()).hexdigest(),
-       "measured_opaque_panel_stock":measured_selections,"unconfirmed_native_silhouette":unconfirmed,
+       "measured_opaque_panel_stock":measured_selections,**({"certified_solid_stock":solid_choices,"certified_burial":sunk} if solid_choices or sunk else {}),"unconfirmed_native_silhouette":unconfirmed,
        "limits":"Base/recipe only. Compose the binary pair, check sector geometry using that saved pair, then review fixed views."}

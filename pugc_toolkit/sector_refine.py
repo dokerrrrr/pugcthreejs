@@ -9,10 +9,18 @@ from .sector_refine_sheets import collect,proxy_sheets,relief_sheets
 from .sector_refine_witness import witnesses,select
 
 def signature(row):
-    raw=[row["kind"],[round(float(x),2) for key in ("c","u","v","n","size") for x in row[key]],row.get("material","")]
+    # New solvers can disagree by a few 1e-14 cm on a decimal midpoint
+    # across supported NumPy/GEOS builds without changing one native byte.
+    # Canonicalize only the new families; historical/default IDs stay immutable.
+    new=any(k in row for k in ("ribbon_height_error_cm","span_depth_cm","certified_solid"))
+    def coord(x):
+        if not new:return round(float(x),2)
+        val=round(round(float(x),8),2)
+        return 0. if val==0 else val
+    raw=[row["kind"],[coord(x) for key in ("c","u","v","n","size") for x in row[key]],row.get("material","")]
     return sha256(json.dumps(raw,separators=(",",":")).encode()).hexdigest()
 
-def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False):
+def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_backings=False,solid_source=None,structural_spans=False):
     if base.get("schema")!="pugc.sector-plan/1":raise ValueError("Expected the original whole-map sector plan.")
     if type(max_eyes) is not int or not 8<=max_eyes<=96:raise ValueError("Choose between 8 and 96 sampled player positions.")
     roi=np.asarray(base["roi_cm"],float).reshape(2,3)
@@ -26,6 +34,9 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False):
     allocation=base["map_allocation"];cap=base["sector_cap"]
     if not 1<=cap<=3000 or cap!=allocation["target"]+allocation["shared"] or cap+allocation["rest"]+base["unspent_reserve"]+base["unused_unallocated"]!=base["global_budget"]:
         raise ValueError("Invalid global allocation; never expand the quota for a detailed ROI.")
+    if structural_spans and not continuous:raise ValueError("--structural-spans requires --continuous-surfaces.")
+    if solid_source is not None and not solid_backings or solid_backings and not continuous:
+        raise ValueError("Use --solid-source only with --solid-backings and --continuous-surfaces.")
     tri,N,sizes,owner,names,mats=collect(detail,roi,context=700.)
     omitted_cards=0
     if continuous:
@@ -40,13 +51,35 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False):
         from .sector_continuity import propose
         sheets,components=propose(tri,N,sizes,owner,names,mats,roi);options.extend(sheets)
         continuity={"large_measured_components":components,"proposed":len(sheets),"nonstructural_card_triangles_not_walls":omitted_cards}
+    if structural_spans:
+        from .sector_spans import proposals,consolidate_source_parts
+        flat,planeN,plane_report=consolidate_source_parts(tri,N,sizes,owner,mats)
+        spans,ngroups=proposals(flat,planeN,sizes,owner,names,mats,roi);options.extend(spans)
+        from .sector_ribbons import proposals as walk_ribbons
+        ribbons,ribbon_report=walk_ribbons(tri,N,sizes,owner,names,mats,roi);options.extend(ribbons)
+        continuity["structural_spans"]={"source_projected_components":ngroups,"candidates":len(spans),"walk_ribbons":ribbon_report,**plane_report}
+    cert=[];solid_report=None
+    if solid_backings:
+        from .sector_backing import propose as volume_proposals,convex_mesh_solids,bsp_solids
+        volumes=list(convex_mesh_solids(detail,roi))
+        if solid_source is not None:volumes+=bsp_solids(solid_source,detail,roi)
+        cuboids,cert=volume_proposals(volumes,roi)
+        from .sector_backing import filter_visible_boxes
+        cuboids,volume_counts=filter_visible_boxes(cuboids,tri,N,owner,mats,survey,roi);options.extend(cuboids)
+        solid_report={"closed_convex_sources":len(volumes),"inscribed_cuboid_candidates":len(cuboids),"source_world_brushes_used":solid_source is not None,**volume_counts}
+        continuity["solid_backings"]=solid_report
     rows=[dict(r) for r in base["items"]]
     if not 0<len(rows)<=cap or len({r["id"] for r in rows})!=len(rows):raise ValueError("Incomplete or duplicate base placements.")
-    existing={signature(r) for r in rows}
+    existing={signature(r):j for j,r in enumerate(rows)}
     for r in options:
         k=signature(r)
-        if k in existing:continue
-        existing.add(k);r.update(id="rr-"+k[:24],owner="target",minimum=False,force=False);rows.append(r)
+        if k in existing:
+            if r.get("span_layouts"):
+                old=rows[existing[k]]
+                for group in r["span_layouts"]:
+                    if group not in old.get("span_layouts",[]):old.setdefault("span_layouts",[]).append(group)
+            continue
+        existing[k]=len(rows);r.update(id="rr-"+k[:24],owner="target",minimum=False,force=False);rows.append(r)
     if len({r["id"] for r in rows})!=len(rows):raise AssertionError("Local candidate identity collision.")
     see_through=np.array([any(x in m.lower() for x in ("glass","grate","transparent","chainlink","fence","rail")) for m in mats])
     opaque=~see_through[owner]
@@ -56,9 +89,24 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False):
         points,norms=visible_area_samples(sheets,tri[opaque],N[opaque],survey,roi,max_eyes)
         pt=np.vstack((pt,points));norm=np.vstack((norm,norms))
         kind=np.r_[kind,np.full(len(points),3,dtype=int)];freq=np.r_[freq,np.ones(len(points))]
+        if structural_spans:
+            from .sector_area_evidence import sample
+            area_pts,area_norm=sample(tri[opaque],N[opaque],sizes[opaque],owner[opaque],mats,survey,roi,max_eyes)
+            # This is source-only evidence: unlike candidate-based samples it also
+            # sees continuous original surfaces for which no perfect stock fit exists.
+            pt=np.vstack((pt,area_pts));norm=np.vstack((norm,area_norm))
+            kind=np.r_[kind,np.full(len(area_pts),4,dtype=int)];freq=np.r_[freq,np.ones(len(area_pts))]
+            continuity["original_visible_area_samples"]=len(area_pts)
         continuity["line_of_sight_area_samples"]=len(points)
     locked=[bool(r.get("force")) or r.get("owner")=="shared" or r.get("role")=="cover" for r in rows]
-    selected,report=select(rows,locked,pt,norm,kind,freq,cap)
+    if structural_spans:
+        from .sector_spans import graded_select
+        selected,report=graded_select(rows,locked,pt,norm,kind,freq,cap)
+        from .sector_spans import restore_observed_remainders
+        selected,remaining=restore_observed_remainders(rows,selected,cap);report.update(remaining,unused_sector_slots_no_positive_gain=cap-len(selected))
+        continuity["structural_spans"]["selected"]=sum("span_depth_cm" in rows[i] for i in selected)
+        continuity["structural_spans"]["walk_ribbons"]["selected"]=sum("ribbon_height_error_cm" in rows[i] for i in selected)
+    else:selected,report=select(rows,locked,pt,norm,kind,freq,cap)
     if continuity is not None:
         continuity["selected_new_ids"]=sum(str(rows[i].get("evidence","")).startswith("large inscribed") for i in selected)
         report["continuous_surfaces"]=continuity
@@ -66,6 +114,9 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False):
     if continuous:
         from .sector_continuity import backing_layers
         chosen,offset_report=backing_layers(chosen,roi);continuity.update(offset_report)
+    if solid_backings:
+        from .sector_backing import certify_backing,annotate_faces,sampled_hidden_backings
+        chosen,num=certify_backing(chosen,cert);chosen=annotate_faces(chosen,pt,norm);chosen,hide=sampled_hidden_backings(chosen,tri[opaque],N[opaque],survey,roi);solid_report.update(hide);solid_report.update(selected_inscribed_cuboids=sum(bool(r.get("certified_solid")) for r in chosen),certified_one_sided_panels=num)
     locked_seam=[r["id"] for r in base["items"] if r["owner"]=="shared"]; final_seam=[r["id"] for r in chosen if r["owner"]=="shared"]
     if locked_seam!=final_seam or len(chosen)>cap:raise AssertionError("Refinement changed the shared seam or quota.")
     from collections import Counter

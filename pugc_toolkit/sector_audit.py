@@ -368,7 +368,11 @@ def _perspective_rows(source, saved, src_index, dst_index, frame, cameras, unkno
         far = _number(row.get("far_cm", 6000), "far_cm", lo=10, hi=30000)
         scale = np.tan(np.deg2rad(fov / 2))
         u, v = np.meshgrid((np.arange(w) + .5) / w * 2 - 1, (1 - (np.arange(h) + .5) / h * 2) * h / w)
-        dr = direction + u.ravel()[:, None] * scale * right + v.ravel()[:, None] * scale * up
+        # The native preview swaps game Y/Z when entering the view. This
+        # handedness change reverses screen-right, not screen-up. Whole-frame
+        # ray sets are identical, but left/right diagnostics must line up with
+        # the actual WebGL image, particularly around asymmetric openings.
+        dr = direction - u.ravel()[:, None] * scale * right + v.ravel()[:, None] * scale * up
         dr /= np.linalg.norm(dr, axis=1, keepdims=True)
         enter, leave, allowed = clip_rays(eye, dr, frame.low, frame.high, .1, far)
         # Two-sided first-hit depth, with the exact same pair of metric cameras.
@@ -380,11 +384,11 @@ def _perspective_rows(source, saved, src_index, dst_index, frame, cameras, unkno
             masked |= allowed & box_cross & (box_enter <= a)  # same scorable camera rays for every candidate
         comparable = allowed & ~masked
         ah, bh, delta, both, near, added, same, missing, excess = _visual_state(a, b, comparable, tolerance)
-        from .sector_holes import regions
+        from .sector_holes import regions, locate
         lengths = np.abs(delta[both])
         view = {
             "id": key, "eye_game_cm": eye_game.tolist(), "target_game_cm": target_game.tolist(), "horizontal_fov_deg": fov,
-            "resolution_px": [w, h], "far_cm": far, "eye_inside_sector": bool(np.all(eye >= frame.low) and np.all(eye <= frame.high)),
+            "resolution_px": [w, h], "screen_horizontal": "native-game-preview", "far_cm": far, "eye_inside_sector": bool(np.all(eye >= frame.low) and np.all(eye <= frame.high)),
             "rays": len(dr), "through_sector": int(allowed.sum()), "no_sector_coverage": not bool(np.any(allowed)),
             "unknown_masked_rays": int(masked.sum()), "reference_hit_rays": int((ah & comparable).sum()), "native_hit_rays": int((bh & comparable).sum()),
             "equal_depth_rays": int(same.sum()), "reference_surface_absent_rays": int(near.sum()), "added_surface_rays": int(added.sum()),
@@ -393,6 +397,8 @@ def _perspective_rows(source, saved, src_index, dst_index, frame, cameras, unkno
             "native_first_hit_farther_by_tolerance_rays": int((missing & both).sum()), "native_first_hit_nearer_by_tolerance_rays": int((excess & both).sum()),
             "connected_reference_missing_or_farther": regions(missing, w, h),
             "connected_native_added_or_nearer": regions(excess, w, h),
+            "largest_missing_regions_source_points": locate(missing,w,h,a,ai,source,eye,dr,frame),
+            "largest_excess_regions_native_points": locate(excess,w,h,b,bi,saved,eye,dr,frame),
             "reference_surface_depth_recall": _ratio(int(same.sum()), int((ah & comparable).sum())),
             "visible_hit_depth_agreement": _ratio(int(same.sum()), int(((ah | bh) & comparable).sum())),
             "depth_delta_median_cm_paired": round(float(np.median(lengths)), 4) if len(lengths) else None,

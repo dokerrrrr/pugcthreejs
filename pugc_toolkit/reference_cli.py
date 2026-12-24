@@ -61,6 +61,13 @@ def add_arguments(p):
     )
     from .sector_survey_args import add_arguments as add_sector_survey
     add_sector_survey(actions.add_parser("sector-survey",help="Measure the full playable survey from a local NAV or explicit navigable mesh surfaces."))
+    cams=actions.add_parser("sector-cameras",help="Freeze editable source-only player cameras before comparing saved sectors. No map or model author used.")
+    cams.add_argument("reference",type=Path);cams.add_argument("survey",type=Path);cams.add_argument("--out",type=Path,required=True)
+    cams.add_argument("--positions",type=int,default=4);cams.add_argument("--directions",type=int,default=2);cams.add_argument("--seed",type=int,default=0)
+    vis=actions.add_parser("sector-visual-review",help="Review absolute and NEW connected screen defects on actual saved meshes; fixes elsewhere never cancel a new hole.")
+    for key in ("reference","spec","baseline","candidate"):vis.add_argument(key,type=Path)
+    vis.add_argument("--baseline-pair",required=True);vis.add_argument("--candidate-pair",required=True);vis.add_argument("--min-region-px",type=int,default=6)
+    vis.add_argument("--meshes",type=Path,default=MESHES);vis.add_argument("--out",type=Path,required=True)
     from .sector_refine_args import add_parser as add_refinement
     add_refinement(actions)
     eco=actions.add_parser("sector-economy",help="Coalesce straight walls without closing an exposed opening. Optional paired closed-solid certificates allow hidden extensions.")
@@ -90,6 +97,8 @@ def add_arguments(p):
     build.add_argument("--meshes",type=Path,default=MESHES)
     build.add_argument("--overrides",type=Path)
     build.add_argument("--out",type=Path,required=True)
+    cov=actions.add_parser("surface-cover",help="Find a small overlapping stock-panel layout inside a measured flat outline with explicit real doors/windows.")
+    cov.add_argument("outline",type=Path);cov.add_argument("--out",type=Path,required=True)
     world=actions.add_parser("sector-context",help="Compose a whole-context preview from an untouched retained exterior and a bounded exact-seam local recipe.")
     for name in ("world","base","sector_recipe"):world.add_argument(name,type=Path)
     world.add_argument("--meshes",type=Path,default=MESHES);world.add_argument("--out",type=Path,required=True)
@@ -270,9 +279,9 @@ def run(args, sub):
         elif action=="sector-refine":
             from .sector_refine import refine
             if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
-            (dest,)=output_paths([args.out],inputs=[args.plan,args.reference,args.survey,args.base_reference])
+            (dest,)=output_paths([args.out],inputs=[args.plan,args.reference,args.survey,args.base_reference,args.solid_source])
             full=refine(json.loads(args.plan.read_text(encoding="utf8")),refscene.read_ref(args.reference),json.loads(args.survey.read_text(encoding="utf8")),
-                        core=refscene.read_ref(args.base_reference) if args.base_reference else None,max_eyes=args.eyes,continuous=args.continuous_surfaces)
+                        core=refscene.read_ref(args.base_reference) if args.base_reference else None,max_eyes=args.eyes,continuous=args.continuous_surfaces,solid_backings=args.solid_backings,solid_source=args.solid_source,structural_spans=args.structural_spans)
             atomic_write(dest,refscene.encoded(full));data={k:v for k,v in full["refinement"].items() if not k.endswith("_ids")};artifacts={action:dest}
         elif action in ("sector-plan","sector-recipe"):
             if args.out.suffix.lower()!=".json" or args.out.exists():
@@ -289,6 +298,21 @@ def run(args, sub):
                     json.loads(args.overrides.read_text(encoding="utf8")) if args.overrides else None)
             atomic_write(dest,refscene.encoded(full))
             artifacts={action:dest}
+        elif action=="sector-visual-review":
+            from .sector_visual_compare import run as visual_review
+            data=visual_review(args);artifacts={action:args.out}
+        elif action=="sector-cameras":
+            from .sector_camera_route import make
+            if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
+            (dest,)=output_paths([args.out],inputs=[args.reference,args.survey])
+            spec=make(refscene.read_ref(args.reference),json.loads(args.survey.read_bytes()),args.positions,args.directions,args.seed)
+            atomic_write(dest,refscene.encoded(spec));data={"camera_count":len(spec["cameras"]),"region":spec["region"],"seed":args.seed,
+                "limits":"Finite source-supported positions, not a visibility or playability certificate. Review omissions and choose independent player views."};artifacts={action:dest}
+        elif action=="surface-cover":
+            from .sector_rect_cover import layout
+            if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
+            (dest,)=output_paths([args.out],inputs=[args.outline]);full=layout(json.loads(args.outline.read_bytes()))
+            atomic_write(dest,refscene.encoded(full));data={k:v for k,v in full.items() if k!="panels"};artifacts={action:dest}
         elif action=="sector-context":
             from .sector_context import assemble
             if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")

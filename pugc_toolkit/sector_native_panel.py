@@ -43,7 +43,14 @@ def stock_fits(source_row, preferred_ids):
     return [(i,FLIP if i==13016 else a) for i,a in [*stock,*[(k,XY) for k in preferred_ids],(13001,XY),(16200,XY)]]
 
 def choose(row,wanted,default_id,lib,cache):
-    for oid,A in stock_fits(row,[default_id]):
+    stock=stock_fits(row,[default_id])
+    if row.get("check_backing_depth"):
+        # Measured real architectural alternatives and tangent rotations. No
+        # assumptions about nominal mesh pivots, thickness or rectangle shape.
+        extra=[(k,Q) for k in (13002,13004,13015,12005,12003,12100,16201,12007,12051,12024,16114,16069) for Q in (XY,FLIP,XZ)]
+        turn=np.array([[0.,1.,0.],[-1.,0.,0.],[0.,0.,1.]])
+        stock=[*stock,*[(k,turn@Q) for k,Q in stock],*extra,*[(k,turn@Q) for k,Q in extra]]
+    for oid,A in stock:
         key=(oid,tuple(A.ravel()))
         if key not in cache:
             try:cache[key]=panel_meta(lib.geometry(oid),A)
@@ -52,7 +59,14 @@ def choose(row,wanted,default_id,lib,cache):
         if not dat:continue
         b=dat["bounds"];ext=b[1]-b[0];desired=abs(A).T@wanted
         scl=np.maximum(.10,np.round(desired/ext,2));actual=abs(A)@(ext*scl)
+        depth_target=None
+        if row.get("check_backing_depth"):
+            from .sector_native_backing import visible_depth
+            depth_axis=int(np.argmax(abs(A[2])));tangent=np.delete(scl,depth_axis)
+            allowed=visible_depth(wanted[2],ext[depth_axis],tangent,row.get("backing_allowance_cm",0.))
+            if allowed is None:continue
+            scl[depth_axis],depth_target=allowed;actual=abs(A)@(ext*scl)
         if max(scl)>64 or np.any(abs(actual[:2]-wanted[:2])>np.maximum(3.,wanted[:2]*.035)):continue
         if dat["coverage"]<.991 or dat["edge_coverage"]<.965 or dat["front_setback"]*actual[2]>max(4.5,.25*actual[2]):continue
-        return oid,A,dat
+        return oid,A,({**dat,"hidden_native_depth_cm":depth_target} if depth_target is not None else dat)
     return None
