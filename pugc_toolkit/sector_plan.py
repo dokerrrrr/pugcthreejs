@@ -133,7 +133,25 @@ def _apportion(cap, weights, floors, demand):
             if out[k]<demand[k] and sum(out.values())<cap:out[k]+=1
     return out,infeasible
 
-def plan(ref, survey, *, budget=3000, reserve=90, retain_context=False):
+def fixed_exterior_contract(selected, discarded, ceiling, total):
+    """Explicit owner budget for a fresh source-derived plan. Retain all locked
+    seams and landmarks. Prefer existing global choices; do not fill unused
+    demand or transfer the external allowance into the local sector."""
+    if type(ceiling) is not int or not 1<=ceiling<total:
+        raise ValueError("Outside allocation must leave capacity for both the sector and the global reserve.")
+    original={r['id'] for a in selected.values() for r in a}; pools={g:[*selected[g],*discarded[g]] for g in ('target','shared','rest')}
+    def pick(pool,cap):
+        locked=[r for r in pool if r.get('force') or r.get('owner')=='shared' and r['id'] in original]
+        if len(locked)>cap:raise ValueError("Declared allocation cannot retain the fixed seams/landmarks. Increase its ceiling or decline the reallocation.")
+        flags={r['id'] for r in locked};order=sorted((r for r in pool if r['id'] not in flags),key=lambda r:(r['id'] not in original,not r['minimum'],-r['priority'],r['id']))
+        return locked+order[:cap-len(locked)]
+    chosen=pick(pools['rest'],ceiling)+pick(pools['target']+pools['shared'],total-ceiling)
+    ids={r['id'] for r in chosen}
+    new={g:[r for r in pools[g] if r['id'] in ids] for g in pools}
+    deleted={g:[r for r in pools[g] if r['id'] not in ids] for g in pools}
+    return new,deleted
+
+def plan(ref, survey, *, budget=3000, reserve=90, retain_context=False, outside_allocation=None):
     if not isinstance(budget,int) or not 1<=budget<=MAX_RECORDS or not 0<=reserve<budget:
         raise ValueError("Budget must be 1..3000 and reserve smaller than budget.")
     roi=numbers(survey["roi_cm"],(6,),"roi_cm")
@@ -211,6 +229,11 @@ def plan(ref, survey, *, budget=3000, reserve=90, retain_context=False):
         for row in order[:cell_cap[cell]]:
             selected[row["owner"]].append(row);globally_selected.append(row["id"])
         for row in order[cell_cap[cell]:]:discarded[row["owner"]].append(row)
+    frozen_cell_caps=dict(sorted(cell_cap.items()))
+    if outside_allocation is not None:
+        selected,discarded=fixed_exterior_contract(selected,discarded,outside_allocation,budget-reserve)
+        globally_selected=[r['id'] for items in selected.values() for r in items]
+        cell_cap=Counter(r['budget_cell'] for v in selected.values() for r in v)
     cap={k:len(v) for k,v in selected.items()}
     omitted={k:dict(Counter(r["role"] for r in v)) for k,v in discarded.items()}
     if not cap["rest"] or (not cap["target"] and not cap["shared"]):
@@ -219,7 +242,8 @@ def plan(ref, survey, *, budget=3000, reserve=90, retain_context=False):
     included=[r for v in selected.values() for r in v]
     expected=sum(map(len,selected.values()))
     if expected+reserve>budget:raise AssertionError("Global allocation invariant")
-    return {"schema":"pugc.sector-plan/1","selection_basis":"fixed 1600cm XY map-wide cells; ROI assigned after global IDs selected","cell_allocation":dict(sorted(cell_cap.items())),
+    return {"schema":"pugc.sector-plan/1","selection_basis":("fixed 1600cm XY map-wide cells; ROI assigned after global IDs selected" if outside_allocation is None else "creator declared separate exterior allowance for this fresh project; global preferences preserved within the two budgets"),"cell_allocation":dict(sorted(cell_cap.items())),
+        **({"explicit_outside_allocation":outside_allocation,"local_allocation_ceiling":budget-reserve-outside_allocation,"prior_global_cell_allocation":frozen_cell_caps} if outside_allocation is not None else {}),
         "global_selection_sha256":sha256(("\n".join(sorted(globally_selected))+"\n").encode()).hexdigest(),"source_sha256":ref.get("source",{}).get("sha256"),"reference_alignment":ref.get("alignment"),"geometry_sha256":ref["geometry_sha256"],"roi_cm":roi.tolist(),
         "global_budget":budget,"unspent_reserve":reserve,"global_selected":expected,"unused_unallocated":budget-reserve-expected,
         "sector_cap":cap["target"]+cap["shared"],"map_allocation":cap,"source_demand":dict(demand),

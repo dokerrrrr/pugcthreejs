@@ -42,7 +42,7 @@ def stock_fits(source_row, preferred_ids):
         else:stock=[(13011,XY),(13001,XY)]
     return [(i,FLIP if i==13016 else a) for i,a in [*stock,*[(k,XY) for k in preferred_ids],(13001,XY),(16200,XY)]]
 
-def choose(row,wanted,default_id,lib,cache):
+def choose(row,wanted,default_id,lib,cache,finish=None):
     stock=stock_fits(row,[default_id])
     if row.get("check_backing_depth"):
         # Measured real architectural alternatives and tangent rotations. No
@@ -50,8 +50,18 @@ def choose(row,wanted,default_id,lib,cache):
         extra=[(k,Q) for k in (13002,13004,13015,12005,12003,12100,16201,12007,12051,12024,16114,16069) for Q in (XY,FLIP,XZ)]
         turn=np.array([[0.,1.,0.],[-1.,0.,0.],[0.,0.,1.]])
         stock=[*stock,*[(k,turn@Q) for k,Q in stock],*extra,*[(k,turn@Q) for k,Q in extra]]
+    rank=finish is not None and finish.active(row)
+    if rank:
+        turn=np.array([[0.,1.,0.],[-1.,0.,0.],[0.,0.,1.]])
+        # Legal blocks and broad architecturally plausible faces, not whole
+        # houses. Palette rankings never override measured silhouettes or depth.
+        add=[(k,Q) for k in (12025,12027,12028,12050,12052,12053,12054,12059,12060,12061,12073,13004,13005,13008,13010,13011,13016,16200) for Q in (XY,FLIP,XZ)]
+        stock=[*stock,*add,*[(k,turn@Q) for k,Q in add],*finish.candidates(row,wanted)]
+    matches=[];fallback=None;seen=set()
     for oid,A in stock:
         key=(oid,tuple(A.ravel()))
+        if key in seen:continue
+        seen.add(key)
         if key not in cache:
             try:cache[key]=panel_meta(lib.geometry(oid),A)
             except (KeyError,LookupError,ValueError,FileNotFoundError):cache[key]=None
@@ -68,5 +78,14 @@ def choose(row,wanted,default_id,lib,cache):
             scl[depth_axis],depth_target=allowed;actual=abs(A)@(ext*scl)
         if max(scl)>64 or np.any(abs(actual[:2]-wanted[:2])>np.maximum(3.,wanted[:2]*.035)):continue
         if dat["coverage"]<.991 or dat["edge_coverage"]<.965 or dat["front_setback"]*actual[2]>max(4.5,.25*actual[2]):continue
-        return oid,A,({**dat,"hidden_native_depth_cm":depth_target} if depth_target is not None else dat)
-    return None
+        entry=(oid,A,({**dat,"hidden_native_depth_cm":depth_target} if depth_target is not None else dat))
+        if not rank:return entry
+        if fallback is None:fallback=entry
+        scored=finish.score(oid,A,scl,dat,wanted,row)
+        if scored is not None:matches.append((scored[0],len(matches),entry,scored[1]))
+    if matches:
+        finish.observe(row,matches)
+        score,order,(oid,A,d),proof=min(matches,key=lambda a:(a[0]+finish.coherence(row,a[3]),a[1]))
+        if not finish.collecting:finish.rows.append({"placement":row["id"],"source_material":row["material"],"stock":oid,"legal_compared":len(matches),**proof})
+        return oid,A,d
+    return fallback

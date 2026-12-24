@@ -22,7 +22,7 @@ def palette_default(r):
     return 13003
 
 
-def recipe(plan, base, meshes, overrides=None):
+def recipe(plan, base, meshes, overrides=None, *, finish=None):
     if plan.get("schema")!="pugc.sector-plan/1":raise ValueError("Expected a sector-plan document.")
     if len(plan["items"])>plan["sector_cap"] or plan["sector_cap"]+plan["map_allocation"]["rest"]+plan["unspent_reserve"]>plan["global_budget"]:
         raise ValueError("Sector proposal exceeds its precommitted map-wide cap.")
@@ -35,6 +35,15 @@ def recipe(plan, base, meshes, overrides=None):
     existing=len(__import__("json").loads(Path(base).read_text())["instances"])
     if existing>plan["unspent_reserve"]:raise ValueError("Existing base records exceed the global reserve. Count them when planning.")
     shared_contract = [];solid_choices={};sunk=[]
+    if finish is not None:
+        from .sector_native_panel import choose as choose_finish
+        finish.collecting=True
+        for r in rows:
+            if r['kind']!='panel' or r.get('owner')=='shared' or not finish.active(r) or not plan.get('refinement'):continue
+            if edits.get(r['id'],{}).get('objectId') or palette.get(r['material']) or r.get('asset'):continue
+            wanted=np.array(r['size'],float);wanted[:2]+=.8;wanted[2]=max(4,min(16,.035*min(wanted[:2])))
+            choose_finish(r,wanted,int(palette_default(r)),lib,face_cache,finish)
+        finish.freeze()
     for r in rows:
         key=r["id"]; e=edits.get(key,{})
         seam = r.get("owner")=="shared"
@@ -50,7 +59,7 @@ def recipe(plan, base, meshes, overrides=None):
         measured=None;basis_change=np.eye(3)
         if wall and not seam and override is None and plan.get("refinement"):
             from .sector_native_panel import choose
-            measured=choose(r,wanted,oid,lib,face_cache)
+            measured=choose(r,wanted,oid,lib,face_cache,finish)
             if measured:
                 oid,basis_change,report=measured
                 if report.get("hidden_native_depth_cm") is not None:
@@ -99,4 +108,6 @@ def recipe(plan, base, meshes, overrides=None):
        "native_meshes_measured":len(bounds),"changes":notes,
        "shared_native_transform_count":len(shared_contract),"shared_native_operations_sha256":sha256(__import__("json").dumps(sorted(shared_contract,key=lambda op:op["id"]),sort_keys=True,separators=(",",":")).encode()).hexdigest(),
        "measured_opaque_panel_stock":measured_selections,**({"certified_solid_stock":solid_choices,"certified_burial":sunk} if solid_choices or sunk else {}),"unconfirmed_native_silhouette":unconfirmed,
+       **({"visible_finish_matches":len(finish.rows),"visible_finish_examples":finish.rows[:10],"native_finish_dictionary":finish.dictionary,"candidate_stock_ids_from_catalog":len({oid for q in finish.stock_pool.values() for oid,_ in q}),"finish_evidence_by_source":{k:v.get("mode") for k,v in finish.hints.items()},
+           "finish_limits":"Local area pixels on the exposed stock face, after all fit constraints. A photograph does not determine original albedo; BSP reflectivity is only a weak hint. No shader/visual acceptance."} if finish is not None else {}),
        "limits":"Base/recipe only. Compose the binary pair, check sector geometry using that saved pair, then review fixed views."}

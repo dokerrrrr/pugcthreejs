@@ -68,6 +68,26 @@ def add_arguments(p):
     for key in ("reference","spec","baseline","candidate"):vis.add_argument(key,type=Path)
     vis.add_argument("--baseline-pair",required=True);vis.add_argument("--candidate-pair",required=True);vis.add_argument("--min-region-px",type=int,default=6)
     vis.add_argument("--meshes",type=Path,default=MESHES);vis.add_argument("--out",type=Path,required=True)
+    quick=actions.add_parser("sector-draft",help="One command from your original full level to editable native sector alternatives, measured material fits and player-view defect report.")
+    quick.add_argument("source",type=Path);quick.add_argument("--out",type=Path,required=True)
+    quick.add_argument("--nav",type=Path);quick.add_argument("--place",action="append",help="Exact NAV place name; repeat for adjoining named spaces.")
+    quick.add_argument("--region",nargs=6,type=float);quick.add_argument("--padding-cm",type=float,default=140.);quick.add_argument("--landmarks",type=Path)
+    quick.add_argument("--allow-nominal-landmarks",action="store_true",help="Explicitly elect supplied nominal proxy dimensions marked as unverified; default keeps them out rather than forcing guessed boxes.")
+    quick.add_argument("--walkable-selection",type=Path);quick.add_argument("--floor-part",action="append",default=[])
+    quick.add_argument("--unit-cm",type=float);quick.add_argument("--up",choices=("X","Y","Z"))
+    quick.add_argument("--origin-cm",nargs=3,type=float,default=(51000.,51000.,1600.));quick.add_argument("--source-origin",nargs=3,type=float,default=(0.,0.,0.));quick.add_argument("--yaw-deg",type=float,default=0.);quick.add_argument("--mirror-x",action="store_true")
+    quick.add_argument("--budget",type=int,default=3000);quick.add_argument("--reserve",type=int,default=90);quick.add_argument("--limit",type=int,help="Elective LOCAL maximum, never overriding the whole map's smaller allocation.")
+    quick.add_argument("--chromium",type=Path,help="Local Chromium executable for reproducible textured same-camera previews. Never downloads a browser.")
+    quick.add_argument("--no-preview",action="store_true",help="Skip native textured previews; registered geometric sheets are still produced.")
+    quick.add_argument("--outside-allocation",type=int,help="For a new layout with an explicit owner's division, reserve this many of the global objects for everything outside. Do not borrow unused exterior slots. The local --limit remains a separate ceiling.")
+    quick.add_argument("--visible-boundaries",action="store_true",help="Also test an elective same-budget variant with source-confirmed nearby boundary facades. Never charge distant or already-funded exterior.")
+    quick.add_argument("--confirm-landmark-type",action="append",default=[],metavar="TYPE:HEIGHT_CM",help="Creator confirms a known source type, e.g. palm:650. Height is the approximate native analogue height, NOT exact original dimensions.")
+    quick.add_argument("--reference-photo",action="append",default=[],type=Path,help="Local photo corroborating the explicitly confirmed appearance type; never redistributed.")
+    quick.add_argument("--with-context",action="store_true",help="Also compose the already budgeted exterior for wide views. Does not expand the elected sector cap.")
+    quick.add_argument("--name");quick.add_argument("--meshes",type=Path,default=MESHES)
+    from .resources import TEXTURES
+    quick.add_argument("--textures",type=Path,default=TEXTURES);quick.add_argument("--finish-evidence",type=Path);quick.add_argument("--bundle-root",type=Path)
+    quick.add_argument("--mtl",type=Path);quick.add_argument("--obj-color-space",choices=("linear","srgb"));quick.add_argument("--seed",type=int,default=41)
     from .sector_refine_args import add_parser as add_refinement
     add_refinement(actions)
     eco=actions.add_parser("sector-economy",help="Coalesce straight walls without closing an exposed opening. Optional paired closed-solid certificates allow hidden extensions.")
@@ -96,6 +116,8 @@ def add_arguments(p):
     build.add_argument("base",type=Path)
     build.add_argument("--meshes",type=Path,default=MESHES)
     build.add_argument("--overrides",type=Path)
+    build.add_argument("--match-native-finishes",action="store_true",help="Rank measured textured OUTER stock faces after fit; sources of weak appearance evidence stay explicit.")
+    build.add_argument("--textures",type=Path);build.add_argument("--finish-evidence",type=Path,help="Optional local explicit material photo windows or measured sRGB observations.")
     build.add_argument("--out",type=Path,required=True)
     cov=actions.add_parser("surface-cover",help="Find a small overlapping stock-panel layout inside a measured flat outline with explicit real doors/windows.")
     cov.add_argument("outline",type=Path);cov.add_argument("--out",type=Path,required=True)
@@ -293,14 +315,26 @@ def run(args, sub):
                 data={k:v for k,v in full.items() if k not in ("items","outside_context")}
             else:
                 from .sector_recipe import recipe
-                (dest,)=output_paths([args.out],inputs=[args.plan,args.base,args.meshes,args.overrides])
-                full,data=recipe(json.loads(args.plan.read_text(encoding="utf8")),args.base,args.meshes,
-                    json.loads(args.overrides.read_text(encoding="utf8")) if args.overrides else None)
+                (dest,)=output_paths([args.out],inputs=[args.plan,args.base,args.meshes,args.overrides,args.textures,args.finish_evidence])
+                plan_data=json.loads(args.plan.read_bytes());over=json.loads(args.overrides.read_bytes()) if args.overrides else None
+                if args.match_native_finishes:
+                    from .sector_finishes import Match,explicit
+                    from .appearance_palette import NativeAppearance
+                    from .resources import TEXTURES
+                    hints=dict(plan_data.get("source_finish_hints",{}));explicit(args.finish_evidence,hints)
+                    with NativeAppearance(args.meshes,args.textures or TEXTURES) as na:
+                        full,data=recipe(plan_data,args.base,args.meshes,over,finish=Match(na,hints))
+                else:
+                    if args.finish_evidence or args.textures:raise ValueError("Select --match-native-finishes before supplying finish evidence or texture archives.")
+                    full,data=recipe(plan_data,args.base,args.meshes,over)
             atomic_write(dest,refscene.encoded(full))
             artifacts={action:dest}
         elif action=="sector-visual-review":
             from .sector_visual_compare import run as visual_review
             data=visual_review(args);artifacts={action:args.out}
+        elif action=="sector-draft":
+            from .sector_draft import run as draft
+            data=draft(args);artifacts={action:args.out/"RESULT.json","baseline":args.out/"baseline.pugc","structures":args.out/"structures.pugc","visual-defects":args.out/"visible-defects.json"}
         elif action=="sector-cameras":
             from .sector_camera_route import make
             if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")

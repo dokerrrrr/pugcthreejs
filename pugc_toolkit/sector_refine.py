@@ -20,7 +20,7 @@ def signature(row):
     raw=[row["kind"],[coord(x) for key in ("c","u","v","n","size") for x in row[key]],row.get("material","")]
     return sha256(json.dumps(raw,separators=(",",":")).encode()).hexdigest()
 
-def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_backings=False,solid_source=None,structural_spans=False):
+def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_backings=False,solid_source=None,structural_spans=False,selection_cap=None,recessed_paving=False):
     if base.get("schema")!="pugc.sector-plan/1":raise ValueError("Expected the original whole-map sector plan.")
     if type(max_eyes) is not int or not 8<=max_eyes<=96:raise ValueError("Choose between 8 and 96 sampled player positions.")
     roi=np.asarray(base["roi_cm"],float).reshape(2,3)
@@ -37,6 +37,9 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
     if structural_spans and not continuous:raise ValueError("--structural-spans requires --continuous-surfaces.")
     if solid_source is not None and not solid_backings or solid_backings and not continuous:
         raise ValueError("Use --solid-source only with --solid-backings and --continuous-surfaces.")
+    if selection_cap is not None:
+        if type(selection_cap)is not int or not 1<=selection_cap<=cap:raise ValueError("Elective cap must not exceed the original fixed sector budget.")
+        cap=selection_cap
     tri,N,sizes,owner,names,mats=collect(detail,roi,context=700.)
     omitted_cards=0
     if continuous:
@@ -57,8 +60,10 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
         spans,ngroups=proposals(flat,planeN,sizes,owner,names,mats,roi);options.extend(spans)
         from .sector_ribbons import proposals as walk_ribbons
         ribbons,ribbon_report=walk_ribbons(tri,N,sizes,owner,names,mats,roi);options.extend(ribbons)
-        continuity["structural_spans"]={"source_projected_components":ngroups,"candidates":len(spans),"walk_ribbons":ribbon_report,**plane_report}
-    cert=[];solid_report=None
+        from .sector_paving import broad_paving
+        paving,pave_stat=broad_paving(tri,N,sizes,owner,names,mats,roi,survey) if recessed_paving else ([],{"mode":"research_alternative_not_selected_by_default"});options.extend(paving)
+        continuity["structural_spans"]={"recessed_paving":pave_stat,"source_projected_components":ngroups,"candidates":len(spans),"walk_ribbons":ribbon_report,**plane_report}
+    cert=[];volumes=[];solid_report=None
     if solid_backings:
         from .sector_backing import propose as volume_proposals,convex_mesh_solids,bsp_solids
         volumes=list(convex_mesh_solids(detail,roi))
@@ -69,7 +74,7 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
         solid_report={"closed_convex_sources":len(volumes),"inscribed_cuboid_candidates":len(cuboids),"source_world_brushes_used":solid_source is not None,**volume_counts}
         continuity["solid_backings"]=solid_report
     rows=[dict(r) for r in base["items"]]
-    if not 0<len(rows)<=cap or len({r["id"] for r in rows})!=len(rows):raise ValueError("Incomplete or duplicate base placements.")
+    if not 0<len(rows)<=base["sector_cap"] or len({r["id"] for r in rows})!=len(rows):raise ValueError("Incomplete or duplicate base placements.")
     existing={signature(r):j for j,r in enumerate(rows)}
     for r in options:
         k=signature(r)
@@ -104,6 +109,7 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
         selected,report=graded_select(rows,locked,pt,norm,kind,freq,cap)
         from .sector_spans import restore_observed_remainders
         selected,remaining=restore_observed_remainders(rows,selected,cap);report.update(remaining,unused_sector_slots_no_positive_gain=cap-len(selected))
+        continuity["structural_spans"]["recessed_paving"]["selected"]=sum(bool(rows[i].get("paving_backing")) for i in selected)
         continuity["structural_spans"]["selected"]=sum("span_depth_cm" in rows[i] for i in selected)
         continuity["structural_spans"]["walk_ribbons"]["selected"]=sum("ribbon_height_error_cm" in rows[i] for i in selected)
     else:selected,report=select(rows,locked,pt,norm,kind,freq,cap)
@@ -111,6 +117,11 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
         continuity["selected_new_ids"]=sum(str(rows[i].get("evidence","")).startswith("large inscribed") for i in selected)
         report["continuous_surfaces"]=continuity
     chosen=[rows[i] for i in selected]
+    if structural_spans:
+        from .sector_floor_extend import extend
+        chosen,expansion=extend(chosen,tri[opaque],N[opaque],owner[opaque],mats,roi,volumes);continuity["structural_spans"]["whole_floor_extensions"]=expansion
+        from .sector_floor_finish import material_rows
+        chosen,fm=material_rows(chosen,tri[opaque],N[opaque],owner[opaque],mats);continuity["structural_spans"]["original_outer_ground_finishes"]=fm
     if continuous:
         from .sector_continuity import backing_layers
         chosen,offset_report=backing_layers(chosen,roi);continuity.update(offset_report)
@@ -123,4 +134,8 @@ def refine(base,detail,survey,*,core=None,max_eyes=48,continuous=False,solid_bac
     cuts=[r["id"] for r in base["items"] if r["id"] not in {c["id"] for c in chosen}]
     report.update({"parent_plan_selection_sha256":base["global_selection_sha256"],"detail_geometry_sha256":detail["geometry_sha256"],"source_triangles_examined":len(tri),"source_plane_clusters":ng,"omitted_optional_relief_components_due_to_topology":bad_relief,"sampled_play_eyes":eye_count,"interior_replacements":len(cuts),"unchanged_shared_ids":locked_seam,"released_original_ids":cuts,"measured_local_native_ids_sha256":sha256(("\n".join(sorted(r["id"] for r in chosen))+"\n").encode()).hexdigest(),
     "meaning":"Original world programme determines the cap and original seam IDs. This local interior edit is not a reallocation of other sectors; its own selected-ID hash is separate."})
-    return {**base,"items":chosen,"sector_roles":dict(Counter(r["role"] for r in chosen)),"refinement":report,"notes":[*base["notes"],"Refinement samples actual visible geometry from within the measured play space, not the examiner's cameras. A wall shell covers only its measured projection. Empty slots are not padded with zero-observation scenery. Recheck the saved .pugc."]}
+    hints={}
+    if structural_spans:
+        from .sector_finishes import material_hints
+        hints=material_hints(detail,{r["material"] for r in chosen})
+    return {**base,**({"source_finish_hints":hints} if hints else {}),"items":chosen,"sector_roles":dict(Counter(r["role"] for r in chosen)),"refinement":report,"notes":[*base["notes"],"Refinement samples actual visible geometry from within the measured play space, not the examiner's cameras. A wall shell covers only its measured projection. Empty slots are not padded with zero-observation scenery. Recheck the saved .pugc."]}

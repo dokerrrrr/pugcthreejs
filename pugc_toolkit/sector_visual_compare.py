@@ -17,7 +17,7 @@ def mask_score(pre,post,limit):
             'new_from_previously_clear_pixels':added,'resolved_from_previously_wrong_pixels':removed,
             'new_connected_region_requires_review':added['largest_region_rays']>=limit}
 
-def compare(reference,spec,baseline,candidate,meshes,pins,min_region=6):
+def compare(reference,spec,baseline,candidate,meshes,pins,min_region=6,view_sink=None):
     if type(min_region)is not int or not 1<=min_region<=24000:raise ValueError("Use 1..24,000 pixels for the connected new-region review threshold.")
     if set(spec)-{'region','space','step_cm','tolerance_cm','cameras','unknown_reference','exclude_parts','exclude_materials'}:
         raise ValueError("Use a camera-only sector-cameras spec; thresholds, play probes and geometry bands belong to sector-audit.")
@@ -35,6 +35,7 @@ def compare(reference,spec,baseline,candidate,meshes,pins,min_region=6):
         _,images=_perspective_rows(src,native,idx,native.index(),frame,cams,unknown,tolerance,True)
         ident.append(identity);saved.append(images)
     if ident[0]['meshes_sha256']!=ident[1]['meshes_sha256']:raise ValueError("Mesh pack changed during comparison.")
+    if view_sink is not None:view_sink.extend(saved)
     rows=[];flags=[]
     for a,b in zip(*saved,strict=True):
         ap,bp=a[0],b[0];ah,bh=a[-1],b[-1]

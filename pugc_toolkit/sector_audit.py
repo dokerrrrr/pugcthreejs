@@ -86,7 +86,7 @@ def _source(ref, frame, exclude_parts, excluded_materials):
             yield part["id"], tris
 
 
-def _native(pugc, meshes, frame, expected_pair_sha256):
+def _native(pugc, meshes, frame, expected_pair_sha256, include_only=None):
     from . import cli_protocol as cli
     from .game_space import TRANSFORM
     from .mesh_library import MeshLibrary
@@ -104,6 +104,7 @@ def _native(pugc, meshes, frame, expected_pair_sha256):
 
         def chunks():
             for meta, record in model_order:
+                if include_only is not None and meta["id"] not in include_only:continue
                 oid = record["objectId"]
                 mesh = lib.geometry(oid) if oid in lib.ids else None
                 if mesh is None or not len(mesh.triangles):
