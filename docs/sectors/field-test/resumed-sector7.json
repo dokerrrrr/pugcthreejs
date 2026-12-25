@@ -1,0 +1,1530 @@
+{
+  "schema": "pugc.sector7.four-author-final/1",
+  "rebuild_and_release": {
+    "official_github_frozen_head": "5cf91e717fdb51b2de252f7b1d4cf6b65eaf5b27",
+    "github_frozen_checks": [
+      "PUGC acceptance",
+      "Appearance distribution",
+      "Reference geometry"
+    ],
+    "published_sealed_wheel": {
+      "name": "pubg_ugc_toolkit-1.3.0+sector.7-py3-none-any.whl",
+      "bytes": 1081084,
+      "sha256": "d3ea8e0ee38cc668063dcb8a62b2c7b996cfbda50bcd1bdc4a5bb149714ed8b1",
+      "source_date_epoch": 1797976351,
+      "python": "3.12.16",
+      "build": "1.6.1",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0"
+    },
+    "exact_wheel_runtime_assets": 151,
+    "native_confirmation": {
+      "both_artifacts_byte_identical_from_rebuild": true,
+      "source_registry_reused_through_plan": "8af33d789ef40aac7116487dbf81c0db78042ea27073d9575b887a1a9c9ddc88",
+      "start_pair_sha256": "1f4f46ae20f15565b81688b3e28c7e43c8cbef11f2b1a20da2ebe53ffe43edfe",
+      "chosen_pair_sha256": "5fe731b26de464526d84d88155e834ec3dde18e054fcbad893860ceb594d9dbf",
+      "unmodified_start_pugc_sha256": "8804d8adc746962a31768e5a161e0f700c5f49ff1c39536c49b3dc98ceb05e4e",
+      "common_seams_unchanged_against_author_own_baseline": 31,
+      "common_seams_total": 31,
+      "own_relative_gate": "no_material_regression_observed",
+      "examiner_auto_relative_gate": "keep_baseline",
+      "global_budget": 3000,
+      "cap": 460,
+      "global_allocation": {
+        "rest": 2450,
+        "target": 429,
+        "shared": 31
+      },
+      "unspent_reserve": 90,
+      "real_client": "unverified",
+      "real_pubg_physics": "unverified",
+      "comparison_between_distinct_global_plans": {
+        "examiner_global": "860ea3e0dc203f82d8e1a572b7937e4fcee1070c5592fd15d28977adf91e61eb",
+        "author_global": "8af33d789ef40aac7116487dbf81c0db78042ea27073d9575b887a1a9c9ddc88",
+        "examiner_shared_rows": 31,
+        "author_shared_rows": 31,
+        "same_label_count": 0,
+        "same_native_record_same_label": 0,
+        "shared_native_geometry_multiset_matches_if_names_ignored": 8,
+        "author_against_own_start_same_labeled_rows": 31,
+        "native_poses_matched_ignoring_labels_with_maximal_bipartite_matching": [
+          {
+            "cm": 0.01,
+            "angle_deg": 0.01,
+            "max_abs_scale": 0.0001,
+            "pairs": 31
+          },
+          {
+            "cm": 1,
+            "angle_deg": 0.1,
+            "max_abs_scale": 0.002,
+            "pairs": 31
+          },
+          {
+            "cm": 5,
+            "angle_deg": 1,
+            "max_abs_scale": 0.01,
+            "pairs": 31
+          }
+        ]
+      }
+    },
+    "full_local_suite_repeated": {
+      "run": 422,
+      "passes": 410,
+      "optional_skips": 12,
+      "failed": 0
+    },
+    "supplemental_entrypoint_tests": [
+      "actual installed wheel + creator CLI",
+      "real Chromium WebGL UV orientation",
+      "headless Blender known mismatch / recovery"
+    ]
+  },
+  "selection": "Самостоятельный Sol 6.2 High продолжил сохранённую работу на .7. Собрал старт и два варианта, отверг более широкое изменение. После проверки семи собственных маршрутов и сравнения со своим сохранённым стартом выбрал author2; экзаменатор получил SHA до раскрытия результатов.",
+  "scope": "Original CS:GO 2017 lineage, Source 1 BSP revision 10535. Selected radar A sector + overlapping levels only, no whole-map coverage claim. Native PUGC and offline renders only; no in-game test. A CSS/box/geometry-only screenshot is not a substitute for the actual textured native frames.",
+  "sampling": {
+    "H4": {
+      "precommitted_utc": "2026-12-23T18:11:15.346617+00:00",
+      "seed_source": "First eight hexadecimal digits of the frozen final sector.7 wheel SHA-256, before any native candidate was checked against this sample.",
+      "seed": 3555364366,
+      "wheel_sha256": "d3ea8e0ee38cc668063dcb8a62b2c7b996cfbda50bcd1bdc4a5bb149714ed8b1",
+      "changed_sampling_logic": false,
+      "sampler_sha256": "4fd8e245ae9345f2e5a277f613efcd751ca93e573bacbc8c3d5ec2f579fddfe5",
+      "source_arrays_sha256": "f833a319a87254db489a470c91ce073f5bbd380e0102a04a4be0abeb325cee71",
+      "witness_sha256": "38ba5d032b1180bdd6296362fe6da9c7e9ec8fbf10ac8b74eef62061c35b27a0",
+      "scope": "H4 uses the previous spatial sampling method with a new seed. It does not make the shared seven stacked or nominal-proxy checks independent. Public output is metadata only; original map geometry is not distributed."
+    },
+    "source_controls": {
+      "source": {
+        "floor": [
+          126,
+          126
+        ],
+        "eye_space_void": [
+          115,
+          115
+        ],
+        "structural_wall": [
+          57,
+          57
+        ],
+        "measured_cover": [
+          21,
+          21
+        ],
+        "open_overhead": [
+          114,
+          114
+        ]
+      },
+      "source_minus_embedded_solid_props": {
+        "floor": [
+          126,
+          126
+        ],
+        "eye_space_void": [
+          115,
+          115
+        ],
+        "structural_wall": [
+          57,
+          57
+        ],
+        "measured_cover": [
+          1,
+          21
+        ],
+        "open_overhead": [
+          114,
+          114
+        ]
+      }
+    },
+    "source_VPhysics_cover_agreement_within_13cm_not_PUBG_physics": {
+      "H1": {
+        "source_visual_and_vphysics_same_prop_within_13cm": 23,
+        "source_witnesses": 23
+      },
+      "H2": {
+        "source_visual_and_vphysics_same_prop_within_13cm": 25,
+        "source_witnesses": 26
+      },
+      "H3": {
+        "source_visual_and_vphysics_same_prop_within_13cm": 23,
+        "source_witnesses": 24
+      },
+      "H4": {
+        "source_visual_and_vphysics_same_prop_within_13cm": 23,
+        "source_witnesses": 23
+      }
+    },
+    "seeds_are_repeated_spatial_samples_same_method": "Never pool denominators or count invariant stack/proxy cases four times. H4 only was untouched by toolkit developer until the fourth choice froze.",
+    "new_NAV_metric_source_only_frozen_before_assessment": {
+      "source_arrays_sha256": "f833a319a87254db489a470c91ce073f5bbd380e0102a04a4be0abeb325cee71",
+      "survey_sha256": "b36eaf294d7ea039a4b9e11b72895b9abe637fe574efb82f8ace60910813807e",
+      "sampler_sha256": "3b36842a330d5bae62e628691f84aa7c8c0871a4dd540aee36d7b45a0cd44e9a",
+      "path_geometry_engine_sha256": "a5af02ffd50a325f62a4256aef90565b4419934c506f9c2356c047e4e7883972",
+      "source_lattice_sha256": "d7e143c1f6edbc3d50ac5634eaf899d948c0c0c743911de6204bf1414a2d9f3e",
+      "source_standing_mask_sha256": "36af584247510dd28958b30007892e6c9a7691c44cd35ced35f2d6c029ce280d",
+      "known_source_clear_edges_sha256": "0420993b237f7f9dc61af0e40a654cbf8bfbfacd5c70517ea9b504ba6d11a0a4",
+      "parameters": {
+        "cm_spacing": 64.0,
+        "cm_square_body_width": 60.0,
+        "cm_height": 180.0,
+        "cm_max_step": 27.0,
+        "cm_floor_tolerance": 36.0,
+        "edge_subdivision_cm_upon_coarse_failure": 16,
+        "all_geometry": "known world and embedded solid props only; external references and engine collision unknown"
+      },
+      "sample_areas": 163,
+      "sample_sites": 1930,
+      "source_standing_sites": 1847,
+      "source_clear_edges": 3367
+    },
+    "new_NAV_negative_control": {
+      "same_height_clear_standing_sites": [
+        1822,
+        1847
+      ],
+      "matched_swept_neighbor_edges": [
+        3308,
+        3367
+      ],
+      "paired_place_anchors_connected": [
+        7,
+        15
+      ]
+    },
+    "new_NAV_scope": "Additional geometric diagnosis on only known source geometry at fixed finite resolution; not an independently replicated study or the game client."
+  },
+  "results": {
+    "old_fullmap": {
+      "native": {
+        "pugc_sha256": "279f9ad16c46e24f0047ce6d2e18444987835b845d1fc4d71e6b0491d92fcf3b",
+        "receipt_sha256": "0a45a4db57d06f059d0f3a8ec9f615517a8aca9ccea575bbc7d3fbcf0193ae49",
+        "pair_sha256": "8bbb10cf951eabbaed0f6174ccf9c8518b89cc87cf9504ec16712a303dbf030a",
+        "saved_placements_total": 2996,
+        "placement_mesh_aabbs_touching_sector": 456,
+        "known_geometry_only": true,
+        "protected_witnesses_passed": 20,
+        "protected_witnesses_total": 21
+      },
+      "holdouts_H1_and_H2_separate": [
+        {
+          "witness_sha256": "4db8a382dc32de9051736f884a863e42d4f739f95993952d505d952a31ed5e4c",
+          "families": {
+            "floor": [
+              127,
+              127
+            ],
+            "structural_wall": [
+              53,
+              58
+            ],
+            "eye_space_void": [
+              116,
+              117
+            ],
+            "open_overhead": [
+              112,
+              115
+            ],
+            "measured_cover": [
+              0,
+              21
+            ]
+          }
+        },
+        {
+          "witness_sha256": "9a11ecba1c22fd4100d215244933f403e59962f022d674c82c8aa4c34b07e9c5",
+          "families": {
+            "floor": [
+              126,
+              127
+            ],
+            "structural_wall": [
+              56,
+              61
+            ],
+            "eye_space_void": [
+              115,
+              117
+            ],
+            "open_overhead": [
+              113,
+              115
+            ],
+            "measured_cover": [
+              1,
+              24
+            ]
+          }
+        }
+      ],
+      "fixed_player_view_depth": [
+        {
+          "camera": "A ramp | approximate photo 21a",
+          "source_unknown_excluded": 1223,
+          "depth_agreement": 0.78155
+        },
+        {
+          "camera": "Under-A | lower approach",
+          "source_unknown_excluded": 143,
+          "depth_agreement": 0.511032
+        },
+        {
+          "camera": "Bombsite A | toward site entrance",
+          "source_unknown_excluded": 2164,
+          "depth_agreement": 0.797184
+        },
+        {
+          "camera": "Extended A | toward courtyard",
+          "source_unknown_excluded": 0,
+          "depth_agreement": 0.599557
+        }
+      ],
+      "shared_controls": {
+        "stacked_floors": [
+          7,
+          7
+        ],
+        "nominal_stock_proxy_presences": [
+          7,
+          7
+        ]
+      },
+      "previously_unseen_H3": {
+        "floor": [
+          126,
+          127
+        ],
+        "eye_space_void": [
+          113,
+          116
+        ],
+        "structural_wall": [
+          57,
+          60
+        ],
+        "measured_cover": [
+          0,
+          22
+        ],
+        "open_overhead": [
+          112,
+          115
+        ]
+      },
+      "precommitted_H4": {
+        "floor": [
+          126,
+          126
+        ],
+        "eye_space_void": [
+          110,
+          115
+        ],
+        "structural_wall": [
+          52,
+          57
+        ],
+        "measured_cover": [
+          0,
+          21
+        ],
+        "open_overhead": [
+          111,
+          114
+        ]
+      },
+      "standing_sweep": {
+        "same_height_clear_standing_sites": [
+          1812,
+          1847
+        ],
+        "matched_swept_neighbor_edges": [
+          3292,
+          3367
+        ],
+        "largest_source_component_retained_in_one_target_component": [
+          1218,
+          1229
+        ],
+        "paired_place_anchors_connected": [
+          15,
+          15
+        ],
+        "source_clear_sites_without_matched_floor": 1,
+        "source_clear_sites_with_floor_but_blocked_body": 34,
+        "but_not_valid_source_sites_target_allows": 30,
+        "place_anchor_on_target": {
+          "ARamp": true,
+          "BombsiteA": true,
+          "CTSpawn": true,
+          "LongA": true,
+          "Ramp": true,
+          "UnderA": true
+        }
+      }
+    },
+    "first_iterative_sector2": {
+      "native": {
+        "pugc_sha256": "80d8d0da0c9a40059664f0f3772204dd26e73e3f46a8ae6116d91895836e3d3a",
+        "receipt_sha256": "ffbfafe3bbd1395ea99e87a42ec3168ad0645f126fa88945ab91d3af224707b8",
+        "pair_sha256": "ec8716c89ce89ae23ca9f84c3b25f1b62193c4cf6fdc054c2311997f3e535037",
+        "saved_placements_total": 460,
+        "placement_mesh_aabbs_touching_sector": 459,
+        "known_geometry_only": true,
+        "protected_witnesses_passed": 21,
+        "protected_witnesses_total": 21
+      },
+      "holdouts_H1_and_H2_separate": [
+        {
+          "witness_sha256": "4db8a382dc32de9051736f884a863e42d4f739f95993952d505d952a31ed5e4c",
+          "families": {
+            "floor": [
+              127,
+              127
+            ],
+            "structural_wall": [
+              53,
+              58
+            ],
+            "eye_space_void": [
+              116,
+              117
+            ],
+            "open_overhead": [
+              112,
+              115
+            ],
+            "measured_cover": [
+              17,
+              21
+            ]
+          }
+        },
+        {
+          "witness_sha256": "9a11ecba1c22fd4100d215244933f403e59962f022d674c82c8aa4c34b07e9c5",
+          "families": {
+            "floor": [
+              127,
+              127
+            ],
+            "structural_wall": [
+              55,
+              61
+            ],
+            "eye_space_void": [
+              116,
+              117
+            ],
+            "open_overhead": [
+              113,
+              115
+            ],
+            "measured_cover": [
+              21,
+              24
+            ]
+          }
+        }
+      ],
+      "fixed_player_view_depth": [
+        {
+          "camera": "A ramp | approximate photo 21a",
+          "source_unknown_excluded": 1223,
+          "depth_agreement": 0.875414
+        },
+        {
+          "camera": "Under-A | lower approach",
+          "source_unknown_excluded": 143,
+          "depth_agreement": 0.658899
+        },
+        {
+          "camera": "Bombsite A | toward site entrance",
+          "source_unknown_excluded": 2164,
+          "depth_agreement": 0.799291
+        },
+        {
+          "camera": "Extended A | toward courtyard",
+          "source_unknown_excluded": 0,
+          "depth_agreement": 0.764724
+        }
+      ],
+      "shared_controls": {
+        "stacked_floors": [
+          7,
+          7
+        ],
+        "nominal_stock_proxy_presences": [
+          7,
+          7
+        ]
+      },
+      "previously_unseen_H3": {
+        "floor": [
+          126,
+          127
+        ],
+        "eye_space_void": [
+          115,
+          116
+        ],
+        "structural_wall": [
+          55,
+          60
+        ],
+        "measured_cover": [
+          17,
+          22
+        ],
+        "open_overhead": [
+          112,
+          115
+        ]
+      },
+      "precommitted_H4": {
+        "floor": [
+          126,
+          126
+        ],
+        "eye_space_void": [
+          112,
+          115
+        ],
+        "structural_wall": [
+          52,
+          57
+        ],
+        "measured_cover": [
+          16,
+          21
+        ],
+        "open_overhead": [
+          111,
+          114
+        ]
+      },
+      "standing_sweep": {
+        "same_height_clear_standing_sites": [
+          1808,
+          1847
+        ],
+        "matched_swept_neighbor_edges": [
+          3276,
+          3367
+        ],
+        "largest_source_component_retained_in_one_target_component": [
+          1222,
+          1229
+        ],
+        "paired_place_anchors_connected": [
+          15,
+          15
+        ],
+        "source_clear_sites_without_matched_floor": 0,
+        "source_clear_sites_with_floor_but_blocked_body": 39,
+        "but_not_valid_source_sites_target_allows": 8,
+        "place_anchor_on_target": {
+          "ARamp": true,
+          "BombsiteA": true,
+          "CTSpawn": true,
+          "LongA": true,
+          "Ramp": true,
+          "UnderA": true
+        }
+      }
+    },
+    "fresh_sector2": {
+      "native": {
+        "pugc_sha256": "b0d627d7c0c10158485d309ac9b0bea623281a8bdcf9ea8632868c3a8a545388",
+        "receipt_sha256": "0410a4ce846dd86963ca09726eddf68166a2e017731af1d213be709d05d499ff",
+        "pair_sha256": "1ad643a9ed7c55835cf11d7b93dceedb2be64c561acab45b1ba1c2abef9353ed",
+        "saved_placements_total": 460,
+        "placement_mesh_aabbs_touching_sector": 460,
+        "known_geometry_only": true,
+        "protected_witnesses_passed": 21,
+        "protected_witnesses_total": 21
+      },
+      "holdouts_H1_and_H2_separate": [
+        {
+          "witness_sha256": "4db8a382dc32de9051736f884a863e42d4f739f95993952d505d952a31ed5e4c",
+          "families": {
+            "floor": [
+              126,
+              127
+            ],
+            "structural_wall": [
+              48,
+              58
+            ],
+            "eye_space_void": [
+              115,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              19,
+              21
+            ]
+          }
+        },
+        {
+          "witness_sha256": "9a11ecba1c22fd4100d215244933f403e59962f022d674c82c8aa4c34b07e9c5",
+          "families": {
+            "floor": [
+              125,
+              127
+            ],
+            "structural_wall": [
+              51,
+              61
+            ],
+            "eye_space_void": [
+              117,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              22,
+              24
+            ]
+          }
+        }
+      ],
+      "fixed_player_view_depth": [
+        {
+          "camera": "A ramp | approximate photo 21a",
+          "source_unknown_excluded": 1223,
+          "depth_agreement": 0.775725
+        },
+        {
+          "camera": "Under-A | lower approach",
+          "source_unknown_excluded": 143,
+          "depth_agreement": 0.550971
+        },
+        {
+          "camera": "Bombsite A | toward site entrance",
+          "source_unknown_excluded": 2164,
+          "depth_agreement": 0.639332
+        },
+        {
+          "camera": "Extended A | toward courtyard",
+          "source_unknown_excluded": 0,
+          "depth_agreement": 0.743508
+        }
+      ],
+      "shared_controls": {
+        "stacked_floors": [
+          6,
+          7
+        ],
+        "nominal_stock_proxy_presences": [
+          7,
+          7
+        ]
+      },
+      "previously_unseen_H3": {
+        "floor": [
+          125,
+          127
+        ],
+        "eye_space_void": [
+          116,
+          116
+        ],
+        "structural_wall": [
+          53,
+          60
+        ],
+        "measured_cover": [
+          19,
+          22
+        ],
+        "open_overhead": [
+          115,
+          115
+        ]
+      },
+      "precommitted_H4": {
+        "floor": [
+          126,
+          126
+        ],
+        "eye_space_void": [
+          114,
+          115
+        ],
+        "structural_wall": [
+          48,
+          57
+        ],
+        "measured_cover": [
+          18,
+          21
+        ],
+        "open_overhead": [
+          114,
+          114
+        ]
+      },
+      "standing_sweep": {
+        "same_height_clear_standing_sites": [
+          1784,
+          1847
+        ],
+        "matched_swept_neighbor_edges": [
+          3178,
+          3367
+        ],
+        "largest_source_component_retained_in_one_target_component": [
+          1065,
+          1229
+        ],
+        "paired_place_anchors_connected": [
+          10,
+          15
+        ],
+        "source_clear_sites_without_matched_floor": 46,
+        "source_clear_sites_with_floor_but_blocked_body": 17,
+        "but_not_valid_source_sites_target_allows": 13,
+        "place_anchor_on_target": {
+          "ARamp": true,
+          "BombsiteA": true,
+          "CTSpawn": false,
+          "LongA": true,
+          "Ramp": true,
+          "UnderA": true
+        }
+      }
+    },
+    "fresh_sector4": {
+      "native": {
+        "pugc_sha256": "68addfdf8299cf609df903d780fccf90a1c6bdfe72dbd678f24667549d4b8f36",
+        "receipt_sha256": "f00243d28613fef943dce4781ac1e480fe9608804b67fa667ee749933bfa9200",
+        "pair_sha256": "db57162af47e7cefba6fef84d664b7d81fcb5e1dbebd0912c387cb9027441db3",
+        "saved_placements_total": 460,
+        "placement_mesh_aabbs_touching_sector": 460,
+        "known_geometry_only": true,
+        "protected_witnesses_passed": 15,
+        "protected_witnesses_total": 21
+      },
+      "holdouts_H1_and_H2_separate": [
+        {
+          "witness_sha256": "4db8a382dc32de9051736f884a863e42d4f739f95993952d505d952a31ed5e4c",
+          "families": {
+            "floor": [
+              127,
+              127
+            ],
+            "structural_wall": [
+              25,
+              58
+            ],
+            "eye_space_void": [
+              95,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              18,
+              21
+            ]
+          }
+        },
+        {
+          "witness_sha256": "9a11ecba1c22fd4100d215244933f403e59962f022d674c82c8aa4c34b07e9c5",
+          "families": {
+            "floor": [
+              126,
+              127
+            ],
+            "structural_wall": [
+              24,
+              61
+            ],
+            "eye_space_void": [
+              95,
+              117
+            ],
+            "open_overhead": [
+              114,
+              115
+            ],
+            "measured_cover": [
+              19,
+              24
+            ]
+          }
+        }
+      ],
+      "fixed_player_view_depth": [
+        {
+          "camera": "A ramp | approximate photo 21a",
+          "source_unknown_excluded": 1223,
+          "depth_agreement": 0.257116
+        },
+        {
+          "camera": "Under-A | lower approach",
+          "source_unknown_excluded": 143,
+          "depth_agreement": 0.448996
+        },
+        {
+          "camera": "Bombsite A | toward site entrance",
+          "source_unknown_excluded": 2164,
+          "depth_agreement": 0.0
+        },
+        {
+          "camera": "Extended A | toward courtyard",
+          "source_unknown_excluded": 0,
+          "depth_agreement": 0.614686
+        }
+      ],
+      "shared_controls": {
+        "stacked_floors": [
+          7,
+          7
+        ],
+        "nominal_stock_proxy_presences": [
+          7,
+          7
+        ]
+      },
+      "previously_unseen_H3": {
+        "floor": [
+          127,
+          127
+        ],
+        "eye_space_void": [
+          100,
+          116
+        ],
+        "structural_wall": [
+          23,
+          60
+        ],
+        "measured_cover": [
+          17,
+          22
+        ],
+        "open_overhead": [
+          114,
+          115
+        ]
+      },
+      "precommitted_H4": {
+        "floor": [
+          126,
+          126
+        ],
+        "eye_space_void": [
+          95,
+          115
+        ],
+        "structural_wall": [
+          25,
+          57
+        ],
+        "measured_cover": [
+          16,
+          21
+        ],
+        "open_overhead": [
+          113,
+          114
+        ]
+      },
+      "standing_sweep": {
+        "same_height_clear_standing_sites": [
+          1645,
+          1847
+        ],
+        "matched_swept_neighbor_edges": [
+          2847,
+          3367
+        ],
+        "largest_source_component_retained_in_one_target_component": [
+          336,
+          1229
+        ],
+        "paired_place_anchors_connected": [
+          1,
+          15
+        ],
+        "source_clear_sites_without_matched_floor": 35,
+        "source_clear_sites_with_floor_but_blocked_body": 167,
+        "but_not_valid_source_sites_target_allows": 21,
+        "place_anchor_on_target": {
+          "ARamp": true,
+          "BombsiteA": true,
+          "CTSpawn": true,
+          "LongA": true,
+          "Ramp": true,
+          "UnderA": true
+        }
+      }
+    },
+    "automatic_sector7": {
+      "native": {
+        "pugc_sha256": "794c608c3e3df39fa003dfe6ab39a97c35258eec8ab99bf38705c9c2eec2f00b",
+        "receipt_sha256": "b7946441d90ca4f89a329df3cdf675303c5f2f19ea5e34061d0e969e5319c270",
+        "pair_sha256": "19db09816e0108893dd0b7e38eea101e4b62c834b71f0933247f55ea9f293b4e",
+        "saved_placements_total": 460,
+        "placement_mesh_aabbs_touching_sector": 460,
+        "known_geometry_only": true,
+        "protected_witnesses_passed": 21,
+        "protected_witnesses_total": 21
+      },
+      "holdouts_H1_and_H2_separate": [
+        {
+          "witness_sha256": "4db8a382dc32de9051736f884a863e42d4f739f95993952d505d952a31ed5e4c",
+          "families": {
+            "floor": [
+              127,
+              127
+            ],
+            "structural_wall": [
+              49,
+              58
+            ],
+            "eye_space_void": [
+              113,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              19,
+              21
+            ]
+          }
+        },
+        {
+          "witness_sha256": "9a11ecba1c22fd4100d215244933f403e59962f022d674c82c8aa4c34b07e9c5",
+          "families": {
+            "floor": [
+              125,
+              127
+            ],
+            "structural_wall": [
+              51,
+              61
+            ],
+            "eye_space_void": [
+              116,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              22,
+              24
+            ]
+          }
+        }
+      ],
+      "shared_controls": {
+        "stacked_floors": [
+          6,
+          7
+        ],
+        "nominal_stock_proxy_presences": [
+          7,
+          7
+        ]
+      },
+      "fixed_player_view_depth": [
+        {
+          "camera": "A ramp | approximate photo 21a",
+          "source_unknown_excluded": 1223,
+          "depth_agreement": 0.812487
+        },
+        {
+          "camera": "Under-A | lower approach",
+          "source_unknown_excluded": 143,
+          "depth_agreement": 0.544493
+        },
+        {
+          "camera": "Bombsite A | toward site entrance",
+          "source_unknown_excluded": 2164,
+          "depth_agreement": 0.770117
+        },
+        {
+          "camera": "Extended A | toward courtyard",
+          "source_unknown_excluded": 0,
+          "depth_agreement": 0.764296
+        }
+      ],
+      "previously_unseen_H3": {
+        "floor": [
+          126,
+          127
+        ],
+        "eye_space_void": [
+          115,
+          116
+        ],
+        "structural_wall": [
+          53,
+          60
+        ],
+        "measured_cover": [
+          19,
+          22
+        ],
+        "open_overhead": [
+          115,
+          115
+        ]
+      },
+      "precommitted_H4": {
+        "floor": [
+          126,
+          126
+        ],
+        "eye_space_void": [
+          113,
+          115
+        ],
+        "structural_wall": [
+          47,
+          57
+        ],
+        "measured_cover": [
+          18,
+          21
+        ],
+        "open_overhead": [
+          114,
+          114
+        ]
+      },
+      "standing_sweep": {
+        "same_height_clear_standing_sites": [
+          1778,
+          1847
+        ],
+        "matched_swept_neighbor_edges": [
+          3155,
+          3367
+        ],
+        "largest_source_component_retained_in_one_target_component": [
+          1060,
+          1229
+        ],
+        "paired_place_anchors_connected": [
+          10,
+          15
+        ],
+        "source_clear_sites_without_matched_floor": 41,
+        "source_clear_sites_with_floor_but_blocked_body": 28,
+        "but_not_valid_source_sites_target_allows": 12,
+        "place_anchor_on_target": {
+          "ARamp": true,
+          "BombsiteA": true,
+          "CTSpawn": false,
+          "LongA": true,
+          "Ramp": true,
+          "UnderA": true
+        }
+      }
+    },
+    "resumed_sector7": {
+      "native": {
+        "pugc_sha256": "e7de24ceb4b9d3d9e61b4b389450182f8f6a609bc19ae38ac02c14602b93e06d",
+        "receipt_sha256": "58a2be689cdb97fe9d375d59242eb4406f0c9fdce96e172f211cd114a9d1d839",
+        "pair_sha256": "5fe731b26de464526d84d88155e834ec3dde18e054fcbad893860ceb594d9dbf",
+        "saved_placements_total": 460,
+        "placement_mesh_aabbs_touching_sector": 460,
+        "known_geometry_only": true,
+        "protected_witnesses_passed": 21,
+        "protected_witnesses_total": 21
+      },
+      "holdouts_H1_and_H2_separate": [
+        {
+          "witness_sha256": "4db8a382dc32de9051736f884a863e42d4f739f95993952d505d952a31ed5e4c",
+          "families": {
+            "floor": [
+              127,
+              127
+            ],
+            "structural_wall": [
+              51,
+              58
+            ],
+            "eye_space_void": [
+              113,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              19,
+              21
+            ]
+          }
+        },
+        {
+          "witness_sha256": "9a11ecba1c22fd4100d215244933f403e59962f022d674c82c8aa4c34b07e9c5",
+          "families": {
+            "floor": [
+              125,
+              127
+            ],
+            "structural_wall": [
+              54,
+              61
+            ],
+            "eye_space_void": [
+              116,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              22,
+              24
+            ]
+          }
+        }
+      ],
+      "shared_controls": {
+        "stacked_floors": [
+          6,
+          7
+        ],
+        "nominal_stock_proxy_presences": [
+          7,
+          7
+        ]
+      },
+      "fixed_player_view_depth": [
+        {
+          "camera": "A ramp | approximate photo 21a",
+          "source_unknown_excluded": 1223,
+          "depth_agreement": 0.807176
+        },
+        {
+          "camera": "Under-A | lower approach",
+          "source_unknown_excluded": 143,
+          "depth_agreement": 0.583495
+        },
+        {
+          "camera": "Bombsite A | toward site entrance",
+          "source_unknown_excluded": 2164,
+          "depth_agreement": 0.769733
+        },
+        {
+          "camera": "Extended A | toward courtyard",
+          "source_unknown_excluded": 0,
+          "depth_agreement": 0.749345
+        }
+      ],
+      "previously_unseen_H3": {
+        "floor": [
+          126,
+          127
+        ],
+        "eye_space_void": [
+          115,
+          116
+        ],
+        "structural_wall": [
+          54,
+          60
+        ],
+        "measured_cover": [
+          19,
+          22
+        ],
+        "open_overhead": [
+          115,
+          115
+        ]
+      },
+      "precommitted_H4": {
+        "floor": [
+          126,
+          126
+        ],
+        "eye_space_void": [
+          113,
+          115
+        ],
+        "structural_wall": [
+          49,
+          57
+        ],
+        "measured_cover": [
+          18,
+          21
+        ],
+        "open_overhead": [
+          114,
+          114
+        ]
+      },
+      "standing_sweep": {
+        "same_height_clear_standing_sites": [
+          1779,
+          1847
+        ],
+        "matched_swept_neighbor_edges": [
+          3167,
+          3367
+        ],
+        "largest_source_component_retained_in_one_target_component": [
+          1175,
+          1229
+        ],
+        "paired_place_anchors_connected": [
+          15,
+          15
+        ],
+        "source_clear_sites_without_matched_floor": 38,
+        "source_clear_sites_with_floor_but_blocked_body": 30,
+        "but_not_valid_source_sites_target_allows": 13,
+        "place_anchor_on_target": {
+          "ARamp": true,
+          "BombsiteA": true,
+          "CTSpawn": true,
+          "LongA": true,
+          "Ramp": true,
+          "UnderA": true
+        }
+      }
+    }
+  },
+  "render": [
+    {
+      "camera": "A ramp | approximate photo 21a",
+      "sha256": "7715f20d1d303bbe847c608823a6f76a79e0ec8ee8bd1771c2c4d753b58db965",
+      "native_sha256": "e7de24ceb4b9d3d9e61b4b389450182f8f6a609bc19ae38ac02c14602b93e06d",
+      "materials_bound": {
+        "slots": 22,
+        "textured": 22,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 22
+        },
+        "by_issue": {}
+      },
+      "coverage": "complete"
+    },
+    {
+      "camera": "Under-A | lower approach",
+      "sha256": "f60b0e7d5f6de059eaae9636ca004476532aedb3a2b8f7b44cb3bf05e65df33c",
+      "native_sha256": "e7de24ceb4b9d3d9e61b4b389450182f8f6a609bc19ae38ac02c14602b93e06d",
+      "materials_bound": {
+        "slots": 22,
+        "textured": 22,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 22
+        },
+        "by_issue": {}
+      },
+      "coverage": "complete"
+    },
+    {
+      "camera": "Bombsite A | toward site entrance",
+      "sha256": "b2e0fa603eb00e187fb183d6c31bbc0f9b860096e28c3fe92eec3196c69e19d4",
+      "native_sha256": "e7de24ceb4b9d3d9e61b4b389450182f8f6a609bc19ae38ac02c14602b93e06d",
+      "materials_bound": {
+        "slots": 22,
+        "textured": 22,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 22
+        },
+        "by_issue": {}
+      },
+      "coverage": "complete"
+    },
+    {
+      "camera": "Extended A | toward courtyard",
+      "sha256": "03aaff0f6dced5236866aaaec13e2d6b77d0bb0ea66a12c01787663b63254c4e",
+      "native_sha256": "e7de24ceb4b9d3d9e61b4b389450182f8f6a609bc19ae38ac02c14602b93e06d",
+      "materials_bound": {
+        "slots": 22,
+        "textured": 22,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 22
+        },
+        "by_issue": {}
+      },
+      "coverage": "complete"
+    }
+  ],
+  "photo_diagnostic": {
+    "source": "https://cdn.akamai.steamstatic.com/apps/csgo/images/dust2/screens/shot21a.jpg",
+    "sha256": "64a8e24e3f0f28f69bc39251227b8fcf2ba25948091d57dd38bc6663241a79f1",
+    "source_frame_size": [
+      2560,
+      1600
+    ],
+    "normalized_xyxy": [
+      0.67,
+      0.72,
+      0.73,
+      0.78
+    ],
+    "source_area": "small sunlit foreground road detail, central-right; approximate camera on first audit frame",
+    "source_median_srgb": [
+      167.0,
+      160.0,
+      152.0
+    ],
+    "scope": "Post-design diagnostic selected by eye on the original before inspecting the resumed author output. Approximate camera registration, lighting and texture sampling differ; a rendered-colour observation, not albedo, source texture identity or percent likeness.",
+    "target_frame_median_srgb": {
+      "first_iterative": [
+        109.0,
+        106.0,
+        99.0
+      ],
+      "second": [
+        113.0,
+        107.0,
+        100.0
+      ],
+      "third": [
+        93.0,
+        72.0,
+        64.0
+      ],
+      "fourth": [
+        113.0,
+        107.0,
+        100.0
+      ]
+    }
+  },
+  "additional_hotel_facade_comparison_not_holdout": {
+    "open_world_brushes_only": {
+      "source_positive": 16502,
+      "source_no_surface_in_slice": 0,
+      "new_front_depth_due_to_packed_model": 12836,
+      "source_only_packed_front": 12318,
+      "depth_matches_within_32cm": 4184,
+      "missing": 12318,
+      "extra": 0,
+      "source_empty_and_native_empty": 0,
+      "present_but_wrong_depth": 0,
+      "packed_changed_depth_matches_32cm": 518,
+      "packed_only_matches_32cm": 0
+    },
+    "uniform_solid_plane_at_48959": {
+      "source_positive": 16502,
+      "source_no_surface_in_slice": 0,
+      "new_front_depth_due_to_packed_model": 12836,
+      "source_only_packed_front": 12318,
+      "depth_matches_within_32cm": 4884,
+      "missing": 0,
+      "extra": 0,
+      "source_empty_and_native_empty": 0,
+      "present_but_wrong_depth": 11618,
+      "packed_changed_depth_matches_32cm": 1218,
+      "packed_only_matches_32cm": 700
+    },
+    "full_known_source": {
+      "source_positive": 16502,
+      "source_no_surface_in_slice": 0,
+      "new_front_depth_due_to_packed_model": 12836,
+      "source_only_packed_front": 12318,
+      "depth_matches_within_32cm": 16502,
+      "missing": 0,
+      "extra": 0,
+      "source_empty_and_native_empty": 0,
+      "present_but_wrong_depth": 0,
+      "packed_changed_depth_matches_32cm": 12836,
+      "packed_only_matches_32cm": 12318
+    },
+    "auto7": {
+      "source_positive": 16502,
+      "source_no_surface_in_slice": 0,
+      "new_front_depth_due_to_packed_model": 12836,
+      "source_only_packed_front": 12318,
+      "depth_matches_within_32cm": 10126,
+      "missing": 6191,
+      "extra": 0,
+      "source_empty_and_native_empty": 0,
+      "present_but_wrong_depth": 185,
+      "packed_changed_depth_matches_32cm": 7755,
+      "packed_only_matches_32cm": 7239,
+      "pugc_sha256": "794c608c3e3df39fa003dfe6ab39a97c35258eec8ab99bf38705c9c2eec2f00b"
+    },
+    "creator7": {
+      "source_positive": 16502,
+      "source_no_surface_in_slice": 0,
+      "new_front_depth_due_to_packed_model": 12836,
+      "source_only_packed_front": 12318,
+      "depth_matches_within_32cm": 7510,
+      "missing": 1595,
+      "extra": 0,
+      "source_empty_and_native_empty": 0,
+      "present_but_wrong_depth": 7397,
+      "packed_changed_depth_matches_32cm": 5045,
+      "packed_only_matches_32cm": 4527,
+      "pugc_sha256": "e7de24ceb4b9d3d9e61b4b389450182f8f6a609bc19ae38ac02c14602b93e06d"
+    }
+  },
+  "format_transfer": {
+    "retained_final_real_native_records": {
+      "court_obj": 231,
+      "court_glb": 233,
+      "nuke_vmf": 2414
+    },
+    "vmf_compacted_from": 2414,
+    "vmf_compacted_actual_native": 2409,
+    "vmf_before_pair": "63ba7539b032a447cfdb35d8fb637496d713f2bce85a17a0118af3ad1613ef66",
+    "vmf_after_pair": "9c9e23cbb8ca5aa5678565d5ad3f010af25b2ed89d870a687ea0f58942c77db8",
+    "vmf_seams_compared": 273,
+    "vmf_relative_gate": "no_material_regression_observed",
+    "vmf_anchored_views": 24
+  },
+  "rights": "No original BSP, NAV, MDL, original images or source textures included. All visible deliverable views rendered from native UGC records with its own stock textures as offline verification.",
+  "author_own_unedited_start": {
+    "native_pair": "1f4f46ae20f15565b81688b3e28c7e43c8cbef11f2b1a20da2ebe53ffe43edfe",
+    "standing_sweep": {
+      "same_height_clear_standing_sites": [
+        1778,
+        1847
+      ],
+      "matched_swept_neighbor_edges": [
+        3155,
+        3367
+      ],
+      "largest_source_component_retained_in_one_target_component": [
+        1060,
+        1229
+      ],
+      "paired_place_anchors_connected": [
+        10,
+        15
+      ]
+    },
+    "H1_to_H4": [
+      {
+        "floor": [
+          127,
+          127
+        ],
+        "structural_wall": [
+          49,
+          58
+        ],
+        "eye_space_void": [
+          113,
+          117
+        ],
+        "measured_cover": [
+          19,
+          21
+        ],
+        "open_overhead": [
+          115,
+          115
+        ]
+      },
+      {
+        "floor": [
+          125,
+          127
+        ],
+        "eye_space_void": [
+          116,
+          117
+        ],
+        "structural_wall": [
+          51,
+          61
+        ],
+        "measured_cover": [
+          22,
+          24
+        ],
+        "open_overhead": [
+          115,
+          115
+        ]
+      },
+      {
+        "floor": [
+          126,
+          127
+        ],
+        "eye_space_void": [
+          115,
+          116
+        ],
+        "structural_wall": [
+          53,
+          60
+        ],
+        "measured_cover": [
+          19,
+          22
+        ],
+        "open_overhead": [
+          115,
+          115
+        ]
+      },
+      {
+        "floor": [
+          126,
+          126
+        ],
+        "eye_space_void": [
+          113,
+          115
+        ],
+        "structural_wall": [
+          47,
+          57
+        ],
+        "measured_cover": [
+          18,
+          21
+        ],
+        "open_overhead": [
+          114,
+          114
+        ]
+      }
+    ]
+  },
+  "delivered_map_archive": {
+    "file": "Dust-II-CSGO-A-Site-Sector.zip",
+    "bytes": 14699779,
+    "sha256": "8529d8a339f62fd7196f2b3a0588d4511ca59c548888bb8b41f52105da24fde9",
+    "members": 39,
+    "zip_crc": "ok",
+    "exact_pair_and_recipe_payloads_verified": true
+  },
+  "recommendation": "Версия .7 пригодна как более удачный самостоятельный сектор по сравнению с холодной .4: обе высоты и основные маршруты существенно лучше сохранены. Для совпадения видов, стен и двух ярусов сильнее первый итеративный .2; он уступает .7 по измеренным укрытиям. Сохраняем обе, а не выдаём новую за универсально лучшую."
+}

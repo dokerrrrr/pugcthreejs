@@ -8,6 +8,17 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = (
+    "docs/sectors/distribution.json",
+    "docs/sectors/distribution-sector14.json",
+    "docs/sectors/distribution-sector11.json",
+    "docs/sectors/distribution-sector8.json",
+    "docs/sectors/distribution-sector9.json",
+    "docs/sectors/distribution-sector7.json",
+    "docs/sectors/distribution-sector6.json",
+    "docs/sectors/distribution-sector5.json",
+    "docs/sectors/distribution-sector4.json",
+    "docs/sectors/distribution-sector2.json",
+    "docs/sectors/distribution-sector1.json",
     "docs/appearance/distribution.json",
     "docs/reference-geometry/distribution.json",
     "docs/ultra/distribution.json",
@@ -82,7 +93,7 @@ def check_wheel(manifest, *, source_root=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--older-only", action="store_true",
-                        help="Check frozen digest/CRC only for releases predating appearance.")
+                        help="Check frozen digest/CRC only for all archived releases predating this version.")
     args = parser.parse_args()
     requested = MANIFESTS[1:] if args.older_only else MANIFESTS
     manifests = [ROOT / name for name in requested if (ROOT / name).is_file()]

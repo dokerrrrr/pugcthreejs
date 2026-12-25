@@ -4,6 +4,45 @@
 
 **Map author, not toolkit developer?** Start with [the short creator card](creator/START.ru.md). A textured remake can use the portable `creator/remake.py` with the installed wheel. Keep developer reviews and past solved challenges out of a new author’s prompt.
 
+## High-fidelity remakes: visual-first, with actual iterations
+
+For a request to recreate a location with high visual quality, many varied
+source renders and iterative visual comparison are the primary authoring method.
+Do not use BSP triangles, coplanar groups, ray-hit scores, a catalogue thumbnail,
+or successful NAV routes as a substitute for looking at the location.
+
+1. Before deciding on architecture/materials, create rich source books for the
+   whole requested scope: player-height, overview/top, entering/exiting corridors,
+   and close-up landmarks/finishes. Open the actual images, not just their IDs or
+   JSON. Use more than one book for a large level, with a shared source identity,
+   origin, units, orientation and allocation of the final native-object budget.
+   Do not confuse source import size with the output object limit. Add authentic
+   version-matched screenshots if the source renders miss materials/models.
+   Retry failed captures and record blind spots before large-scale placement.
+2. **Before repeating a wall/floor recipe across the level**, compare two or
+   three full-size native alternatives for a representative scene in matching
+   player cameras. Prefer whole façades and continuous ground, and safe hidden
+   overlap/burial when helpful. Judge visible UVs, scale, seams, genuine
+   silhouettes, openings and color. Reject mosaic, unwanted grilles and wrong
+   materials even if geometry metrics pass. Use visual-pick/cost/edit/match/
+   audition or an equivalent real, saved-pair render workflow.
+3. Build the remaining zones in visually reviewed iterations; re-open paired
+   images and correct actual discrepancies. Use 3D for measurements, coordinates,
+   scale, clearance and level connectivity, not as the author of every visible
+   patch. Keep the exact earlier/revised pairs.
+4. Before calling a high-fidelity remake final, use the opt-in
+   `reference visual-preflight` with a declared multi-zone plan and evidence of
+   the source coverage, pilot alternatives and distinct rendered revisions.
+   `reference visual-review` generates that evidence for any saved pair.
+   Separately check functional/navigation constraints. Never claim aesthetic
+   or client validation from a successful binary or graph check.
+   Incomplete evidence or unacceptable visible discrepancies means draft.
+   See [the practical workflow and commands](docs/sectors/VISUAL-WORKFLOW.ru.md).
+
+This is a high-fidelity remake workflow, not a mandatory checklist for an
+ordinary original UGC construction, simple edit, or deliberately rough draft.
+The author remains free to choose native objects and visual methods.
+
 - Use `pugc init` for a new map and `pugc import` for an existing map.
   Use game XYZ in centimeters, with Z up, and the model's native pivot.
   A positive `yaw_deg` rotates +X toward +Y.

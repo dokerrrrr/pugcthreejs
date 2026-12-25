@@ -38,7 +38,7 @@ class Model:
     triangles: np.ndarray
 
 
-def model(vertices, triangles, uv, sections=(), normals=None):
+def model(vertices, triangles, uv, sections=(), normals=None, *, light_uv=None, triangle_pick_codes=None, source_blend_alpha=None):
     """Pack little-endian XYZ, the triangle indices and UVs in triangle corner order."""
     points = np.ascontiguousarray(vertices, dtype="<f4")
     faces = np.ascontiguousarray(triangles, dtype="<u4")
@@ -54,6 +54,21 @@ def model(vertices, triangles, uv, sections=(), normals=None):
     data = points.tobytes() + faces.tobytes() + texcoords.tobytes()
     if normals is not None:
         data += normals.tobytes()
+    if light_uv is not None:
+        lv=np.ascontiguousarray(light_uv,dtype="<f4")
+        if lv.shape!=texcoords.shape or not np.isfinite(lv).all():raise ValueError("Expected finite per-corner original lightmap UVs.")
+        data+=lv.tobytes()
+    if triangle_pick_codes is not None:
+        codes = np.asarray(triangle_pick_codes)
+        if (codes.shape != (len(faces),) or codes.dtype.kind not in "iu"
+                or int(codes.min()) < 3 or int(codes.max()) > 0xffffff):
+            raise ValueError("Expected one bounded original-feature pick code per triangle")
+        data += np.ascontiguousarray(codes, dtype="<u4").tobytes()
+    if source_blend_alpha is not None:
+        weights=np.asarray(source_blend_alpha,dtype='<f4')
+        if weights.shape != faces.shape or not np.isfinite(weights).all() or weights.min()<0 or weights.max()>1:
+            raise ValueError("Expected one finite original paint weight per triangle corner in [0,1].")
+        data+=np.ascontiguousarray(weights).tobytes()
     digest = sha256(data).hexdigest()
     # Section layout affects materials even when geometry is shared.
     sections = list(sections)
@@ -61,7 +76,9 @@ def model(vertices, triangles, uv, sections=(), normals=None):
     minimum, maximum = points.min(0).tolist(), points.max(0).tolist()
     asset = {"url": f"/blobs/{digest}.bin", "sha256": digest, "vertices": len(points),
              "triangles": len(faces), "bounds": [minimum, maximum], "sections": sections,
-             "normals": normals is not None}
+             **({"source_blend_alpha":True} if source_blend_alpha is not None else {}),
+             **({"triangle_pick_codes":True} if triangle_pick_codes is not None else {}),
+             "normals": normals is not None, **({"light_uv":True} if light_uv is not None else {})}
     return Model(key, asset, data, points, faces)
 
 

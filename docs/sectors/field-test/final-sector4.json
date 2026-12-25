@@ -1,0 +1,1668 @@
+{
+  "schema": "pugc.independent-creator-test/4",
+  "tool": {
+    "base_commit": "3d46922307d6411c8d0b7f97c9e0f8becf40107d",
+    "wheel": {
+      "name": "pubg_ugc_toolkit-1.3.0+sector.4-py3-none-any.whl",
+      "bytes": 1069138,
+      "sha256": "e8ec953e1a8202e4a0f64ee5011d68d8ef9ba98eb715d990d46d65bc38c68993",
+      "source_date_epoch": 1797976351,
+      "python": "3.12.16",
+      "build": "1.6.1",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0"
+    }
+  },
+  "native_status": "Offline reader, native mesh projection, textures and WebGL only. No PUBG installation or in-client collision certification.",
+  "authors_and_selection": {
+    "selection4": {
+      "author": "Sol",
+      "candidate": "C",
+      "version": "1.3.0+sector.4",
+      "saved_placements": 460,
+      "status": "selected_for_documentation_of_independent_trial_not_quality_recommendation",
+      "tiny_proof_ru": "Sol C на .4, 460 объектов: улучшил отдельные проверки пола, потерял настоящие стены и камеру 3; не рекомендован вместо более качественной итерации; не PUBG-клиент.",
+      "recommendation": "Retain the better verified prior iteration for geometry fidelity; this package records the third author's independent trial, including its negative findings."
+    }
+  },
+  "global_budget": {
+    "limit": 3000,
+    "inside": 429,
+    "seam": 31,
+    "target_sector_cap": 460,
+    "outside": 2450,
+    "reserve": 90,
+    "global_selection_sha256": "860ea3e0dc203f82d8e1a572b7937e4fcee1070c5592fd15d28977adf91e61eb",
+    "verified_fidelity_of_full_map": false
+  },
+  "test_scope": "Only the user-marked Dust II A and overlapping levels. Other areas receive a budget, not a completed detailed remake.",
+  "frozen_sources_and_control_conditions": {
+    "bsp_sha256": "b91be410539fbbfc16300423f1e19c024f12addf1429c8cb2f72b53fe0fd6bcc",
+    "reference_geometry_sha256": "d3c927709d01f94a6ebcf64db2337b6f4c95cc02d8c68f6fda93ae0dc468e349",
+    "native_archive_sha256": "fd0354e746b0f51c0479f4e9629277fd3e3abd6f4f90cff87aaf30346138e7a2",
+    "fixed_camera_and_band_spec_sha256": "12eabecbe18dd7ff291a9330bb82a971b42b6a1394fc46c584a8656b551bcfc8",
+    "fixed_max_sample_pitch_cm": 55.0,
+    "fixed_depth_tolerance_cm": 32.0,
+    "exact_embedded_prop_mesh_instances_added_to_reference_in_sector": 52,
+    "unresolved_source_prop_origins_inside_sector": 195,
+    "bounds_only_source_props_overlapping_sector": 12
+  },
+  "holdout3_precommit": {
+    "precommitted_utc": "2026-12-23T17:35:50.237090+00:00",
+    "source_of_seed": "first 8 hex digits of the already published sector.2 CI correction commit",
+    "seed": 894158842,
+    "sampler_sha256": "c40f9840dbcc24653ac922c5207c83d07dd38bea552318150fd374595bb09173",
+    "changed_sampling_logic": false,
+    "source_arrays_sha256": "f833a319a87254db489a470c91ce073f5bbd380e0102a04a4be0abeb325cee71",
+    "usage": "New test of the frozen final third-author candidate; do not optimize on this witness sample; same-family stack controls never counted twice.",
+    "witness_sha256": "ac0aaff29f3563a62b621dbd5f5d4ce65d7047f2d4881f3aa0c290b41e98f223",
+    "public_limit": "Opaque hashes identify the original private source replay; no protected game mesh or author training labels distributed."
+  },
+  "holdout3_source_replay_and_negative_without_measurable_cover": {
+    "positive": {
+      "floor": [
+        127,
+        127
+      ],
+      "eye_space_void": [
+        116,
+        116
+      ],
+      "structural_wall": [
+        60,
+        60
+      ],
+      "measured_cover": [
+        22,
+        22
+      ],
+      "open_overhead": [
+        115,
+        115
+      ],
+      "stacked_floor": [
+        7,
+        7
+      ]
+    },
+    "negative": {
+      "floor": [
+        127,
+        127
+      ],
+      "eye_space_void": [
+        116,
+        116
+      ],
+      "structural_wall": [
+        60,
+        60
+      ],
+      "measured_cover": [
+        0,
+        22
+      ],
+      "open_overhead": [
+        115,
+        115
+      ],
+      "stacked_floor": [
+        7,
+        7
+      ]
+    }
+  },
+  "five_scores_same_camera_and_three_seeds_do_not_pool": {
+    "old_fullmap": {
+      "native": {
+        "pugc_sha256": "279f9ad16c46e24f0047ce6d2e18444987835b845d1fc4d71e6b0491d92fcf3b",
+        "receipt_sha256": "0a45a4db57d06f059d0f3a8ec9f615517a8aca9ccea575bbc7d3fbcf0193ae49",
+        "pair_sha256": "8bbb10cf951eabbaed0f6174ccf9c8518b89cc87cf9504ec16712a303dbf030a",
+        "saved_placements_total": 2996,
+        "placement_mesh_aabbs_touching_sector": 456,
+        "known_geometry_only": true,
+        "protected_witnesses_passed": 20,
+        "protected_witnesses_total": 21
+      },
+      "holdouts_H1_and_H2_separate": [
+        {
+          "witness_sha256": "4db8a382dc32de9051736f884a863e42d4f739f95993952d505d952a31ed5e4c",
+          "families": {
+            "floor": [
+              127,
+              127
+            ],
+            "structural_wall": [
+              53,
+              58
+            ],
+            "eye_space_void": [
+              116,
+              117
+            ],
+            "open_overhead": [
+              112,
+              115
+            ],
+            "measured_cover": [
+              0,
+              21
+            ]
+          }
+        },
+        {
+          "witness_sha256": "9a11ecba1c22fd4100d215244933f403e59962f022d674c82c8aa4c34b07e9c5",
+          "families": {
+            "floor": [
+              126,
+              127
+            ],
+            "structural_wall": [
+              56,
+              61
+            ],
+            "eye_space_void": [
+              115,
+              117
+            ],
+            "open_overhead": [
+              113,
+              115
+            ],
+            "measured_cover": [
+              1,
+              24
+            ]
+          }
+        }
+      ],
+      "fixed_player_view_depth": [
+        {
+          "camera": "A ramp | approximate photo 21a",
+          "source_unknown_excluded": 1223,
+          "depth_agreement": 0.78155
+        },
+        {
+          "camera": "Under-A | lower approach",
+          "source_unknown_excluded": 143,
+          "depth_agreement": 0.511032
+        },
+        {
+          "camera": "Bombsite A | toward site entrance",
+          "source_unknown_excluded": 2164,
+          "depth_agreement": 0.797184
+        },
+        {
+          "camera": "Extended A | toward courtyard",
+          "source_unknown_excluded": 0,
+          "depth_agreement": 0.599557
+        }
+      ],
+      "shared_controls": {
+        "stacked_floors": [
+          7,
+          7
+        ],
+        "nominal_stock_proxy_presences": [
+          7,
+          7
+        ]
+      },
+      "known_surface_depth_layers": [
+        {
+          "band": "all",
+          "kind": "floor_like_z",
+          "source_hits": 14134,
+          "matched": 10007,
+          "missing_reference": 4127,
+          "excess_native": 14249,
+          "native_near_matched_layer_unscored": 8503,
+          "reference_recall": 0.708009,
+          "native_excess_fraction": 0.587442
+        },
+        {
+          "band": "all",
+          "kind": "wall_like_xy",
+          "source_hits": 13796,
+          "matched": 10104,
+          "missing_reference": 3692,
+          "excess_native": 16635,
+          "native_near_matched_layer_unscored": 8709,
+          "reference_recall": 0.732386,
+          "native_excess_fraction": 0.622125
+        },
+        {
+          "band": "lower-support-like",
+          "kind": "floor_like_z",
+          "source_hits": 3481,
+          "matched": 3370,
+          "missing_reference": 111,
+          "excess_native": 2795,
+          "native_near_matched_layer_unscored": 2969,
+          "reference_recall": 0.968113,
+          "native_excess_fraction": 0.453366
+        },
+        {
+          "band": "lower-support-like",
+          "kind": "wall_like_xy",
+          "source_hits": 3004,
+          "matched": 2011,
+          "missing_reference": 993,
+          "excess_native": 6318,
+          "native_near_matched_layer_unscored": 1465,
+          "reference_recall": 0.669441,
+          "native_excess_fraction": 0.758554
+        },
+        {
+          "band": "lower-player-height",
+          "kind": "floor_like_z",
+          "source_hits": 4967,
+          "matched": 2630,
+          "missing_reference": 2337,
+          "excess_native": 4238,
+          "native_near_matched_layer_unscored": 2333,
+          "reference_recall": 0.529495,
+          "native_excess_fraction": 0.617065
+        },
+        {
+          "band": "lower-player-height",
+          "kind": "wall_like_xy",
+          "source_hits": 3263,
+          "matched": 2413,
+          "missing_reference": 850,
+          "excess_native": 6390,
+          "native_near_matched_layer_unscored": 1795,
+          "reference_recall": 0.739504,
+          "native_excess_fraction": 0.725889
+        },
+        {
+          "band": "upper-support-like",
+          "kind": "floor_like_z",
+          "source_hits": 5741,
+          "matched": 5223,
+          "missing_reference": 518,
+          "excess_native": 6519,
+          "native_near_matched_layer_unscored": 4544,
+          "reference_recall": 0.909772,
+          "native_excess_fraction": 0.555187
+        },
+        {
+          "band": "upper-support-like",
+          "kind": "wall_like_xy",
+          "source_hits": 3000,
+          "matched": 1942,
+          "missing_reference": 1058,
+          "excess_native": 2349,
+          "native_near_matched_layer_unscored": 1622,
+          "reference_recall": 0.647333,
+          "native_excess_fraction": 0.547425
+        },
+        {
+          "band": "upper-player-height",
+          "kind": "floor_like_z",
+          "source_hits": 3369,
+          "matched": 2699,
+          "missing_reference": 670,
+          "excess_native": 1273,
+          "native_near_matched_layer_unscored": 2158,
+          "reference_recall": 0.801128,
+          "native_excess_fraction": 0.320493
+        },
+        {
+          "band": "upper-player-height",
+          "kind": "wall_like_xy",
+          "source_hits": 4949,
+          "matched": 3751,
+          "missing_reference": 1198,
+          "excess_native": 4139,
+          "native_near_matched_layer_unscored": 3300,
+          "reference_recall": 0.757931,
+          "native_excess_fraction": 0.524588
+        },
+        {
+          "band": "elevated-architecture-context",
+          "kind": "floor_like_z",
+          "source_hits": 1159,
+          "matched": 286,
+          "missing_reference": 873,
+          "excess_native": 1214,
+          "native_near_matched_layer_unscored": 5,
+          "reference_recall": 0.246764,
+          "native_excess_fraction": 0.809333
+        },
+        {
+          "band": "elevated-architecture-context",
+          "kind": "wall_like_xy",
+          "source_hits": 2974,
+          "matched": 2042,
+          "missing_reference": 932,
+          "excess_native": 2486,
+          "native_near_matched_layer_unscored": 1862,
+          "reference_recall": 0.686617,
+          "native_excess_fraction": 0.549028
+        }
+      ],
+      "previously_unseen_H3": {
+        "floor": [
+          126,
+          127
+        ],
+        "eye_space_void": [
+          113,
+          116
+        ],
+        "structural_wall": [
+          57,
+          60
+        ],
+        "measured_cover": [
+          0,
+          22
+        ],
+        "open_overhead": [
+          112,
+          115
+        ]
+      },
+      "shared_stack_from_H3": [
+        7,
+        7
+      ],
+      "positive_standin_presence_not_authentic_shape": {
+        "passes": 7,
+        "cases": 7
+      }
+    },
+    "first_iterative_sector2": {
+      "native": {
+        "pugc_sha256": "80d8d0da0c9a40059664f0f3772204dd26e73e3f46a8ae6116d91895836e3d3a",
+        "receipt_sha256": "ffbfafe3bbd1395ea99e87a42ec3168ad0645f126fa88945ab91d3af224707b8",
+        "pair_sha256": "ec8716c89ce89ae23ca9f84c3b25f1b62193c4cf6fdc054c2311997f3e535037",
+        "saved_placements_total": 460,
+        "placement_mesh_aabbs_touching_sector": 459,
+        "known_geometry_only": true,
+        "protected_witnesses_passed": 21,
+        "protected_witnesses_total": 21
+      },
+      "holdouts_H1_and_H2_separate": [
+        {
+          "witness_sha256": "4db8a382dc32de9051736f884a863e42d4f739f95993952d505d952a31ed5e4c",
+          "families": {
+            "floor": [
+              127,
+              127
+            ],
+            "structural_wall": [
+              53,
+              58
+            ],
+            "eye_space_void": [
+              116,
+              117
+            ],
+            "open_overhead": [
+              112,
+              115
+            ],
+            "measured_cover": [
+              17,
+              21
+            ]
+          }
+        },
+        {
+          "witness_sha256": "9a11ecba1c22fd4100d215244933f403e59962f022d674c82c8aa4c34b07e9c5",
+          "families": {
+            "floor": [
+              127,
+              127
+            ],
+            "structural_wall": [
+              55,
+              61
+            ],
+            "eye_space_void": [
+              116,
+              117
+            ],
+            "open_overhead": [
+              113,
+              115
+            ],
+            "measured_cover": [
+              21,
+              24
+            ]
+          }
+        }
+      ],
+      "fixed_player_view_depth": [
+        {
+          "camera": "A ramp | approximate photo 21a",
+          "source_unknown_excluded": 1223,
+          "depth_agreement": 0.875414
+        },
+        {
+          "camera": "Under-A | lower approach",
+          "source_unknown_excluded": 143,
+          "depth_agreement": 0.658899
+        },
+        {
+          "camera": "Bombsite A | toward site entrance",
+          "source_unknown_excluded": 2164,
+          "depth_agreement": 0.799291
+        },
+        {
+          "camera": "Extended A | toward courtyard",
+          "source_unknown_excluded": 0,
+          "depth_agreement": 0.764724
+        }
+      ],
+      "shared_controls": {
+        "stacked_floors": [
+          7,
+          7
+        ],
+        "nominal_stock_proxy_presences": [
+          7,
+          7
+        ]
+      },
+      "known_surface_depth_layers": [
+        {
+          "band": "all",
+          "kind": "floor_like_z",
+          "source_hits": 14134,
+          "matched": 11993,
+          "missing_reference": 2141,
+          "excess_native": 3427,
+          "native_near_matched_layer_unscored": 8948,
+          "reference_recall": 0.848521,
+          "native_excess_fraction": 0.222244
+        },
+        {
+          "band": "all",
+          "kind": "wall_like_xy",
+          "source_hits": 13796,
+          "matched": 11067,
+          "missing_reference": 2729,
+          "excess_native": 7768,
+          "native_near_matched_layer_unscored": 8883,
+          "reference_recall": 0.802189,
+          "native_excess_fraction": 0.412424
+        },
+        {
+          "band": "lower-support-like",
+          "kind": "floor_like_z",
+          "source_hits": 3481,
+          "matched": 3349,
+          "missing_reference": 132,
+          "excess_native": 935,
+          "native_near_matched_layer_unscored": 2966,
+          "reference_recall": 0.96208,
+          "native_excess_fraction": 0.218254
+        },
+        {
+          "band": "lower-support-like",
+          "kind": "wall_like_xy",
+          "source_hits": 3004,
+          "matched": 2426,
+          "missing_reference": 578,
+          "excess_native": 2543,
+          "native_near_matched_layer_unscored": 1551,
+          "reference_recall": 0.80759,
+          "native_excess_fraction": 0.511773
+        },
+        {
+          "band": "lower-player-height",
+          "kind": "floor_like_z",
+          "source_hits": 4967,
+          "matched": 4085,
+          "missing_reference": 882,
+          "excess_native": 1007,
+          "native_near_matched_layer_unscored": 2546,
+          "reference_recall": 0.822428,
+          "native_excess_fraction": 0.197761
+        },
+        {
+          "band": "lower-player-height",
+          "kind": "wall_like_xy",
+          "source_hits": 3263,
+          "matched": 2738,
+          "missing_reference": 525,
+          "excess_native": 2302,
+          "native_near_matched_layer_unscored": 1856,
+          "reference_recall": 0.839105,
+          "native_excess_fraction": 0.456746
+        },
+        {
+          "band": "upper-support-like",
+          "kind": "floor_like_z",
+          "source_hits": 5741,
+          "matched": 5537,
+          "missing_reference": 204,
+          "excess_native": 1109,
+          "native_near_matched_layer_unscored": 4727,
+          "reference_recall": 0.964466,
+          "native_excess_fraction": 0.166867
+        },
+        {
+          "band": "upper-support-like",
+          "kind": "wall_like_xy",
+          "source_hits": 3000,
+          "matched": 2234,
+          "missing_reference": 766,
+          "excess_native": 1981,
+          "native_near_matched_layer_unscored": 1816,
+          "reference_recall": 0.744667,
+          "native_excess_fraction": 0.469988
+        },
+        {
+          "band": "upper-player-height",
+          "kind": "floor_like_z",
+          "source_hits": 3369,
+          "matched": 3081,
+          "missing_reference": 288,
+          "excess_native": 756,
+          "native_near_matched_layer_unscored": 2206,
+          "reference_recall": 0.914515,
+          "native_excess_fraction": 0.197029
+        },
+        {
+          "band": "upper-player-height",
+          "kind": "wall_like_xy",
+          "source_hits": 4949,
+          "matched": 4138,
+          "missing_reference": 811,
+          "excess_native": 2664,
+          "native_near_matched_layer_unscored": 3578,
+          "reference_recall": 0.836129,
+          "native_excess_fraction": 0.39165
+        },
+        {
+          "band": "elevated-architecture-context",
+          "kind": "floor_like_z",
+          "source_hits": 1159,
+          "matched": 288,
+          "missing_reference": 871,
+          "excess_native": 376,
+          "native_near_matched_layer_unscored": 13,
+          "reference_recall": 0.24849,
+          "native_excess_fraction": 0.566265
+        },
+        {
+          "band": "elevated-architecture-context",
+          "kind": "wall_like_xy",
+          "source_hits": 2974,
+          "matched": 2036,
+          "missing_reference": 938,
+          "excess_native": 864,
+          "native_near_matched_layer_unscored": 1764,
+          "reference_recall": 0.6846,
+          "native_excess_fraction": 0.297931
+        }
+      ],
+      "previously_unseen_H3": {
+        "floor": [
+          126,
+          127
+        ],
+        "eye_space_void": [
+          115,
+          116
+        ],
+        "structural_wall": [
+          55,
+          60
+        ],
+        "measured_cover": [
+          17,
+          22
+        ],
+        "open_overhead": [
+          112,
+          115
+        ]
+      },
+      "shared_stack_from_H3": [
+        7,
+        7
+      ],
+      "positive_standin_presence_not_authentic_shape": {
+        "passes": 7,
+        "cases": 7
+      }
+    },
+    "fresh_sector2": {
+      "native": {
+        "pugc_sha256": "b0d627d7c0c10158485d309ac9b0bea623281a8bdcf9ea8632868c3a8a545388",
+        "receipt_sha256": "0410a4ce846dd86963ca09726eddf68166a2e017731af1d213be709d05d499ff",
+        "pair_sha256": "1ad643a9ed7c55835cf11d7b93dceedb2be64c561acab45b1ba1c2abef9353ed",
+        "saved_placements_total": 460,
+        "placement_mesh_aabbs_touching_sector": 460,
+        "known_geometry_only": true,
+        "protected_witnesses_passed": 21,
+        "protected_witnesses_total": 21
+      },
+      "holdouts_H1_and_H2_separate": [
+        {
+          "witness_sha256": "4db8a382dc32de9051736f884a863e42d4f739f95993952d505d952a31ed5e4c",
+          "families": {
+            "floor": [
+              126,
+              127
+            ],
+            "structural_wall": [
+              48,
+              58
+            ],
+            "eye_space_void": [
+              115,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              19,
+              21
+            ]
+          }
+        },
+        {
+          "witness_sha256": "9a11ecba1c22fd4100d215244933f403e59962f022d674c82c8aa4c34b07e9c5",
+          "families": {
+            "floor": [
+              125,
+              127
+            ],
+            "structural_wall": [
+              51,
+              61
+            ],
+            "eye_space_void": [
+              117,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              22,
+              24
+            ]
+          }
+        }
+      ],
+      "fixed_player_view_depth": [
+        {
+          "camera": "A ramp | approximate photo 21a",
+          "source_unknown_excluded": 1223,
+          "depth_agreement": 0.775725
+        },
+        {
+          "camera": "Under-A | lower approach",
+          "source_unknown_excluded": 143,
+          "depth_agreement": 0.550971
+        },
+        {
+          "camera": "Bombsite A | toward site entrance",
+          "source_unknown_excluded": 2164,
+          "depth_agreement": 0.639332
+        },
+        {
+          "camera": "Extended A | toward courtyard",
+          "source_unknown_excluded": 0,
+          "depth_agreement": 0.743508
+        }
+      ],
+      "shared_controls": {
+        "stacked_floors": [
+          6,
+          7
+        ],
+        "nominal_stock_proxy_presences": [
+          7,
+          7
+        ]
+      },
+      "known_surface_depth_layers": [
+        {
+          "band": "all",
+          "kind": "floor_like_z",
+          "source_hits": 14134,
+          "matched": 6533,
+          "missing_reference": 7601,
+          "excess_native": 2991,
+          "native_near_matched_layer_unscored": 4363,
+          "reference_recall": 0.462219,
+          "native_excess_fraction": 0.314049
+        },
+        {
+          "band": "all",
+          "kind": "wall_like_xy",
+          "source_hits": 13796,
+          "matched": 7876,
+          "missing_reference": 5920,
+          "excess_native": 3555,
+          "native_near_matched_layer_unscored": 99,
+          "reference_recall": 0.57089,
+          "native_excess_fraction": 0.310996
+        },
+        {
+          "band": "lower-support-like",
+          "kind": "floor_like_z",
+          "source_hits": 3481,
+          "matched": 2237,
+          "missing_reference": 1244,
+          "excess_native": 740,
+          "native_near_matched_layer_unscored": 1628,
+          "reference_recall": 0.642631,
+          "native_excess_fraction": 0.248572
+        },
+        {
+          "band": "lower-support-like",
+          "kind": "wall_like_xy",
+          "source_hits": 3004,
+          "matched": 1560,
+          "missing_reference": 1444,
+          "excess_native": 1194,
+          "native_near_matched_layer_unscored": 36,
+          "reference_recall": 0.519308,
+          "native_excess_fraction": 0.433551
+        },
+        {
+          "band": "lower-player-height",
+          "kind": "floor_like_z",
+          "source_hits": 4967,
+          "matched": 2508,
+          "missing_reference": 2459,
+          "excess_native": 705,
+          "native_near_matched_layer_unscored": 1517,
+          "reference_recall": 0.504933,
+          "native_excess_fraction": 0.219421
+        },
+        {
+          "band": "lower-player-height",
+          "kind": "wall_like_xy",
+          "source_hits": 3263,
+          "matched": 1991,
+          "missing_reference": 1272,
+          "excess_native": 1321,
+          "native_near_matched_layer_unscored": 65,
+          "reference_recall": 0.610175,
+          "native_excess_fraction": 0.398853
+        },
+        {
+          "band": "upper-support-like",
+          "kind": "floor_like_z",
+          "source_hits": 5741,
+          "matched": 3347,
+          "missing_reference": 2394,
+          "excess_native": 1920,
+          "native_near_matched_layer_unscored": 2515,
+          "reference_recall": 0.582999,
+          "native_excess_fraction": 0.364534
+        },
+        {
+          "band": "upper-support-like",
+          "kind": "wall_like_xy",
+          "source_hits": 3000,
+          "matched": 1777,
+          "missing_reference": 1223,
+          "excess_native": 1057,
+          "native_near_matched_layer_unscored": 11,
+          "reference_recall": 0.592333,
+          "native_excess_fraction": 0.372971
+        },
+        {
+          "band": "upper-player-height",
+          "kind": "floor_like_z",
+          "source_hits": 3369,
+          "matched": 1128,
+          "missing_reference": 2241,
+          "excess_native": 480,
+          "native_near_matched_layer_unscored": 430,
+          "reference_recall": 0.334817,
+          "native_excess_fraction": 0.298507
+        },
+        {
+          "band": "upper-player-height",
+          "kind": "wall_like_xy",
+          "source_hits": 4949,
+          "matched": 3167,
+          "missing_reference": 1782,
+          "excess_native": 1501,
+          "native_near_matched_layer_unscored": 15,
+          "reference_recall": 0.639927,
+          "native_excess_fraction": 0.321551
+        },
+        {
+          "band": "elevated-architecture-context",
+          "kind": "floor_like_z",
+          "source_hits": 1159,
+          "matched": 28,
+          "missing_reference": 1131,
+          "excess_native": 17,
+          "native_near_matched_layer_unscored": 0,
+          "reference_recall": 0.024159,
+          "native_excess_fraction": 0.377778
+        },
+        {
+          "band": "elevated-architecture-context",
+          "kind": "wall_like_xy",
+          "source_hits": 2974,
+          "matched": 1315,
+          "missing_reference": 1659,
+          "excess_native": 183,
+          "native_near_matched_layer_unscored": 18,
+          "reference_recall": 0.442165,
+          "native_excess_fraction": 0.122163
+        }
+      ],
+      "previously_unseen_H3": {
+        "floor": [
+          125,
+          127
+        ],
+        "eye_space_void": [
+          116,
+          116
+        ],
+        "structural_wall": [
+          53,
+          60
+        ],
+        "measured_cover": [
+          19,
+          22
+        ],
+        "open_overhead": [
+          115,
+          115
+        ]
+      },
+      "shared_stack_from_H3": [
+        6,
+        7
+      ],
+      "positive_standin_presence_not_authentic_shape": {
+        "passes": 7,
+        "cases": 7
+      }
+    },
+    "automatic_sector4": {
+      "native": {
+        "pugc_sha256": "f44cfff0477342a1d61d85c9057ac889d4df8858b52c64cfba8ca7a7aa8efae2",
+        "receipt_sha256": "564905e47f9fae9ba059337011276c8db0847bd763aa510ef45dc79c1c14d18e",
+        "pair_sha256": "76e3e1df6ebc06397abe1ef3ebfa94a78fb149fa7bfa19ac02f6b287b16951dc",
+        "saved_placements_total": 460,
+        "placement_mesh_aabbs_touching_sector": 460,
+        "known_geometry_only": true,
+        "protected_witnesses_passed": 21,
+        "protected_witnesses_total": 21
+      },
+      "holdouts_H1_and_H2_separate": [
+        {
+          "witness_sha256": "4db8a382dc32de9051736f884a863e42d4f739f95993952d505d952a31ed5e4c",
+          "families": {
+            "floor": [
+              127,
+              127
+            ],
+            "structural_wall": [
+              50,
+              58
+            ],
+            "eye_space_void": [
+              113,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              19,
+              21
+            ]
+          }
+        },
+        {
+          "witness_sha256": "9a11ecba1c22fd4100d215244933f403e59962f022d674c82c8aa4c34b07e9c5",
+          "families": {
+            "floor": [
+              125,
+              127
+            ],
+            "structural_wall": [
+              52,
+              61
+            ],
+            "eye_space_void": [
+              116,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              22,
+              24
+            ]
+          }
+        }
+      ],
+      "fixed_player_view_depth": [
+        {
+          "camera": "A ramp | approximate photo 21a",
+          "source_unknown_excluded": 1223,
+          "depth_agreement": 0.809583
+        },
+        {
+          "camera": "Under-A | lower approach",
+          "source_unknown_excluded": 143,
+          "depth_agreement": 0.544493
+        },
+        {
+          "camera": "Bombsite A | toward site entrance",
+          "source_unknown_excluded": 2164,
+          "depth_agreement": 0.770501
+        },
+        {
+          "camera": "Extended A | toward courtyard",
+          "source_unknown_excluded": 0,
+          "depth_agreement": 0.764453
+        }
+      ],
+      "shared_controls": {
+        "stacked_floors": [
+          6,
+          7
+        ],
+        "nominal_stock_proxy_presences": [
+          7,
+          7
+        ]
+      },
+      "known_surface_depth_layers": [
+        {
+          "band": "all",
+          "kind": "floor_like_z",
+          "source_hits": 14134,
+          "matched": 6651,
+          "missing_reference": 7483,
+          "excess_native": 2615,
+          "native_near_matched_layer_unscored": 4789,
+          "reference_recall": 0.470567,
+          "native_excess_fraction": 0.282215
+        },
+        {
+          "band": "all",
+          "kind": "wall_like_xy",
+          "source_hits": 13796,
+          "matched": 8723,
+          "missing_reference": 5073,
+          "excess_native": 4258,
+          "native_near_matched_layer_unscored": 7220,
+          "reference_recall": 0.632285,
+          "native_excess_fraction": 0.328018
+        },
+        {
+          "band": "lower-support-like",
+          "kind": "floor_like_z",
+          "source_hits": 3481,
+          "matched": 2303,
+          "missing_reference": 1178,
+          "excess_native": 615,
+          "native_near_matched_layer_unscored": 1726,
+          "reference_recall": 0.661591,
+          "native_excess_fraction": 0.210761
+        },
+        {
+          "band": "lower-support-like",
+          "kind": "wall_like_xy",
+          "source_hits": 3004,
+          "matched": 1642,
+          "missing_reference": 1362,
+          "excess_native": 959,
+          "native_near_matched_layer_unscored": 1094,
+          "reference_recall": 0.546605,
+          "native_excess_fraction": 0.368704
+        },
+        {
+          "band": "lower-player-height",
+          "kind": "floor_like_z",
+          "source_hits": 4967,
+          "matched": 2559,
+          "missing_reference": 2408,
+          "excess_native": 611,
+          "native_near_matched_layer_unscored": 1532,
+          "reference_recall": 0.5152,
+          "native_excess_fraction": 0.192744
+        },
+        {
+          "band": "lower-player-height",
+          "kind": "wall_like_xy",
+          "source_hits": 3263,
+          "matched": 2030,
+          "missing_reference": 1233,
+          "excess_native": 1132,
+          "native_near_matched_layer_unscored": 1474,
+          "reference_recall": 0.622127,
+          "native_excess_fraction": 0.358001
+        },
+        {
+          "band": "upper-support-like",
+          "kind": "floor_like_z",
+          "source_hits": 5741,
+          "matched": 3310,
+          "missing_reference": 2431,
+          "excess_native": 1587,
+          "native_near_matched_layer_unscored": 2781,
+          "reference_recall": 0.576555,
+          "native_excess_fraction": 0.324076
+        },
+        {
+          "band": "upper-support-like",
+          "kind": "wall_like_xy",
+          "source_hits": 3000,
+          "matched": 1845,
+          "missing_reference": 1155,
+          "excess_native": 1260,
+          "native_near_matched_layer_unscored": 1488,
+          "reference_recall": 0.615,
+          "native_excess_fraction": 0.405797
+        },
+        {
+          "band": "upper-player-height",
+          "kind": "floor_like_z",
+          "source_hits": 3369,
+          "matched": 1131,
+          "missing_reference": 2238,
+          "excess_native": 702,
+          "native_near_matched_layer_unscored": 699,
+          "reference_recall": 0.335708,
+          "native_excess_fraction": 0.382979
+        },
+        {
+          "band": "upper-player-height",
+          "kind": "wall_like_xy",
+          "source_hits": 4949,
+          "matched": 3258,
+          "missing_reference": 1691,
+          "excess_native": 1978,
+          "native_near_matched_layer_unscored": 2677,
+          "reference_recall": 0.658315,
+          "native_excess_fraction": 0.377769
+        },
+        {
+          "band": "elevated-architecture-context",
+          "kind": "floor_like_z",
+          "source_hits": 1159,
+          "matched": 105,
+          "missing_reference": 1054,
+          "excess_native": 54,
+          "native_near_matched_layer_unscored": 68,
+          "reference_recall": 0.090595,
+          "native_excess_fraction": 0.339623
+        },
+        {
+          "band": "elevated-architecture-context",
+          "kind": "wall_like_xy",
+          "source_hits": 2974,
+          "matched": 1860,
+          "missing_reference": 1114,
+          "excess_native": 602,
+          "native_near_matched_layer_unscored": 1684,
+          "reference_recall": 0.62542,
+          "native_excess_fraction": 0.244517
+        }
+      ],
+      "previously_unseen_H3": {
+        "floor": [
+          126,
+          127
+        ],
+        "eye_space_void": [
+          115,
+          116
+        ],
+        "structural_wall": [
+          53,
+          60
+        ],
+        "measured_cover": [
+          19,
+          22
+        ],
+        "open_overhead": [
+          115,
+          115
+        ]
+      },
+      "shared_stack_from_H3": [
+        6,
+        7
+      ],
+      "positive_standin_presence_not_authentic_shape": {
+        "passes": 7,
+        "cases": 7
+      }
+    },
+    "fresh_sector4": {
+      "native": {
+        "pugc_sha256": "68addfdf8299cf609df903d780fccf90a1c6bdfe72dbd678f24667549d4b8f36",
+        "receipt_sha256": "f00243d28613fef943dce4781ac1e480fe9608804b67fa667ee749933bfa9200",
+        "pair_sha256": "db57162af47e7cefba6fef84d664b7d81fcb5e1dbebd0912c387cb9027441db3",
+        "saved_placements_total": 460,
+        "placement_mesh_aabbs_touching_sector": 460,
+        "known_geometry_only": true,
+        "protected_witnesses_passed": 15,
+        "protected_witnesses_total": 21
+      },
+      "holdouts_H1_and_H2_separate": [
+        {
+          "witness_sha256": "4db8a382dc32de9051736f884a863e42d4f739f95993952d505d952a31ed5e4c",
+          "families": {
+            "floor": [
+              127,
+              127
+            ],
+            "structural_wall": [
+              25,
+              58
+            ],
+            "eye_space_void": [
+              95,
+              117
+            ],
+            "open_overhead": [
+              115,
+              115
+            ],
+            "measured_cover": [
+              18,
+              21
+            ]
+          }
+        },
+        {
+          "witness_sha256": "9a11ecba1c22fd4100d215244933f403e59962f022d674c82c8aa4c34b07e9c5",
+          "families": {
+            "floor": [
+              126,
+              127
+            ],
+            "structural_wall": [
+              24,
+              61
+            ],
+            "eye_space_void": [
+              95,
+              117
+            ],
+            "open_overhead": [
+              114,
+              115
+            ],
+            "measured_cover": [
+              19,
+              24
+            ]
+          }
+        }
+      ],
+      "fixed_player_view_depth": [
+        {
+          "camera": "A ramp | approximate photo 21a",
+          "source_unknown_excluded": 1223,
+          "depth_agreement": 0.257116
+        },
+        {
+          "camera": "Under-A | lower approach",
+          "source_unknown_excluded": 143,
+          "depth_agreement": 0.448996
+        },
+        {
+          "camera": "Bombsite A | toward site entrance",
+          "source_unknown_excluded": 2164,
+          "depth_agreement": 0.0
+        },
+        {
+          "camera": "Extended A | toward courtyard",
+          "source_unknown_excluded": 0,
+          "depth_agreement": 0.614686
+        }
+      ],
+      "shared_controls": {
+        "stacked_floors": [
+          7,
+          7
+        ],
+        "nominal_stock_proxy_presences": [
+          7,
+          7
+        ]
+      },
+      "known_surface_depth_layers": [
+        {
+          "band": "all",
+          "kind": "floor_like_z",
+          "source_hits": 14134,
+          "matched": 9507,
+          "missing_reference": 4627,
+          "excess_native": 8527,
+          "native_near_matched_layer_unscored": 6136,
+          "reference_recall": 0.672633,
+          "native_excess_fraction": 0.472829
+        },
+        {
+          "band": "all",
+          "kind": "wall_like_xy",
+          "source_hits": 13796,
+          "matched": 5053,
+          "missing_reference": 8743,
+          "excess_native": 14382,
+          "native_near_matched_layer_unscored": 2143,
+          "reference_recall": 0.366266,
+          "native_excess_fraction": 0.740005
+        },
+        {
+          "band": "lower-support-like",
+          "kind": "floor_like_z",
+          "source_hits": 3481,
+          "matched": 2871,
+          "missing_reference": 610,
+          "excess_native": 1910,
+          "native_near_matched_layer_unscored": 2029,
+          "reference_recall": 0.824763,
+          "native_excess_fraction": 0.399498
+        },
+        {
+          "band": "lower-support-like",
+          "kind": "wall_like_xy",
+          "source_hits": 3004,
+          "matched": 726,
+          "missing_reference": 2278,
+          "excess_native": 3969,
+          "native_near_matched_layer_unscored": 357,
+          "reference_recall": 0.241678,
+          "native_excess_fraction": 0.845367
+        },
+        {
+          "band": "lower-player-height",
+          "kind": "floor_like_z",
+          "source_hits": 4967,
+          "matched": 3849,
+          "missing_reference": 1118,
+          "excess_native": 1247,
+          "native_near_matched_layer_unscored": 1385,
+          "reference_recall": 0.774914,
+          "native_excess_fraction": 0.244702
+        },
+        {
+          "band": "lower-player-height",
+          "kind": "wall_like_xy",
+          "source_hits": 3263,
+          "matched": 997,
+          "missing_reference": 2266,
+          "excess_native": 4469,
+          "native_near_matched_layer_unscored": 613,
+          "reference_recall": 0.305547,
+          "native_excess_fraction": 0.8176
+        },
+        {
+          "band": "upper-support-like",
+          "kind": "floor_like_z",
+          "source_hits": 5741,
+          "matched": 4441,
+          "missing_reference": 1300,
+          "excess_native": 5945,
+          "native_near_matched_layer_unscored": 3827,
+          "reference_recall": 0.773559,
+          "native_excess_fraction": 0.572405
+        },
+        {
+          "band": "upper-support-like",
+          "kind": "wall_like_xy",
+          "source_hits": 3000,
+          "matched": 1088,
+          "missing_reference": 1912,
+          "excess_native": 3824,
+          "native_near_matched_layer_unscored": 521,
+          "reference_recall": 0.362667,
+          "native_excess_fraction": 0.778502
+        },
+        {
+          "band": "upper-player-height",
+          "kind": "floor_like_z",
+          "source_hits": 3369,
+          "matched": 2036,
+          "missing_reference": 1333,
+          "excess_native": 1445,
+          "native_near_matched_layer_unscored": 1439,
+          "reference_recall": 0.604334,
+          "native_excess_fraction": 0.415111
+        },
+        {
+          "band": "upper-player-height",
+          "kind": "wall_like_xy",
+          "source_hits": 4949,
+          "matched": 2099,
+          "missing_reference": 2850,
+          "excess_native": 6315,
+          "native_near_matched_layer_unscored": 933,
+          "reference_recall": 0.424126,
+          "native_excess_fraction": 0.750535
+        },
+        {
+          "band": "elevated-architecture-context",
+          "kind": "floor_like_z",
+          "source_hits": 1159,
+          "matched": 117,
+          "missing_reference": 1042,
+          "excess_native": 40,
+          "native_near_matched_layer_unscored": 68,
+          "reference_recall": 0.100949,
+          "native_excess_fraction": 0.254777
+        },
+        {
+          "band": "elevated-architecture-context",
+          "kind": "wall_like_xy",
+          "source_hits": 2974,
+          "matched": 1083,
+          "missing_reference": 1891,
+          "excess_native": 705,
+          "native_near_matched_layer_unscored": 172,
+          "reference_recall": 0.364156,
+          "native_excess_fraction": 0.394295
+        }
+      ],
+      "previously_unseen_H3": {
+        "floor": [
+          127,
+          127
+        ],
+        "eye_space_void": [
+          100,
+          116
+        ],
+        "structural_wall": [
+          23,
+          60
+        ],
+        "measured_cover": [
+          17,
+          22
+        ],
+        "open_overhead": [
+          114,
+          115
+        ]
+      },
+      "shared_stack_from_H3": [
+        7,
+        7
+      ],
+      "positive_standin_presence_not_authentic_shape": {
+        "passes": 7,
+        "cases": 7
+      }
+    }
+  },
+  "facade_target_additional_not_independent": {
+    "schema": "pugc.facade-note/1",
+    "method": "Additional diagnostic chosen after a visible problem was discovered, not one of the two hidden test sets. Front-facing x/z grid sampled through a short y-slice; structural world + two packed original visible-window meshes, no textures, unrelated occluders or true gameplay collision. Not a player-frame appearance score. A wrong-solid-fill and an unpopulated-world-shell control are reported.",
+    "view": {
+      "bounds_cm": [
+        [
+          37595.0,
+          48901.0,
+          2531.52
+        ],
+        [
+          39375.288,
+          49103.0,
+          3120.8
+        ]
+      ],
+      "grid_shape": [
+        74,
+        223
+      ],
+      "nominal_pitch_cm": 8,
+      "phase": 0.371,
+      "depth_tolerance_cm": 32
+    },
+    "counts": {
+      "open_world_brushes_only": {
+        "source_positive": 16502,
+        "source_no_surface_in_slice": 0,
+        "new_front_depth_due_to_packed_model": 12836,
+        "source_only_packed_front": 12318,
+        "depth_matches_within_32cm": 4184,
+        "missing": 12318,
+        "extra": 0,
+        "source_empty_and_native_empty": 0,
+        "present_but_wrong_depth": 0,
+        "packed_changed_depth_matches_32cm": 518,
+        "packed_only_matches_32cm": 0
+      },
+      "uniform_solid_plane_at_48959": {
+        "source_positive": 16502,
+        "source_no_surface_in_slice": 0,
+        "new_front_depth_due_to_packed_model": 12836,
+        "source_only_packed_front": 12318,
+        "depth_matches_within_32cm": 4884,
+        "missing": 0,
+        "extra": 0,
+        "source_empty_and_native_empty": 0,
+        "present_but_wrong_depth": 11618,
+        "packed_changed_depth_matches_32cm": 1218,
+        "packed_only_matches_32cm": 700
+      },
+      "full_known_source": {
+        "source_positive": 16502,
+        "source_no_surface_in_slice": 0,
+        "new_front_depth_due_to_packed_model": 12836,
+        "source_only_packed_front": 12318,
+        "depth_matches_within_32cm": 16502,
+        "missing": 0,
+        "extra": 0,
+        "source_empty_and_native_empty": 0,
+        "present_but_wrong_depth": 0,
+        "packed_changed_depth_matches_32cm": 12836,
+        "packed_only_matches_32cm": 12318
+      },
+      "iterative_final": {
+        "source_positive": 16502,
+        "source_no_surface_in_slice": 0,
+        "new_front_depth_due_to_packed_model": 12836,
+        "source_only_packed_front": 12318,
+        "depth_matches_within_32cm": 10407,
+        "missing": 515,
+        "extra": 0,
+        "source_empty_and_native_empty": 0,
+        "present_but_wrong_depth": 5580,
+        "packed_changed_depth_matches_32cm": 6741,
+        "packed_only_matches_32cm": 6282,
+        "pugc_sha256": "80d8d0da0c9a40059664f0f3772204dd26e73e3f46a8ae6116d91895836e3d3a"
+      },
+      "clean2": {
+        "source_positive": 16502,
+        "source_no_surface_in_slice": 0,
+        "new_front_depth_due_to_packed_model": 12836,
+        "source_only_packed_front": 12318,
+        "depth_matches_within_32cm": 0,
+        "missing": 16502,
+        "extra": 0,
+        "source_empty_and_native_empty": 0,
+        "present_but_wrong_depth": 0,
+        "packed_changed_depth_matches_32cm": 0,
+        "packed_only_matches_32cm": 0,
+        "pugc_sha256": "b0d627d7c0c10158485d309ac9b0bea623281a8bdcf9ea8632868c3a8a545388"
+      },
+      "stock4": {
+        "source_positive": 16502,
+        "source_no_surface_in_slice": 0,
+        "new_front_depth_due_to_packed_model": 12836,
+        "source_only_packed_front": 12318,
+        "depth_matches_within_32cm": 10126,
+        "missing": 6191,
+        "extra": 0,
+        "source_empty_and_native_empty": 0,
+        "present_but_wrong_depth": 185,
+        "packed_changed_depth_matches_32cm": 7755,
+        "packed_only_matches_32cm": 7239,
+        "pugc_sha256": "f44cfff0477342a1d61d85c9057ac889d4df8858b52c64cfba8ca7a7aa8efae2"
+      },
+      "clean4": {
+        "source_positive": 16502,
+        "source_no_surface_in_slice": 0,
+        "new_front_depth_due_to_packed_model": 12836,
+        "source_only_packed_front": 12318,
+        "depth_matches_within_32cm": 192,
+        "missing": 13439,
+        "extra": 0,
+        "source_empty_and_native_empty": 0,
+        "present_but_wrong_depth": 2871,
+        "packed_changed_depth_matches_32cm": 77,
+        "packed_only_matches_32cm": 38,
+        "pugc_sha256": "68addfdf8299cf609df903d780fccf90a1c6bdfe72dbd678f24667549d4b8f36"
+      }
+    },
+    "packed_instances": [
+      1044,
+      2113
+    ]
+  },
+  "format_smokes_on_sector4": {
+    "court_obj": {
+      "input_sha256": "4b4ca85f79a7423f00ef3b7ab09432ae4f9ca00ef2ee17e11469a3efab53544c",
+      "source_triangles": 300,
+      "marked_walk_triangles": 30,
+      "sector_cap": 264,
+      "saved_plan_records": 264,
+      "global_selection_sha256": "e841d4444ebc7f7177e9ccc77d9da45062142f6537a71ce5ff6546b0ef2b5a5b",
+      "sector_refinement_replacements": 31,
+      "unchanged_shared_ids_count": 45,
+      "source_plane_clusters": 62,
+      "explicitly_omitted_optional_topology": 0,
+      "scope": "Real import + survey + plan + sector-refine engineering smoke; no field grade of a whole second map."
+    },
+    "court_glb": {
+      "input_sha256": "e4b9a1402989b291896ad97801581c231c2d13496296f8931b85fdfd971e7dfa",
+      "source_triangles": 300,
+      "marked_walk_triangles": 30,
+      "sector_cap": 266,
+      "saved_plan_records": 266,
+      "global_selection_sha256": "85b59aabca7f44baf123a0c3e2459b36d291e5cc7a31935f62bf85c65d03fa02",
+      "sector_refinement_replacements": 31,
+      "unchanged_shared_ids_count": 46,
+      "source_plane_clusters": 62,
+      "explicitly_omitted_optional_topology": 0,
+      "scope": "Real import + survey + plan + sector-refine engineering smoke; no field grade of a whole second map."
+    },
+    "nuke_vmf": {
+      "input_sha256": "d89e1b5b7a92ed6ad5d3adb3b4f2e6fc199894bbe825d770950a04ca7e5997f7",
+      "source_triangles": 42782,
+      "marked_walk_triangles": 221,
+      "sector_cap": 2414,
+      "saved_plan_records": 2414,
+      "global_selection_sha256": "d57bf1ba86cae516657b1db7eec17f2c7274da6f76a9295f8d93ab422918c8d8",
+      "sector_refinement_replacements": 230,
+      "unchanged_shared_ids_count": 273,
+      "source_plane_clusters": 678,
+      "explicitly_omitted_optional_topology": 0,
+      "scope": "Real import + survey + plan + sector-refine engineering smoke; no field grade of a whole second map."
+    }
+  },
+  "native_views": [
+    {
+      "id": "A ramp | approximate photo 21a",
+      "file": "01.png",
+      "pugc_sha256": "68addfdf8299cf609df903d780fccf90a1c6bdfe72dbd678f24667549d4b8f36",
+      "coverage": "complete",
+      "material_counts": {
+        "slots": 19,
+        "textured": 19,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 19
+        },
+        "by_issue": {}
+      },
+      "source_hfov_deg": 116.82312230025522,
+      "native_vfov_deg": 90.931
+    },
+    {
+      "id": "Under-A | lower approach",
+      "file": "02.png",
+      "pugc_sha256": "68addfdf8299cf609df903d780fccf90a1c6bdfe72dbd678f24667549d4b8f36",
+      "coverage": "complete",
+      "material_counts": {
+        "slots": 19,
+        "textured": 19,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 19
+        },
+        "by_issue": {}
+      },
+      "source_hfov_deg": 77,
+      "native_vfov_deg": 52.86830137648698
+    },
+    {
+      "id": "Bombsite A | toward site entrance",
+      "file": "03.png",
+      "pugc_sha256": "68addfdf8299cf609df903d780fccf90a1c6bdfe72dbd678f24667549d4b8f36",
+      "coverage": "complete",
+      "material_counts": {
+        "slots": 19,
+        "textured": 19,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 19
+        },
+        "by_issue": {}
+      },
+      "source_hfov_deg": 79,
+      "native_vfov_deg": 54.51597478514621
+    },
+    {
+      "id": "Extended A | toward courtyard",
+      "file": "04.png",
+      "pugc_sha256": "68addfdf8299cf609df903d780fccf90a1c6bdfe72dbd678f24667549d4b8f36",
+      "coverage": "complete",
+      "material_counts": {
+        "slots": 19,
+        "textured": 19,
+        "alpha_required": 0,
+        "alpha_mask_missing": 0,
+        "by_binding": {
+          "source_alias": 19
+        },
+        "by_issue": {}
+      },
+      "source_hfov_deg": 76,
+      "native_vfov_deg": 52.05283924839807
+    }
+  ],
+  "limits": [
+    "Offline measurement of rendered triangle geometry. Not a PUBG-client or native-collision test; it does not establish that the map imports or plays in the client.",
+    "Source static prop geometry is incomplete. Bounds-only source parts are never counted as observed matching geometry.",
+    "Depth-layer samples are observations, not square metres, volumetric occupancy or a guarantee of continuous support; floor-like classes include cover tops, ceilings and roofs.",
+    "The sector drafts do not replace or cover the rest of the original map. The test-set denominators must remain separate; seven stacked and seven nominal proxy checks are shared.",
+    "Nominal stock proxy tests check presence of chosen stand-ins, not exact original geometry. Camera renderings are shaded geometry comparisons, not texture or appearance verification.",
+    "Known false/positive cases are a sample, not a certificate for the map. Source linear-visible geometry, original Source physics, target visible native mesh geometry and PUBG collision are different claims.",
+    "Do not score the repeated seven stacked and seven stand-in presence controls three times. The three originals are not three independent sets for these checks.",
+    "H1/H2 and selected hotel were known to the tool developer; the author did not see hidden details. H3 was frozen before the last release and no target map was scored on it before release and candidate were selected."
+  ]
+}

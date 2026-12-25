@@ -1,0 +1,11 @@
+{
+  "precommitted_utc": "2026-12-23T18:11:15.346617+00:00",
+  "seed_source": "First eight hexadecimal digits of the frozen final sector.7 wheel SHA-256, before any native candidate was checked against this sample.",
+  "seed": 3555364366,
+  "wheel_sha256": "d3ea8e0ee38cc668063dcb8a62b2c7b996cfbda50bcd1bdc4a5bb149714ed8b1",
+  "changed_sampling_logic": false,
+  "sampler_sha256": "4fd8e245ae9345f2e5a277f613efcd751ca93e573bacbc8c3d5ec2f579fddfe5",
+  "source_arrays_sha256": "f833a319a87254db489a470c91ce073f5bbd380e0102a04a4be0abeb325cee71",
+  "witness_sha256": "38ba5d032b1180bdd6296362fe6da9c7e9ec8fbf10ac8b74eef62061c35b27a0",
+  "scope": "H4 uses the previous spatial sampling method with a new seed. It does not make the shared seven stacked or nominal-proxy checks independent. Public output is metadata only; original map geometry is not distributed."
+}
