@@ -8,6 +8,7 @@ from .sector_pattern import structure,local_axis
 from .sector_prop_appearance import side_signature,distance
 from .sector_finishes import fit_family
 from .visual_book import read
+from .visual_source_trust import assess
 
 def open_local(base,name):
     root=(Path(base)/'images').resolve();p=(root/name).resolve()
@@ -19,8 +20,7 @@ def open_local(base,name):
 def evidence(book,base,fs,view,photo,crop):
     all_ids=book['render_instance_order'];rec=book['source_views'][view-1];ids=read(base/'appearance-provenance.json')['materials']
     modes={ids.get(k,{}).get('appearance','unknown') for f in fs for k in f.get('appearance_ids',[])}
-    valid={'source_embedded_or_declared_diffuse','source_diffuse','local_source_vmt_vtf','source_vmt_vtf','source_constant_base_color','original_local_vmt_base_diffuse'}
-    allowed=bool(modes) and all(k in valid or k.startswith('source_authored_') or k.startswith('source_vmt') for k in modes)
+    allowed, material_evidence=assess(ids,fs)
     if photo is not None:
         if type(photo)is not int or not 1<=photo<=len(book['original_photos']):raise ValueError('Choose an actual supplied original photo number.')
         if crop is None or len(crop)!=4 or not 0<=crop[0]<crop[2]<=1 or not 0<=crop[1]<crop[3]<=1:raise ValueError('Choose the corresponding original photo crop in normalized x0 y0 x1 y1.')
@@ -34,8 +34,8 @@ def evidence(book,base,fs,view,photo,crop):
         orig=open_local(base,rec['file']);codes=np.asarray(open_local(base,rec['id_file']),dtype=int);code=codes[:,:,0]+256*codes[:,:,1]+65536*codes[:,:,2];m=np.isin(code,[all_ids.index(f['feature_id'])+3 for f in fs]);ys,xs=np.where(m)
         if not len(xs):raise ValueError('This original element is not visible in this view; choose a camera showing it.')
         bounds=(xs.min(),ys.min(),xs.max()+1,ys.max()+1);im=orig.crop(bounds);mask=Image.fromarray(m.astype('uint8')*255).crop(bounds)
-        supported=bool(allowed and len(xs)>=100);method='registered source render with authored original diffuse, includes lighting' if supported else 'diagnostic view only; proxy, missing original appearance, or insufficient visible samples -- NOT used to rank colour'
-        ident={'view':view,'visible_selected_pixels':int(len(xs)),'original_appearance_modes':sorted(modes)}
+        supported=bool(allowed and len(xs)>=100);method='registered source render with authored original diffuse (supported blends included), includes lighting' if supported else 'diagnostic view only; proxy, missing or approximated source appearance, or insufficient visible samples -- NOT used to rank colour'
+        ident={'view':view,'visible_selected_pixels':int(len(xs)),'original_appearance_modes':sorted(modes),'material_evidence':material_evidence}
     image=im.copy();sz=(48,48);rgb=np.asarray(im.resize(sz,Image.Resampling.BILINEAR));mk=np.asarray(mask.resize(sz,Image.Resampling.NEAREST))>0;lab=_lab(SRGB[rgb]);enough=mk.sum()>=70
     return image,{'mode':method,'colour_evidence_available':bool(supported and enough),'source_physical_pattern_scale':'unknown: this is a perspective viewport or unregistered photograph; no centimetres inferred from it',**ident},({'median':np.median(lab[mk],axis=0),'texture':structure(lab,mk),'side':side_signature(lab,mk)} if supported and enough else None)
 

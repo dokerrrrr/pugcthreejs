@@ -161,6 +161,8 @@ def run(a):
                 views,_,_=render(native,stage/'views',cams,b,a);delta=visible_delta(keep/'views',stage/'views',expected,views)
                 save(stage/'choices.json',{'geometry_sha256':b['geometry_sha256'],'choices':selected})
                 for item in ('recipe.json','choices.json','map.pugc','map.pugc.json','views'):(stage/item).rename(folder/item)
+            from .visual_workflow import write_review
+            write_review(folder,book,b,folder/'map.pugc',cams,views,folder/'views',expected_pair=h2['pair_sha256'])
             row.update(status='available',path=key+'/map.pugc',pair_sha256=h2['pair_sha256'],native_count=len(r2.get('objects',[])),kept_records=n,removed_native_ids=remove,added_native_ids=added,visible_differences=delta,views=views)
         except ValueError as exc:
             # A failed candidate has no selectable map, even if staging had reached compose.
@@ -170,4 +172,6 @@ def run(a):
     result={'schema':'pugc.visual-audition/1','source_geometry_sha256':b['geometry_sha256'],'input_pair_sha256':pin,'current_input_unchanged':True,'current_native_count':len(old),'source_alignment':'pinned visual revision' if known else 'external native pair: common world frame supplied by author, not independently registered','sector_members_counted':len(scope),'local_budget':b['local_budget'],'total_budget':b['total_budget'],'explicit_replacements':remove,'native_pick_order':order,'camera_numbers':[q['source_camera_number'] for q in cams],'views':cams,'options':rows,'automatically_selected':None,'client_tested':False,'chromium':version,'limits':'Software-rendered native geometry, authored textures and stock transforms. Game physics, client shaders and aesthetic acceptance are not certified. Unregistered original photographs are separate observations.'}
     from .visual_audition_sheet import sheet
     save(dest/'AUDITION.json',result);page(dest,book,b,result);sheet(dest,book,result)
-    return {'review':str(dest/'AUDITION.html'),'current_input_unchanged':True,'input_pair_sha256':pin,'available_alternatives':sum(q['status']=='available' for q in rows[1:]),'unavailable_alternatives':sum(q['status']!='available' for q in rows[1:]),'camera_numbers':result['camera_numbers'],'automatically_selected':None,'client_tested':False}
+    from .visual_workflow import write_review,ADVICE
+    write_review(keep,book,b,p,cams,expected,keep/'views',expected_pair=pin)
+    return {'next':ADVICE,'review':str(dest/'AUDITION.html'),'current_input_unchanged':True,'input_pair_sha256':pin,'available_alternatives':sum(q['status']=='available' for q in rows[1:]),'unavailable_alternatives':sum(q['status']!='available' for q in rows[1:]),'camera_numbers':result['camera_numbers'],'automatically_selected':None,'client_tested':False}

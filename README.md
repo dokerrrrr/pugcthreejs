@@ -1,10 +1,10 @@
 # PUGC Three.js Toolkit
 
-**Создаёте карту? [Начните здесь](creator/START.ru.md)** · [Скачать авторский комплект (ZIP)](creator/Map-Creator.zip) · [установить готовый wheel](docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.14-py3-none-any.whl). Это путь для автора и другого ИИ: свой проект, правка готовой карты или ремейк по 3D и текстурам. Исходники инструмента, npm и история экспериментов для этого не нужны.
+**Создаёте карту? [Начните здесь](creator/START.ru.md)** · [Скачать авторский комплект (ZIP)](creator/Map-Creator.zip) · [установить готовый wheel](docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.15-py3-none-any.whl). Это путь для автора и другого ИИ: свой проект, правка готовой карты или ремейк по 3D и текстурам. Исходники инструмента, npm и история экспериментов для этого не нужны.
 
 Новые варианты можно необязательно сравнить в своей текущей нативной сцене: `reference visual-audition` сохраняет её неизменной и оставляет окончательное решение автору.
 
-Ремейк начинается с `pugc --agent reference visual-start` по вашей сцене и фото: выберите целые элементы в альбоме, измерьте их и сравните сохраняемые нативные ревизии в тех же камерах. `sector-draft` — необязательный геометрический черновик.
+Качественный ремейк строится через большое число разнообразных рендеров исходника, 2–3 визуальные примерки целой сцены до тиражирования, итерации по каждому району и отдельный визуальный/функциональный контроль. [Практический workflow и доказательства](docs/sectors/VISUAL-WORKFLOW.ru.md). Ремейк начинается с `pugc --agent reference visual-start` по вашей сцене и фото: выберите целые элементы в альбоме, измерьте их и сравните сохраняемые нативные ревизии в тех же камерах. `sector-draft` — необязательный геометрический черновик.
 
 Create, edit and verify static PUBG UGC maps using native prop IDs. New project: `pugc init`; saved map: `pugc import`; external textured model: [creator workflow](creator/START.ru.md). Deliver the saved map and companion together. Desktop evidence does not establish PUBG client compatibility.
 

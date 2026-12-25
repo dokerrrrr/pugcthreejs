@@ -158,4 +158,7 @@ def edit(a):
     results,version=capture(scene,dest/'views',cams,b['size'],a.chromium,False);comparison(dest,book,b,results)
     if _pin(p)!=pin:raise ValueError('Saved native pair changed during review.')
     report={'schema':'pugc.visual-author-revision/1','geometry_sha256':b['geometry_sha256'],'native_pair_sha256':pin,'binary_sha256':sha256(p.read_bytes()).hexdigest(),'companion_sha256':sha256(Path(str(p)+'.json').read_bytes()).hexdigest(),'previous_pair_sha256':previous,'choices':list(pool.values()),'native_by_decision':logs,'native_count':len(ops),'local_limit':b['local_budget'],'global_outside_allocation':b['outside_budget'],'global_reserve':b['reserve'],'source_views_replayed':results,'native_texture_report':scene.material_report,'chromium':version,'can_overlap_and_bury':True,'client_tested':False,'limits':'Review visual differences at all original cameras and against authentic photos. Available render meshes are not game collision. No visual acceptance inferred from number of objects or camera registration.'}
-    save(dest/'REVISION.json',report);return {k:report[k] for k in ('native_pair_sha256','previous_pair_sha256','native_count','local_limit','client_tested')}|{'registered_native_views':len(results),'review':str(dest/'REVIEW.html')}
+    from .visual_workflow import write_review,ADVICE
+    write_review(dest,book,b,p,cams,results,dest/'views',expected_pair=pin)
+    report['visual_state']='draft_comparison_ready';report['next']=ADVICE
+    save(dest/'REVISION.json',report);return {k:report[k] for k in ('native_pair_sha256','previous_pair_sha256','native_count','local_limit','client_tested')}|{'registered_native_views':len(results),'review':str(dest/'REVIEW.html'),'state':'draft_comparison_ready','next':ADVICE}

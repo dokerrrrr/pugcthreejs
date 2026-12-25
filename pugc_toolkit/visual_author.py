@@ -24,10 +24,11 @@ def start(a):
         from .refscene import source1_frame
         core=source1_frame(src,**kw)
     else:core=build(src,**kw)
-    navpoints=[];navhash=None;navpath=a.nav
+    navpoints=[];navhash=None;navpath=a.nav;all_named=set();selected_named=set()
     if navpath is None and src.suffix.lower()=='.bsp' and src.with_suffix('.nav').is_file():navpath=src.with_suffix('.nav')
     if navpath:
         nav=parse_nav16(_regular_bytes(navpath,MAX_INPUT));navhash=nav['sha256'];rows,_=_nav_game(core,nav)
+        all_named={m['place'] for _,m in rows if m.get('place')}
         if a.place:
             norm=lambda x:re.sub(r'\W+','',str(x).casefold());want={norm(n) for n in a.place};have={norm(m.get('place')) for _,m in rows}
             if want-have:raise ValueError('Unknown source NAV place: '+str(sorted(want-have)))
@@ -43,11 +44,13 @@ def start(a):
     roi0=np.asarray(roi,float).reshape(2,3)
     if not np.isfinite(roi0).all() or np.any(roi0[0]>=roi0[1]):raise ValueError('Invalid game-cm bounds.')
     dest=fresh(a.out);images=dest/'images';images.mkdir();private=dest/'local-only';private.mkdir()
-    floor_regions=[np.round(v,3).tolist() for v,m in rows if np.all(np.max(v,axis=0)>=roi0[0]-100) and np.all(np.min(v,axis=0)<=roi0[1]+100)]
+    within=[(v,m) for v,m in rows if np.all(np.max(v,axis=0)>=roi0[0]-100) and np.all(np.min(v,axis=0)<=roi0[1]+100)]
+    floor_regions=[np.round(v,3).tolist() for v,m in within];selected_named={m['place'] for _,m in within if m.get('place')}
+    save(dest/'SOURCE-STATUS.json',{'state':'incomplete','next':'Finish actual source render; retry a failed book in a fresh directory. Do not treat this as reviewed coverage.'})
     save(private/'walk-polygons.json',{'source_nav':navhash,'polygons':floor_regions})
     photos,cams=ingest(images,a.reference_bundle,a.reference_photo,core,navhash,roi)
     if not cams:cams=automatic_cameras(core,roi,navpoints)
-    cams=cams[:a.views]
+    camera_count_available=len(cams);cams=cams[:a.views]
     d=read(a.diffuse) if a.diffuse else {}
     if d:
         if not isinstance(d,dict) or len(d)>250:raise ValueError('Unsupported diffuse binding manifest.')
@@ -67,7 +70,11 @@ def start(a):
             theta=np.deg2rad(p.get('angles',[0,0,0])[1]);axis=frame.source_to_game(np.array(p['origin'])+[np.cos(theta),np.sin(theta),0])-xyz
             name=p['model'].rsplit('/',1)[-1];sizes=re.search(r'(?:^|_)([1-9][0-9]{0,2})x([1-9][0-9]{0,2})x([1-9][0-9]{0,2})(?=[a-z_\\.]|$)',name,re.I)
             unknown.append({'id':k,'model':p['model'],'origin_game_cm':np.round(xyz,2).tolist(),'original_yaw_game_deg':round(float(np.rad2deg(np.arctan2(axis[1],axis[0]))),3),'original_scale':p.get('scale',1),'nominal_from_model_name_cm':[(int(x)*ref['alignment']['unit_cm']*p.get('scale',1)) for x in sizes.groups()] if sizes else None,'status':p.get('geometry_status','placement_only'),'bounds_game_cm':None})
-    size=[a.width,max(200,round(a.width*5/8))];views,version=capture(scene,images,cams,size,a.chromium,True)
+    size=[a.width,max(200,round(a.width*5/8))]
+    try:views,version=capture(scene,images,cams,size,a.chromium,True)
+    except Exception as exc:
+        save(dest/'SOURCE-STATUS.json',{'state':'render_failed','requested_cameras':len(cams),'completed_images':len(list(images.glob('*-source.png'))),'reason':str(exc)[:1500],'next':'Retry in a fresh directory; inspect and replace failed/obstructed views. Do not begin mass placement with incomplete source coverage.'})
+        raise
     if getattr(a,'compare_source_layers',False):
         from .source_wvt import first_layer_control
         report['first_diffuse_control']=first_layer_control(scene,images,views,cams,size,a.chromium)
@@ -83,8 +90,14 @@ def start(a):
     book=dict(schema='pugc.visual-original/1',source=ref['source'],geometry_sha256=ref['geometry_sha256'],roi_game_cm=roi,size=size,source_views=views,original_photos=photos,local_budget=min(a.limit,a.budget-a.reserve-a.outside_allocation),total_budget=a.budget,reserve=a.reserve,outside_budget=a.outside_allocation,original_missing=unknown,original_missing_limit='Known placement pivots in the selected region + 6.5m; no guessed solid or appearance.',original_features=defs,render_instance_order=order,source_fact='Explicit-looking stock proxies are not original textures; verify their appearance against the independent real photos.')
     from .visual_stock import publish as stock_gallery
     book['native_stock_cards']=0 if source_only else stock_gallery(dest,a.textures)
+    from .visual_workflow import ADVICE
+    roles=sorted({v.get('view_kind','author-supplied') for v in views})
+    book['nav_coverage']={'all_named_places':sorted(all_named),'selected_named_places':sorted(selected_named),'selected_nav_polygons':len(floor_regions)}
+    book['source_render_status']='completed_render_set_coverage_not_accepted'
+    book['source_coverage']={'planned_camera_count':camera_count_available,'rendered':len(views),'roles':roles,'truncated':len(cams)<camera_count_available,'photos':len(photos),'next':ADVICE}
     save(dest/'book.json',book);contact(images,views,photos);publish(dest,book)
-    return dict(book=str(dest/'START-HERE.html'),contact_sheet=str(images/'CONTACT.jpg'),source_views=len(views),original_photos=len(photos),selectable_features=len(defs),unknown_placements=len(unknown),source_triangles=report['triangle_counts'],original_uvs=report['original_uv_counts'],native_objects_created=0,local_budget=book['local_budget'])
+    save(dest/'SOURCE-STATUS.json',{'state':book['source_render_status'],**book['source_coverage']})
+    return dict(book=str(dest/'START-HERE.html'),contact_sheet=str(images/'CONTACT.jpg'),source_views=len(views),original_photos=len(photos),selectable_features=len(defs),unknown_placements=len(unknown),source_triangles=report['triangle_counts'],original_uvs=report['original_uv_counts'],native_objects_created=0,local_budget=book['local_budget'],source_render_status=book['source_render_status'],camera_roles=roles,coverage='inspect actual rendered images; not proof of complete scene coverage',next=ADVICE)
 
 def select(book,base,view,at):
     from PIL import Image

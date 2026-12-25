@@ -70,7 +70,7 @@ def add_arguments(p):
     for key in ("reference","spec","baseline","candidate"):vis.add_argument(key,type=Path)
     vis.add_argument("--baseline-pair",required=True);vis.add_argument("--candidate-pair",required=True);vis.add_argument("--min-region-px",type=int,default=6)
     vis.add_argument("--meshes",type=Path,default=MESHES);vis.add_argument("--out",type=Path,required=True)
-    quick=actions.add_parser("sector-draft",help="One command from your original full level to editable native sector alternatives, measured material fits and player-view defect report.")
+    quick=actions.add_parser("sector-draft",help="OPTIONAL geometric draft, not a high-fidelity visual remake. For quality start with visual-start, compare actual whole-scene alternatives and iterate.")
     quick.add_argument("source",type=Path);quick.add_argument("--out",type=Path,required=True)
     quick.add_argument("--nav",type=Path);quick.add_argument("--place",action="append",help="Exact NAV place name; repeat for adjoining named spaces.")
     quick.add_argument("--region",nargs=6,type=float);quick.add_argument("--padding-cm",type=float,default=140.);quick.add_argument("--landmarks",type=Path)
@@ -346,6 +346,13 @@ def run(args, sub):
         elif action=="visual-audition":
             from .visual_audition import run as visual_audition
             data=visual_audition(args);artifacts={action:args.out/"AUDITION.html","verified-options":args.out/"AUDITION.json","contact-sheet":args.out/"AUDITION.jpg"}
+        elif action=="visual-review":
+            from .visual_workflow import render_review
+            data=render_review(args);artifacts={action:args.out/"REVIEW.html","evidence":args.out/"REVIEW-EVIDENCE.json","comparison":args.out/"COMPARE.jpg"}
+        elif action=="visual-preflight":
+            from .visual_workflow import preflight
+            data=preflight(args);artifacts={action:args.out}
+            if not data['evidence_complete']:code=cli.FINDINGS
         elif action=="visual-swatch":
             from .visual_swatch import swatches
             data=swatches(args);artifacts={action:args.out/"bindings.json"}
@@ -358,7 +365,7 @@ def run(args, sub):
             data=edit(args);artifacts=({action:args.out/"COST.json"} if action=="visual-cost" else {action:args.out/"map.pugc","comparison":args.out/"COMPARE.jpg"})
         elif action=="sector-draft":
             from .sector_draft import run as draft
-            data=draft(args);artifacts={action:args.out/"RESULT.json","baseline":args.out/"baseline.pugc","structures":args.out/"structures.pugc","visual-defects":args.out/"visible-defects.json"}
+            data=draft(args);data.update(visual_state="geometric_draft_not_visual_acceptance",next="Open real textured source and native cameras, iterate and use visual-preflight; NAV success does not prove visual quality.");artifacts={action:args.out/"RESULT.json","baseline":args.out/"baseline.pugc","structures":args.out/"structures.pugc","visual-defects":args.out/"visible-defects.json"}
         elif action=="sector-cameras":
             from .sector_camera_route import make
             if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
@@ -514,9 +521,9 @@ def run(args, sub):
             if not code
             else [
                 cli.diagnostic(
-                    "reference_gate_failed",
-                    "One or more declared geometric gates failed.",
-                    "Inspect the overlay and fix specific misses before publishing.",
+                    "visual_evidence_incomplete" if action=="visual-preflight" else "reference_gate_failed",
+                    "Visual evidence is incomplete; do not promote the draft." if action=="visual-preflight" else "One or more declared geometric gates failed.",
+                    "Open the preflight report, render and compare the missing views/alternatives/revisions." if action=="visual-preflight" else "Inspect the overlay and fix specific misses before publishing.",
                 )
             ]
         )

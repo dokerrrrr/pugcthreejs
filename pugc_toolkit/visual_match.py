@@ -192,4 +192,5 @@ def run(a):
     save(out/'MATCH.json',report)
     from .visual_match_page import publish
     publish(out,report,b,base)
-    return {'offers':len(selected),'selected_original_features':len(ids),'source_identity':types,'input_appearance':provenance['mode'],'html':str(out/'MATCH.html'),'report':str(out/'MATCH.json'),'native_written':False}
+    from .visual_workflow import ADVICE
+    return {'next':ADVICE,'colour_evidence_available':provenance['colour_evidence_available'],'offers':len(selected),'selected_original_features':len(ids),'source_identity':types,'input_appearance':provenance['mode'],'html':str(out/'MATCH.html'),'report':str(out/'MATCH.json'),'native_written':False}

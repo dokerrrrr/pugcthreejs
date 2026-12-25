@@ -44,7 +44,7 @@ def ingest(dest,bundle,extra,ref,navhash,roi):
                 if q.get('eye_source_hu') is not None and q.get('target_source_hu') is not None:eye,target=frame.source_to_game([q['eye_source_hu'],q['target_source_hu']]).tolist()
                 elif idx.get('input_alignment')==ref.get('alignment'):eye,target=q['eye_game_cm'],q['target_game_cm']
                 else:raise ValueError('Camera poses require original coordinates or the matching alignment.')
-                cams.append(dict(id='view-%02d'%(j+1),title=q.get('title','Original camera'),eye_cm=eye,target_cm=target,hfov_deg=q['hfov_deg'],origin='source bundle measurement; not an original photograph pose'))
+                cams.append(dict(id='view-%02d'%(j+1),title=q.get('title','Original camera'),eye_cm=eye,target_cm=target,hfov_deg=q['hfov_deg'],origin='source bundle measurement; not an original photograph pose',view_kind=q.get('view_kind','author-supplied')))
     for path in extra or []:
         p=Path(path)
         if not p.is_file() or p.stat().st_size>24<<20:raise ValueError('Use bounded local original photographs.')
@@ -52,20 +52,47 @@ def ingest(dest,bundle,extra,ref,navhash,roi):
     return photos,cams
 
 def automatic_cameras(core,roi,navpoints):
-    b=np.asarray(roi).reshape(2,3);mid=b.mean(0);span=np.maximum(b[1]-b[0],50);poses=[]
-    def add(eye,look,title):
-        if np.linalg.norm(eye-look)>1:poses.append(dict(id='view-%02d'%(len(poses)+1),eye_cm=np.round(eye,3).tolist(),target_cm=np.round(look,3).tolist(),title=title,hfov_deg=79.,origin='source-only derived camera; not a registered photo'))
-    if navpoints:
-        q=np.asarray(navpoints);q=q[np.all((q>=b[0]-1)&(q<=b[1]+1),axis=1)]
-        if len(q):
-            take=[np.linalg.norm(q[:,:2]-mid[:2],axis=1).argmin()]
-            for _ in range(min(7,len(q)-1)):take.append(np.linalg.norm(q[:,None,:]-q[take][None,:,:],axis=2).min(1).argmax())
-            for n,i in enumerate(dict.fromkeys(take)):
-                eye=q[i]+[0,0,164];v=mid-eye;v[2]=0
-                if np.linalg.norm(v)<20:v=np.array([1.,0.,0.])
-                v/=np.linalg.norm(v);add(eye,eye+v*550+[0,0,-25],'Measured walking level %d'%(n+1))
-    for n,(x,y) in enumerate(((-1,-1),(1,-1),(1,1),(-1,1))):
-        eye=mid+np.array([x*span[0]*.73,y*span[1]*.73,max(span[:2])*.55]);add(eye,mid,'Original scene overview %d'%(n+1))
+    """Generate diverse source-only starting views, not an exhaustive coverage guarantee."""
+    b=np.asarray(roi).reshape(2,3);mid=b.mean(0);span=np.maximum(b[1]-b[0],50);poses=[];seen=set()
+    def add(eye,look,title,kind):
+        eye=np.round(eye,3);look=np.round(look,3)
+        key=tuple(np.r_[eye,look])
+        if np.linalg.norm(eye-look)>1 and key not in seen:
+            seen.add(key);poses.append(dict(id='view-%02d'%(len(poses)+1),eye_cm=eye.tolist(),target_cm=look.tolist(),title=title,hfov_deg=79.,view_kind=kind,origin='source-only derived camera; not a registered photo'))
+    q=np.asarray(navpoints).reshape(-1,3);q=q[np.all((q>=b[0]-1)&(q<=b[1]+1),axis=1)]
+    take=[]
+    if len(q):
+        take=[np.linalg.norm(q[:,:2]-mid[:2],axis=1).argmin()]
+        for _ in range(min(7,len(q)-1)):
+            d=np.linalg.norm(q[:,None,:]-q[take][None,:,:],axis=2).min(1);d[take]=-1
+            take.append(int(d.argmax()))
+    def ground(i,angle,kind,number):
+        eye=q[i]+[0,0,164];v=mid-eye;v[2]=0
+        # Interior-facing view plus distinct reverse/side perspectives.
+        if np.linalg.norm(v)<20:v=np.array([1.,0.,0.])
+        v/=np.linalg.norm(v);theta=np.radians(angle);v=np.array([v[0]*np.cos(theta)-v[1]*np.sin(theta),v[0]*np.sin(theta)+v[1]*np.cos(theta),0.])
+        dist=275 if kind=='detail' else 550
+        add(eye,eye+v*dist+[0,0,-85 if kind=='detail' else -25],kind.capitalize()+' '+str(number),kind)
+    if take:ground(take[0],0,'player',1)
+    # Do not put every overview after a long list that is usually truncated.
+    for n,(x,y) in enumerate(((-1,-1),(1,1),(-1,1),(1,-1))):
+        eye=mid+np.array([x*span[0]*.73,y*span[1]*.73,max(span[:2])*.55]);add(eye,mid,'Original scene overview '+str(n+1),'overview')
+        if n+1<len(take):
+            ground(take[n+1],0,'player',n+2);ground(take[n+1],95,'transition',n+1)
+        if n<len(take):ground(take[n],-60,'detail',n+1)
+    if take:
+        ground(take[0],180,'transition',0)
+        for n,i in enumerate(take[5:],6):
+            ground(i,0,'player',n);ground(i,105,'transition',n);ground(i,-65,'detail',n)
+    else:
+        # No gameplay height is known. These are exterior/close geometry views,
+        # not asserted player or playable transition cameras.
+        for n,(x,y) in enumerate(((-1,0),(0,-1),(1,0),(0,1))):
+            eye=mid+np.array([x*span[0]*.85,y*span[1]*.85,span[2]*.10])
+            add(eye,mid,'Low oblique '+str(n+1),'detail')
+            for side in (-1,1):
+                target=mid+np.array([-y*span[0]*.24*side,x*span[1]*.24*side,0.])
+                add(eye,target,'Detail '+str(n+1)+' / '+str(side),'detail')
     return poses
 
 def camera(cam,size):

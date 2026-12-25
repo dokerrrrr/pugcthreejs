@@ -2,14 +2,15 @@
 Unlike an unregistered photo, a rendered point on a measured plane has a known world spacing."""
 import numpy as np
 from .visual_book import camera,read
+from .visual_source_trust import assess
 from .visual_match_evidence import open_local
 from .appearance_palette import _lab,SRGB,appearance_distance
 from .sector_pattern import metric
 
 def original_plane(book,base,view,fs,center,axes,extent,side=49):
-    known=read(base/'appearance-provenance.json')['materials'];modes={known.get(i,{}).get('appearance') for f in fs for i in f.get('appearance_ids',[])}
-    if not modes or not all(i in ('source_diffuse','source_embedded_or_declared_diffuse','original_local_vmt_base_diffuse','source_constant_base_color') for i in modes):
-        return None,{'status':'no trusted original diffuse on the selected measured plane; no proxy scale or pattern inferred'}
+    known=read(base/'appearance-provenance.json')['materials'];eligible,material_evidence=assess(known,fs,physical=True)
+    if not eligible:
+        return None,{'status':'no trusted original diffuse on the selected measured plane; no proxy or approximate-shader scale or pattern inferred','material_evidence':material_evidence}
     h=w=side;coords=(np.arange(side)+.5)/side-.5;x,y=np.meshgrid(coords,coords)
     face=np.asarray(center)+axes[:,2]*extent[2]*.5
     points=face+x[:,:,None]*extent[0]*axes[:,0]+y[:,:,None]*extent[1]*axes[:,1]
@@ -17,7 +18,7 @@ def original_plane(book,base,view,fs,center,axes,extent,side=49):
     safe=np.where(ok,z,np.inf);u=(q[:,:,0]*n/safe-l)/(r-l);v=1-(q[:,:,1]*n/safe-b)/(t-b);ok&=(u>=0)&(u<1)&(v>=0)&(v<1)
     px=np.clip((u*size[0]).astype(int),0,size[0]-1);py=np.clip((v*size[1]).astype(int),0,size[1]-1)
     rgb=np.asarray(open_local(base,rec['file']));idx=np.asarray(open_local(base,rec['id_file']),int);c=idx[:,:,0]+256*idx[:,:,1]+65536*idx[:,:,2];ids=[book['render_instance_order'].index(x['feature_id'])+3 for x in fs];ok&=np.isin(c[py,px],ids)
-    obs=np.unique((py*size[0]+px)[ok]).size;report={'status':'selected registered, non-occluded pixel samples; physically measured plane, includes source lighting','supported_sample_fraction':round(float(ok.mean()),4),'unique_original_pixels':obs,'metric_span_cm':np.round(extent[:2],2).tolist()}
+    obs=np.unique((py*size[0]+px)[ok]).size;report={'status':'selected registered, non-occluded pixel samples; physically measured plane, includes source lighting','supported_sample_fraction':round(float(ok.mean()),4),'unique_original_pixels':obs,'metric_span_cm':np.round(extent[:2],2).tolist(),'material_evidence':material_evidence}
     if ok.mean()<.62 or obs<200:return None,{**report,'status':'too little original coverage or too much perspective minification; not used'}
     lab=_lab(SRGB[rgb[py,px]]);return metric(lab,ok,extent[:2],axes[:,:2].T),report
 
