@@ -65,7 +65,8 @@ def _lzma(data, declared_size):
 
 
 class _Bsp:
-    def __init__(self, stream, size):
+    def __init__(self, stream, size, *, read_cap=_READ_CAP):
+        self.read_cap = read_cap
         self.stream, self.size = stream, size
         self.touched = self.expanded = 0
         self.requested = set()
@@ -92,7 +93,7 @@ class _Bsp:
     def at(self, offset, length):
         if not (0 <= length <= _LUMP_CAP and 0 <= offset <= self.size - length):
             _fail("invalid or oversized byte range")
-        if self.touched + length > _READ_CAP:
+        if self.touched + length > self.read_cap:
             _fail("selected range read budget exceeded")
         self.stream.seek(offset)
         data = self.stream.read(length)
@@ -178,13 +179,48 @@ def _pak_index(bsp):
         duplicates = set()
         for entry in archive.infolist():
             name = _model_key(entry.filename)
-            if name.endswith((".mdl", ".vvd", ".vtx", ".phy")):
+            # Logical asset keys only. Never extract or resolve member names as OS paths.
+            if ((name.startswith("models/") and name.endswith((".mdl", ".vvd", ".vtx", ".phy")))
+                    or (name.startswith("materials/") and name.endswith((".vmt", ".vtf")))
+                    or (name.startswith("maps/") and name.endswith(".nav"))):
+                if (len(name) > 512 or any(p in ("", ".", "..") for p in name.split("/"))
+                        or any(ord(c) < 32 or c == ":" for c in name)):
+                    continue
                 if name in index:
                     duplicates.add(name)
                 index[name] = entry
         return archive, {name: entry for name, entry in index.items() if name not in duplicates}, "indexed"
     except (ValueError, EOFError, OSError, UnicodeError, zipfile.BadZipFile, struct.error):
         return None, {}, "invalid_pak_directory"
+
+
+def _embedded_nav(archive, packing, stem, bsp):
+    """Identity evidence from exactly the map-named member; no NAV data exported."""
+    if not stem or "/" in stem or "\\" in stem:
+        return None
+    name = f"maps/{stem.casefold()}.nav"
+    entry = packing.get(name)
+    if entry is None:
+        return None  # absent or ambiguous (case-insensitive duplicate)
+    result = {"member": name}
+    if (entry.compress_type not in _ZIP_MODEL_CODECS or entry.flag_bits & 1
+            or not 0 < entry.file_size <= 16 << 20 or entry.compress_size > 16 << 20
+            or entry.compress_size + 131072 > bsp.read_cap - bsp.touched):
+        return dict(result, status="unsupported_or_over_budget")
+    try:
+        h = hashlib.sha256()
+        total = 0
+        with archive.open(entry) as stream:
+            while chunk := stream.read(65536):
+                total += len(chunk)
+                if total > entry.file_size:
+                    raise ValueError("NAV member size mismatch")
+                h.update(chunk)
+        if total == entry.file_size:  # end of ZIP stream also checks CRC
+            return dict(result, status="verified_member_bytes", bytes=total, sha256=h.hexdigest())
+    except _STREAM_ERRORS:
+        pass
+    return dict(result, status="unreadable_member")
 
 
 def _mdl_bounds(raw, length, provenance):
@@ -298,7 +334,7 @@ def _selected_meshes(props, selections, archive, packing, limits=None, *, with_u
         if key in wanted:
             wanted[key].append(prop)
     out, report = {}, []
-    acquired = triangle_total = part_total = 0
+    acquired = triangle_total = part_total = vertex_total = 0
     for key, label in selections.items():
         placements = wanted[key]
         row = {"model": label, "matched_static_placements": len(placements)}
@@ -324,20 +360,27 @@ def _selected_meshes(props, selections, archive, packing, limits=None, *, with_u
             row["status"] = "aggregate_packed_model_budget_exhausted"
             continue
         acquired += size
-        seen, use, use_parts, instances = {}, 0, 0, []
+        seen, use, use_parts, use_verts, instances = {}, 0, 0, 0, []
         try:
             raw = tuple(archive.read(entry) for entry in entries)
+            origins = {k:getattr(entry,"origin","embedded_source_bsp_pak") for k,entry in zip(("mdl","vvd","vtx"), entries)}
+            external = any(o!="embedded_source_bsp_pak" for o in origins.values())
+            if external:row["studio_component_origins"] = origins
             for prop in placements:
                 skin = prop["skin"]
                 if skin not in seen:
                     if len(seen) >= 8:
                         raise ValueError("more than eight actual skins for this selected label")
                     evidence, parts = render_parts(*raw, skin=skin, with_uv=with_uv)
-                    seen[skin] = evidence, parts, sum(len(p["faces"]) for p in parts)
-                evidence, parts, count = seen[skin]
+                    if external:
+                        evidence = dict(evidence, provenance="explicit_local_static_studio_mesh", studio_component_origins=origins)
+                    seen[skin] = evidence, parts, sum(len(p["faces"]) for p in parts), sum(len(p["vertices"]) for p in parts)
+                evidence, parts, count, num_verts = seen[skin]
+                use_verts += num_verts
                 use += count
                 use_parts += len(parts)
-                if use + triangle_total > limits["added_triangles"] or use_parts + part_total > limits["added_parts"]:
+                if (use + triangle_total > limits["added_triangles"] or use_parts + part_total > limits["added_parts"]
+                        or "added_vertices" in limits and use_verts + vertex_total > limits["added_vertices"]):
                     break
                 instances.append((prop["id"], (evidence, parts, evidence["provenance"])))
         except _STREAM_ERRORS as exc:
@@ -347,9 +390,10 @@ def _selected_meshes(props, selections, archive, packing, limits=None, *, with_u
             row["status"] = "packed_part_or_triangle_budget_exhausted"
             continue
         triangle_total += use
+        vertex_total += use_verts
         part_total += use_parts
         out.update(instances)
-        row.update(status="placed_render_mesh", placed_triangles=use,
+        row.update(status="placed_render_mesh", placed_triangles=use, placed_vertices=use_verts,
                    placement_ids=[p["id"] for p in placements],
                    coverage="reference_render_mesh_not_collision")
     return out, report
@@ -386,9 +430,10 @@ def _transform_bounds(evidence, matrix, origin, scale):
                    for v in itertools.product(*zip(lo, hi)))
 
 
-def bind_models(geometry, props, model_files, archive=None, packing=None, *, selected_parts=None):
+def bind_models(geometry, props, model_files, archive=None, packing=None, *, selected_parts=None, embedded_packing=None):
     """Attach real evidence only. Never insert an MDL-box proxy as geometry."""
     model_files, packing = model_files or {}, packing or {}
+    embedded = packing if embedded_packing is None else embedded_packing
     selected_parts = selected_parts or {}
     model_evidence = {}
     prop_stats = Counter()
@@ -416,19 +461,19 @@ def bind_models(geometry, props, model_files, archive=None, packing=None, *, sel
                                 or entry.compress_type not in _ZIP_MODEL_CODECS):
                             raise ValueError("embedded MDL has unsupported compression or exceeds model size limit")
                         with archive.open(entry) as stream:
-                            evidence = _mdl_bounds(stream.read(_MDL_HEADER), entry.file_size, "embedded_mdl_header")
+                            evidence = _mdl_bounds(stream.read(_MDL_HEADER), entry.file_size, "explicit_local_studio_header" if hasattr(entry,"origin") else "embedded_mdl_header")
                         resource = evidence["provenance"]
                 except (ValueError, RuntimeError, NotImplementedError, OSError, EOFError, zipfile.BadZipFile, struct.error, zlib.error):
                     pass
                 model_evidence[key] = evidence, parts, resource
             evidence, parts, resource = selected_parts[prop["id"]] if packed else model_evidence[key]
             prop["model_status"] = resource
-            if key in packing:
+            if key in embedded:
                 stem = key.removesuffix(".mdl")
                 prop["embedded_companions"] = {
-                    "vvd": stem + ".vvd" in packing,
-                    "vtx": any(stem + ext in packing for ext in (".dx90.vtx", ".vtx")),
-                    "phy": stem + ".phy" in packing,
+                    "vvd": stem + ".vvd" in embedded,
+                    "vtx": any(stem + ext in embedded for ext in (".dx90.vtx", ".vtx")),
+                    "phy": stem + ".phy" in embedded,
                 }
             if evidence is None:
                 prop["geometry_status"] = "placement_only"
@@ -440,22 +485,26 @@ def bind_models(geometry, props, model_files, archive=None, packing=None, *, sel
                     prop["bounds_source"] = _transform_bounds(evidence, matrix, origin, scale)
                     prop["geometry_status"] = "declared_bounds_only"
                 else:
+                    local_studio = packed and resource == "explicit_local_static_studio_mesh"
                     names = []
                     bounds = []
                     for i, part in enumerate(parts):
                         name = f'{prop["id"]}/mesh:{i}'
-                        label = part["material"]
+                        raw_label = part["material"]
+                        candidates = part.get("material_candidates", [])
+                        label = next((q for q in candidates if "materials/" + q + ".vmt" in packing), raw_label)
                         vertices = [_transformed(v, matrix, origin, scale) for v in part["vertices"]]
                         bounds += _bounds(vertices[j] for f in part["faces"] for j in f)
                         surface = {"mode": "vbsp21", "index": f"{key}:{label}", "uv": part.get("uv"),
-                                   "kind": "packed_prop_mesh" if packed else "explicit_prop_mesh",
+                                   "kind": "external_studio_prop_mesh" if local_studio else "packed_prop_mesh" if packed else "explicit_prop_mesh",
+                                   **({"studio_material_label":raw_label, "studio_material_candidates":candidates} if candidates else {}),
                                    "surface_flags": 0}
                         geometry.add(name, label, vertices, part["faces"],
                                      surface_data=surface if geometry.surfaces else None)
                         names.append(name)
                     prop["bounds_source"] = _bounds(bounds)
                     prop["part_names"] = names
-                    prop["geometry_status"] = "packed_render_mesh" if packed else "supplied_mesh"
+                    prop["geometry_status"] = "packed_render_mesh" if packed and not local_studio else "supplied_mesh"
             prop_stats[prop["geometry_status"]] += 1
     finally:
         if archive is not None:
@@ -673,16 +722,25 @@ def _oriented(faces, vertices, normal):
     return result
 
 
-def _disp_grid(base, start, power, offsets):
+def _disp_grid(base, start, power, offsets, *, registration=None):
     # Grid X steps toward the PREVIOUS oriented corner; grid Y advances
     # toward the NEXT corner in the original BSP surfedge winding.
     n = (1 << power) + 1
-    first = min(range(4), key=lambda i: sum(x*x for x in _sub(base[i], start)))
+    candidates = sorted((math.dist(v, start), i) for i, v in enumerate(base))
+    (distance, first), (runner_up, _) = candidates[:2]
     p0, p1, p2, p3 = (*base[first:], *base[:first])
     # StartPosition is the named corner: a wrong face reference must not
     # silently create a mirrored/rotated visual approximation.
-    if sum(x*x for x in _sub(p0, start)) > 0.25:
-        _fail("displacement start is not a base-quad corner")
+    if distance > .5:
+        # Minor compile-time drift may exceed 0.5 HU; tolerate at most 1 HU
+        # (2.54 cm), only when the runner-up is at least 16 times farther.
+        # The grid is still generated on the original surfedge corners.
+        if distance > 1. or runner_up < 16 * distance:
+            _fail("displacement start is not an unambiguous base-quad corner")
+        if registration is not None:
+            registration(distance, runner_up, first)
+    elif runner_up <= distance + 1e-8:
+        _fail("displacement start is not a unique base-quad corner")
     vertices, bases, triangles = [], [], []
     for y in range(n):
         fy = y / (n - 1)
@@ -700,7 +758,7 @@ def _disp_grid(base, start, power, offsets):
     return vertices, bases, triangles
 
 
-def _displacement(info, verts, tri_tags, index, face, base):
+def _displacement(info, verts, tri_tags, index, face, base, *, registration=None, paint=None):
     # Source SDK ddispinfo_t: startPosition, DispVertStart, DispTriStart,
     # power, ... and MapFace at byte 36. Network LE record stride 176.
     info.interval(index, 1)
@@ -716,12 +774,27 @@ def _displacement(info, verts, tri_tags, index, face, base):
     def offsets():
         for i in verts.interval(vert, ((1 << power) + 1)**2):
             x, y, z, distance, alpha = verts.at(i)
+            if paint is not None:paint.append(alpha)
             yield _position((x * distance, y * distance, z * distance))
 
-    return _disp_grid(base, start, power, offsets())
+    return _disp_grid(base, start, power, offsets(), registration=registration)
 
 
-def _faces(bsp, geometry, entities):
+def _visual_source_box(options):
+    """Conservative inverse image AABB of the aligned visual halo, in Source HU.
+    Never use base corners to cull displacements: offsets can move them into view.
+    """
+    if not options or "world_scope_cm" not in options:
+        return None
+    lo, hi = options["world_scope_cm"][:3], options["world_scope_cm"][3:]
+    m, dst, orig = options["matrix_cm"], options["game_origin"], options["source_origin"]
+    # Refscene's frame is an orthogonal, uniformly scaled basis.
+    sq = sum(v*v for v in m[0])
+    return _bounds([o + sum(row[k]*(x-d) for row,x,d in zip(m,point,dst))/sq
+                    for k,o in enumerate(orig)] for point in itertools.product(*zip(lo,hi)))
+
+
+def _faces(bsp, geometry, entities, roi=None):
     face_lump = 7 if bsp.lumps[7][1] else 58
     if bsp.lumps[face_lump][2] not in (0, 1):
         _fail("unsupported face lump version")
@@ -741,6 +814,16 @@ def _faces(bsp, geometry, entities):
     # Full-res tessellation is an offline visual reference, not Source collision/LOD.
     disptris = bsp.records(48, "<H")
     counts = Counter()
+    scope = _visual_source_box(roi)
+    scope_stats = {"whole_parts_outside_halo": 0, "triangles_outside_halo": 0, "scanned_world_triangles": 0}
+    reg = {"extended_tolerance_count": 0, "max_error_hu": 0., "examples": [],
+           "policy": "nearest actual quad corner; above 0.5 HU require <=1 HU and runner-up distance >=16 times nearest; retain original surfedge vertices"}
+    def record_drift(distance, runner_up, corner):
+        reg["extended_tolerance_count"] += 1
+        reg["max_error_hu"] = max(reg["max_error_hu"], distance)
+        if len(reg["examples"]) < 64:
+            reg["examples"].append({"face_index": i, "displacement_index": disp, "corner_index": corner,
+                                    "error_hu": distance, "runner_up_hu": runner_up})
     material_coverage = [Counter() for _ in materials]
     for i in range(faces.count):
         face = faces.at(i)
@@ -783,18 +866,29 @@ def _faces(bsp, geometry, entities):
         if face[-3] & 0x7fff:
             omissions["face_primitive_overrides_not_reconstructed"] += 1
         kind = "face"
+        paint = [] if geometry.surfaces and disp >= 0 else None
         if disp >= 0:
-            vs, uv_basis, fs = _displacement(dispinfo, dispverts, disptris, disp, i, base)
+            vs, uv_basis, fs = _displacement(dispinfo, dispverts, disptris, disp, i, base, registration=record_drift, paint=paint)
             kind = "displacement"
         else:
             vs = uv_basis = base
             fs = [(0, j, j+1) for j in range(1, count-1)]
+        if scope is not None:
+            scope_stats["scanned_world_triangles"] += len(fs)
+            if scope_stats["scanned_world_triangles"] > 2_000_000:
+                _fail("visual world scan exceeds 2M input triangles; export a bounded source sector")
+            posed = ([_transformed(v, *transforms[model]) for v in vs] if model else vs)
+            actual = _bounds(posed)
+            if any(a > d+1e-5 or b < c-1e-5 for a,b,c,d in zip(*actual, *scope)):
+                scope_stats["whole_parts_outside_halo"] += 1
+                scope_stats["triangles_outside_halo"] += len(fs)
+                continue
         # Establish orientation on the undeformed plane so legal folds do not
         # get individually flipped back toward the brush normal.
         fs = _oriented(fs, uv_basis, normal)
         if model:
             rotation, origin = transforms[model]
-            vs = [_transformed(v, rotation, origin) for v in vs]
+            vs = posed if scope is not None else [_transformed(v, rotation, origin) for v in vs]
         surface = None
         if geometry.surfaces:
             uv = None
@@ -816,6 +910,10 @@ def _faces(bsp, geometry, entities):
                        "texinfo_index": tex, "texture_dimensions": dims, "kind": kind,
                        "source_reflectivity_rgb": reflectivity, "face_index":i,
                        "lightmap_texinfo":light_uv,"light_uv_method":"source_displacement_grid" if disp>=0 else "brush_texinfo"}
+            # CDispVert.m_flAlpha follows the very same DispVertStart row as XYZ.
+            # Source stores a vertex colour, not a per-triangle material choice.
+            if paint is not None and all(math.isfinite(a) and -1 <= a <= 256 for a in paint):
+                surface["displacement_paint_alpha"]=[max(0.,min(1.,a/255.)) for a in paint]
         name = "world" if model == 0 else f"brushmodel:{model}/{source_classes[model]}"
         geometry.add(f"{name}/{kind}:{i}", material, vs, fs, surface_data=surface)
         counts["compiled_face_parts"] += 1
@@ -832,10 +930,12 @@ def _faces(bsp, geometry, entities):
          "render_triangles": cov["triangles"]}
         for i, ((name, dims, reflectivity), cov) in enumerate(zip(materials, material_coverage))
     ]
-    return face_lump, dict(sorted(counts.items())), omissions, material_evidence
+    if reg["extended_tolerance_count"]:
+        geometry.warnings.append(f"{reg['extended_tolerance_count']} verified displacement corner registration(s) exceeded 0.5 HU. Original vertices retained; see displacement_start_registration.")
+    return face_lump, dict(sorted(counts.items())), omissions, material_evidence, reg, scope_stats if scope is not None else None
 
 
-def _roi_meshes(props, options, model_files, archive, packing, *, with_uv=False):
+def _roi_meshes(props, options, model_files, archive, packing, *, with_uv=False, room=None):
     """Bounded spatial opt-in: header boxes *select* known meshes, never replace them."""
     roi = options["bounds_cm"]
     context = options["context_cm"]
@@ -846,6 +946,10 @@ def _roi_meshes(props, options, model_files, archive, packing, *, with_uv=False)
     diagonal = max(1.,math.dist(low,high))
     preset=options.get("preset","standard")
     limits=({"model_attempts":240,"aggregate_asset_bytes":160<<20,"added_triangles":525000,"added_parts":4600} if preset=="creator-views" else {"model_attempts":120,"aggregate_asset_bytes":72<<20,"added_triangles":280000,"added_parts":3600} if preset=="creator" else _PACKED_EXPANDED_LIMITS if preset=="expanded" else _PACKED_DEFAULT_LIMITS)
+    limits = dict(limits)
+    if room is not None:
+        for k, cap in room.items():
+            limits[k] = min(cap, limits.get(k, cap))
     # Fixed physical cells, bounded representative samples of large headers.
     # These are a prioritization heuristic, not generated geometry.
     def cells(bounds):
@@ -878,7 +982,7 @@ def _roi_meshes(props, options, model_files, archive, packing, *, with_uv=False)
                     if (max(entry.file_size,entry.compress_size)<=_MODEL_CAP
                             and entry.compress_type in _ZIP_MODEL_CODECS):
                         with archive.open(entry) as stream:
-                            evidence=_mdl_bounds(stream.read(_MDL_HEADER),entry.file_size,"embedded_mdl_header")
+                            evidence=_mdl_bounds(stream.read(_MDL_HEADER),entry.file_size,"explicit_local_studio_header" if hasattr(entry,"origin") else "embedded_mdl_header")
                 except _STREAM_ERRORS:
                     pass
             header_cache[key]=evidence
@@ -977,7 +1081,8 @@ def _roi_meshes(props, options, model_files, archive, packing, *, with_uv=False)
                             "selected_cells_before_decode":len(covered)},
         "matching_contract":"all eligible static placements of each selected model, or none; full render meshes not spatially cropped",
         "bounds_semantics":"header-bound overlaps are conservative; unknown-size external placements tested by origin only, so off-ROI origin cannot prove no overlap",
-        "models_with_complete_packed_companions_in_scope":len(groups),"model_attempt_cap":limits["model_attempts"],
+        "models_with_complete_packed_companions_in_scope":sum(all(not hasattr(e,"origin") for e in _packed_entries(packing,k)) for k in groups),
+        "models_with_complete_studio_companions_in_scope":len(groups),"model_attempt_cap":limits["model_attempts"],
         "models_attempted":len(chosen),"models_not_attempted":len(qualified)-len(chosen),
         "matching_static_placements":len(eligible),"placed_render_mesh_instances":len(decoded),
         "known_header_bounds_outside_scope":outside,"unknown_size_origins_outside_scope":unknown_outside,
@@ -990,23 +1095,40 @@ def _sub_point(a,b):
     return tuple(x-y for x,y in zip(a,b))
 
 
-def read_vbsp(stream, size, geometry, model_files=None, packed_models=None, packed_roi=None):
+def read_vbsp(stream, size, geometry, model_files=None, packed_models=None, packed_roi=None, *, map_stem=None):
     bsp = _Bsp(stream, size)
     if bsp.lumps[0][1] > (8 << 20):
         _fail("entity lump exceeds 8 MiB")
     entities = _entities(bsp.lump(0))
-    face_lump, counts, omissions, material_evidence = _faces(bsp, geometry, entities)
+    face_lump, counts, omissions, material_evidence, registration, world_scope = _faces(bsp, geometry, entities, packed_roi)
     static, props = _game_lump(bsp)
     entity_props, ent_omissions = _entity_props(entities)
     props += entity_props
     omissions.update(ent_omissions)
-    archive, packing, pak_status = _pak_index(bsp) if props or packed_models or packed_roi is not None else (None, {}, "not_needed")
+    archive, packing, pak_status = _pak_index(bsp) if map_stem or props or packed_models or packed_roi is not None else (None, {}, "not_needed")
+    embedded_nav = _embedded_nav(archive, packing, map_stem, bsp)
+    embedded = packing
+    mounted = None
+    if packed_roi and packed_roi.get("local_model_roots"):
+        from .refstudio_assets import MountedModels
+        mounted = MountedModels(archive, embedded, props, packed_roi["local_model_roots"])
+        archive, packing = mounted, mounted.index
     roi_report = None
     if packed_roi is not None:
-        selected, selection_report, roi_report = _roi_meshes(props, packed_roi, model_files, archive, packing, with_uv=geometry.surfaces)
+        room = None
+        if world_scope is not None:
+            cap = packed_roi["ir_limits"]
+            used = {"triangles": geometry.triangles, "vertices": geometry.vertex_count, "parts": len(geometry.parts)}
+            room = {"added_"+k: limit-used[k] for k,limit in cap.items()}
+            if min(room.values()) < 0:
+                _fail("visible world alone exceeds bounded reference IR; choose a smaller source region")
+            world_scope.update(bounds_game_cm=packed_roi["world_scope_cm"], retained_world=used,
+                               reference_ir_caps=cap, scan_triangle_cap=2_000_000,
+                               semantics="conservative AABB of whole posed/deformed face; no triangle decimation")
+        selected, selection_report, roi_report = _roi_meshes(props, packed_roi, model_files, archive, packing, with_uv=geometry.surfaces, room=room)
     else:
         selected, selection_report = _selected_meshes(props, packed_models, archive, packing, with_uv=geometry.surfaces) if packed_models else ({}, [])
-    stats = bind_models(geometry, props, model_files, archive, packing, selected_parts=selected)
+    stats = bind_models(geometry, props, model_files, archive, packing, selected_parts=selected, embedded_packing=embedded)
     if roi_report is not None:
         by_zone = {zone: Counter(p["geometry_status"] for p in props
                     if p.get("packed_roi", {}).get("zone") == zone)
@@ -1018,7 +1140,7 @@ def read_vbsp(stream, size, geometry, model_files=None, packed_models=None, pack
         roi_report["eligible_unresolved_geometry_instances"] = (
             roi_report["matching_static_placements"] - roi_report["eligible_render_mesh_instances"])
         geometry.warnings.append(
-            f"Packed ROI selected {roi_report['placed_render_mesh_instances']} real static render mesh placement(s); "
+            f"Source ROI selected {roi_report['placed_render_mesh_instances']} real static render mesh placement(s); "
             f"{roi_report['eligible_unresolved_geometry_instances']} in-scope static placements remain unresolved "
             "as geometry, according to header bounds or available origins. See packed_roi_selection."
         )
@@ -1049,9 +1171,13 @@ def read_vbsp(stream, size, geometry, model_files=None, packed_models=None, pack
         "nominal_units": "Hammer units, 2.54 cm/HU world-scale convention; can be calibrated by caller",
         "counts": counts, "static_prop_lump": static, "static_props": props,
         "materials": material_evidence,
+        "displacement_start_registration": registration,
+        **({"explicit_source_model_library":mounted.report()} if mounted else {}),
+        **({"visual_world_scope": world_scope} if world_scope is not None else {}),
+        **({"embedded_nav": embedded_nav} if embedded_nav is not None else {}),
         **({"packed_model_selection": selection_report} if selection_report or packed_roi is not None else {}),
         **({"packed_roi_selection": dict(roi_report, model_results=selection_report)} if roi_report is not None else {}),
-        "pak_model_directory": {"status": pak_status, "mdl_entries": sum(k.endswith(".mdl") for k in packing)},
+        "pak_model_directory": {"status": pak_status, "mdl_entries": sum(k.endswith(".mdl") for k in embedded)},
         "omissions": {k: v for k, v in sorted(omissions.items()) if v},
         "io": {"file_bytes": size, "adapter_bytes_read": bsp.touched, "selected_lumps": sorted(bsp.requested)},
     }

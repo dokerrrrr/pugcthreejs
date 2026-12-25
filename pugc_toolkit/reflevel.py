@@ -72,10 +72,10 @@ def read_level(path: Path, *, _raw: bytes | None = None, _surfaces: bool = False
         from .refvbsp import HU_CM, read_vbsp, stream_size
         if data is None:
             with path.open("rb") as stream:
-                level_evidence = read_vbsp(stream, stream_size(stream), result, model_files, packed_models, packed_roi)
+                level_evidence = read_vbsp(stream, stream_size(stream), result, model_files, packed_models, packed_roi, map_stem=path.stem)
         else:
             from io import BytesIO
-            level_evidence = read_vbsp(BytesIO(data), len(data), result, model_files, packed_models, packed_roi)
+            level_evidence = read_vbsp(BytesIO(data), len(data), result, model_files, packed_models, packed_roi, map_stem=path.stem)
         units = HU_CM
     else:
         if packed_models or packed_roi is not None:
@@ -135,6 +135,7 @@ class _Geometry:
         self.parts: list[dict] = []
         self.warnings: list[str] = []
         self.triangles = 0
+        self.vertex_count = 0
         self.brush_checks = 0
         self.brush_clip_work = 0
         self.editor_counts = Counter()
@@ -144,6 +145,7 @@ class _Geometry:
         if not faces:
             return
         self.triangles += len(faces)
+        self.vertex_count += len(vertices)
         if self.triangles > _MAX_TRIANGLES or len(self.parts) >= _MAX_PARTS:
             raise ValueError("level exceeds output geometry limits")
         self.parts.append({

@@ -29,12 +29,28 @@ function loadOnce(requests, url, load) {
   return requests.get(url);
 }
 
+// Large original scenes must not enqueue thousands of simultaneous fetches.
+async function mapBounded(items, limit, visit) {
+  const out = new Array(items.length);
+  let index = 0;
+  const worker = async () => {
+    while (index < items.length) {
+      const i = index++;
+      out[i] = await visit(items[i]);
+    }
+  };
+  await Promise.all(Array.from({length: Math.min(limit, items.length)}, worker));
+  return out;
+}
+
 function geometry(resource, data) {
   const positionEnd = resource.vertices * 3 * 4;
   const indicesEnd = positionEnd + resource.triangles * 3 * 4;
   const uvEnd = indicesEnd + resource.triangles * 3 * 2 * 4;
   const normalEnd = uvEnd + (resource.normals ? resource.vertices * 3 * 4 : 0);
-  if (data.byteLength !== normalEnd + (resource.light_uv ? resource.triangles * 6 * 4 : 0)) {
+  const lightEnd = normalEnd + (resource.light_uv ? resource.triangles * 6 * 4 : 0);
+  const pickEnd = lightEnd + (resource.triangle_pick_codes ? resource.triangles * 4 : 0);
+  if (data.byteLength !== pickEnd + (resource.source_blend_alpha ? resource.triangles * 12 : 0)) {
     throw new Error('Binary buffer size does not match the manifest');
   }
   const vertices = new Float32Array(data, 0, resource.vertices * 3);
@@ -54,6 +70,14 @@ function geometry(resource, data) {
     result.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
   } else result.computeVertexNormals();
   if (resource.light_uv) result.setAttribute('uv1', new THREE.BufferAttribute(new Float32Array(data, normalEnd, resource.triangles * 6), 2));
+  if (resource.triangle_pick_codes) {
+    const codes = new Uint32Array(data, lightEnd, resource.triangles);
+    const corners = new Float32Array(3 * codes.length);
+    for (let i = 0; i < codes.length; i++) corners.fill(codes[i], i * 3, i * 3 + 3);
+    result.setAttribute('pugcPickId', new THREE.BufferAttribute(corners, 1));
+    result.userData.sourceFeatureCodes = true;
+  }
+  if (resource.source_blend_alpha) result.setAttribute('pugcSourcePaint', new THREE.BufferAttribute(new Float32Array(data, pickEnd, resource.triangles * 3), 1));
   result.boundingBox = box(resource.bounds);
   return result;
 }
@@ -119,15 +143,15 @@ export class Viewer {
     const imageRequests = new Map();
     const imageLoader = new THREE.ImageLoader();
     const pending = [...groups.keys()].filter(key => !this.geometries.has(key));
-    const resources = await Promise.all(pending.map(async key => {
+    const resources = await mapBounded(pending, 6, async key => {
       const model = manifest.models[key];
       const [data, images] = await Promise.all([
         loadOnce(meshRequests, model.url, meshBuffer),
-        Promise.all((model.materials ?? []).map(({ url, mask_url, reference_light_url }) => Promise.all(
-          [url, mask_url, reference_light_url].map(path => path ? loadOnce(imageRequests, path, key => imageLoader.loadAsync(key)) : null)))),
+        Promise.all((model.materials ?? []).map(({ url, mask_url, reference_light_url, source_blend_url, source_blend_mask_url }) => Promise.all(
+          [url, mask_url, reference_light_url, source_blend_url, source_blend_mask_url].map(path => path ? loadOnce(imageRequests, path, key => imageLoader.loadAsync(key)) : null)))),
       ]);
       return { key, model, data, images };
-    }));
+    });
     const referenceBindings = new Map();
     const lightTextures = new Map();
     for (const { key, model, data, images } of resources) {
@@ -136,14 +160,37 @@ export class Viewer {
       if (images.some(([image]) => image)) {
         const bindings = new Map();
         const materials = model.materials.map((material, index) => {
-          const [image, mask, baked] = images[index];
+          const [image, mask, baked, layerImage, modulationImage] = images[index];
           if (!image) return this.neutral;
           const cacheKey = material.reference_surface ? JSON.stringify(material) : null;
           if (cacheKey && referenceBindings.has(cacheKey)) {
             bindings.set(material.material,index+1);
             return referenceBindings.get(cacheKey);
           }
-          const saveReference = result => {if(cacheKey) referenceBindings.set(cacheKey,result); return result;};
+          const saveReference = result => {
+            if (layerImage) {
+              if (!model.source_blend_alpha) throw new Error('Painted Source material lacks vertex alpha.');
+              const layerTex = (img, space) => {const t=new THREE.Texture(img); t.colorSpace=space; t.flipY=false; t.wrapS=tex.wrapS; t.wrapT=tex.wrapT; t.magFilter=tex.magFilter; t.minFilter=tex.minFilter; t.needsUpdate=true; return t;};
+              const layer = layerTex(layerImage,THREE.SRGBColorSpace);
+              const modulation = modulationImage ? layerTex(modulationImage,THREE.NoColorSpace) : null;
+              result.pugcSecondDiffuse = layer; result.pugcBlendMask = modulation;
+              const xf = material.source_uv_affine.map(v => new THREE.Vector4(...v));
+              result.customProgramCacheKey=()=>'source-wvt-'+(modulation?'rg':'vertex');
+              result.onBeforeCompile = (program) => {
+                Object.assign(program.uniforms,{pugcForceZero:{value:material.source_blend_force_zero?1:0},pugcLayer:{value:layer}, pugcMod:{value:modulation}, pugcXf0:{value:xf[0]},pugcXf1:{value:xf[1]},pugcXfM:{value:xf[2]}});
+                program.vertexShader = 'attribute float pugcSourcePaint; varying float pugcWeight; varying vec2 pugcBaseUv;\n'+program.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n pugcWeight=pugcSourcePaint; pugcBaseUv=uv;');
+                program.fragmentShader = 'uniform float pugcForceZero; uniform sampler2D pugcLayer; uniform sampler2D pugcMod; uniform vec4 pugcXf0,pugcXf1,pugcXfM; varying float pugcWeight; varying vec2 pugcBaseUv;\n' + program.fragmentShader.replace('#include <map_fragment>', `
+                  float t = clamp(pugcWeight,0.0,1.0);
+                  ${modulation ? 'vec2 rg = texture2D(pugcMod,pugcBaseUv*pugcXfM.xy+pugcXfM.zw).rg; float lo=clamp(rg.g-rg.r,0.0,1.0), hi=clamp(rg.g+rg.r,0.0,1.0); t=(t<=0.0)?0.0:((t>=1.0)?1.0:(hi>lo?smoothstep(lo,hi,t):step(lo,t)));' : ''}
+                  vec4 original0=texture2D(map,pugcBaseUv*pugcXf0.xy+pugcXf0.zw);
+                  vec3 original1=texture2D(pugcLayer,pugcBaseUv*pugcXf1.xy+pugcXf1.zw).rgb;
+                  diffuseColor.rgb *= mix(original0.rgb,original1,pugcForceZero>0.5?0.0:t);
+                  diffuseColor.a *= original0.a; // Keep the authored base alpha test, including the feature-ID pass.
+                `);
+              };
+            }
+            if(cacheKey) referenceBindings.set(cacheKey,result); return result;
+          };
           const tex = new THREE.Texture(image);
           tex.colorSpace = THREE.SRGBColorSpace;
           // Native archive convention is unchanged. Reference UVs are top-left,

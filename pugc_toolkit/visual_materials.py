@@ -49,14 +49,19 @@ class Materials:
         if name not in self.decoded:
             raw=self.z.read(name);a=_thumb(raw);self.decoded[name]=(a,sha256(raw).hexdigest(),np.median(a[::9,::9,:3].reshape(-1,3),axis=0))
         return self.decoded[name]
-    def resolve(self,label,reflectivity,uv,reason=None):
-        fam=family(label);key='local:'+label+':'+uv
+    def resolve(self,label,reflectivity,uv,reason=None,*,displacement_paint=False):
+        fam=family(label);key='local:'+label+':'+uv+(':disp-paint' if displacement_paint else '')
         if key in self.rec:return key
         over=self.overrides.get(label)
         lib=getattr(self,'original_library',None);src=lib.resolve(label) if lib else None
         if src is not None:
             arr,info,cut=src
-            return self.register(key,{**info,'uv':uv,'author_observation_separate':bool(over)},arr,alpha_test=cut)
+            props={}
+            if displacement_paint and info.get('source_shader')=='worldvertextransition' and (layers:=lib.blend(label)):
+                auxiliary,extra=layers;info={**info,**extra,'appearance':'original_local_vmt_painted_diffuse'}
+                props={k:self.image(v) for k,v in auxiliary.items()}
+                props.update(source_blend_mode=info['source_blend_mode'],source_uv_affine=info['source_uv_affine'])
+            return self.register(key,{**info,'uv':uv,'author_observation_separate':bool(over)},arr,alpha_test=cut,**props)
         if over:
             # Only explicitly supplied local source or measurement files; never discover external game assets.
             path=Path(over['file']);raw=path.read_bytes() if path.stat().st_size<=32<<20 else b''

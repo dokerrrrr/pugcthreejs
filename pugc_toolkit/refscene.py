@@ -224,6 +224,31 @@ def _alignment_frame(scale, up, source_origin, origin_cm, yaw_deg, mirror_x):
     return orig, dst, mat
 
 
+def source1_frame(path, *, units_cm=None, up_axis=None, source_origin=(0,0,0),
+                  origin_cm=(0,0,0), yaw_deg=0., mirror_x=False, split=False, **_):
+    """Identity + alignment only for deciding a *specified* visual ROI.
+    Not a geometry IR and no implied full-world materialization."""
+    from .refvbsp import _Bsp, _pak_index, _embedded_nav, stream_size, HU_CM
+    path = Path(path)
+    scale, up = HU_CM if units_cm is None else units_cm, up_axis or "Z"
+    if not math.isfinite(scale) or scale <= 0 or up not in ("X", "Y", "Z"):
+        raise ValueError("Invalid reference scale or up axis.")
+    orig, dst, _frame = _alignment_frame(scale, up, source_origin, origin_cm, yaw_deg, mirror_x)
+    with path.open("rb") as stream:
+        size = stream_size(stream)
+        bsp = _Bsp(stream, size)
+        archive, packing, _status = _pak_index(bsp)
+        try:
+            nav = _embedded_nav(archive, packing, path.stem, bsp)
+        finally:
+            if archive is not None: archive.close()
+    return {"source":{"name":path.name,"sha256":file_sha256(path)},
+            "alignment":{"up":up,"unit_cm":scale,"origin_cm":dst.tolist(),"source_origin":orig.tolist(),
+                         "yaw_deg":yaw_deg,"mirror_x":bool(mirror_x),"split_edge_islands":bool(split)},
+            "level_evidence":{"format":"source1_vbsp21", "io":{"file_bytes":size},
+                              **({"embedded_nav":nav} if nav else {})}}
+
+
 def build(
     path,
     *,
@@ -244,6 +269,8 @@ def build(
     _source_digest=None,
     _surface_hook=None,
     _material_bytes=None,
+    _visual_scope_cm=None,
+    _local_model_roots=(),
 ):
     np = numpy()
     path = Path(path)
@@ -285,6 +312,18 @@ def build(
         roi_options = {"bounds_cm": roi.tolist(), "context_cm": context, "preset":packed_roi_preset or "standard",
                        "source_origin": orig.tolist(), "game_origin": dst.tolist(),
                        "matrix_cm": mat.tolist()}
+    if _visual_scope_cm is not None:
+        if not roi_options or _surface_hook is None:
+            raise ValueError("A visual world scope requires direct VBSP ROI import with surfaces.")
+        scope = _finite_vec(_visual_scope_cm, 6, "visual world scope")
+        if not np.all(scope[:3] < scope[3:]):
+            raise ValueError("Invalid source visual scope.")
+        roi_options.update(world_scope_cm=scope.tolist(), ir_limits={
+            "triangles": MAX_TRIS, "vertices": MAX_VERTS, "parts": MAX_PARTS})
+    if _local_model_roots:
+        if not roi_options:
+            raise ValueError("Local studio model roots require a direct BSP ROI.")
+        roi_options["local_model_roots"] = _local_model_roots
     data = (_adapter_data if _adapter_data is not None else
             reader(path, model_files=model_files, packed_models=packed_models, packed_roi=roi_options, _surfaces=_surface_hook is not None)
             if model_files or packed_models or roi_options else reader(path))

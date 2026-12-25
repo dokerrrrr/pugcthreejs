@@ -91,6 +91,34 @@ def _material_table(mdl):
             for data in _range(mdl, p, n, 64, 8192)]
 
 
+def _material_dirs(mdl):
+    # studiohdr_t::pCdtexture: offsets to NUL-terminated strings, absolute
+    # relative to the MDL header (not relative to the directory table).
+    count, start = _at(mdl, "<2i", 212)
+    if not count:
+        return []
+    return [_text(mdl, _at(mdl, "<i", pos)[0]) for pos in _range(mdl, start, count, 4, 64)]
+
+
+def studio_material_candidates(name, dirs):
+    """Only authored directories, in order. No global basename or guessed model path."""
+    from .source_paths import canon
+    raw = canon(name)
+    if raw is None:
+        return []
+    raw = raw.removesuffix(".vmt")
+    result = []
+    for d in dirs or [""]:
+        path = d.replace("\\", "/").strip("/")
+        item = canon((path + "/" if path else "") + raw)
+        if item and item not in result:
+            result.append(item)
+    # Some studio labels already include a complete material path.
+    if "/" in raw and raw not in result:
+        result.append(raw)
+    return result
+
+
 def _mesh_indices(vtx, mesh, version, mesh_vertex_count, charge):
     count, offset, _flags = _at(vtx, "<iiB", mesh)
     charge(count)
@@ -252,8 +280,11 @@ def _components(vertices, faces, max_components):
 
 def _decode(mdl, vvd, vtx, skin, *, with_uv=False):
     magic, version, checksum = _at(mdl, "<4s2I", 0)
-    _need(magic == b"IDST" and version in {48, 49} and _at(mdl, "<I", 76)[0] == len(mdl)
-          and _at(mdl, "<I", 152)[0] & 0x10, "requires supported static MDL48/49")
+    # Valve's published Studio_ConvertStudioHdrToNewVersion (studio.h) handles
+    # pre-48 animation/cache fields only; these static root-LOD tables, VTX7
+    # and VVD4 are independently checked before any geometry is emitted.
+    _need(magic == b"IDST" and version in {44, 45, 46, 47, 48, 49} and _at(mdl, "<I", 76)[0] == len(mdl)
+          and _at(mdl, "<I", 152)[0] & 0x10, "requires a supported static MDL44..49")
     _need(type(skin) is int and 0 <= skin <= 4095, "invalid skin index")
     vertices = _vvd(vvd, checksum, with_uv=with_uv)
     faces = _mesh_triangles(mdl, vtx, version, checksum, len(vertices), skin)
@@ -296,6 +327,10 @@ def render_parts(mdl, vvd, vtx, *, skin=0, with_uv=False):
     _need(bool(by_material), "no nondegenerate packed triangles")
     parts = [{"material": label, "vertices": vv, "faces": fs}
              for label, (_, vv, fs) in by_material.items()]
+    dirs = _material_dirs(mdl)
+    if dirs:
+        for part in parts:
+            part["material_candidates"] = studio_material_candidates(part["material"], dirs)
     if with_uv:
         for p in parts:
             indices = by_material[p["material"]][0]

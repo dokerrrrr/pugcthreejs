@@ -95,7 +95,7 @@ def _sprp(placements=None):
 
 
 def _fixture(*, compression=False, compressed_props=False, version=11, bad_disp=False,
-             light=7, with_pak=True, placements=None, assets=None, without_phy=()):
+             light=7, with_pak=True, placements=None, assets=None, without_phy=(), pak_extra=()):
     positions = [(0., 0., 0.), (0., 4., 0.), (4., 4., 0.), (4., 0., 0.)]
     face = lambda tex, disp: (0, 0, 1, 0, 4, tex, disp, -1, 255, 255, 255, 255, -1, 16.,
                               0, 0, 15, 15, -1, 0, 0, 1)
@@ -107,6 +107,8 @@ def _fixture(*, compression=False, compressed_props=False, version=11, bad_disp=
     tex_axes = (1., 0., 0., 0., 0., 1., 0., 0.) + (0.,)*8
     pak_data = BytesIO()
     with zipfile.ZipFile(pak_data, "w", zipfile.ZIP_DEFLATED) as pak:
+        for name, data in pak_extra:
+            pak.writestr(name, data)
         for label, (mdl, vvd, vtx) in (assets or {NAME:_studio()}).items():
             pak.writestr(label, mdl)
             if vvd is not None:pak.writestr(label[:-4] + ".vvd", vvd)

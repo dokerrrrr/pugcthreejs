@@ -197,7 +197,13 @@ def _nav_game(ref, nav):
     if recorded is not None and (type(recorded) is not int or recorded <= 0):
         raise ValueError("Invalid source BSP byte size in reference IR.")
     declared = nav["source_bsp_size"]
-    if recorded is not None and declared != recorded:
+    member = ev.get("embedded_nav") or {}
+    expected = "maps/" + Path(str(ref.get("source", {}).get("name", ""))).stem.casefold() + ".nav"
+    exact = (recorded is not None and member.get("status") == "verified_member_bytes"
+             and member.get("member") == expected and member.get("sha256") == nav["sha256"])
+    if member.get("status") == "verified_member_bytes" and member.get("member") == expected and not exact:
+        raise ValueError("Supplied NAV SHA-256 does not match the exact embedded map NAV.")
+    if recorded is not None and declared != recorded and not exact:
         raise ValueError(f"NAV recorded BSP size {declared} does not match reference BSP size {recorded}.")
     data = []
     for area in nav["areas"]:
@@ -212,7 +218,9 @@ def _nav_game(ref, nav):
         data.append((poly, {k: area[k] for k in ("id", "place", "flags", "neighbors", "connections")}))
     return data, {"kind": "csgo_nav16_sub1", "sha256": nav["sha256"], "version": 16, "subversion": 1,
                   "nav_recorded_bsp_bytes": declared, "reference_bsp_bytes": recorded,
-                  "source_size_status": "matched_size_only" if recorded is not None else "unknown_no_reference_bsp_size",
+                  "source_size_status": ("stale_size_exact_embedded_nav" if declared != recorded else "matched_size_and_embedded_nav") if exact else
+                                        "matched_size_only" if recorded is not None else "unknown_no_reference_bsp_size",
+                  **({"embedded_nav_member": expected, "embedded_nav_sha256": member["sha256"]} if exact else {}),
                   "nav_analyzed": nav["analyzed"], "ladder_count": nav["ladder_count"],
                   "geometry": "Four original Source NAV corner elevations; non-coplanar quads retain corner data, not a bilinear tessellation."}
 

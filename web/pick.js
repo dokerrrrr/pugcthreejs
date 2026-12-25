@@ -46,13 +46,15 @@ function pickObjects(viewer) {
   const ids = new Map(viewer.manifest.instances.map(({ id }, index) => [id, index + FIRST_PLACEMENT]));
   const objects = [];
   for (const { mesh, items } of viewer.meshes.values()) {
-    let attribute = mesh.geometry.getAttribute('pugcPickId');
-    if (attribute?.count !== items.length) {
-      attribute = new InstancedBufferAttribute(new Float32Array(items.length), 1);
-      mesh.geometry.setAttribute('pugcPickId', attribute);
+    if (!mesh.geometry.userData.sourceFeatureCodes) {
+      let attribute = mesh.geometry.getAttribute('pugcPickId');
+      if (attribute?.count !== items.length) {
+        attribute = new InstancedBufferAttribute(new Float32Array(items.length), 1);
+        mesh.geometry.setAttribute('pugcPickId', attribute);
+      }
+      items.forEach(({ id }, index) => attribute.setX(index, ids.get(id)));
+      attribute.needsUpdate = true;
     }
-    items.forEach(({ id }, index) => attribute.setX(index, ids.get(id)));
-    attribute.needsUpdate = true;
     objects.push({ mesh, surface: 0, original: mesh.material });
   }
   viewer.environment?.traverse(mesh => {
