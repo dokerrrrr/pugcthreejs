@@ -70,62 +70,14 @@ def add_arguments(p):
     for key in ("reference","spec","baseline","candidate"):vis.add_argument(key,type=Path)
     vis.add_argument("--baseline-pair",required=True);vis.add_argument("--candidate-pair",required=True);vis.add_argument("--min-region-px",type=int,default=6)
     vis.add_argument("--meshes",type=Path,default=MESHES);vis.add_argument("--out",type=Path,required=True)
-    quick=actions.add_parser("sector-draft",help="OPTIONAL geometric draft, not a high-fidelity visual remake. For quality start with visual-start, compare actual whole-scene alternatives and iterate.")
-    quick.add_argument("source",type=Path);quick.add_argument("--out",type=Path,required=True)
-    quick.add_argument("--nav",type=Path);quick.add_argument("--place",action="append",help="Exact NAV place name; repeat for adjoining named spaces.")
-    quick.add_argument("--region",nargs=6,type=float);quick.add_argument("--padding-cm",type=float,default=140.);quick.add_argument("--landmarks",type=Path)
-    quick.add_argument("--allow-nominal-landmarks",action="store_true",help="Explicitly elect supplied nominal proxy dimensions marked as unverified; default keeps them out rather than forcing guessed boxes.")
-    quick.add_argument("--walkable-selection",type=Path);quick.add_argument("--floor-part",action="append",default=[])
-    quick.add_argument("--unit-cm",type=float);quick.add_argument("--up",choices=("X","Y","Z"))
-    quick.add_argument("--origin-cm",nargs=3,type=float,default=(51000.,51000.,1600.));quick.add_argument("--source-origin",nargs=3,type=float,default=(0.,0.,0.));quick.add_argument("--yaw-deg",type=float,default=0.);quick.add_argument("--mirror-x",action="store_true")
-    quick.add_argument("--budget",type=int,default=3000);quick.add_argument("--reserve",type=int,default=90);quick.add_argument("--limit",type=int,help="Elective LOCAL maximum, never overriding the whole map's smaller allocation.")
-    quick.add_argument("--chromium",type=Path,help="Local Chromium executable for reproducible textured same-camera previews. Never downloads a browser.")
-    quick.add_argument("--no-preview",action="store_true",help="Skip native textured previews; registered geometric sheets are still produced.")
-    quick.add_argument("--outside-allocation",type=int,help="For a new layout with an explicit owner's division, reserve this many of the global objects for everything outside. Do not borrow unused exterior slots. The local --limit remains a separate ceiling.")
-    quick.add_argument("--visible-boundaries",action="store_true",help="Also test an elective same-budget variant with source-confirmed nearby boundary facades. Never charge distant or already-funded exterior.")
-    quick.add_argument("--confirm-landmark-type",action="append",default=[],metavar="TYPE:HEIGHT_CM",help="Creator confirms a known source type, e.g. palm:650. Height is the approximate native analogue height, NOT exact original dimensions.")
-    quick.add_argument("--reference-photo",action="append",default=[],type=Path,help="Local original photo for the private selectable element board and, where elected, an author-confirmed landmark type. Never redistributed.")
-    quick.add_argument("--with-context",action="store_true",help="Also compose the already budgeted exterior for wide views. Does not expand the elected sector cap.")
-    quick.add_argument("--name");quick.add_argument("--meshes",type=Path,default=MESHES)
     from .resources import TEXTURES
-    quick.add_argument("--textures",type=Path,default=TEXTURES);quick.add_argument("--finish-evidence",type=Path);quick.add_argument("--bundle-root",type=Path)
-    quick.add_argument("--mtl",type=Path);quick.add_argument("--obj-color-space",choices=("linear","srgb"));quick.add_argument("--seed",type=int,default=41)
-    from .sector_refine_args import add_parser as add_refinement
-    add_refinement(actions)
-    eco=actions.add_parser("sector-economy",help="Coalesce straight walls without closing an exposed opening. Optional paired closed-solid certificates allow hidden extensions.")
-    for field in ("plan","reference","survey","draft"):eco.add_argument(field,type=Path)
-    eco.add_argument("--base",required=True,type=Path,help="Same empty base used to compose this exact, unmodified automatic draft.")
-    eco.add_argument("--meshes",type=Path,default=MESHES)
-    eco.add_argument("--opaque-materials",type=Path,help="Optional evidence for both source material IDs and retained target stock IDs known to be opaque.")
-    eco.add_argument("--out",type=Path,required=True)
     from .pair_identity import add_expected_pair_argument
-    add_expected_pair_argument(eco)
-    gate=actions.add_parser("sector-review",help="Compare two exact saved sector drafts from actual playable ground in all directions; never trade lost walls for better floors.")
+    gate=actions.add_parser("sector-review",help="Read-only comparison of two saved maps with an existing .15 sector ledger. For new work use sector-audit and the independent visual reviews.")
     for field in ("reference","survey","plan","baseline","candidate"):gate.add_argument(field,type=Path)
     gate.add_argument("--baseline-pair",required=True);gate.add_argument("--candidate-pair",required=True)
     gate.add_argument("--base",type=Path,help="Original compose BASE.json; verified existing records can use the preallocated reserve, never the sector cap.")
     gate.add_argument("--expected-base-sha256",help="Exact base_sha256 from the original compose recipe, required with --base.")
     gate.add_argument("--meshes",type=Path,default=MESHES);gate.add_argument("--out",type=Path,required=True)
-    planner=actions.add_parser("sector-plan",help="Carve a fair sector cap from a measured full-map reference and playable survey.")
-    planner.add_argument("reference",type=Path)
-    planner.add_argument("survey",type=Path)
-    planner.add_argument("--budget",type=int,default=3000)
-    planner.add_argument("--reserve",type=int,default=90)
-    planner.add_argument("--out",type=Path,required=True)
-    planner.add_argument("--retain-context",action="store_true",help="Also retain already-budgeted exterior placements for an optional whole-context preview; does not expand the sector cap.")
-    build=actions.add_parser("sector-recipe",help="Convert a budgeted sector proposal to a pivot-correct native compose recipe.")
-    build.add_argument("plan",type=Path)
-    build.add_argument("base",type=Path)
-    build.add_argument("--meshes",type=Path,default=MESHES)
-    build.add_argument("--overrides",type=Path)
-    build.add_argument("--match-native-finishes",action="store_true",help="Rank measured textured OUTER stock faces after fit; sources of weak appearance evidence stay explicit.")
-    build.add_argument("--textures",type=Path);build.add_argument("--finish-evidence",type=Path,help="Optional local explicit material photo windows or measured sRGB observations.")
-    build.add_argument("--out",type=Path,required=True)
-    cov=actions.add_parser("surface-cover",help="Find a small overlapping stock-panel layout inside a measured flat outline with explicit real doors/windows.")
-    cov.add_argument("outline",type=Path);cov.add_argument("--out",type=Path,required=True)
-    world=actions.add_parser("sector-context",help="Compose a whole-context preview from an untouched retained exterior and a bounded exact-seam local recipe.")
-    for name in ("world","base","sector_recipe"):world.add_argument(name,type=Path)
-    world.add_argument("--meshes",type=Path,default=MESHES);world.add_argument("--out",type=Path,required=True)
     from .sector_audit_args import add_arguments as add_sector_audit
     add_sector_audit(actions.add_parser("sector-audit",help="Audit actual saved native surfaces, covers, walls and open spaces inside a sector."))
     show = actions.add_parser(
@@ -195,7 +147,7 @@ def add_arguments(p):
     witness.add_argument("--meshes", type=Path, default=MESHES)
     fit = actions.add_parser(
         "fit",
-        help="Propose native static assets, transforms and measured tradeoffs for a source part.",
+        help="Compare native shapes to one measured source part. Returns catalogue evidence, never a placement or compose operation.",
     )
     fit.add_argument("reference", type=Path)
     fit.add_argument("--part", required=True)
@@ -297,46 +249,15 @@ def run(args, sub):
         elif action=="sector-survey":
             from .sector_survey import run as make_survey
             data=make_survey(args);artifacts={"sector-survey":args.out}
-        elif action=="sector-economy":
-            from .sector_economy import run as economize
-            data=economize(args);artifacts={action:args.out}
-        elif action=="sector-refine":
-            from .sector_refine import refine
-            if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
-            (dest,)=output_paths([args.out],inputs=[args.plan,args.reference,args.survey,args.base_reference,args.solid_source])
-            full=refine(json.loads(args.plan.read_text(encoding="utf8")),refscene.read_ref(args.reference),json.loads(args.survey.read_text(encoding="utf8")),
-                        core=refscene.read_ref(args.base_reference) if args.base_reference else None,max_eyes=args.eyes,continuous=args.continuous_surfaces,solid_backings=args.solid_backings,solid_source=args.solid_source,structural_spans=args.structural_spans)
-            atomic_write(dest,refscene.encoded(full));data={k:v for k,v in full["refinement"].items() if not k.endswith("_ids")};artifacts={action:dest}
-        elif action in ("sector-plan","sector-recipe"):
-            if args.out.suffix.lower()!=".json" or args.out.exists():
-                raise ValueError("Choose a new .json output; existing files are never replaced.")
-            if action=="sector-plan":
-                from .sector_plan import plan
-                (dest,)=output_paths([args.out],inputs=[args.reference,args.survey])
-                full=plan(refscene.read_ref(args.reference),json.loads(args.survey.read_text(encoding="utf8")),budget=args.budget,reserve=args.reserve,retain_context=args.retain_context)
-                data={k:v for k,v in full.items() if k not in ("items","outside_context")}
-            else:
-                from .sector_recipe import recipe
-                (dest,)=output_paths([args.out],inputs=[args.plan,args.base,args.meshes,args.overrides,args.textures,args.finish_evidence])
-                plan_data=json.loads(args.plan.read_bytes());over=json.loads(args.overrides.read_bytes()) if args.overrides else None
-                if args.match_native_finishes:
-                    from .sector_finishes import Match,explicit
-                    from .appearance_palette import NativeAppearance
-                    from .resources import TEXTURES
-                    hints=dict(plan_data.get("source_finish_hints",{}));explicit(args.finish_evidence,hints)
-                    with NativeAppearance(args.meshes,args.textures or TEXTURES) as na:
-                        full,data=recipe(plan_data,args.base,args.meshes,over,finish=Match(na,hints))
-                else:
-                    if args.finish_evidence or args.textures:raise ValueError("Select --match-native-finishes before supplying finish evidence or texture archives.")
-                    full,data=recipe(plan_data,args.base,args.meshes,over)
-            atomic_write(dest,refscene.encoded(full))
-            artifacts={action:dest}
         elif action=="sector-visual-review":
             from .sector_visual_compare import run as visual_review
             data=visual_review(args);artifacts={action:args.out}
         elif action=="visual-start":
             from .visual_author import start
             data=start(args);artifacts={action:args.out/"START-HERE.html","original-views":args.out/"images"/"CONTACT.jpg"}
+        elif action=="visual-init":
+            from .manual_reference import init
+            data=init(args.book,args.out,args.name,args.current);artifacts={"project":args.out}
         elif action=="visual-pick":
             from .visual_author import pick
             data=pick(args)
@@ -363,9 +284,6 @@ def run(args, sub):
         elif action in ("visual-edit","visual-cost"):
             from .visual_choices import edit
             data=edit(args);artifacts=({action:args.out/"COST.json"} if action=="visual-cost" else {action:args.out/"map.pugc","comparison":args.out/"COMPARE.jpg"})
-        elif action=="sector-draft":
-            from .sector_draft import run as draft
-            data=draft(args);data.update(visual_state="geometric_draft_not_visual_acceptance",next="Open real textured source and native cameras, iterate and use visual-preflight; NAV success does not prove visual quality.");artifacts={action:args.out/"RESULT.json","baseline":args.out/"baseline.pugc","structures":args.out/"structures.pugc","visual-defects":args.out/"visible-defects.json"}
         elif action=="sector-cameras":
             from .sector_camera_route import make
             if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
@@ -373,17 +291,6 @@ def run(args, sub):
             spec=make(refscene.read_ref(args.reference),json.loads(args.survey.read_bytes()),args.positions,args.directions,args.seed)
             atomic_write(dest,refscene.encoded(spec));data={"camera_count":len(spec["cameras"]),"region":spec["region"],"seed":args.seed,
                 "limits":"Finite source-supported positions, not a visibility or playability certificate. Review omissions and choose independent player views."};artifacts={action:dest}
-        elif action=="surface-cover":
-            from .sector_rect_cover import layout
-            if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
-            (dest,)=output_paths([args.out],inputs=[args.outline]);full=layout(json.loads(args.outline.read_bytes()))
-            atomic_write(dest,refscene.encoded(full));data={k:v for k,v in full.items() if k!="panels"};artifacts={action:dest}
-        elif action=="sector-context":
-            from .sector_context import assemble
-            if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
-            (dest,)=output_paths([args.out],inputs=[args.world,args.base,args.sector_recipe,args.meshes])
-            full,data=assemble(json.loads(args.world.read_bytes()),json.loads(args.sector_recipe.read_bytes()),args.base,args.meshes)
-            atomic_write(dest,refscene.encoded(full));artifacts={action:dest}
         elif action=="sector-review":
             from .sector_gate import run as compare_drafts
             data=compare_drafts(args);artifacts={action:args.out}
@@ -538,7 +445,7 @@ def run(args, sub):
                 cli.RESOURCE,
                 "reference_dependencies_missing",
                 str(exc),
-                "Install pubg-ugc-toolkit[sector] for sector planning, or [geometry] for reference measurements.",
+                "Install pubg-ugc-toolkit[sector,render] for visual authoring/audits, or [geometry] for source measurements.",
             )
         )
     if args.json:
@@ -582,7 +489,7 @@ def agent_data(data):
                         "weight",
                         "confidence",
                         "recommendation",
-                        "compose_add",
+                        "comparison_orientation",
                     )
                 }
                 | {

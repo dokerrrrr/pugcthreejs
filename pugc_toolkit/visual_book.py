@@ -86,7 +86,7 @@ def automatic_cameras(core,roi,navpoints):
             ground(i,0,'player',n);ground(i,105,'transition',n);ground(i,-65,'detail',n)
     else:
         # No gameplay height is known. These are exterior/close geometry views,
-        # not asserted player or playable transition cameras.
+        # not asserted player or playable transition cameras. Pass --player-camera for an actual elected eye level.
         for n,(x,y) in enumerate(((-1,0),(0,-1),(1,0),(0,1))):
             eye=mid+np.array([x*span[0]*.85,y*span[1]*.85,span[2]*.10])
             add(eye,mid,'Low oblique '+str(n+1),'detail')

@@ -4,27 +4,14 @@ from tempfile import TemporaryDirectory
 import struct,unittest
 import numpy as np
 from PIL import Image
-from pugc_toolkit.visual_fitting import panels,avoids_walking_body,native_operation
+from pugc_toolkit.visual_fitting import avoids_walking_body,native_operation
 from pugc_toolkit.visual_author import select
 from pugc_toolkit.visual_brush import region
 from pugc_toolkit.visual_baked import LightAtlas
 from pugc_toolkit import refstudio
-from test_sector_element_program import region as wall
 from test_refvbsp import _studio
 
 class VisualAuthor(unittest.TestCase):
-    def tris(self,n=1,hole=False):
-        s,_,_=wall(n,hole);p=s['parts'][0];return np.asarray(p['vertices_cm'])[np.asarray(p['faces'])]
-    def test_one_whole_original_wall_and_tessellation(self):
-        for n in (1,4,9):
-            data,a=panels(self.tris(n),[300,-500,180],{'stock':12016},[])
-            self.assertEqual(len(data),1);self.assertAlmostEqual(max(data[0][2]),1200,places=2)
-    def test_elected_facade_cost_vs_opening_control(self):
-        q=dict(mode='facade',stock=12016,bays=4,trim_stock=13005,nonplayable_verified=True)
-        data,a=panels(self.tris(4),[100,-300,130],q,[])
-        self.assertEqual(len(data),8);self.assertFalse(a[0]['filled_insets'])
-        with self.assertRaisesRegex(ValueError,'opening'):panels(self.tris(hole=True),[100,-300,130],q,[])
-        with self.assertRaisesRegex(ValueError,'walking body'):panels(self.tris(3),[100,-300,130],q,[[[300,-50,0],[400,-50,0],[400,50,0],[300,50,0]]])
     def test_buried_bulk_allowed_not_inside_playable_body(self):
         walk=[[[0,0,0],[100,0,0],[100,100,0],[0,100,0]]];self.assertTrue(avoids_walking_body(np.array([50,50,-210]),np.eye(3),np.array([140,140,420]),walk))
         self.assertFalse(avoids_walking_body(np.array([50,50,90]),np.eye(3),np.array([30,30,170]),walk))
@@ -35,9 +22,6 @@ class VisualAuthor(unittest.TestCase):
             def geometry(self,_):return Asset()
         q={'native_front':'xy','bulk_scale':[1,1,3]};op,a=native_operation(Lib(),12016,np.array([0,0,-5]),np.eye(3),np.array([300,200,10.]),q,'x','u',True)
         self.assertEqual(a['native_oBB_center_cm'][2]+a['visible_basis_extent_cm'][2]/2,0)
-    def test_continuous_slightly_uneven_ramp(self):
-        vertices=[[0,0,0],[800,0,135],[800,400,132],[0,400,2],[400,200,71]];t=np.array(vertices)[[[0,1,4],[1,2,4],[2,3,4],[3,0,4]]];p,_=panels(t,[200,-600,500],{'stock':16200,'flatten_cm':12},[])
-        self.assertLessEqual(len(p),2);self.assertGreater(abs(p[0][1][0,2]),.12)
     def test_original_vvd_corner_uv_seams_and_no_change_to_geometry(self):
         mdl,vvd,vtx=_studio();v=bytearray(vvd)
         uv=[(.12,.32),(.83,.25),(.79,.88),(.02,.98)]

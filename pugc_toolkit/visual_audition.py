@@ -18,11 +18,7 @@ def cameras(b,numbers):
     return [{**views[i-1],'source_camera_number':i} for i in ids]
 
 def alternatives(paths):
-    if len(paths)==1 and paths[0].is_dir():
-        root=paths[0]
-        if not (root/'MATCH.json').is_file():raise ValueError('A shortlist directory must contain the saved visual-match result.')
-        paths=sorted(root.glob('choice-[0-9][0-9].json'))[:3]
-    if not 1<=len(paths)<=3:raise ValueError('Compare 1–3 manual or suggested choice files, or one visual-match output directory.')
+    if not 1<=len(paths)<=3:raise ValueError('Compare 1–3 explicitly authored choice files, not a visual-match directory.')
     result=[p.resolve(strict=True) for p in paths]
     if len(set(result))!=len(result) or any(not p.is_file() or p.stat().st_size>2<<20 for p in result):raise ValueError('Choose distinct, bounded choice files.')
     return result
@@ -102,23 +98,18 @@ def choose_input(path):
     return path
 
 def parse_choices(path,b,book):
-    from .visual_choices import validate
-    d=read(path)
-    if not isinstance(d,dict) or d.get('geometry_sha256',b['geometry_sha256'])!=b['geometry_sha256'] or not isinstance(d.get('choices'),list) or len(d['choices'])>3000:
-        raise ValueError('Alternative is not bounded visual choices for this exact source.')
-    q=[validate(b,book,row) for row in d['choices']]
-    if len({x['key'] for x in q})!=len(q):raise ValueError('Give each independent decision a distinct key.')
-    return q
+    from .visual_choices import decisions
+    return decisions(read(path),b,book)
 
 def run(a):
     from .resources import PROFILE
     from .rendering import check_chromium
-    from .visual_choices import compose
-    from .sector_draft import _cli
+    from .visual_choices import compose,SCHEMA
+    from .visual_native import _cli
     from .ugc_project import read_saved_pair
     from .visual_audition_page import page
     book=a.book.resolve(strict=True);b=read(book/'book.json');p=choose_input(a.current)
-    paths=alternatives(a.options);cams=cameras(b,a.camera)
+    paths=alternatives(a.options);parsed=[parse_choices(path,b,book) for path in paths];cams=cameras(b,a.camera)
     raw,receipt,identity=read_saved_pair(p,Path(str(p)+'.json'));pin=identity['pair_sha256']
     revision_path=p.parent/'REVISION.json';known=False
     if revision_path.is_file():
@@ -137,6 +128,8 @@ def run(a):
     check_chromium(a.chromium);dest=fresh(out);keep=dest/'keep';keep.mkdir()
     # Import the exact verified pair. Every alternative is composed from the same immutable base.
     base=dest/'imported-base.json';_cli('import',p,base,'--receipt',Path(str(p)+'.json'),'--expect-pair-sha256',pin)
+    from .manual_reference import stamp_project
+    stamp_project(base)
     base_hash=sha256(base.read_bytes()).hexdigest()
     expected,version,order=render(p,keep/'views',cams,b,a,pick=True)
     for point in a.replace_at:
@@ -148,7 +141,7 @@ def run(a):
     for i,path in enumerate(paths,1):
         key=f'option-{i}';folder=dest/key;folder.mkdir();row={'key':key,'label':'Вариант '+str(i),'choice_name':path.name,'choice_sha256':sha256(path.read_bytes()).hexdigest()}
         try:
-            selected=parse_choices(path,b,book)
+            selected=parsed[i-1]
             if any(q['mode']!='omit' for q in selected):
                 ops,_,_=compose(b,book,selected,a.meshes,stock,walk,cost=True)
             else:ops=[]
@@ -159,7 +152,7 @@ def run(a):
                 native=stage/'map.pugc';_cli('compose',base,rp,'--meshes',a.meshes,'--out',native)
                 r2,m2,h2=read_saved_pair(native,Path(str(native)+'.json'));n=preserve(raw,receipt,r2,m2,remove,added)
                 views,_,_=render(native,stage/'views',cams,b,a);delta=visible_delta(keep/'views',stage/'views',expected,views)
-                save(stage/'choices.json',{'geometry_sha256':b['geometry_sha256'],'choices':selected})
+                save(stage/'choices.json',{'schema':SCHEMA,'geometry_sha256':b['geometry_sha256'],'choices':selected})
                 for item in ('recipe.json','choices.json','map.pugc','map.pugc.json','views'):(stage/item).rename(folder/item)
             from .visual_workflow import write_review
             write_review(folder,book,b,folder/'map.pugc',cams,views,folder/'views',expected_pair=h2['pair_sha256'])

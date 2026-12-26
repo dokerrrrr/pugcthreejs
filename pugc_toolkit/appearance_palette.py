@@ -605,7 +605,7 @@ def rank_reference(scene, part_id, *, meshes, textures, bindings=None, object_id
                           else "outside_best_geometry_loss_band")
                 excluded.append({"objectId": card["objectId"], "reason": reason, "geometry_loss": geometry_loss(card)})
                 continue
-            placement = card["compose_add"]["fields"]
+            placement = card["comparison_orientation"]
             finish = native.describe(card["objectId"], scale=placement["scale"],
                                      yaw_deg=placement["yaw_deg"], facing=facing)
             match = appearance_distance(reference, finish)

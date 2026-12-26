@@ -108,6 +108,9 @@ def project_errors(project):
     errors = []
     if type(project.get("schema")) is not int or project["schema"] not in (1, PROJECT_SCHEMA):
         errors.append("schema: unsupported project version (expected 1 or 2)")
+    from .manual_reference import active
+    try: active(project)
+    except ValueError as exc: errors.append(str(exc))
     native, field = is_native(project), transform_key(project)
     if native and (project.get("coordinate_space") != SPACE or {"origin_x_cm", "layout_version"} & project.keys()):
         errors.append("coordinate_space: expected game-xyz-cm for schema 2")

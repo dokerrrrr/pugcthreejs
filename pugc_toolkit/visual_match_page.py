@@ -1,9 +1,6 @@
 """An offline, local author board. An offered row is an editable decision, not a verified solution."""
 from html import escape as E
-from base64 import b64encode
-from pathlib import Path
 from shlex import quote
-from PIL import Image,ImageDraw,ImageFont
 from .visual_match_evidence import open_local
 def publish(out,r,b,base):
     rows=[];surface=' / '.join(r['semantics_source_only']) or 'плоскость или предмет без подтверждённого имени';ev=r['source_appearance']
@@ -13,8 +10,7 @@ def publish(out,r,b,base):
         mats=', '.join(q['actual_materials_on_exposed_side']);back=q['backing_depth_including_allowed_hidden_cm']
         label=f"{q['name']} · {q['stock']}";dims=' × '.join(str(i) for i in q['largest_compared_face_cm'])
         loc='Предмет: вид сбоку, совпадение класса не гарантирует точную форму.' if back is None else f'Передняя поверхность остаётся на месте; глубина за ней {back:.1f} см.'
-        payload=b64encode((out/q['choice_file']).read_bytes()).decode('ascii')
-        rows.append('<article><h3>'+E(label)+'</h3><div class=face><img src="'+q['actual_visible_face_preview']+'"></div><p>'+E(mats)+'</p><p>Сторона '+E(q['side'])+' · '+str(q['actual_object_cost'])+' шт. · '+E(dims)+' см.<br>Относительное растяжение '+values+'; '+tx+'. '+E(loc)+'</p><a download="'+q['choice_file']+'" href="data:application/json;base64,'+payload+'">Взять редактируемое решение</a><small><code>pugc --agent reference visual-edit '+E(quote(str(base)))+' '+E(quote(str(out/q['choice_file'])))+' --out revision-'+str(j)+'</code></small></article>')
+        rows.append('<article><h3>'+E(label)+'</h3><div class=face><img src="'+q['actual_visible_face_preview']+'"></div><p>'+E(mats)+'</p><p>Сторона '+E(q['side'])+' · '+str(q['face_swatch_samples'])+' образец(ов) · '+E(dims)+' см.<br>Относительное растяжение '+values+'; '+tx+'. '+E(loc)+'</p><small>Образец каталога, не расстановка. Выберите штатный ID и задайте собственную точку, размер и ориентацию.</small></article>')
     images=[]
     for j,p in enumerate(b['original_photos'],1):
         im=open_local(base,p['file']);im.thumbnail((480,300));img=f'source-photo-{j}.jpg';im.save(out/img,quality=87)

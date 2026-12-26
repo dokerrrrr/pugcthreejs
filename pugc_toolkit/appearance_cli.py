@@ -34,7 +34,7 @@ def add_arguments(p):
     f.add_argument("--native-scale",nargs=3,type=float,default=(1,1,1))
     f.add_argument("--native-yaw-deg",type=float,default=0.)
     i=xs.add_parser("identify",help="Recover a stock-origin group with corresponding full triangles; abstain on foreign/ambiguous shapes.")
-    i.add_argument("--part",action="append",help="One original retained group (repeatable). Defaults to bounded whole source.")
+    i.add_argument("--part",action="append",required=True,help="Exactly one original group for identity evidence; no executable native pose is returned.")
     i.add_argument("--ids",type=int,nargs="+",help="Optional bounded stock candidate list; never relaxes correspondence.")
     i.add_argument("--geometry-only",action="store_true",help="Use only the pinned mesh archive. Equal-shape finish alternatives remain ambiguous.")
     i.add_argument("--max-vertex-error-cm",type=float,default=.02,help="Whole corresponding-vertex residual tolerance in cm.")
@@ -277,7 +277,7 @@ def agent_data(d):
             k:d["eligibility"].get(k) for k in ("geometry_candidate_pool","shortlisted_geometry_count",
             "observed_appearance_candidate_count","remaining_budget")},
             "candidates":[_finish_brief(r,("objectId","name","geometry_score","appearance_score","recommendation",
-                          "compose_add","weight")) for r in d["candidates"]],"notes":d["limitations"][:2]}
+                          "comparison_orientation","weight")) for r in d["candidates"]],"notes":d["limitations"][:2]}
     if "coverage" in d and "roles" in d:
         return {k:d.get(k) for k in ("geometry_sha256","appearance_sha256","triangle_count","coverage","role_count","roles","next_offset","notes")}
     if "views" in d and isinstance(d["views"],dict):

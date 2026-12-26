@@ -165,7 +165,8 @@ def _select(candidates):
 
 
 def _role_keys(grouped, role_keys):
-    keys = list(grouped) if role_keys is None else list(role_keys)
+    keys = list(role_keys or [])
+    if len(keys)!=1:raise ValueError("Choose exactly one source group to inspect; whole-scene stock recovery is not an authoring path.")
     if (not 1 <= len(keys) <= MAX_ROLES or
             any(not isinstance(key, str) or not 1 <= len(key) <= 128 for key in keys) or
             len(set(keys)) != len(keys)):
@@ -272,7 +273,7 @@ def identify_stock_scene(scene, *, meshes, textures=None, role_keys=None, candid
                 g = lib.geometry(oid)
                 a = g.vertices[g.triangles].astype(float) * 100
                 for pose in match_ordered_geometry(ref, a, max_vertex_error_cm=tol):
-                    candidates.append({"object_id": oid, **pose})
+                    candidates.append({"object_id": oid, **{k:v for k,v in pose.items() if k not in ("position_cm","rotation_xyzw","scale_xyz")}})
             # If even geometry is ambiguous beyond the output cap, do not use a
             # truncated candidate list to manufacture a material-based winner.
             if candidates and len(candidates) <= MAX_POSES and n is not None:
@@ -298,7 +299,7 @@ def identify_stock_scene(scene, *, meshes, textures=None, role_keys=None, candid
                             "geometry_match_count": len(candidates), "selected": selected,
                             "candidates": candidates[:MAX_POSES]}
         color_data.cache_clear()
-    return {"schema": "pugc.appearance.identify/1",
+    return {"schema": "pugc.appearance.identify-evidence/2",
             "scope": "Complete ordered stock-origin prop rematch; not general shape search.",
             "geometry_sha256": scene.geometry_sha256,
             "mesh_sha256": mesh_digest, "texture_sha256": texture_digest,

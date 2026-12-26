@@ -72,13 +72,13 @@ def start(a, w):
     state["geometry_sha256"] = g["geometry_sha256"]
     m = run("appearance","inspect",src,*flags(state,w,True),"--limit",3,"--out",w/"materials.json")
     state["appearance_sha256"] = m["appearance_sha256"]
-    b = run("init",w/"base.json","--name",a.name)
+    b = run("init",w/"base.json","--name",a.name,"--manual-reference")
     save(w/"recipe.json",{"schema":1,"base_sha256":b["project_sha256"],"operations":[],"checks":[]})
     rows = [{k:p[k] for k in ("id","name","material","bounds_cm","obb")} for p in load(w/"geometry.json")["parts"]]
     save(w/"parts.json",rows)
     save(w/"session.json",state)
     return dict(stage="reference_ready_not_a_map",parts=len(rows),coverage=m["coverage"],bounds_cm=g["bounds_cm"],
-                files=["parts.json","materials.json","base.json","recipe.json"],next="Rank a part; fill recipe operations and checks; compose the map.")
+                files=["parts.json","materials.json","base.json","recipe.json"],next="This is an empty measurement session. Open textured source views with visual-start; author each placement yourself.")
 
 
 def evidence(s,w):
@@ -130,7 +130,7 @@ def check(a,w,s):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] in {"visual-start","visual-pick","visual-edit","visual-cost","visual-brush","visual-swatch","visual-match","visual-audition","visual-review","visual-preflight"}:
+    if argv and argv[0] in {"visual-start","visual-init","visual-pick","visual-edit","visual-cost","visual-brush","visual-swatch","visual-match","visual-audition","visual-review","visual-preflight"}:
         return subprocess.call([sys.executable, "-m", "pugc_toolkit", "--agent", "reference", *argv])
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest="action",required=True)
@@ -172,7 +172,7 @@ def main(argv=None):
                     result["geometry_only_alternative"]={
                         "appearance":"not_matched","status":fallback.get("status"),
                         "candidates":[{k:v for k,v in row.items() if k in (
-                            "objectId","name","confidence","recommendation","compose_add","worst_projection_iou")}
+                            "objectId","name","confidence","recommendation","worst_projection_iou")}
                             for row in fallback.get("candidates",[])],
                         "next":"Manual geometric options only. Review native visible faces with appearance finishes/preview; split the part if none is suitable."}
             else:

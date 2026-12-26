@@ -72,6 +72,9 @@ def compose(args):
     # after the single pinned request/project pair passed that check.
     from .palette_refs import resolve as resolve_palette
 
+    if palette_path is not None and original is not None:
+        from .manual_reference import check_operations
+        check_operations(json.loads(original),[],palette=palette_path)
     palette_lock = resolve_palette(request, palette_path, args.meshes, args.profile,
                                    request.get("base_sha256") if isinstance(request, dict) else None)
     return compile_recipe(args, request, original=original, assembly_provenance=history, palette_lock=palette_lock)
@@ -120,6 +123,10 @@ def compile_recipe(args, request, *, original=None, parent=None, compare=None, a
     revision, operations = parse_request(request, args.recipe)
     if original is None:
         original = read_revision(args.project, revision)
+    from .manual_reference import check_operations
+    if assemblies or includes or history or palette_lock or getattr(args,"palette",None):
+        check_operations(json.loads(original),operations,assemblies=assemblies or includes or history,
+                         palette=palette_lock or getattr(args,"palette",None))
     meshes, base_level = args.meshes, args.base_level
     resources = None
     if saved or resource_snapshot is not None:

@@ -17,7 +17,8 @@ class SceneAudition(unittest.TestCase):
             p=Path(td)
             for k in ['choice-01.json','choice-02.json','choice-03.json','choice-04.json']:(p/k).write_text('{}')
             with self.assertRaises(ValueError):alternatives([p])
-            (p/'MATCH.json').write_text('{}');self.assertEqual([x.name for x in alternatives([p])],['choice-01.json','choice-02.json','choice-03.json'])
+            (p/'MATCH.json').write_text('{}')
+            with self.assertRaises(ValueError):alternatives([p])
             self.assertEqual([x.name for x in alternatives([p/'choice-04.json',p/'choice-01.json'])],['choice-04.json','choice-01.json'])
             with self.assertRaises(ValueError):alternatives([p/'choice-01.json',p/'choice-01.json'])
 

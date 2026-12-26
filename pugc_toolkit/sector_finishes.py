@@ -5,7 +5,7 @@ copy upstream texels into the PUGC: output remains stock object IDs only.
 from pathlib import Path
 import json
 import numpy as np
-from .appearance_palette import NativeAppearance,_Faces,_sample,_lab,SRGB
+from .appearance_palette import _Faces, _sample, _lab, SRGB
 
 def material_hints(reference,selected=()):
     names=set(selected);out={}
@@ -153,102 +153,3 @@ def fit_family(source,seen):
         else:val=.53
         cost+=float(fraction)*val
     return cost,target
-
-class Match:
-    def __init__(self,native,hints):
-        from .sector_floor_finish import canon
-        self.native=native;self.hints=hints;self.aliases={canon(k):v for k,v in hints.items()};self.cache={};self.rows=[];self.stock_pool={};self.raw_stock=None
-        self.collecting=False;self.offers={};self.dictionary={};self.exercise_catalogue=True
-    def candidates(self,row,wanted):
-        if not self.exercise_catalogue:return []
-        observed=(self.hint(row['material']) or {}).get('declared_original_finish_class');source_name=observed or row['material'];key=(observed or family(source_name),tuple(np.round(np.log2(np.maximum(wanted[:2],4))*2).astype(int)),bool(row.get('check_backing_depth')))
-        if key in self.stock_pool:return self.stock_pool[key]
-        if self.raw_stock is None:
-            from .resources import CATALOG,PROFILE
-            self.raw_stock=[];idx=json.loads((CATALOG/'texture_id_index.json').read_bytes());profile=json.loads(PROFILE.read_bytes())['objects']
-            for k,rec in idx.items():
-                p=profile.get(k,{});name=rec.get('name','').lower();materials=rec.get('mesh_materials',[]);dims=np.asarray(rec.get('dimensions_m',[]))*100.
-                if p.get('type')!='Prop' or p.get('weight')!=1 or p.get('category')=='Destructible' or len(materials)>5 or dims.shape!=(3,) or min(dims)<.2:continue
-                if p.get('category') in ('SmallHouse','MediumHouse','LargeHouse') and not any(w in name for w in ('sidewalk','paving','stonewall','wallpanel','cementplate','floor','panel','timber','boarding','woodbeam','fence','curb','road')):continue
-                self.raw_stock.append((int(k),dims,[x.rsplit('/',1)[-1] for x in materials]))
-        source=key[0]
-        if source=='unknown':return []
-        found=[]
-        for oid,dims,materials in self.raw_stock:
-            # Metadata narrows a search; only the actual visible sampled outer
-            # pixels and an independently measured fit can authorize placement.
-            familyrank=min((fit_family(source_name,{m:1.})[0] for m in materials),default=1.)
-            if familyrank>.22:continue
-            for i in range(3):
-                e0=np.eye(3)[(i+1)%3]
-                for sign in (-1.,1.):
-                    n=np.eye(3)[i]*sign;v=np.cross(n,e0);Q=np.array([e0,v,n])
-                    for turn in (False,True):
-                        o=np.array([Q[1],-Q[0],Q[2]]) if turn else Q
-                        ext=(abs(o)@dims);mul=wanted[:2]/ext[:2]
-                        if min(mul)<.098 or max(mul)>64.15 or (ext[2]*.1>max(18.,wanted[2]*1.08) and not row.get('check_backing_depth')):continue
-                        cost=familyrank + .015*np.sum(abs(np.log(np.maximum(.1,mul))))+.012*np.log1p(ext[2]*.1/14.)
-                        found.append((cost,oid,tuple(o.ravel()),o))
-        # Broad palette at a bounded cost. At most ten new stock identities,
-        # testing the most appropriate actual opposing faces after dimensions.
-        found.sort(key=lambda z:(z[0],z[1],z[2]));choices={};out=[]
-        for _,oid,key0,o in found:
-            if oid not in choices and len(choices)>=10:continue
-            if choices.get(oid,0)>=4:continue
-            choices[oid]=choices.get(oid,0)+1;out.append((oid,o))
-        self.stock_pool[key]=out;return out
-    def observe(self,row,matches):
-        if not self.collecting:return
-        from .sector_floor_finish import canon
-        area=float(np.prod(row['size'][:2]));ks={}
-        for score,_,_,proof in matches:
-            names=proof['visible_native_material_fractions'];face=max(names,key=names.get)
-            ks[face]=min(ks.get(face,1e9),score)
-        if ks:self.offers.setdefault(canon(row['material']),[]).append((area,ks))
-    def freeze(self):
-        # Same source surface should not switch finishes at arbitrary level-format
-        # subdivisions. Fit a small local palette by its measured area coverage.
-        self.dictionary={}
-        for material,choices in self.offers.items():
-            counts={}
-            for area,ks in choices:
-                low=min(ks.values())
-                for face,cost in ks.items():
-                    if cost<=low+.065:counts[face]=counts.get(face,0.)+min(max(area,2500.),1_500_000.)*(1.-max(0,cost-low)/.085)
-            if counts:self.dictionary[material]=min(counts,key=lambda f:(-counts[f],f))
-        self.collecting=False
-    def coherence(self,row,proof):
-        if self.collecting:return 0.
-        from .sector_floor_finish import canon
-        expected=self.dictionary.get(canon(row['material']))
-        if not expected:return 0.
-        return .052*(1.-proof['visible_native_material_fractions'].get(expected,0.))
-
-    def hint(self,name):
-        from .sector_floor_finish import canon
-        return self.hints.get(name) or self.aliases.get(canon(name))
-    def active(self,row):return bool(self.hint(row['material']))
-    def score(self,oid,Q,scl,data,wanted,row):
-        key=(oid,tuple(Q.ravel()))
-        if key not in self.cache:self.cache[key]=face_descriptor(self.native,oid,Q)
-        d=self.cache[key]
-        if d is None:return None
-        g=self.hint(row['material']);mode=g['mode'];target=np.asarray(g['oklab_med']) if 'oklab_med' in g else _lab(np.asarray(g['linear_rgb']))
-        h=np.array(d['oklab_med']);delta=h-target
-        # A photograph describes display/shading, and BSP reflectivity is not a
-        # texture. Use wider luminance tolerance for these weak observations.
-        lum=1.0 if mode in ('surface_uv_base_color','measured_constant_linear_base_color','author_measured_srgb') else .62 if mode.startswith('photo') else .32
-        color=np.linalg.norm(delta*np.array([lum,1.5,1.5]));detail=.25*abs(d['light_range']-g['light_range']) if 'light_range' in g else .06*max(.0,d['light_range']-.16)
-        tangent=abs(Q[:2])@scl;stretch=abs(np.log(tangent[0]/tangent[1]));scale=max(0,float(np.log(max(tangent)))-1.5, float(-np.log(min(tangent)))-1.5)
-        semantic,source_family=fit_family(g.get('declared_original_finish_class') or row['material'],d['visible_materials'])
-        # When original texture is unavailable, tiny colour differences cannot turn
-        # a sign, pallet or corrugated sheet into the right architectural finish.
-        if semantic>.36:return None
-        semantic_weight=1.35 if mode=='compiled_reflectivity_hint_not_albedo' else .93
-        from .sector_pattern import compare as compare_pattern
-        measured,spatial=compare_pattern(g,d,wanted,row)
-        # A matching median cannot make a bright rough plaster wall into asphalt.
-        # Prefer the measured original surface class where legal native geometry exists.
-        asphalt_penalty=.27*(1.-sum(fr for m,fr in d['visible_materials'].items() if family(m)=='asphalt')) if source_family=='asphalt' else 0.
-        score=float(asphalt_penalty+measured+semantic*semantic_weight+color+detail+.003*stretch+.009*scale+.01*max(0,1.-data['edge_coverage']))
-        return score,{'mode':mode,'texture_structure':spatial,'visible_stock_median_oklab':d['oklab_med'],'visible_stock_light_range':round(d['light_range'],4),'source_hint_median_oklab':target.tolist(),'scored_visible_fraction':round(d['opaque_covered_fraction'],5),'candidate_score':round(score,5),'source_finish_family':source_family,'visible_native_material_fractions':d['visible_materials'],'semantic_mismatch_cost':round(semantic,5)}

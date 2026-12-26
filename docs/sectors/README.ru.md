@@ -1,8 +1,14 @@
+# Работа с 3D-референсами: .16
+
+[Текущий wheel .16](downloads/pubg_ugc_toolkit-1.3.0%2Bsector.16-py3-none-any.whl) · [карточка автора](../../creator/START.ru.md) · [установка](USING-AS-MAIN.ru.md) · [контракт и миграция](MANUAL-REFERENCE.ru.md).
+
+**Ниже исторический журнал до .15 включительно.** Команды автоматического построения и примеры прошлых выпусков НЕ являются путём .16; сохранены для проверки прежних результатов.
+
 # Полевой тест: плент A, CS:GO Dust II
 
 ## .15: визуально-итеративный рабочий процесс
 
-[Актуальный wheel .15](downloads/pubg_ugc_toolkit-1.3.0%2Bsector.15-py3-none-any.whl) ·
+[Архивный wheel .15](downloads/pubg_ugc_toolkit-1.3.0%2Bsector.15-py3-none-any.whl) ·
 [Карточка автора](../../creator/START.ru.md) · [Практический workflow и префлайт](VISUAL-WORKFLOW.ru.md).
 
 Для качественного ремейка в приоритете много разнообразных исходных рендеров,

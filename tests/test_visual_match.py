@@ -7,7 +7,7 @@ from PIL import Image
 from pugc_toolkit.visual_identity import stock_type,identity_evidence
 from pugc_toolkit.visual_faces import orientations,visible_density
 from pugc_toolkit.visual_surface_group import connected
-from pugc_toolkit.visual_fitting import geometry,panels
+from pugc_toolkit.visual_fitting import geometry,frame
 from pugc_toolkit.visual_match_evidence import evidence,losses
 from pugc_toolkit.visual_match import eligible
 from pugc_toolkit.appearance_palette import _lab,SRGB
@@ -27,21 +27,11 @@ class UniversalVisualMatchTests(unittest.TestCase):
         results=[];eye=np.array([300.,-1000.,150.])
         for dense in (False,True):
             d,p=scene(dense);ids,note,n=connected('wall0',d,p,eye);self.assertEqual(set(ids),{'wall0','wall1','wall2','wall3'});self.assertEqual(note['apertures'],1);self.assertNotIn('wall4',ids)
-            tri=geometry(p,[d[k] for k in ids]);base={'mode':'surface','normal_game':n,'stock':1,'depth_cm':25,'max_objects':20};plans=[]
-            for nseg in (1,2):
-                places,_=panels(tri,eye,{**base,'split_long':nseg},[]);area=sum(sz[0]*sz[1] for _,_,sz,_ in places)
-                for c,R,s,_ in places:
-                    # Center of the measured opening stays empty even if the native backside is thick.
-                    local=(np.array([300.,0.,150.])-c)@R;self.assertFalse(np.all(np.abs(local)<=s/2+.01))
-                plans.append((len(places),round(area)))
-            self.assertEqual(plans[1][0],plans[0][0]*2);self.assertEqual(plans[0][1],plans[1][1]);results.append(plans)
+            tri=geometry(p,[d[k] for k in ids])
+            _,_,_,_,outline=frame(tri,eye,{'normal_game':n})
+            self.assertEqual(len(outline.interiors),1)
+            results.append((outline.bounds,round(outline.area)))
         self.assertEqual(results[0],results[1])
-    def test_union_of_overlapping_coplanar_fronts_stays_exact_disjoint(self):
-        from shapely import box,union_all
-        from pugc_toolkit.visual_front_partition import partition
-        original=[(0,0,7,3),(2,0,8,4),(0,1,3,7),(0,6,8,8),(6,1,8,7)]
-        before=union_all([box(*k) for k in original]);a=partition(original);result=union_all([box(*k) for k in a])
-        self.assertAlmostEqual(before.symmetric_difference(result).area,0.);self.assertAlmostEqual(sum(box(*k).area for k in a),result.area);self.assertEqual(len(result.interiors),1)
     def test_equal_box_does_not_relabel_sack_as_crate_or_basket_as_planter(self):
         dims=[1,1,1];inv={str(k):{'type':'Prop','weight':1,'category':'Props','name':n} for k,n in [(1,'CoffeeSacks_01'),(2,'WoodenCrate'),(3,'FishBasket'),(4,'planter_1')]}
         idx={k:{'name':v['name'],'dimensions_m':dims,'mesh_materials':['AA']} for k,v in inv.items()}

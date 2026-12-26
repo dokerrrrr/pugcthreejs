@@ -123,22 +123,24 @@ class AppearanceIdentifyTests(unittest.TestCase):
                     archive.writestr(f"bp-mesh/{oid}.json",json.dumps({"triangleCount":len(src)}))
             (p/"pack_contents.json").write_text(json.dumps({"models_zip_sha256":hashlib.sha256(mesh.read_bytes()).hexdigest()}))
             with patch.object(identifier,"CATALOG",p), patch.object(identifier,"PROFILE",profile):
-                report=identifier.identify_stock_scene(scene,meshes=mesh)
+                report=identifier.identify_stock_scene(scene,meshes=mesh,role_keys=["r00001"])
                 case=report["roles"]["r00001"]
                 self.assertEqual(report["stock_ids_considered"],1)
                 self.assertEqual(case["status"],"matched")
                 self.assertEqual(case["selected"]["object_id"],345)
+                self.assertFalse({"position_cm","scale_xyz","rotation_xyzw"} & case["selected"].keys())
+                with self.assertRaisesRegex(ValueError,"exactly one"):identifier.identify_stock_scene(scene,meshes=mesh)
                 self.assertEqual(case["selected"]["material"]["status"],"unknown")
                 self.assertLess(case["selected"]["max_vertex_error_cm"],1e-5)
                 with self.assertRaisesRegex(ValueError,"Unknown reference role"):
                     identifier.identify_stock_scene(scene,meshes=mesh,role_keys=["wrong"])
                 with self.assertRaisesRegex(ValueError,"not an ordinary prop"):
-                    identifier.identify_stock_scene(scene,meshes=mesh,candidate_ids=[451])
-                case=identifier.identify_stock_scene(model(src[[3,1,0,4,2]]),meshes=mesh)["roles"]["r00001"]
+                    identifier.identify_stock_scene(scene,meshes=mesh,candidate_ids=[451],role_keys=["r00001"])
+                case=identifier.identify_stock_scene(model(src[[3,1,0,4,2]]),meshes=mesh,role_keys=["r00001"])["roles"]["r00001"]
                 self.assertIsNone(case["selected"])
                 with self.assertRaisesRegex(ValueError,"canonical"):
                     (p/"pack_contents.json").write_text(json.dumps({"models_zip_sha256":"wrong"}))
-                    identifier.identify_stock_scene(scene,meshes=mesh)
+                    identifier.identify_stock_scene(scene,meshes=mesh,role_keys=["r00001"])
 
 
 if __name__ == "__main__":

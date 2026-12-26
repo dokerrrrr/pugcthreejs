@@ -122,7 +122,7 @@ def from_input(source,kwargs,roi,textures,*,bundle_root=None,obj_color_space=Non
     pm={p['id']:p for p in ref['parts']}
     valid={rid for rid in attr if relevant(pm[rid]['bounds_cm'],lo,hi) and not pm[rid]['material'].casefold().startswith(('tools/','skybox/','common/caulk')) and (not appearance_only(pm[rid]['material']) or (attr[rid][1] is not None and confirmed_appearance_surface(mats.rec[attr[rid][0]])))}
     if not valid:raise ValueError('No source draw geometry overlaps the chosen focus. Check alignment and region.')
-    defs,pmap=elements(ref,sorted(valid),[]);_split_models(ref,defs,pmap,pm)
+    defs,pmap=elements(ref,sorted(valid));_split_models(ref,defs,pmap,pm)
     from .scene import new_scene
     from .visual_source_batches import add_batches
     out=new_scene('visual-author-source','Original source, local only')

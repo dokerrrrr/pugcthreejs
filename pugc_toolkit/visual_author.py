@@ -50,12 +50,24 @@ def start(a):
     save(private/'walk-polygons.json',{'source_nav':navhash,'polygons':floor_regions})
     photos,cams=ingest(images,a.reference_bundle,a.reference_photo,core,navhash,roi)
     if not cams:cams=automatic_cameras(core,roi,navpoints)
+    # Explicit eye-level cameras take precedence. No NAV or author-supplied
+    # position means we do not claim an inaccessible box corner is playable.
+    manual=[]
+    for row in getattr(a,'player_camera',None) or []:
+        pts=np.asarray(row,float)
+        if pts.shape!=(6,) or not np.isfinite(pts).all() or np.linalg.norm(pts[:3]-pts[3:])<1 or len(manual)>=32:
+            raise ValueError('Select up to 32 finite, distinct eye/target pairs in aligned centimetres.')
+        params=dict(eye_cm=pts[:3].tolist(),target_cm=pts[3:].tolist())
+        if any(all(q[k]==x for k,x in params.items()) for q in manual):raise ValueError('Duplicate player camera.')
+        manual.append(dict(id='author-player-'+str(len(manual)+1),title='Author player-eye '+str(len(manual)+1),hfov_deg=79.,
+                           view_kind='player',origin='author-selected eye and target; not a gameplay/clearance certificate',**params))
+    cams=manual+cams
     camera_count_available=len(cams);cams=cams[:a.views]
     d=read(a.diffuse) if a.diffuse else {}
     if d:
         if not isinstance(d,dict) or len(d)>250:raise ValueError('Unsupported diffuse binding manifest.')
         d={k:{**v,'file':str((a.diffuse.resolve().parent/Path(v['file'])).resolve(strict=True))} for k,v in d.items()}
-    source_only=getattr(a,'source_only',False)
+    source_only=getattr(a,'source_only',True)
     if source_only and any(v.get('kind')!='source_diffuse' for v in d.values()):
         raise ValueError('--source-only accepts only hash-verified source_diffuse overrides; no proxies.')
     input_hash=core['source']['sha256'];del core
@@ -89,7 +101,7 @@ def start(a):
     save(dest/'appearance-provenance.json',report)
     book=dict(schema='pugc.visual-original/1',source=ref['source'],geometry_sha256=ref['geometry_sha256'],roi_game_cm=roi,size=size,source_views=views,original_photos=photos,local_budget=min(a.limit,a.budget-a.reserve-a.outside_allocation),total_budget=a.budget,reserve=a.reserve,outside_budget=a.outside_allocation,original_missing=unknown,original_missing_limit='Known placement pivots in the selected region + 6.5m; no guessed solid or appearance.',original_features=defs,render_instance_order=order,source_fact='Explicit-looking stock proxies are not original textures; verify their appearance against the independent real photos.')
     from .visual_stock import publish as stock_gallery
-    book['native_stock_cards']=0 if source_only else stock_gallery(dest,a.textures)
+    book['native_stock_cards']=stock_gallery(dest,a.textures) if (not source_only or getattr(a,'stock_gallery',False)) else 0
     from .visual_workflow import ADVICE
     roles=sorted({v.get('view_kind','author-supplied') for v in views})
     book['nav_coverage']={'all_named_places':sorted(all_named),'selected_named_places':sorted(selected_named),'selected_nav_polygons':len(floor_regions)}

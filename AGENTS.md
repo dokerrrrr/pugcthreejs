@@ -4,6 +4,18 @@
 
 **Map author, not toolkit developer?** Start with [the short creator card](creator/START.ru.md). A textured remake can use the portable `creator/remake.py` with the installed wheel. Keep developer reviews and past solved challenges out of a new author’s prompt.
 
+## All external 3D reference work: explicit native placements only (.16)
+
+BSP / OBJ / GLB and other supported scenes, placed source props and NAV are for viewing,
+measurement and independent route checks. Never loop over source features or measured
+rectangles to emit a native map, including by writing a replacement script.
+Author one named native asset at one game point or explicitly chosen image pixel per record.
+A batch of individually authored choices or a move of explicitly named existing pieces is fine.
+Open source images before choosing what to build. Use `reference visual-init` for a guarded
+native project; do not route reference work around it using an ordinary procedural project.
+The old planning, fitting-to-recipe and automatic draft paths are not part of this version.
+`visual-match` is a catalogue comparison, not a provider of executable choices.
+
 ## High-fidelity remakes: visual-first, with actual iterations
 
 For a request to recreate a location with high visual quality, many varied

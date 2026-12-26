@@ -1,11 +1,11 @@
 """Compare real stock alternatives to one selected, optionally connected, visible original. Never builds an automatic map."""
 from pathlib import Path
-import json,math
+import math
 import numpy as np
 from PIL import Image
 from .visual_book import read,save,fresh
 from .visual_author import select
-from .visual_fitting import geometry,panels,object_fit,native_operation
+from .visual_fitting import geometry,frame
 from .visual_surface_group import connected
 from .visual_faces import orientations,visible_density,rgb
 from .visual_identity import stock_type
@@ -89,12 +89,16 @@ def run(a):
     if not prop and not a.single:
         ids,group,n=connected(seed,defs,parts,eye);fs=[defs[i] for i in ids]
     tri=geometry(parts,fs);material=a.finish or '/'.join(f.get('original_materials',[]));crop,provenance,cue=evidence(b,base,fs,v,a.photo,a.crop)
+    # Measure the visible span (including openings), not a native panel decomposition.
+    # No part of this catalogue comparison is a decision or an executable choice.
+    points=tri.reshape(-1,3);base_cost=1
     if not prop:
-        draft={'stock':1,'mode':'surface','disjoint_fronts':True,'ids':ids,'view':v,'depth_cm':a.depth_cm,'max_objects':min(460,b['local_budget'])}
-        if n is not None:draft['normal_game']=n.tolist()
-        groups,measurements=panels(tri,eye,draft,[]);ctr,R,whole,_=max(groups,key=lambda q:q[2][0]*q[2][1]);base_cost=len(groups)
+        n,u,w,d,outline=frame(tri,eye,{'normal_game':n} if n is not None else {})
+        x0,y0,x1,y1=outline.bounds;R=np.column_stack([u,w,n])
+        ctr=R@np.array([(x0+x1)/2,(y0+y1)/2,d-a.depth_cm/2])
+        whole=np.array([x1-x0,y1-y0,a.depth_cm]);measurements=[{'source_outline_area_cm2':round(outline.area,2),'bounding_span_only':True}]
     else:
-        draft={'stock':1,'mode':'object','ids':ids,'view':v};(ctr,R,whole,_),=object_fit(tri,draft)[0];base_cost=1;measurements=[]
+        lo,hi=points.min(0),points.max(0);ctr=(lo+hi)/2;R=np.eye(3);whole=hi-lo;measurements=[]
     from .visual_match_metric import original_plane,compare as compare_physical
     orig_metric,metric_info=(None,{'status':'not a structural face'}) if prop else original_plane(b,base,v,fs,ctr,R,whole)
     src=Path(a.out);out=fresh(src);crop.thumbnail((720,480));crop.save(out/'original-observation.png')
@@ -125,18 +129,16 @@ def run(a):
                 # Each signed side competes; prioritize promising metric axes. The author can request one explicit side.
                 faces=([q for q in priority if q[1]==a.native_front] if a.native_front else sorted(priority,key=lambda q:(q[0],q[1]))[:(4 if prop else 6)])
                 for _,name,Q in faces:
-                    fld={**draft,'stock':oid,'reason':'Elected after viewing the actual stock face and the original in visual-match.'}
-                    if a.photo:fld['photo']=a.photo
                     if not prop:
-                        fld['native_front']=name;fld['split_long']=segs
-                        visible=abs(Q)@ext;ts=goal[:2]/visible[:2];desired=max(a.depth_cm,min(a.depth_cm+a.backroom_cm,visible[2]*np.sqrt(ts[0]*ts[1])));goal[2]=desired;fld['depth_cm']=round(float(desired),3)
+                        visible=abs(Q)@ext;ts=goal[:2]/visible[:2];desired=max(a.depth_cm,min(a.depth_cm+a.backroom_cm,visible[2]*np.sqrt(ts[0]*ts[1])));goal[2]=desired
                         scale=np.maximum(.1,np.round((abs(Q).T@goal)/ext,2));actual=(abs(Q)@(scale*ext))
                         if max(abs(actual[:2]-goal[:2])/np.maximum(goal[:2],2))>.075:continue
                         if actual[2]>a.depth_cm+a.backroom_cm+max(3.,.035*desired):continue
                         yaw=0;sim=None;actual_shape=None
                     else:
-                        direction=eye-ctr;yaw=float(np.degrees(np.arctan2(direction[1],direction[0])-np.arctan2(Q[2,1],Q[2,0])));fld['yaw_deg']=round(yaw,5)
-                        (_,_,dim,_),=object_fit(tri,fld)[0];scale=np.maximum(.1,np.round(dim/ext,2));actual=abs(Q)@(scale*ext)
+                        direction=eye-ctr;yaw=float(np.degrees(np.arctan2(direction[1],direction[0])-np.arctan2(Q[2,1],Q[2,0])))
+                        angle=np.radians(yaw);dims_R=np.array([[np.cos(angle),-np.sin(angle),0],[np.sin(angle),np.cos(angle),0],[0,0,1.]])
+                        dim=np.ptp(points@dims_R,axis=0);scale=np.maximum(.1,np.round(dim/ext,2));actual=abs(Q)@(scale*ext)
                         k=(name,oid)
                         if k not in memo:memo[k]=shape_iou(tri,g,Q,yaw)
                         sim=memo[k]
@@ -150,7 +152,6 @@ def run(a):
                         if oid not in native_profiles:native_profiles[oid]=profile(np.asarray(g.vertices)[g.triangles])
                         actual_shape=fit(source_profiles[ak],native_profiles[oid]);sim=actual_shape['worst']
                         if sim<.53:continue
-                        if types and stock_type(stock[str(oid)]['name']) not in self_types:fld['analogue_reason']=a.analogue_reason
                     if max(scale)>64:continue
                     k=(oid,name)
                     if k not in memo or not isinstance(memo[k],dict):
@@ -162,10 +163,10 @@ def run(a):
                     loss['registered_metric_cm_pattern']=physical
                     if prop and types and stock_type(stock[str(oid)]['name']) not in self_types:loss['explicit_cross_type_penalty']=.075
                     score=round(sum(v for v in loss.values() if v is not None),6)
-                    rec={'stock':oid,'name':stock[str(oid)]['name'],'semantic_type':stock_type(stock[str(oid)]['name']),'side':name,'actual_materials_on_exposed_side':d['visible_materials'],'physical_pattern':pattern,'source_binding':provenance['mode'],'score_heuristic_not_quality':score,'loss_components':loss,'identity_compatible':not types or stock_type(stock[str(oid)]['name']) in self_types,'alternative_requires_source_photo':bool(types and stock_type(stock[str(oid)]['name']) not in self_types),'actual_object_cost':cost,'subdivisions_per_original_rectangle':segs,'largest_compared_face_cm':[round(float(x),2) for x in actual],'backing_depth_including_allowed_hidden_cm':round(float(actual[2]),2) if not prop else None,'actual_scale_native_axes':scale.tolist(),'uv_and_texture_density':dens,'ten_view_volume_and_silhouette':actual_shape,'native_name_suggests_group':named_bundle if prop else False,'choice':fld,'_Q':Q}
+                    rec={'stock':oid,'name':stock[str(oid)]['name'],'semantic_type':stock_type(stock[str(oid)]['name']),'side':name,'actual_materials_on_exposed_side':d['visible_materials'],'physical_pattern':pattern,'source_binding':provenance['mode'],'score_heuristic_not_quality':score,'loss_components':loss,'identity_compatible':not types or stock_type(stock[str(oid)]['name']) in self_types,'alternative_requires_source_photo':bool(types and stock_type(stock[str(oid)]['name']) not in self_types),'face_swatch_samples':cost,'subdivisions_per_original_rectangle':segs,'largest_compared_face_cm':[round(float(x),2) for x in actual],'backing_depth_including_allowed_hidden_cm':round(float(actual[2]),2) if not prop else None,'actual_scale_native_axes':scale.tolist(),'uv_and_texture_density':dens,'ten_view_volume_and_silhouette':actual_shape,'native_name_suggests_group':named_bundle if prop else False,'_Q':Q}
                     kbest=(oid,segs)
                     if kbest not in best or (score,name)<(best[kbest]['score_heuristic_not_quality'],best[kbest]['side']):best[kbest]=rec
-        ordered=sorted(best.values(),key=lambda t:(t['score_heuristic_not_quality'],t['actual_object_cost'],t['stock'],t['side']))
+        ordered=sorted(best.values(),key=lambda t:(t['score_heuristic_not_quality'],t['face_swatch_samples'],t['stock'],t['side']))
         selected=[];used=set()
         for row in ordered:
             # Show alternatives, not ten directions of the same asset.
@@ -186,9 +187,8 @@ def run(a):
                 along_x=(np.argmax(whole[:2])==0);tiles=Image.new('RGB',(tw*(count if along_x else 1),th*(1 if along_x else count)))
                 for j in range(count):tiles.paste(photo,(tw*j,0) if along_x else (0,th*j))
                 photo=tiles
-            imname='face-%02d.png'%i;photo.save(out/imname);row['actual_visible_face_preview']=imname;row['choice_file']='choice-%02d.json'%i
-            save(out/row['choice_file'],{'geometry_sha256':b['geometry_sha256'],'choices':[row.pop('choice')]})
-    report={'schema':'pugc.visual-match/1','geometry_sha256':b['geometry_sha256'],'original_selection':ids,'semantics_source_only':types,'allowed_native_types':allowed,'author_observed_subject':getattr(a,'subject','unknown'),'structural_group':group,'measured_face_cm':whole.round(2).tolist(),'shape_data':measurements,'source_appearance':provenance,'registered_source_pattern_evidence':metric_info,'eligible_before_metric_shortlist':num,'candidate_shortlist':shortlist,'rejected':rejected,'candidates':selected,'original_photo_count':len(b['original_photos']),'limit':'No game shader, physics or guaranteed best match. A front crop is not a complete playable view; examine all supplied photos, and re-render the saved native pair in the same cameras.'}
+            imname='face-%02d.png'%i;photo.save(out/imname);row['actual_visible_face_preview']=imname
+    report={'schema':'pugc.visual-match-evidence/2','geometry_sha256':b['geometry_sha256'],'original_selection':ids,'semantics_source_only':types,'allowed_native_types':allowed,'author_observed_subject':getattr(a,'subject','unknown'),'structural_group':group,'measured_face_cm':whole.round(2).tolist(),'shape_data':measurements,'source_appearance':provenance,'registered_source_pattern_evidence':metric_info,'eligible_before_metric_shortlist':num,'candidate_shortlist':shortlist,'rejected':rejected,'candidates':selected,'original_photo_count':len(b['original_photos']),'limit':'No game shader, physics or guaranteed best match. A front crop is not a complete playable view; examine all supplied photos, and re-render the saved native pair in the same cameras.'}
     save(out/'MATCH.json',report)
     from .visual_match_page import publish
     publish(out,report,b,base)

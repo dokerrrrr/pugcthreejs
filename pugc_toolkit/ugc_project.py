@@ -127,6 +127,8 @@ def new_game_project(name, template=None, *, version_from=None):
 def native_project_from_map(raw, receipt=None):
     game = {key: deepcopy(value) for key, value in raw.items() if key != "objects"}
     project = {"schema": PROJECT_SCHEMA, "coordinate_space": SPACE, "game": game, "instances": []}
+    from .manual_reference import inherit
+    inherit(receipt or {},project)
     objects = raw["objects"]
     metadata = receipt["instances"] if receipt else [
         {"id": f"import-{i:04d}", "objectId": row["objectId"], "assembly": "Imported", "zone": "near"}
@@ -267,6 +269,8 @@ def _write_build(project, payload, paths, *, check=None, capture=None):
                       for entry in project["instances"]],
     }
     if is_native(project):
+        from .manual_reference import inherit
+        inherit(project,receipt)
         receipt.update(coordinate_space=SPACE, approved_road=deepcopy(project.get("approved_road", {})))
     else:
         origin = project["origin_x_cm"]
@@ -337,6 +341,8 @@ def _verify_receipt(receipt, raw, digest, origin_override):
     if (not isinstance(receipt, dict) or type(receipt.get("schema")) is not int
             or receipt["schema"] not in (1, PROJECT_SCHEMA)):
         raise ValueError("unsupported receipt schema (expected 1 or 2)")
+    from .manual_reference import active
+    active(receipt)
     native = is_native(receipt)
     if native and (receipt.get("coordinate_space") != SPACE or {"origin_x_cm", "layout_version"} & receipt.keys()):
         raise ValueError("schema 2 receipt must use game-xyz-cm")
@@ -507,6 +513,7 @@ def _parser(prog, machine):
 
     init = action("init", "project")
     init.add_argument("--name", required=True)
+    init.add_argument("--manual-reference",action="store_true",help="Create a native project that accepts only explicit author placements and edits; preserved by its companion.")
     init.add_argument("--legacy-layout", action="store_true", help="Use the Toolkit 1.0.1 authoring format")
     init_source = init.add_mutually_exclusive_group()
     init_source.add_argument("--template", type=Path, help="Use settings and metadata from a PUGC v3 file")
@@ -950,6 +957,10 @@ def _run(args, parser, commands):
             with lock_outputs(paths):
                 create = new_project if args.legacy_layout else new_game_project
                 project = create(args.name, args.template, version_from=args.version_from)
+                if args.manual_reference:
+                    from .manual_reference import KEY,POLICY
+                    if args.legacy_layout:raise ValueError("Manual reference projects require game coordinates.")
+                    project[KEY]=POLICY
                 revision = save_json(paths[0], project)
         except (OSError, ValueError) as exc:
             if args.json:

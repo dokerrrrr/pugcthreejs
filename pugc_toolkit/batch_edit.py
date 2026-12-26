@@ -524,10 +524,12 @@ class PreparedEdit:
 def prepare_edit(original, operations, *, request_path, profile, allowed_ids=None,
                  meshes=None, base_level=None, geometry=None, origins=None, assemblies=None):
     """Apply a plan to a private snapshot; all file publication belongs to the caller."""
+    from .manual_reference import check_operations
     try:
         project = json.loads(original)
     except ValueError as exc:
         raise BuildValidationError({"valid": False, "errors": [str(exc)], "warnings": []}) from exc
+    check_operations(project,operations,assemblies=assemblies)
     errors = project_errors(project)
     if errors:
         raise BuildValidationError({"valid": False, "errors": errors, "warnings": []})

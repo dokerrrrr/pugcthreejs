@@ -7,7 +7,7 @@ def orientations():
     return {**out,**{k+'@90':np.stack((a[1],-a[0],a[2])) for k,a in out.items()}}
 def orientation(name):
     opts={**orientations(),'xy':XY,'xz':XZ,'reverse_xy':FLIP}
-    if name not in opts:raise ValueError('Unknown native exposed side. Choose ±x, ±y, ±z, optionally @90, or auto.')
+    if name not in opts:raise ValueError('Unknown native exposed side. Choose ±x, ±y, ±z, optionally @90.')
     return opts[name]
 
 def visible_density(native,oid,scale,descriptor):
