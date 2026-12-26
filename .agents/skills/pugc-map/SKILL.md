@@ -3,6 +3,8 @@ name: pugc-map
 description: Create, edit, and verify static PUBG UGC maps with the pugc CLI. Use when laying out a map, fitting native props by shape, or assembling original structures from several objects.
 ---
 
+For external 3D reference authoring, use the manual-only .16 workflow in creator/START.ru.md. Never auto-fill from a source model, NAV, props, masks or catalogue matches. The general procedural compose examples below are for original non-reference projects.
+
 # Build and check a map
 
 [Creator card](../../../creator/START.ru.md): choose new map, saved map, external 3D or screenshot. For a textured model, the portable `creator/remake.py` stores the coordinate settings and uses the installed wheel.

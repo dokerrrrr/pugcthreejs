@@ -6,57 +6,53 @@
 
 | Вход | Первое действие |
 |---|---|
-| Описание новой карты | `pugc --agent init work/base.json --name "Моя карта"`; дальше «Как ставить детали». |
+| Описание новой карты | `pugc --agent init work/base.json --name "Моя карта"`; дальше команды постановки и сборки в справочнике ниже. |
 | Сохранённая карта | `pugc --agent import old.pugc work/base.json`, затем `pugc --agent inspect work/base.json --list --limit 12`. Сохраняйте изменённую пару под новым именем. |
-| GLB, glTF или OBJ с материалами | Начните с одного вызова ниже. Это измерения, а не автоматический ремейк. |
+| 3D: BSP, GLB, glTF или OBJ с материалами | Начните с `reference visual-start`: настоящие фотографии и рендеры исходника, не автоматический ремейк. |
 | Фото без 3D | Используйте `pugc appearance board --help`: общий ракурс, видимые ориентиры, качественное сравнение, без выдуманной глубины. |
 | Другой 3D-формат или сложная привязка | `pugc reference import --help`; геометрия и доступность сведений об отделке проверяются отдельно. |
 
-Для новой или импортируемой карты создайте пустой каталог `work`. Для `remake.py start` наоборот: передайте **ещё не существующий** каталог, чтобы не затереть чужую работу. После неудачного запуска выберите новое имя или осмотрите оставленный неполный каталог.
+Для новой или импортируемой карты создайте пустой каталог `work`. Для визуального альбома и каждой ревизии передайте **ещё не существующий** каталог, чтобы не затереть чужую работу. После неудачного запуска выберите новое имя или осмотрите оставленный неполный каталог.
 
-**Если CLI ещё не установлен:** скачайте [готовый wheel](https://github.com/dokerrrrr/pugcthreejs/raw/refs/heads/feat/appearance-aware-remakes/docs/appearance/downloads/pubg_ugc_toolkit-1.2.0%2Bappearance.1-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.2.0+appearance.1-py3-none-any.whl[render]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно. `PUGCTHREEJS_ASSET_DIR` должен указывать на разрешённые физические файлы `ugc_meshes_all.zip`, `PUGC_Textures_Ready.zip`, `mod_main_level.glb`; wheel их не содержит. [Каталог штатных пакетов в репозитории](https://github.com/dokerrrrr/pugcthreejs/tree/feat/appearance-aware-remakes/assets) использует Git LFS: нужны сами архивы, а не текстовые указатели. На Linux/macOS: `export PUGCTHREEJS_ASSET_DIR=/путь/к/пакетам`; PowerShell: `$env:PUGCTHREEJS_ASSET_DIR='C:\Maps\packs'`. Проверка: `pugc --json doctor --all --offline`.
+**Если CLI ещё не установлен:** скачайте [готовый wheel](https://raw.githubusercontent.com/dokerrrrr/pugcthreejs/refs/heads/feat/playable-reference-sectors/docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.16-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.3.0+sector.16-py3-none-any.whl[render,sector,source-materials]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно. `PUGCTHREEJS_ASSET_DIR` должен указывать на разрешённые физические файлы `ugc_meshes_all.zip`, `PUGC_Textures_Ready.zip`, `mod_main_level.glb`; wheel их не содержит. [Каталог штатных пакетов в репозитории](https://github.com/dokerrrrr/pugcthreejs/tree/main/assets) использует Git LFS: нужны сами архивы, а не текстовые указатели. На Linux/macOS: `export PUGCTHREEJS_ASSET_DIR=/путь/к/пакетам`; PowerShell: `$env:PUGCTHREEJS_ASSET_DIR='C:\Maps\packs'`. Проверка: `pugc --json doctor --all --offline`.
 
-## Ремейк по 3D: сначала измерить
+## 3D-референс: автор ставит, инструмент измеряет
 
-Примеры ниже запускайте из каталога, где лежит **remake.py** (в репозитории это `creator/`). Замените `reference.glb` и XYZ на свои. Координаты карты в сантиметрах, Z вверх. Для OBJ укажите действительные `--unit-cm` и `--up`, при необходимости `--mtl` и `--bundle-root`. Не подставляйте метры/сантиметры наугад. Для локальных внешних ресурсов glTF также укажите их разрешённый корневой каталог.
-
-```sh
-python remake.py start reference.glb work --origin-cm 51000 51000 1060 --name "Мой ремейк"
-pugc --agent terrain 51000 51000 --offline
-```
-
-Откройте **work/parts.json**: здесь ID части референса, материал, границы и ориентированный размер без тысяч вершин. **Размер и центр части не являются игровым pivot.** В `materials.json` найдёте, где действительно есть UV и пиксели. При недостаточном покрытии не утверждайте, что текстура совпала. Измерьте грунт под всем пятном, а не только в центре (`pugc area --help`).
+1. Откройте **изображения**, а не список граней. Снимите исходные виды на высоте глаз, подходы, переходы и детали. Добавьте подлинные скриншоты нужной версии файла. Для OBJ укажите известные единицы и ось вверх; не применяйте отражение автоматически. Без NAV задайте измеренную камеру глаз явно: добавьте `--player-camera EX EY EZ TX TY TZ` (точка глаз и цель в игровых см). Обзорные кадры без доказательства не объявляются игровыми. Для BSP разрешённые внешние материалы и модели можно подключить локально. Исходный рендер по умолчанию не подменяет недостающую отделку нативной: пропуски отмечаются. Нативные объекты из файла не появляются.
 
 ```sh
-python remake.py rank work r00001 --limit 3
-pugc --agent reference fit work/geometry.json --part r00001 --limit 3
+pugc --agent reference visual-start original.glb --reference-photo original.jpg --out original-book
+pugc --agent reference visual-pick original-book --view 1 --at .52 .60
 ```
 
-Подставьте настоящий ID из `parts.json`. **r00001** называет часть исходника; **objectId** это тип штатной модели; **id** в рецепте это ваше уникальное имя поставленной детали. `reference fit` даёт варианты `compose_add` с учётом pivot, но не доказывает качество. `rank` не ставит объекты. При `unavailable` помощник сам показывает до трёх геометрических альтернатив в `geometry_only_alternative`: это **не** подтверждение отделки и не автоподстановка. Если они не подходят или помечены `manual_only`, ищите по форме `pugc --agent search --shape 4 2 0.2 --limit 5` (аргументы поиска здесь в **метрах**) или по назначению `pugc --agent search bench --limit 5`; сравните кандидатов для этой поверхности через `rank … --ids ID1 ID2` либо `pugc appearance finishes --help`. Для большого участка можно собрать несколько деталей. Похожий цвет каталога не превращает забор с прорехами в крышу.
-
-## Как ставить детали
-
-Добавьте выбранные операции в `work/recipe.json` (для нового проекта создайте такой файл с `schema: 1`, актуальным `base_sha256` из `init/inspect`, массивами `operations` и `checks`). Например, структура одной операции ниже; это лишь пример синтаксиса, **не решение для вашего объекта**:
+2. При желании добавьте `--stock-gallery`: каталог штатных превью появится на отдельной странице и не заменит исходную отделку. Откройте `original-book/START-HERE.html`: слева рендер оригинала, справа отдельные фото. Выберите **сами** штатный ID и одну точку на каждый объект. HTML-книга экспортирует `choices.json`. Для ручного JSON укажите реальный `geometry_sha256` из `book.json`. Пример формата (ID и координаты иллюстративные, не шаблон карты):
 
 ```json
-{"op":"add","id":"post-a","fields":{"objectId":12005,"assembly":"porch","at_cm":[51000,51000,1200],"yaw_deg":0,"scale":[1,1,1]}}
+{"schema":"pugc.manual-reference-choices/1","geometry_sha256":"<из book.json>","choices":[
+  {"key":"entrance-left","mode":"place","stock":12005,"position_game_cm":[51000,51000,1600],
+   "anchor":"base","rotate_deg":[0,0,90]}
+]}
 ```
 
-`at_cm` относится к pivot native-модели. Значения масштаба задавайте с точностью не более двух десятичных. Для повторов используйте `array`; для свободного прохода добавьте геометрическую проверку `clear_volume` (`pugc --agent schema verify --check clear_volume`). Не закрывайте просветы ради силуэта, не масштабируйте доступные дома без проверки входов.
+Вместо `position_game_cm` можно указать одну связку `"view":1,"at":[0.52,0.60]` с нужного изображения. Стандартный размер и оси означают размер каталога и нулевой поворот, а не размеры исходной детали. Чтобы поставить панель по выбранной плоскости, укажите `orientation:"parallel"`, конкретную лицевую сторону `native_front` (например, `"+y"`), `size_cm:[ширина,высота,глубина]` и при явных координатах `normal_game`. Большие цельные фасады, площадки и композиции разрешены: для каждой части укажите собственные ID и позу. Безопасное скрытое пересечение допустимо; окна, проходы и типы видимых предметов проверяйте по исходным видам, а не по числу объектов.
 
 ```sh
-pugc --agent compose work/base.json work/recipe.json
-pugc --agent compose work/base.json work/recipe.json --out work/remake.pugc
+pugc --agent reference visual-cost original-book choices.json --out cost-1
+pugc --agent reference visual-edit original-book choices.json --out revision-1
+pugc --agent reference visual-edit original-book changes.json --previous revision-1 --out revision-2
 ```
 
-С проверками по сетке передайте обеим командам `--meshes ПУТЬ_К_ugc_meshes_all.zip`. Ошибка ревизии: снова `inspect`, проверьте изменения, не подменяйте SHA вслепую. Имена операций и полей: `pugc --agent schema compose --op add`. Если публикация не прошла, сначала читайте `diagnostics[].action`.
+Чтобы изменить положение, повторите свой ключ с новым полным решением; удалить: `{"mode":"omit","key":"entrance-left"}`. Не строятся заборы из BSP-граней, фасады по маске, полы по NAV, лестницы по профилю или предметы из списка исходных моделей. `visual-brush` измеряет выделение. `visual-match` показывает реальные стороны штатных объектов, но не выдаёт готового решения для установки. Отказ от всех вариантов нормален. Для сравнения в текущей карте: `reference visual-audition original-book current.pugc my-a.json my-b.json --out trials`; принимаются только файлы явно заданных авторских вариантов, не папка с рекомендациями.
 
-## Что именно получилось?
+3. При обычном редактировании в game XYZ используйте пустую ручную базу (либо добавьте `--current old.pugc`, чтобы оставить уже существующие записи). Команды `place` и `compose` исполняют ваш выбор; правила базы сохраняются в спутнике при повторном импорте. Укажите отдельной записью каждый `add/update/delete`; `transform_set` допустим для явно перечисленных ID с количеством. Генераторы массивов, scatter, сборок, палитр или геометрических опор в референсной базе не работают.
 
 ```sh
-python remake.py check work work/remake.pugc --out review --cameras cameras.json --preview
+pugc --agent reference visual-init original-book --out manual.json --name "Courtyard"
+pugc --agent place manual.json door-left 12005 --at-cm 51000 51000 1600 --assembly Entry
+pugc --agent build manual.json yard.pugc
+pugc --agent reference visual-review original-book yard.pugc --out review-final
 ```
 
-Камеры от пользователя предпочтительнее: размер из их файла подставится автоматически. Если разрешение не записано, задайте `--size W H`. Нет камер? Опустите `--cameras`: рамка подбирается по **референсу**, не по результату. С существующим браузером добавьте `--chromium /путь/к/chromium`, для общего острова `--island /путь/к/mod_main_level.glb`. Без `--preview` будут числа, но не освещённые кадры. Каждой итерации давайте новый `--out`.
+4. Сравните 2–3 полноразмерных **авторских** варианта одной сцены, затем итеративно проверяйте остальные районы и независимые маршруты. Слева в сравнении исходник, справа сохранённая пара; это не PUBG-клиент. `visual-preflight` проверяет подтверждения кадров, не выставляет художественную оценку.
 
-Проверьте парные кадры с нескольких сторон и отдельно проблемные детали. Подтвердите зазоры/опоры и число объектов независимо от оценки цвета. Отдайте пару, рецепт, кадры и краткий ответ: что совпало, где фактура/проход хуже, чем это проверено. Хеш пары означает неизменность, не качество. Проверка настольным Toolkit не подтверждает импорт, коллизию и играбельность в клиенте PUBG.
+[Подробно: камеры, пилоты и префлайт](https://github.com/dokerrrrr/pugcthreejs/blob/feat/playable-reference-sectors/docs/sectors/VISUAL-WORKFLOW.ru.md) · [установка и границы .16](https://github.com/dokerrrrr/pugcthreejs/blob/feat/playable-reference-sectors/docs/sectors/USING-AS-MAIN.ru.md) · [обычные карты без 3D-референса](https://github.com/dokerrrrr/pugcthreejs/blob/feat/playable-reference-sectors/README.md).

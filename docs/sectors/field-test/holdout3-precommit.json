@@ -1,0 +1,11 @@
+{
+  "precommitted_utc": "2026-12-23T17:35:50.237090+00:00",
+  "source_of_seed": "first 8 hex digits of the already published sector.2 CI correction commit",
+  "seed": 894158842,
+  "sampler_sha256": "c40f9840dbcc24653ac922c5207c83d07dd38bea552318150fd374595bb09173",
+  "changed_sampling_logic": false,
+  "source_arrays_sha256": "f833a319a87254db489a470c91ce073f5bbd380e0102a04a4be0abeb325cee71",
+  "usage": "New test of the frozen final third-author candidate; do not optimize on this witness sample; same-family stack controls never counted twice.",
+  "witness_sha256": "ac0aaff29f3563a62b621dbd5f5d4ce65d7047f2d4881f3aa0c290b41e98f223",
+  "public_limit": "Opaque hashes identify the original private source replay; no protected game mesh or author training labels distributed."
+}

@@ -1,0 +1,32 @@
+name: Manual 3D reference authoring
+on:
+  push:
+    branches: [feat/playable-reference-sectors]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shipped-wheel:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check downloadable files against the actual source
+        run: |
+          python tools/check_static_review_dist.py
+          python tools/build_creator_kit.py --check
+      - name: Install the active sector wheel outside the checkout
+        run: |
+          python -m venv "$RUNNER_TEMP/manual-wheel"
+          P="$RUNNER_TEMP/manual-wheel/bin"
+          WHEEL=$(python -c 'import json; from pathlib import Path; d=Path("docs/sectors"); print((d/"downloads"/json.loads((d/"distribution.json").read_text())["wheel"]["name"]).resolve())')
+          "$P/pip" install "${WHEEL}[sector]" jsonschema
+          "$P/pip" check
+      - name: Exercise the native-placement boundary via the installed CLI and API
+        run: |
+          cd "$RUNNER_TEMP"
+          export PYTHONPATH=
+          "$RUNNER_TEMP/manual-wheel/bin/python" -B -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_manual_reference.py' -v

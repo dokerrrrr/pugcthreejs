@@ -1,0 +1,597 @@
+{
+  "schema": "pugc.creator-evidence/1",
+  "scope": "Engineering alternatives, not an independent student or accepted remake; this release addresses workflow, actual visible materials and continuity. Game-client import and collisions not tested. No proprietary original assets or original game photographs included.",
+  "wheel": {
+    "name": "pubg_ugc_toolkit-1.3.0+sector.11-py3-none-any.whl",
+    "sha256": "ca755463a0f60111995cd81342a0317be076462e3ac5372b3b219be665354036",
+    "fresh_install": "Exact Creator START shell command run in a new venv and a directory containing only the pinned wheel. Runtime files matched checkout; actual Asset Pack installed separately."
+  },
+  "visible_benchmark": {
+    "v10": {
+      "40 previously disclosed developer views": {
+        "pair_sha256": "d1fefddbd1ca52398fe81e64effcbc97bd124324b42dbc98a696b7fe68a833e1",
+        "records": 460,
+        "totals": {
+          "known_reference": 79281,
+          "absent": 1040,
+          "farther": 2184,
+          "missing_or_farther": 3224,
+          "nearer_or_extra": 8387,
+          "same": 69659,
+          "largest_distant_patch": 1479,
+          "largest_excess_patch": 7422,
+          "missing_floor": 1128,
+          "missing_upright": 2096,
+          "outside_depth": 29953,
+          "all_blank_unknown_or_sky": 5365,
+          "masked": 38453,
+          "max_view_distant_region": 185,
+          "max_view_excess_region": 2866
+        }
+      },
+      "35 separately frozen developer views": {
+        "pair_sha256": "d1fefddbd1ca52398fe81e64effcbc97bd124324b42dbc98a696b7fe68a833e1",
+        "records": 460,
+        "totals": {
+          "known_reference": 90597,
+          "absent": 983,
+          "farther": 1875,
+          "missing_or_farther": 2858,
+          "nearer_or_extra": 4368,
+          "same": 84199,
+          "largest_distant_patch": 1692,
+          "largest_excess_patch": 3145,
+          "missing_floor": 662,
+          "missing_upright": 2196,
+          "outside_depth": 39252,
+          "all_blank_unknown_or_sky": 11259,
+          "masked": 24948,
+          "max_view_distant_region": 221,
+          "max_view_excess_region": 524
+        }
+      }
+    },
+    "v11-strict": {
+      "40 previously disclosed developer views": {
+        "pair_sha256": "146a4f9e65517564ebbba2e04054234e0101e59f1d14880e099540cfe2c46df3",
+        "records": 460,
+        "totals": {
+          "known_reference": 79281,
+          "absent": 952,
+          "farther": 2240,
+          "missing_or_farther": 3192,
+          "nearer_or_extra": 8419,
+          "same": 69658,
+          "largest_distant_patch": 1501,
+          "largest_excess_patch": 7460,
+          "missing_floor": 1119,
+          "missing_upright": 2073,
+          "outside_depth": 29953,
+          "all_blank_unknown_or_sky": 5357,
+          "masked": 38453,
+          "max_view_distant_region": 228,
+          "max_view_excess_region": 2866
+        }
+      },
+      "35 separately frozen developer views": {
+        "pair_sha256": "146a4f9e65517564ebbba2e04054234e0101e59f1d14880e099540cfe2c46df3",
+        "records": 460,
+        "totals": {
+          "known_reference": 90597,
+          "absent": 860,
+          "farther": 1897,
+          "missing_or_farther": 2757,
+          "nearer_or_extra": 4474,
+          "same": 84206,
+          "largest_distant_patch": 1585,
+          "largest_excess_patch": 3254,
+          "missing_floor": 562,
+          "missing_upright": 2195,
+          "outside_depth": 39252,
+          "all_blank_unknown_or_sky": 11228,
+          "masked": 24948,
+          "max_view_distant_region": 220,
+          "max_view_excess_region": 534
+        }
+      }
+    },
+    "v11-boundary": {
+      "40 previously disclosed developer views": {
+        "pair_sha256": "3e49c349d42b679d5354c5eb6c9143ba3aa9045b3b3b98e576c0d36bc3088952",
+        "records": 460,
+        "totals": {
+          "known_reference": 79281,
+          "absent": 960,
+          "farther": 2256,
+          "missing_or_farther": 3216,
+          "nearer_or_extra": 8411,
+          "same": 69641,
+          "largest_distant_patch": 1545,
+          "largest_excess_patch": 7460,
+          "missing_floor": 1136,
+          "missing_upright": 2080,
+          "outside_depth": 29953,
+          "all_blank_unknown_or_sky": 5358,
+          "masked": 38453,
+          "max_view_distant_region": 228,
+          "max_view_excess_region": 2866
+        }
+      },
+      "35 separately frozen developer views": {
+        "pair_sha256": "3e49c349d42b679d5354c5eb6c9143ba3aa9045b3b3b98e576c0d36bc3088952",
+        "records": 460,
+        "totals": {
+          "known_reference": 90597,
+          "absent": 900,
+          "farther": 1929,
+          "missing_or_farther": 2829,
+          "nearer_or_extra": 4467,
+          "same": 84134,
+          "largest_distant_patch": 1594,
+          "largest_excess_patch": 3247,
+          "missing_floor": 566,
+          "missing_upright": 2263,
+          "outside_depth": 39252,
+          "all_blank_unknown_or_sky": 11235,
+          "masked": 24948,
+          "max_view_distant_region": 220,
+          "max_view_excess_region": 534
+        }
+      }
+    },
+    "v11-confirmed-analogue": {
+      "40 previously disclosed developer views": {
+        "pair_sha256": "8e6af75d364656e8c88732669be5d123979a413d81eac65d092b70f6c0a4b170",
+        "records": 460,
+        "totals": {
+          "known_reference": 79281,
+          "absent": 945,
+          "farther": 2264,
+          "missing_or_farther": 3209,
+          "nearer_or_extra": 8600,
+          "same": 69534,
+          "largest_distant_patch": 1545,
+          "largest_excess_patch": 7466,
+          "missing_floor": 1136,
+          "missing_upright": 2073,
+          "outside_depth": 29953,
+          "all_blank_unknown_or_sky": 5326,
+          "masked": 38453,
+          "max_view_distant_region": 228,
+          "max_view_excess_region": 2866
+        }
+      },
+      "35 separately frozen developer views": {
+        "pair_sha256": "8e6af75d364656e8c88732669be5d123979a413d81eac65d092b70f6c0a4b170",
+        "records": 460,
+        "totals": {
+          "known_reference": 90597,
+          "absent": 880,
+          "farther": 1944,
+          "missing_or_farther": 2824,
+          "nearer_or_extra": 4966,
+          "same": 84092,
+          "largest_distant_patch": 1590,
+          "largest_excess_patch": 3472,
+          "missing_floor": 566,
+          "missing_upright": 2258,
+          "outside_depth": 39252,
+          "all_blank_unknown_or_sky": 11080,
+          "masked": 24948,
+          "max_view_distant_region": 220,
+          "max_view_excess_region": 534
+        }
+      }
+    }
+  },
+  "native_webgl_known_empty_inside": {
+    "v10": [
+      {
+        "camera": "A ramp",
+        "pixels": 209,
+        "largest": 31
+      },
+      {
+        "camera": "Under-A",
+        "pixels": 450,
+        "largest": 235
+      },
+      {
+        "camera": "Bombsite A",
+        "pixels": 16,
+        "largest": 13
+      },
+      {
+        "camera": "Extended A",
+        "pixels": 145,
+        "largest": 38
+      }
+    ],
+    "v11-strict": [
+      {
+        "camera": "A ramp",
+        "pixels": 202,
+        "largest": 36
+      },
+      {
+        "camera": "Under-A",
+        "pixels": 185,
+        "largest": 53
+      },
+      {
+        "camera": "Bombsite A",
+        "pixels": 15,
+        "largest": 13
+      },
+      {
+        "camera": "Extended A",
+        "pixels": 124,
+        "largest": 38
+      }
+    ],
+    "v11-boundary": [
+      {
+        "camera": "A ramp",
+        "pixels": 187,
+        "largest": 36
+      },
+      {
+        "camera": "Under-A",
+        "pixels": 185,
+        "largest": 53
+      },
+      {
+        "camera": "Bombsite A",
+        "pixels": 15,
+        "largest": 13
+      },
+      {
+        "camera": "Extended A",
+        "pixels": 124,
+        "largest": 38
+      }
+    ],
+    "v11-analogue": [
+      {
+        "camera": "A ramp",
+        "pixels": 187,
+        "largest": 36
+      },
+      {
+        "camera": "Under-A",
+        "pixels": 185,
+        "largest": 53
+      },
+      {
+        "camera": "Bombsite A",
+        "pixels": 15,
+        "largest": 13
+      },
+      {
+        "camera": "Extended A",
+        "pixels": 120,
+        "largest": 38
+      }
+    ]
+  },
+  "other_geometry": {
+    "court_obj": {
+      "legacy": {
+        "pair_sha256": "3bd3333bf34ec12948bb2b177219cab630d218a014f0eddf6249588d1631d711",
+        "records": 231,
+        "totals": {
+          "known_reference": 55588,
+          "absent": 26,
+          "farther": 1,
+          "missing_or_farther": 27,
+          "nearer_or_extra": 1083,
+          "same": 55203,
+          "largest_distant_patch": 19,
+          "largest_excess_patch": 513,
+          "missing_floor": 27,
+          "missing_upright": 0,
+          "outside_depth": 3742,
+          "all_blank_unknown_or_sky": 93583,
+          "masked": 0,
+          "max_view_distant_region": 2,
+          "max_view_excess_region": 70
+        }
+      },
+      "structural": {
+        "pair_sha256": "0fba26e3c93037e8e71d6046c8d640dc3d56b8ba4f00a498b0e27091cbf956fd",
+        "records": 111,
+        "totals": {
+          "known_reference": 55588,
+          "absent": 47,
+          "farther": 18,
+          "missing_or_farther": 65,
+          "nearer_or_extra": 266,
+          "same": 55421,
+          "largest_distant_patch": 36,
+          "largest_excess_patch": 131,
+          "missing_floor": 50,
+          "missing_upright": 15,
+          "outside_depth": 3742,
+          "all_blank_unknown_or_sky": 94122,
+          "masked": 0,
+          "max_view_distant_region": 7,
+          "max_view_excess_region": 27
+        }
+      }
+    },
+    "court_glb": {
+      "legacy": {
+        "pair_sha256": "4e6f22caddc950d5adb91a9aa506bd6f561a708996060c8b242a633ebdaa6e42",
+        "records": 233,
+        "totals": {
+          "known_reference": 55588,
+          "absent": 25,
+          "farther": 1,
+          "missing_or_farther": 26,
+          "nearer_or_extra": 1083,
+          "same": 55204,
+          "largest_distant_patch": 18,
+          "largest_excess_patch": 513,
+          "missing_floor": 26,
+          "missing_upright": 0,
+          "outside_depth": 3742,
+          "all_blank_unknown_or_sky": 93583,
+          "masked": 0,
+          "max_view_distant_region": 2,
+          "max_view_excess_region": 70
+        }
+      },
+      "structural": {
+        "pair_sha256": "cbc9feeabf66c467ee0263d8acded1dae990907c37995a982d0888d2fbe5fc72",
+        "records": 112,
+        "totals": {
+          "known_reference": 55588,
+          "absent": 48,
+          "farther": 18,
+          "missing_or_farther": 66,
+          "nearer_or_extra": 266,
+          "same": 55420,
+          "largest_distant_patch": 37,
+          "largest_excess_patch": 131,
+          "missing_floor": 51,
+          "missing_upright": 15,
+          "outside_depth": 3742,
+          "all_blank_unknown_or_sky": 94122,
+          "masked": 0,
+          "max_view_distant_region": 7,
+          "max_view_excess_region": 27
+        }
+      }
+    },
+    "nuke_vmf": {
+      "legacy": {
+        "pair_sha256": "63ba7539b032a447cfdb35d8fb637496d713f2bce85a17a0118af3ad1613ef66",
+        "records": 2414,
+        "totals": {
+          "known_reference": 86962,
+          "absent": 1207,
+          "farther": 1289,
+          "missing_or_farther": 2496,
+          "nearer_or_extra": 992,
+          "same": 83715,
+          "largest_distant_patch": 1447,
+          "largest_excess_patch": 404,
+          "missing_floor": 855,
+          "missing_upright": 1641,
+          "outside_depth": 20401,
+          "all_blank_unknown_or_sky": 46092,
+          "masked": 0,
+          "max_view_distant_region": 288,
+          "max_view_excess_region": 94
+        }
+      },
+      "structural": {
+        "pair_sha256": "3ee826fb2b633af824207d2198ee23a6f893f1bafa4c3c86586a1ff45e457f1f",
+        "records": 1287,
+        "totals": {
+          "known_reference": 86962,
+          "absent": 782,
+          "farther": 1668,
+          "missing_or_farther": 2450,
+          "nearer_or_extra": 854,
+          "same": 83855,
+          "largest_distant_patch": 1273,
+          "largest_excess_patch": 383,
+          "missing_floor": 279,
+          "missing_upright": 2171,
+          "outside_depth": 20401,
+          "all_blank_unknown_or_sky": 46104,
+          "masked": 0,
+          "max_view_distant_region": 323,
+          "max_view_excess_region": 89
+        }
+      }
+    }
+  },
+  "local_NAV_body": {
+    "strict11": {
+      "same_height_clear_standing_sites": [
+        1809,
+        1847
+      ],
+      "matched_swept_neighbor_edges": [
+        3279,
+        3367
+      ],
+      "but_not_valid_source_sites_target_allows": 13
+    },
+    "boundary11": {
+      "same_height_clear_standing_sites": [
+        1809,
+        1847
+      ],
+      "matched_swept_neighbor_edges": [
+        3279,
+        3367
+      ],
+      "but_not_valid_source_sites_target_allows": 13
+    },
+    "analogue11": {
+      "same_height_clear_standing_sites": [
+        1809,
+        1847
+      ],
+      "matched_swept_neighbor_edges": [
+        3279,
+        3367
+      ],
+      "but_not_valid_source_sites_target_allows": 13
+    }
+  },
+  "specific_ground_study": {
+    "role": "one previously supplied approximate official photo and measured-source ray registration; photo not included and not an exact camera/lighting match",
+    "projected_true_asphalt_pixels": 3776,
+    "former_brown_stone_rays": 1076,
+    "new_brown_stone_rays": 0,
+    "same_one_stock_after": 3751,
+    "field_support_rows_reclassified": 24,
+    "eligible": 46,
+    "photo_median_srgb": [
+      167,
+      160,
+      152
+    ],
+    "new_approx_visible_road_rgb": [
+      174,
+      166,
+      155
+    ]
+  },
+  "actual_raw_entrypoints": {
+    "raw": {
+      "previews": {
+        "geometry": "geometry-views.jpg",
+        "textured": "textured-views.jpg",
+        "skipped_reason": null
+      },
+      "source": "de_dust2.bsp",
+      "elected_local_limit": 460,
+      "records": [
+        460,
+        460
+      ],
+      "exact_pair_sha256": {
+        "baseline": "00545c68e9b0686cc9b3b47f8e2de9cb53f3911000ca5766e41de52faf0a041c",
+        "structures": "f3260661935818f2a23f8c1c335ba783a178af9c4b41cc5ef4435579e7557326",
+        "boundary": "79495841f747a7c7376cf64d03803fe3b855562a107d46431419588e0c06026f"
+      },
+      "funded_exterior_context": {
+        "baseline": {
+          "pair_sha256": "087d914c27cd37c73d8b6a8003a9d6c868166e3d509fc21a90ff382f4a64f985",
+          "exterior_records": 2450,
+          "total_native_records": 2910,
+          "scope": "already-funded exterior starter, not a finished map"
+        },
+        "structures": {
+          "pair_sha256": "5f7c10af1127d8f6236bf75e3060c6dff34b0f771399c5c2d1ac426924b51337",
+          "exterior_records": 2450,
+          "total_native_records": 2910,
+          "scope": "already-funded exterior starter, not a finished map"
+        },
+        "boundary": {
+          "pair_sha256": "806a9680705142338b0883e90ed09abbccc01e5a6a7b28334807d80e037e6f4d",
+          "exterior_records": 2450,
+          "total_native_records": 2910
+        }
+      },
+      "landmark_evidence": {
+        "mode": "explicit_measured_boxes",
+        "read": 31,
+        "supplied_landmarks": 86,
+        "nominal_unverified_not_selected": 55,
+        "explicit_nominal_allowed": false,
+        "original_pin_verified": true
+      },
+      "client": "not_tested",
+      "optional_boundary_alternative": {
+        "native": "boundary.pugc",
+        "budget_report": "boundary-budget.json",
+        "known_inner_comparison": "boundary-defects.json",
+        "actual_views": "boundary-review",
+        "native_records": 460,
+        "new_known_inner_connected_errors": 2,
+        "limits": "Separate elective artist choice; original/candidate outside ROI must be visually reviewed. Local crop audit alone cannot approve surroundings or photographic similarity."
+      }
+    },
+    "glb": {
+      "previews": {
+        "geometry": "geometry-views.jpg",
+        "textured": "textured-views.jpg",
+        "skipped_reason": null
+      },
+      "source": "reference.glb",
+      "elected_local_limit": 80,
+      "records": [
+        80,
+        80
+      ],
+      "exact_pair_sha256": {
+        "baseline": "5b10a560be84460eae4f1e3b17f571a73048b6140e91fd4addbb8f9e3fb1460f",
+        "structures": "5f6f82147457d5273c0da03832afe75654393d501746bc8800d48052762c390c"
+      },
+      "funded_exterior_context": {
+        "baseline": {
+          "pair_sha256": "a2ca51cd92ecdf1cadffd3cc834e85cb3451da0a686f533a6cc563e2609c1ddc",
+          "exterior_records": 13,
+          "total_native_records": 93,
+          "scope": "already-funded exterior starter, not a finished map"
+        },
+        "structures": {
+          "pair_sha256": "268b59a0a6c727c7c0df316b906fc10c5e21124ff94ccd240e9e23c581b43233",
+          "exterior_records": 13,
+          "total_native_records": 93,
+          "scope": "already-funded exterior starter, not a finished map"
+        }
+      },
+      "landmark_evidence": {
+        "mode": "no_external_landmarks",
+        "read": 0
+      },
+      "client": "not_tested",
+      "optional_boundary_alternative": null
+    },
+    "obj": {
+      "previews": {
+        "geometry": "geometry-views.jpg",
+        "textured": "textured-views.jpg",
+        "skipped_reason": null
+      },
+      "source": "reference.obj",
+      "elected_local_limit": 80,
+      "records": [
+        80,
+        80
+      ],
+      "exact_pair_sha256": {
+        "baseline": "7d5001b2a10742db705e47c93c525f01a6021469020fa34984f8684bab673a3a",
+        "structures": "ab9e7d0fb7fe05067cb225645ff80e09f6dc0d26408ed30ec60e2ec61524f0f4"
+      },
+      "funded_exterior_context": {
+        "baseline": {
+          "pair_sha256": "c0f0aa8354dbdf95d8a197f4853ec729b361223fbf9c8101e462470db1412fce",
+          "exterior_records": 216,
+          "total_native_records": 296,
+          "scope": "already-funded exterior starter, not a finished map"
+        },
+        "structures": {
+          "pair_sha256": "bd212360bdd59fce8e575283c1e7d51c5faeeeb6c9530db773646b5ee28d3e14",
+          "exterior_records": 216,
+          "total_native_records": 296,
+          "scope": "already-funded exterior starter, not a finished map"
+        }
+      },
+      "landmark_evidence": {
+        "mode": "no_external_landmarks",
+        "read": 0
+      },
+      "client": "not_tested",
+      "optional_boundary_alternative": null
+    }
+  },
+  "interpretation": "The previously striped main surface is much more consistent. Remaining broken facade motifs, mismatched/stained paving, floating/approximate cover and new near-surface regressions still preclude visual acceptance. Separate alternatives must not be described as monotonically better. True source representation omits external assets/physics. Competent independent one-prompt authoring remains untested for this release."
+}

@@ -17,6 +17,19 @@ def add_arguments(p):
         type=Path,
         help="Explicit OBJ MTL for diffuse RGB hints; never resolves texture files.",
     )
+    imp.add_argument("--model",nargs=2,action="append",default=[],metavar=("SOURCE_LABEL","LOCAL_FILE"),
+        help="Explicit model-local Z-up Source-unit OBJ/STL geometry or MDL bounds for an external VMF/VBSP placement; repeat as needed.")
+    imp.add_argument(
+        "--packed-model", metavar="SOURCE_MDL_LABEL", action="append", default=[],
+        help=("Opt in to actual packed static render triangles of the exact models/...mdl label (VBSP21 only; "
+              "repeat up to 12). Uses compiled placements; private reference only, not a collision mesh or PUGC asset."),
+    )
+    imp.add_argument("--packed-roi", nargs=6, type=float, metavar=("MINX","MINY","MINZ","MAXX","MAXY","MAXZ"),
+        help="Automatically select actual packed static meshes overlapping these aligned game-centimeter bounds (VBSP21, private reference only).")
+    imp.add_argument("--packed-roi-context-cm", type=float,
+        help="Expand packed ROI by this context on every side (default 250 cm, maximum 1500).")
+    imp.add_argument("--packed-roi-preset",choices=("standard","expanded","creator","creator-views"),
+        help="Bounded model import: standard 24 labels / 120k tris / 24 MiB; expanded 48 labels / 180k tris / 36 MiB; creator 120 labels / 280k tris / 72 MiB.")
     imp.add_argument("source", type=Path)
     imp.add_argument("--out", type=Path, required=True)
     imp.add_argument(
@@ -46,6 +59,27 @@ def add_arguments(p):
         action="store_true",
         help="Do not split each material group into edge-connected islands.",
     )
+    from .visual_args import add as add_visual_author
+    add_visual_author(actions)
+    from .sector_survey_args import add_arguments as add_sector_survey
+    add_sector_survey(actions.add_parser("sector-survey",help="Measure the full playable survey from a local NAV or explicit navigable mesh surfaces."))
+    cams=actions.add_parser("sector-cameras",help="Freeze editable source-only player cameras before comparing saved sectors. No map or model author used.")
+    cams.add_argument("reference",type=Path);cams.add_argument("survey",type=Path);cams.add_argument("--out",type=Path,required=True)
+    cams.add_argument("--positions",type=int,default=4);cams.add_argument("--directions",type=int,default=2);cams.add_argument("--seed",type=int,default=0)
+    vis=actions.add_parser("sector-visual-review",help="Review absolute and NEW connected screen defects on actual saved meshes; fixes elsewhere never cancel a new hole.")
+    for key in ("reference","spec","baseline","candidate"):vis.add_argument(key,type=Path)
+    vis.add_argument("--baseline-pair",required=True);vis.add_argument("--candidate-pair",required=True);vis.add_argument("--min-region-px",type=int,default=6)
+    vis.add_argument("--meshes",type=Path,default=MESHES);vis.add_argument("--out",type=Path,required=True)
+    from .resources import TEXTURES
+    from .pair_identity import add_expected_pair_argument
+    gate=actions.add_parser("sector-review",help="Read-only comparison of two saved maps with an existing .15 sector ledger. For new work use sector-audit and the independent visual reviews.")
+    for field in ("reference","survey","plan","baseline","candidate"):gate.add_argument(field,type=Path)
+    gate.add_argument("--baseline-pair",required=True);gate.add_argument("--candidate-pair",required=True)
+    gate.add_argument("--base",type=Path,help="Original compose BASE.json; verified existing records can use the preallocated reserve, never the sector cap.")
+    gate.add_argument("--expected-base-sha256",help="Exact base_sha256 from the original compose recipe, required with --base.")
+    gate.add_argument("--meshes",type=Path,default=MESHES);gate.add_argument("--out",type=Path,required=True)
+    from .sector_audit_args import add_arguments as add_sector_audit
+    add_sector_audit(actions.add_parser("sector-audit",help="Audit actual saved native surfaces, covers, walls and open spaces inside a sector."))
     show = actions.add_parser(
         "show",
         help="Page measured parts; inspect true oriented sizes, bounds relationships and materials.",
@@ -113,7 +147,7 @@ def add_arguments(p):
     witness.add_argument("--meshes", type=Path, default=MESHES)
     fit = actions.add_parser(
         "fit",
-        help="Propose native static assets, transforms and measured tradeoffs for a source part.",
+        help="Compare native shapes to one measured source part. Returns catalogue evidence, never a placement or compose operation.",
     )
     fit.add_argument("reference", type=Path)
     fit.add_argument("--part", required=True)
@@ -178,7 +212,9 @@ def run(args, sub):
     code = 0
     try:
         if action == "import":
-            protected = (args.source, args.mtl)
+            model_files=dict(args.model)
+            if len(model_files)!=len(args.model): raise ValueError("Duplicate model label.")
+            protected = (args.source, args.mtl, *map(Path,model_files.values()))
             if args.out.exists():
                 # Do not clobber source buffers, textures, game maps, LFS packs or other user files.
                 try:
@@ -198,11 +234,73 @@ def run(args, sub):
                 yaw_deg=args.yaw_deg,
                 mirror_x=args.mirror_x,
                 split=not args.keep_groups,
-                material_file=args.mtl,
+                material_file=args.mtl,model_files=model_files,
+                packed_models=args.packed_model,
+                packed_roi=args.packed_roi, packed_roi_context_cm=args.packed_roi_context_cm,
+                packed_roi_preset=args.packed_roi_preset,
             )
             refscene.write_ref(ref, args.out, inputs=protected)
             data = refscene.summary(ref)
+            if args.packed_model:
+                data["packed_model_selection"] = ref["level_evidence"]["packed_model_selection"]
+            if args.packed_roi is not None:
+                data["packed_roi_selection"] = ref["level_evidence"]["packed_roi_selection"]
             artifacts = {"reference": args.out}
+        elif action=="sector-survey":
+            from .sector_survey import run as make_survey
+            data=make_survey(args);artifacts={"sector-survey":args.out}
+        elif action=="sector-visual-review":
+            from .sector_visual_compare import run as visual_review
+            data=visual_review(args);artifacts={action:args.out}
+        elif action=="visual-start":
+            from .visual_author import start
+            data=start(args);artifacts={action:args.out/"START-HERE.html","original-views":args.out/"images"/"CONTACT.jpg"}
+        elif action=="visual-init":
+            from .manual_reference import init
+            data=init(args.book,args.out,args.name,args.current);artifacts={"project":args.out}
+        elif action=="visual-pick":
+            from .visual_author import pick
+            data=pick(args)
+        elif action=="visual-match":
+            from .visual_match import run as visual_match
+            data=visual_match(args);artifacts={action:args.out/"MATCH.html","measurements":args.out/"MATCH.json"}
+        elif action=="visual-audition":
+            from .visual_audition import run as visual_audition
+            data=visual_audition(args);artifacts={action:args.out/"AUDITION.html","verified-options":args.out/"AUDITION.json","contact-sheet":args.out/"AUDITION.jpg"}
+        elif action=="visual-review":
+            from .visual_workflow import render_review
+            data=render_review(args);artifacts={action:args.out/"REVIEW.html","evidence":args.out/"REVIEW-EVIDENCE.json","comparison":args.out/"COMPARE.jpg"}
+        elif action=="visual-preflight":
+            from .visual_workflow import preflight
+            data=preflight(args);artifacts={action:args.out}
+            if not data['evidence_complete']:code=cli.FINDINGS
+        elif action=="visual-swatch":
+            from .visual_swatch import swatches
+            data=swatches(args);artifacts={action:args.out/"bindings.json"}
+        elif action=="visual-brush":
+            from .visual_book import read
+            from .visual_brush import region
+            data={"selected":region(read(args.book/"book.json"),args.book,read(args.selection))}
+        elif action in ("visual-edit","visual-cost"):
+            from .visual_choices import edit
+            data=edit(args);artifacts=({action:args.out/"COST.json"} if action=="visual-cost" else {action:args.out/"map.pugc","comparison":args.out/"COMPARE.jpg"})
+        elif action=="sector-cameras":
+            from .sector_camera_route import make
+            if args.out.suffix.lower()!=".json" or args.out.exists():raise ValueError("Choose a new .json output; existing files are never replaced.")
+            (dest,)=output_paths([args.out],inputs=[args.reference,args.survey])
+            spec=make(refscene.read_ref(args.reference),json.loads(args.survey.read_bytes()),args.positions,args.directions,args.seed)
+            atomic_write(dest,refscene.encoded(spec));data={"camera_count":len(spec["cameras"]),"region":spec["region"],"seed":args.seed,
+                "limits":"Finite source-supported positions, not a visibility or playability certificate. Review omissions and choose independent player views."};artifacts={action:dest}
+        elif action=="sector-review":
+            from .sector_gate import run as compare_drafts
+            data=compare_drafts(args);artifacts={action:args.out}
+            if data["decision"]!="no_material_regression_observed":code=cli.INVALID
+        elif action=="sector-audit":
+            from .sector_audit import run as audit
+            data=audit(args)
+            if data.get("passed") is False:code=cli.INVALID
+            if args.out:artifacts["report"]=args.out
+            if args.sheet:artifacts["sheet"]=args.sheet
         elif action == "image":
             from .refviews import image_guide
 
@@ -330,9 +428,9 @@ def run(args, sub):
             if not code
             else [
                 cli.diagnostic(
-                    "reference_gate_failed",
-                    "One or more declared geometric gates failed.",
-                    "Inspect the overlay and fix specific misses before publishing.",
+                    "visual_evidence_incomplete" if action=="visual-preflight" else "reference_gate_failed",
+                    "Visual evidence is incomplete; do not promote the draft." if action=="visual-preflight" else "One or more declared geometric gates failed.",
+                    "Open the preflight report, render and compare the missing views/alternatives/revisions." if action=="visual-preflight" else "Inspect the overlay and fix specific misses before publishing.",
                 )
             ]
         )
@@ -347,7 +445,7 @@ def run(args, sub):
                 cli.RESOURCE,
                 "reference_dependencies_missing",
                 str(exc),
-                "Install pubg-ugc-toolkit[geometry].",
+                "Install pubg-ugc-toolkit[sector,render] for visual authoring/audits, or [geometry] for source measurements.",
             )
         )
     if args.json:
@@ -391,7 +489,7 @@ def agent_data(data):
                         "weight",
                         "confidence",
                         "recommendation",
-                        "compose_add",
+                        "comparison_orientation",
                     )
                 }
                 | {

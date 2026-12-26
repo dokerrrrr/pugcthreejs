@@ -329,7 +329,8 @@ def main():
         payload = {"installed_version": cli.version}
         if not args.controls_only:
             with redirect_stdout(sys.stderr):
-                wheel = check_wheel(args.release_dir / "distribution.json", source_root=ROOT)
+                wheel = check_wheel(args.release_dir / "distribution.json",
+                                  source_root=None if (ROOT / "docs/sectors/distribution.json").exists() else ROOT)
             require(wheel.name.split("-")[1] == cli.version, "Installed version differs from the checked download")
             with ZipFile(wheel) as archive:
                 for member in archive.namelist():

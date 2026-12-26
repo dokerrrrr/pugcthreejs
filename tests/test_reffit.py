@@ -86,14 +86,9 @@ class NativeReferenceFitTests(unittest.TestCase):
         self.assertEqual(arch["fit"]["native_size_cm"], solid["fit"]["native_size_cm"])
         self.assertGreater(solid["fit"]["projected_gap_block_risk"], .9)
         self.assertEqual(solid["recommendation"], "manual_only")
-        operation = arch["compose_add"]
-        self.assertEqual((operation["op"], operation["id"]), ("add", "r00001"))
-        fields = operation["fields"]
-        self.assertEqual(fields["yaw_deg"], -53)
-        self.assertEqual(fields["scale"], [1, 1, 1])
-        np.testing.assert_allclose(fields["at_cm"], self.origin, atol=1e-4, rtol=0)
-        np.testing.assert_allclose(place(v, fields["at_cm"], fields["yaw_deg"], fields["scale"]),
-                                   rotated, atol=1e-4, rtol=0)
+        self.assertNotIn("compose_add",arch)
+        self.assertNotIn("at_cm",arch["comparison_orientation"])
+        self.assertEqual(arch["comparison_orientation"],{"yaw_deg":-53,"scale":[1,1,1]})
 
     def test_approximately_matching_building_stays_native_scale(self):
         v, f = self.arch
@@ -101,7 +96,7 @@ class NativeReferenceFitTests(unittest.TestCase):
         result = suggest(target, "r00001", self.meshes, object_ids=[10006])
         house, = result["candidates"]
         self.assertTrue(house["native_scale_locked"])
-        self.assertEqual(house["compose_add"]["fields"]["scale"], [1, 1, 1])
+        self.assertEqual(house["comparison_orientation"]["scale"], [1, 1, 1])
         self.assertGreater(house["fit"]["relative_size_rms"], .1)
 
     def test_symmetric_orientation_is_disclosed_and_reuses_real_measurements(self):
@@ -116,7 +111,7 @@ class NativeReferenceFitTests(unittest.TestCase):
         self.assertEqual(shape["objectId"], 12002)
         self.assertEqual(shape["confidence"], "high")
         self.assertEqual(set(shape["fit"]["other_near_tie_yaws_deg"]) |
-                         {shape["compose_add"]["fields"]["yaw_deg"]}, {-53, 127})
+                         {shape["comparison_orientation"]["yaw_deg"]}, {-53, 127})
         self.assertEqual(first["excluded_object_ids"], {"12001": "no_requested_material_name_hint"})
 
     def test_quarter_turn_scales_on_native_axes_and_keeps_rotated_center(self):
@@ -124,10 +119,10 @@ class NativeReferenceFitTests(unittest.TestCase):
         scales = (1.14, 1.04, 1.09)
         rotated = place(v, self.origin, -53, scales)
         row, = suggest(reference(rotated, f), "r00001", self.meshes, object_ids=[12001])["candidates"]
-        fields = row["compose_add"]["fields"]
+        fields = row["comparison_orientation"]
         self.assertEqual(fields["yaw_deg"], -53)
         self.assertEqual(tuple(fields["scale"]), scales)
-        np.testing.assert_allclose(fields["at_cm"], self.origin, atol=3e-4, rtol=0)
+        self.assertNotIn("at_cm",fields)
 
     def test_rejects_authoring_basis_and_skip_foreign_ids(self):
         v, f = self.arch
@@ -157,8 +152,8 @@ class StockMeshFitTest(unittest.TestCase):
                     self.assertEqual(row["confidence"], "high")
                     self.assertGreater(row["fit"]["mean_projection_iou"], .99)
                     self.assertGreater(np.linalg.norm(row["fit"]["native_center_from_pivot_cm"]), 1)
-                    fields = row["compose_add"]["fields"]
-                    np.testing.assert_allclose(fields["at_cm"], pivot, atol=.001, rtol=0)
+                    fields = row["comparison_orientation"]
+                    self.assertNotIn("at_cm",fields)
                     self.assertEqual(fields["yaw_deg"], yaw)
                     self.assertEqual(fields["scale"], [1, 1, 1])
                     if oid == 10006:

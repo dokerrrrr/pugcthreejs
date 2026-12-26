@@ -1,8 +1,12 @@
 # PUGC Three.js Toolkit
 
-**Создаёте карту? [Начните здесь](creator/START.ru.md)** · [Скачать авторский комплект (ZIP)](creator/Map-Creator.zip) · [установить готовый wheel](docs/appearance/downloads/pubg_ugc_toolkit-1.2.0%2Bappearance.1-py3-none-any.whl). Это путь для автора и другого ИИ: свой проект, правка готовой карты или ремейк по 3D и текстурам. Исходники инструмента, npm и история экспериментов для этого не нужны.
+**Создаёте карту? [Начните здесь](creator/START.ru.md)** · [Скачать авторский комплект (ZIP)](creator/Map-Creator.zip) · [установить готовый wheel](docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.16-py3-none-any.whl). Это путь для автора и другого ИИ: свой проект, правка готовой карты или ремейк по 3D и текстурам. Исходники инструмента, npm и история экспериментов для этого не нужны.
+
+**.16: для 3D-референсов нет автоматической расстановки.** BSP, OBJ, GLB, NAV и фотографии служат исходником для вида, размеров и проверки. Начиная с `reference visual-start`, автор выбирает каждый штатный объект и его позу. `visual-init` открывает пустой ручной проект или сохраняет указанный автором готовый состав. Нативные варианты сравниваются в тех же камерах. [Точный формат решений, команды и границы](creator/START.ru.md).
 
 Create, edit and verify static PUBG UGC maps using native prop IDs. New project: `pugc init`; saved map: `pugc import`; external textured model: [creator workflow](creator/START.ru.md). Deliver the saved map and companion together. Desktop evidence does not establish PUBG client compatibility.
+
+[Испытание игровой зоны A на исходном Dust II: бюджет, независимый Sol, ограничения](docs/sectors/README.ru.md).
 
 [Две проверенные карты и парные кадры](creator/review/README.ru.md).
 

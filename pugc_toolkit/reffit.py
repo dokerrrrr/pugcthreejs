@@ -284,7 +284,6 @@ def _card(ref, part_id, row, masks, profile):
         poses, key=lambda pose: pose[:4])
     yaw = _yaw(ref["yaw"] + 90 * turn)
     native_center = low + size / 2
-    pivot = ref["center"] - (native_center * scale) @ _rotation(yaw).T
     alternative_yaws = sorted({_yaw(ref["yaw"] + 90 * p[2]) for p in poses
                                if p[2] != turn and p[0] - geometry <= .015})
     error = placed - ref["size"]
@@ -331,9 +330,7 @@ def _card(ref, part_id, row, masks, profile):
                 "other_near_tie_yaws_deg": alternative_yaws, "mean_projection_iou": round(mean_iou, 6),
                 "worst_projection_iou": round(worst_iou, 6), "projected_gap_block_risk": round(gap, 6),
                 "projections": views},
-        "compose_add": {"op": "add", "id": part_id, "fields": {
-            "objectId": oid, "assembly": "reference-remake", "at_cm": rounded(pivot), "yaw_deg": yaw,
-            "scale": list(scale)}},
+        "comparison_orientation": {"yaw_deg": yaw, "scale": list(scale)},
         "notes": notes,
     }
 

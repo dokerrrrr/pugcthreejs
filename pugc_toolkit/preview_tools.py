@@ -23,7 +23,7 @@ STYLES = ("diagnostic", "material-check", "presentation")
 def render_profile(style, settings=None):
     settings = {} if settings is None else settings
     allowed = {"style", "exposure", "sun_azimuth_deg", "sun_elevation_deg", "sun_intensity", "shadows",
-               "fog_cm", "water_color"}
+               "fog_cm", "water_color", "background_color"}
     if not isinstance(settings, dict) or settings.keys() - allowed:
         raise ValueError("Unknown render profile fields.")
     profile = {"style": style, **settings}
@@ -39,6 +39,8 @@ def render_profile(style, settings=None):
     if fog is not None and (not isinstance(fog, list) or len(fog) != 2 or not all(map(finite, fog))
                             or not 0 <= fog[0] < fog[1]):
         raise ValueError("Render profile fog_cm expects two increasing distances.")
+    background=profile.get("background_color")
+    if background is not None and (not isinstance(background,str) or not re.fullmatch(r"#[0-9a-fA-F]{6}",background)):raise ValueError("Use a simple RGB background color.")
     water = profile.get("water_color")
     if water is not None and (not isinstance(water, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", water)):
         raise ValueError("Render profile water_color expects a six-digit hex color.")

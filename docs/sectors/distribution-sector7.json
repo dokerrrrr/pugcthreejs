@@ -1,0 +1,13 @@
+{
+  "base_commit": "3d46922307d6411c8d0b7f97c9e0f8becf40107d",
+  "wheel": {
+    "name": "pubg_ugc_toolkit-1.3.0+sector.7-py3-none-any.whl",
+    "bytes": 1081084,
+    "sha256": "d3ea8e0ee38cc668063dcb8a62b2c7b996cfbda50bcd1bdc4a5bb149714ed8b1",
+    "source_date_epoch": 1797976351,
+    "python": "3.12.16",
+    "build": "1.6.1",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "schema": "pugc.structural-research/1",
+  "scope": "Engineering alternatives, NOT an independent new model or accepted visual remake; no H4 used as an optimizer. Original game inputs not redistributed.",
+  "native": {
+    "view": "agent/1",
+    "state": "observed",
+    "pair_sha256": "bfc8afed694dcaa357eb923bdb5a917dfd8effb83547b2eeb83f2a54c8c955d0",
+    "pugc_sha256": "c0be767d794e160972ad0884e49f164de154c7482f8ffc1a6b164f1faad40f95",
+    "receipt_sha256": "6f602081fcb5a7c4c64d311bfa5ea0a87335e8d25bf72930cdc20d014bacddb2",
+    "client_status": "unverified",
+    "native_status": "not_replayed"
+  },
+  "sector_records": 460,
+  "shared_exact_literal_operations": 31,
+  "seams": 31,
+  "exterior_funded_separately": 2450,
+  "whole_context_records": 2910,
+  "reserve": 90,
+  "bsp_original_private": {
+    "bytes": 325735952,
+    "sha256": "b91be410539fbbfc16300423f1e19c024f12addf1429c8cb2f72b53fe0fd6bcc",
+    "same_original_for_all": true
+  },
+  "benchmark": {
+    "40 perspectives": {
+      "source_only_protocol_sha256": "0f079a3bd49fc62da0794476124a7f0b1beb91d9aa2d561c6cc87bdd203413d2",
+      "cases": {
+        "unmodified_seven": {
+          "pair_sha256": "1f4f46ae20f15565b81688b3e28c7e43c8cbef11f2b1a20da2ebe53ffe43edfe",
+          "records": 460,
+          "known_reference": 79281,
+          "absent": 5041,
+          "farther": 2833,
+          "missing_or_farther": 7874,
+          "nearer_or_extra": 8004,
+          "missing_floor": 1921,
+          "missing_upright": 5953,
+          "largest_distant_patch": 3911,
+          "max_view_distant_region": 1220,
+          "max_view_excess_region": 2866,
+          "outside_depth": 29953,
+          "masked": 38453
+        },
+        "frozen_author_seven": {
+          "pair_sha256": "5fe731b26de464526d84d88155e834ec3dde18e054fcbad893860ceb594d9dbf",
+          "records": 460,
+          "known_reference": 79281,
+          "absent": 4186,
+          "farther": 2638,
+          "missing_or_farther": 6824,
+          "nearer_or_extra": 8472,
+          "missing_floor": 1763,
+          "missing_upright": 5061,
+          "largest_distant_patch": 3603,
+          "max_view_distant_region": 1220,
+          "max_view_excess_region": 2866,
+          "outside_depth": 29953,
+          "masked": 38453
+        },
+        "engineering_nine": {
+          "pair_sha256": "4f200eebf13c2f7e6ab1ef2a24152b146dae76df1e859034392455559b49659b",
+          "records": 460,
+          "known_reference": 79281,
+          "absent": 4347,
+          "farther": 2787,
+          "missing_or_farther": 7134,
+          "nearer_or_extra": 8019,
+          "missing_floor": 1675,
+          "missing_upright": 5459,
+          "largest_distant_patch": 3501,
+          "max_view_distant_region": 1201,
+          "max_view_excess_region": 2866,
+          "outside_depth": 29953,
+          "masked": 38453
+        },
+        "engineering_ten": {
+          "pair_sha256": "bfc8afed694dcaa357eb923bdb5a917dfd8effb83547b2eeb83f2a54c8c955d0",
+          "records": 460,
+          "known_reference": 79281,
+          "absent": 1040,
+          "farther": 2184,
+          "missing_or_farther": 3224,
+          "nearer_or_extra": 8387,
+          "missing_floor": 1128,
+          "missing_upright": 2096,
+          "largest_distant_patch": 1479,
+          "max_view_distant_region": 185,
+          "max_view_excess_region": 2866,
+          "outside_depth": 29953,
+          "masked": 38453
+        }
+      }
+    },
+    "35 different perspectives": {
+      "source_only_protocol_sha256": "1c2aa2a8a5b12fb49f463a2418458f2d9f8926256ee190b62b29dfc335d261dc",
+      "cases": {
+        "unmodified_seven": {
+          "pair_sha256": "1f4f46ae20f15565b81688b3e28c7e43c8cbef11f2b1a20da2ebe53ffe43edfe",
+          "records": 460,
+          "known_reference": 90597,
+          "absent": 14610,
+          "farther": 3710,
+          "missing_or_farther": 18320,
+          "nearer_or_extra": 3268,
+          "missing_floor": 2540,
+          "missing_upright": 15780,
+          "largest_distant_patch": 15646,
+          "max_view_distant_region": 4554,
+          "max_view_excess_region": 440,
+          "outside_depth": 39252,
+          "masked": 24948
+        },
+        "frozen_author_seven": {
+          "pair_sha256": "5fe731b26de464526d84d88155e834ec3dde18e054fcbad893860ceb594d9dbf",
+          "records": 460,
+          "known_reference": 90597,
+          "absent": 13907,
+          "farther": 3568,
+          "missing_or_farther": 17475,
+          "nearer_or_extra": 3910,
+          "missing_floor": 2484,
+          "missing_upright": 14991,
+          "largest_distant_patch": 15234,
+          "max_view_distant_region": 4554,
+          "max_view_excess_region": 440,
+          "outside_depth": 39252,
+          "masked": 24948
+        },
+        "engineering_nine": {
+          "pair_sha256": "4f200eebf13c2f7e6ab1ef2a24152b146dae76df1e859034392455559b49659b",
+          "records": 460,
+          "known_reference": 90597,
+          "absent": 13553,
+          "farther": 4923,
+          "missing_or_farther": 18476,
+          "nearer_or_extra": 3556,
+          "missing_floor": 2403,
+          "missing_upright": 16073,
+          "largest_distant_patch": 15850,
+          "max_view_distant_region": 4343,
+          "max_view_excess_region": 489,
+          "outside_depth": 39252,
+          "masked": 24948
+        },
+        "engineering_ten": {
+          "pair_sha256": "bfc8afed694dcaa357eb923bdb5a917dfd8effb83547b2eeb83f2a54c8c955d0",
+          "records": 460,
+          "known_reference": 90597,
+          "absent": 983,
+          "farther": 1875,
+          "missing_or_farther": 2858,
+          "nearer_or_extra": 4368,
+          "missing_floor": 662,
+          "missing_upright": 2196,
+          "largest_distant_patch": 1692,
+          "max_view_distant_region": 221,
+          "max_view_excess_region": 524,
+          "outside_depth": 39252,
+          "masked": 24948
+        }
+      }
+    }
+  },
+  "transfer": {
+    "court_obj": {
+      "legacy": {
+        "pair_sha256": "3bd3333bf34ec12948bb2b177219cab630d218a014f0eddf6249588d1631d711",
+        "records": 231,
+        "known_reference": 55588,
+        "absent": 26,
+        "farther": 1,
+        "missing_or_farther": 27,
+        "nearer_or_extra": 1083,
+        "missing_floor": 27,
+        "missing_upright": 0,
+        "largest_distant_patch": 19,
+        "max_view_distant_region": 2,
+        "max_view_excess_region": 70,
+        "outside_depth": 3742,
+        "masked": 0
+      },
+      "structural": {
+        "pair_sha256": "26b6546759473cbe14234b0fe43833945efb42ed645eb824a41144d8fdfc4028",
+        "records": 111,
+        "known_reference": 55588,
+        "absent": 47,
+        "farther": 18,
+        "missing_or_farther": 65,
+        "nearer_or_extra": 266,
+        "missing_floor": 50,
+        "missing_upright": 15,
+        "largest_distant_patch": 36,
+        "max_view_distant_region": 7,
+        "max_view_excess_region": 27,
+        "outside_depth": 3742,
+        "masked": 0
+      },
+      "restored_original_supported_remainders": 10,
+      "rejected_already_represented_originals": 101
+    },
+    "court_glb": {
+      "legacy": {
+        "pair_sha256": "4e6f22caddc950d5adb91a9aa506bd6f561a708996060c8b242a633ebdaa6e42",
+        "records": 233,
+        "known_reference": 55588,
+        "absent": 25,
+        "farther": 1,
+        "missing_or_farther": 26,
+        "nearer_or_extra": 1083,
+        "missing_floor": 26,
+        "missing_upright": 0,
+        "largest_distant_patch": 18,
+        "max_view_distant_region": 2,
+        "max_view_excess_region": 70,
+        "outside_depth": 3742,
+        "masked": 0
+      },
+      "structural": {
+        "pair_sha256": "91b8e3d2fdb6ecbfb00ca65b7eb819c5ad37ffe053eddec1b77cbab4efbc339e",
+        "records": 112,
+        "known_reference": 55588,
+        "absent": 48,
+        "farther": 18,
+        "missing_or_farther": 66,
+        "nearer_or_extra": 266,
+        "missing_floor": 51,
+        "missing_upright": 15,
+        "largest_distant_patch": 37,
+        "max_view_distant_region": 7,
+        "max_view_excess_region": 27,
+        "outside_depth": 3742,
+        "masked": 0
+      },
+      "restored_original_supported_remainders": 11,
+      "rejected_already_represented_originals": 102
+    },
+    "nuke_vmf": {
+      "legacy": {
+        "pair_sha256": "63ba7539b032a447cfdb35d8fb637496d713f2bce85a17a0118af3ad1613ef66",
+        "records": 2414,
+        "known_reference": 86962,
+        "absent": 1207,
+        "farther": 1289,
+        "missing_or_farther": 2496,
+        "nearer_or_extra": 992,
+        "missing_floor": 855,
+        "missing_upright": 1641,
+        "largest_distant_patch": 1447,
+        "max_view_distant_region": 288,
+        "max_view_excess_region": 94,
+        "outside_depth": 20401,
+        "masked": 0
+      },
+      "structural": {
+        "pair_sha256": "dafe9e1aed9b387304911f4401d29b37dc0e91455ef40cb58f038ec1253b1e8d",
+        "records": 1287,
+        "known_reference": 86962,
+        "absent": 784,
+        "farther": 1671,
+        "missing_or_farther": 2455,
+        "nearer_or_extra": 838,
+        "missing_floor": 279,
+        "missing_upright": 2176,
+        "largest_distant_patch": 1275,
+        "max_view_distant_region": 323,
+        "max_view_excess_region": 89,
+        "outside_depth": 20401,
+        "masked": 0
+      },
+      "restored_original_supported_remainders": 352,
+      "rejected_already_represented_originals": 1397
+    }
+  },
+  "authoring_choices": {
+    "candidate_rows": 4585,
+    "protected_records": 52,
+    "eligible_complete_surface_layouts": 120,
+    "multi_panel_bundle_choices": 8,
+    "covered_by_proposal": [
+      7356,
+      2180,
+      8849,
+      2018,
+      5938
+    ],
+    "available": [
+      7403,
+      2302,
+      9422,
+      2018,
+      7501
+    ],
+    "geometry": {
+      "large_measured_components": 344,
+      "proposed": 292,
+      "nonstructural_card_triangles_not_walls": 17945,
+      "structural_spans": {
+        "source_projected_components": 148,
+        "candidates": 678,
+        "walk_ribbons": {
+          "curved_continuous_inputs": 35,
+          "broad_plane_pieces": 152,
+          "proposals": 133,
+          "rejected_fragmented_inputs": 1,
+          "max_source_height_residual_at_triangle_breakpoints_cm": 9.348,
+          "adjacent_cut_overlap_cm": 6.0,
+          "selected": 70
+        },
+        "measured_near_planar_parts": 83,
+        "triangles_reclassified_as_continuous": 2720,
+        "max_proposal_only_residual_cm": 39.208,
+        "evaluation_uses_unmodified_triangles": true,
+        "selected": 70
+      },
+      "solid_backings": {
+        "closed_convex_sources": 71,
+        "inscribed_cuboid_candidates": 9,
+        "source_world_brushes_used": true,
+        "unconfirmed_boxes": 54,
+        "volume_rejected_in_play_space": 0,
+        "sampled_hidden_panels": 129,
+        "sampled_visibility_eyes": 32,
+        "sampled_standing_ground_points": 7918,
+        "tested_back_side_points": 11628,
+        "limits": "A finite current-source visibility and body sample; unvisited jumps, sightlines and game collision remain unknown.",
+        "selected_inscribed_cuboids": 3,
+        "certified_one_sided_panels": 0
+      },
+      "original_visible_area_samples": 7501,
+      "line_of_sight_area_samples": 2018,
+      "selected_new_ids": 30,
+      "small_backing_depth_offsets": 3,
+      "overlap_depth_needs_visual_review": 1,
+      "max_backing_displacement_cm": 4.4
+    }
+  },
+  "limits": [
+    "Finite first-hit tests only, 60cm tolerance; both a miss/far and an added/near are reported, not averaged into approval. Unknown near source bounds masked; physical exterior is tested separately.",
+    "Finite render meshes do not certify client import, collision, real sky, materials, or gameplay.",
+    "The original/second source-only camera groups are engineering comparisons. Repeated developer use is not a fresh blind author or unseen holdout.",
+    "Source vegetation cutouts / original shader and many unresolved shapes remain unknown. A native material binding does not imply an original finish.",
+    "Matched prior Sol author did not get any .10 features; this review does not substitute for the pending clean one-prompt user test."
+  ],
+  "uncompensated_additional_camera_comparison": {
+    "spec_sha256": "7ea147a779bca173636cbf6117f8ab389885f180ed3771123d0d792884d6d237",
+    "eyes_and_directions": 8,
+    "new_connected_regions_flagged": [
+      {
+        "view": "eye-1-angle-2",
+        "error": "missing_or_farther",
+        "new_contiguous_pixels": 15
+      },
+      {
+        "view": "eye-1-angle-2",
+        "error": "added_or_nearer",
+        "new_contiguous_pixels": 7
+      },
+      {
+        "view": "eye-2-angle-2",
+        "error": "missing_or_farther",
+        "new_contiguous_pixels": 117
+      },
+      {
+        "view": "eye-2-angle-2",
+        "error": "added_or_nearer",
+        "new_contiguous_pixels": 611
+      },
+      {
+        "view": "eye-3-angle-1",
+        "error": "missing_or_farther",
+        "new_contiguous_pixels": 49
+      },
+      {
+        "view": "eye-3-angle-2",
+        "error": "missing_or_farther",
+        "new_contiguous_pixels": 24
+      },
+      {
+        "view": "eye-3-angle-2",
+        "error": "added_or_nearer",
+        "new_contiguous_pixels": 7
+      },
+      {
+        "view": "eye-4-angle-1",
+        "error": "missing_or_farther",
+        "new_contiguous_pixels": 32
+      },
+      {
+        "view": "eye-4-angle-1",
+        "error": "added_or_nearer",
+        "new_contiguous_pixels": 38
+      },
+      {
+        "view": "eye-4-angle-2",
+        "error": "missing_or_farther",
+        "new_contiguous_pixels": 41
+      },
+      {
+        "view": "eye-4-angle-2",
+        "error": "added_or_nearer",
+        "new_contiguous_pixels": 84
+      }
+    ],
+    "decision": "review_new_connected_errors"
+  },
+  "standing_body_by_release": {
+    "frozen_author7": {
+      "pair_sha256": "5fe731b26de464526d84d88155e834ec3dde18e054fcbad893860ceb594d9dbf",
+      "same_height_clear_standing_sites": [
+        1779,
+        1847
+      ],
+      "source_clear_sites_without_matched_floor": 38,
+      "source_clear_sites_with_floor_but_blocked_body": 30,
+      "matched_swept_neighbor_edges": [
+        3167,
+        3367
+      ],
+      "paired_place_anchors_connected": [
+        15,
+        15
+      ],
+      "but_not_valid_source_sites_target_allows": 13
+    },
+    "engineering10": {
+      "pair_sha256": "bfc8afed694dcaa357eb923bdb5a917dfd8effb83547b2eeb83f2a54c8c955d0",
+      "same_height_clear_standing_sites": [
+        1804,
+        1847
+      ],
+      "source_clear_sites_without_matched_floor": 24,
+      "source_clear_sites_with_floor_but_blocked_body": 19,
+      "matched_swept_neighbor_edges": [
+        3254,
+        3367
+      ],
+      "paired_place_anchors_connected": [
+        15,
+        15
+      ],
+      "but_not_valid_source_sites_target_allows": 13
+    }
+  },
+  "actual_render_inside_missing_by_camera_160x100": {
+    "frozen_author7": [
+      {
+        "id": "A ramp | approximate photo 21a",
+        "local_blank_with_confirmed_source": 564,
+        "largest_connected_known_gap": 130,
+        "known_exterior_blank": 1610
+      },
+      {
+        "id": "Under-A | lower approach",
+        "local_blank_with_confirmed_source": 1124,
+        "largest_connected_known_gap": 467,
+        "known_exterior_blank": 79
+      },
+      {
+        "id": "Bombsite A | toward site entrance",
+        "local_blank_with_confirmed_source": 167,
+        "largest_connected_known_gap": 69,
+        "known_exterior_blank": 539
+      },
+      {
+        "id": "Extended A | toward courtyard",
+        "local_blank_with_confirmed_source": 238,
+        "largest_connected_known_gap": 70,
+        "known_exterior_blank": 829
+      }
+    ],
+    "engineering10": [
+      {
+        "id": "A ramp | approximate photo 21a",
+        "local_blank_with_confirmed_source": 209,
+        "largest_connected_known_gap": 31,
+        "known_exterior_blank": 1068
+      },
+      {
+        "id": "Under-A | lower approach",
+        "local_blank_with_confirmed_source": 450,
+        "largest_connected_known_gap": 235,
+        "known_exterior_blank": 154
+      },
+      {
+        "id": "Bombsite A | toward site entrance",
+        "local_blank_with_confirmed_source": 16,
+        "largest_connected_known_gap": 13,
+        "known_exterior_blank": 302
+      },
+      {
+        "id": "Extended A | toward courtyard",
+        "local_blank_with_confirmed_source": 145,
+        "largest_connected_known_gap": 38,
+        "known_exterior_blank": 783
+      }
+    ]
+  },
+  "clean_install_reproduction": {
+    "final_wheel_sha256": "4ea1bb5e2a2cfdd9e8207be1ac6b9554b885884985d1420a784a3bac99adfa1c",
+    "wheel_bytes": 1122012,
+    "only_pinned_wheel_in_initial_folder": true,
+    "runtime_files_checked": 162,
+    "native_binary_identical": true,
+    "full_native_receipt_identical": true,
+    "whole_context_recipe_identical": true,
+    "player_view_report_identical": true,
+    "published_comparison_frame_pngs_identical_after_id_stabilisation": true,
+    "test_suite": {
+      "ran": 441,
+      "passed": 436,
+      "skipped": 5,
+      "additional_midpoint_control_passed": true
+    },
+    "issue": "Stable deterministic search work plus 1e-8 coordinate normalization before the .01 placement identity quantization for new structural choices only."
+  }
+}
