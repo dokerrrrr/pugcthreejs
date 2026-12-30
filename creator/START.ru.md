@@ -2,6 +2,33 @@
 
 На выходе нужны **два соседних файла**: `имя.pugc` и `имя.pugc.json`. Для следующего автора оставьте также базу, рецепт и отчёт о проверках. Используйте штатные статические объекты. Не меняйте настройки карты и не добавляйте игровые устройства, если пользователь этого прямо не просил.
 
+## Обязательно перед началом: скачайте полные файлы Git LFS
+
+Для **полноценной работы инструменту нужны все три штатных файла целиком** (около 667 МиБ): нативные меши, текстуры и геометрия начального острова. Ни wheel, ни `Map-Creator.zip` их не содержат. Обычный GitHub «Download ZIP», частичный клон или клон с отключённым LFS могут содержать лишь маленькие текстовые указатели вместо настоящих файлов.
+
+| Файл | Полный размер (байт) |
+|---|---:|
+| [`assets/ugc_meshes_all.zip`](https://github.com/dokerrrrr/pugcthreejs/blob/feat/prop-atlas/assets/ugc_meshes_all.zip) | 305 292 969 |
+| [`assets/PUGC_Textures_Ready.zip`](https://github.com/dokerrrrr/pugcthreejs/blob/feat/prop-atlas/assets/PUGC_Textures_Ready.zip) | 382 952 125 |
+| [`assets/mod_main_level.glb`](https://github.com/dokerrrrr/pugcthreejs/blob/feat/prop-atlas/assets/mod_main_level.glb) | 11 579 416 |
+
+Если у вас checkout ветки `feat/prop-atlas`, установите Git LFS и из корня репозитория выполните:
+
+```sh
+git lfs install --local
+git lfs pull --include="assets/ugc_meshes_all.zip,assets/PUGC_Textures_Ready.zip,assets/mod_main_level.glb" --exclude=""
+git lfs ls-files
+```
+
+При sparse checkout убедитесь, что `assets/` и корневая `.gitattributes` доступны (в cone-mode: `git sparse-checkout add assets`). В списке `git lfs ls-files` у всех трёх файлов должна быть `*` (не `-`); сверьте фактические размеры с таблицей. Если файл начинается со строки `version https://git-lfs.github.com/spec/v1`, это указатель, а не содержимое.
+
+Без checkout скачайте полные файлы по ссылкам в таблице через кнопку загрузки GitHub и положите их в один каталог, **не распаковывая ZIP-архивы**. В обоих случаях укажите этот каталог (для checkout это `assets/`) через `PUGCTHREEJS_ASSET_DIR`:
+
+- Linux/macOS: `export PUGCTHREEJS_ASSET_DIR=/путь/к/пакетам`
+- PowerShell: `$env:PUGCTHREEJS_ASSET_DIR='C:\Maps\packs'`
+
+После установки CLI (см. ниже) выполните `pugc --json doctor --all --offline`. Не начинайте полноценную визуальную работу, пока все три пакета не скачаны и проверка их доступности не пройдена.
+
 **Что вам дали?**
 
 | Вход | Первое действие |
@@ -14,7 +41,7 @@
 
 Для новой или импортируемой карты создайте пустой каталог `work`. Для визуального альбома и каждой ревизии передайте **ещё не существующий** каталог, чтобы не затереть чужую работу. После неудачного запуска выберите новое имя или осмотрите оставленный неполный каталог.
 
-**Если CLI ещё не установлен:** используйте wheel, выданный вместе со сборкой, или после публикации ветки скачайте [готовый wheel](https://raw.githubusercontent.com/dokerrrrr/pugcthreejs/refs/heads/feat/prop-atlas/docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.17.1-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.3.0+sector.17.1-py3-none-any.whl[render,sector,source-materials]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно. `PUGCTHREEJS_ASSET_DIR` должен указывать на разрешённые физические файлы `ugc_meshes_all.zip`, `PUGC_Textures_Ready.zip`, `mod_main_level.glb`; wheel их не содержит. [Каталог штатных пакетов в репозитории](https://github.com/dokerrrrr/pugcthreejs/tree/main/assets) использует Git LFS: нужны сами архивы, а не текстовые указатели. На Linux/macOS: `export PUGCTHREEJS_ASSET_DIR=/путь/к/пакетам`; PowerShell: `$env:PUGCTHREEJS_ASSET_DIR='C:\Maps\packs'`. Проверка: `pugc --json doctor --all --offline`.
+**Если CLI ещё не установлен:** используйте wheel, выданный вместе со сборкой, или после публикации ветки скачайте [готовый wheel](https://raw.githubusercontent.com/dokerrrrr/pugcthreejs/refs/heads/feat/prop-atlas/docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.17.1-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.3.0+sector.17.1-py3-none-any.whl[render,sector,source-materials]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно.
 
 ## Как подобрать штатную деталь
 
