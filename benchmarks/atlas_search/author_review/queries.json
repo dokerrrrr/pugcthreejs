@@ -1,0 +1,12 @@
+[
+ {"id":"H01","q":"Секция сетки с ромбами, натянутой в металлической рамке по краю крыши","accept":[12011,12031,12034,12056,12058,30001],"reason":"intact chain-link fence; not a solid wall or a broken sheet"},
+ {"id":"H02","q":"A steel panel of woven wire with diamond holes for the edge of the building site","accept":[12011,12031,12034,12056,12058,30001],"reason":"same family, other language; correlated"},
+ {"id":"H03","q":"Нужна прямая заводская лестница с боковыми поручнями, чтобы спуститься с площадки","accept":[14014,14015,14016],"reason":"straight industrial stair flight; not spiral, not a full building"},
+ {"id":"H04","q":"Straight flight of metal steps with a handrail on each side for a service landing","accept":[14014,14015,14016],"reason":"same family in English"},
+ {"id":"H05","q":"Металлическая стрела с противовесом на высокой решётчатой опоре над стройкой","accept":[10469],"reason":"construction crane with jib + counterweight; not a tower alone or gantry crane"},
+ {"id":"H06","q":"A jib and a counterweight on top of a tall lattice tower over the unfinished rooftop","accept":[10469],"reason":"same family in English"},
+ {"id":"H07","q":"Короткий низкий разделитель проезда из бетона, с широкой подошвой","accept":[16002,16012,16057],"reason":"Jersey barrier cross section; distinguish plastic and fence posts"},
+ {"id":"H08","q":"A short freestanding concrete road divider, broad at the bottom and narrow at the top","accept":[16002,16012,16057],"reason":"same family in English"},
+ {"id":"H09","q":"Продольная гофрированная стальная лента на коротких стойках вдоль проезда","accept":[12062,12063,12064],"reason":"road W-beam guardrail with short posts, not a fence with wall surface"},
+ {"id":"H10","q":"A shallow corrugated steel crash rail on short separate posts along the service lane","accept":[12062,12063,12064],"reason":"same family in English"}
+]

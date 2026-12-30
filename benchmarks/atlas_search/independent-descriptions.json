@@ -1,0 +1,6 @@
+[
+  {"case_id":"rusted_cylinder","ru":"Нужен высокий узкий газовый баллон с потёртым красно-оранжевым корпусом, светлой полосой под плечиком и синей верхней головкой.","en":"I need a tall, narrow gas cylinder with a worn reddish-orange body, a pale band near the shoulder, and a blue valve head.","acceptable_ids":[16155]},
+  {"case_id":"open_packing_box","ru":"Хочу поставить на стол небольшую коричневую картонную коробку с приподнятым откидным клапаном, чтобы она выглядела открытой.","en":"I'd like a small brown cardboard box for a tabletop, with a raised folding lid so it looks as though someone has left it open.","acceptable_ids":[16135]},
+  {"case_id":"stilt_fishing_hut","ru":"Для рыбацкой деревни над водой ищу маленькую хижину на длинных тонких сваях, с настилом, длинным лестничным спуском и оранжевыми поплавками вдоль края площадки.","en":"For a fishing village over water, I'm looking for a little hut on long thin stilts, with decking, a long stairway down, and orange floats along the deck edge.","acceptable_ids":[10410,10411]},
+  {"case_id":"tankless_bathroom_bowl","ru":"В заброшенном санузле нужна грязноватая белая унитазная чаша на коротком фигурном основании, без сливного бачка.","en":"For an abandoned bathroom I need a grimy white toilet bowl on a short shaped pedestal, without a cistern.","acceptable_ids":[16158]}
+]

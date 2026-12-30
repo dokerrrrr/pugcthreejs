@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "source_revision": "3bd69a10c3ad9ebe8f9aa44964a36784b7bce29b",
+  "materials": {
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_NE_StoneFence_02_Proxy": {
+      "policy": "editor_rgb_keeps_alpha_test",
+      "texture": "TslGame/Content/Assets/World/Neon/Props/Textures/T_NE_StoneFence_02_D.webp",
+      "texture_sha256": "e7c5691a97804a83e0ce85e4495b39e4762189121c5d665768fa405912af8220",
+      "checked_objects": [
+        12041
+      ],
+      "observation": "The bound RGB reveals the block joints seen in the stock thumbnail; the two camera pairs retain the irregular stone outline."
+    },
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Savage_Bridge00_Proxy": {
+      "policy": "editor_rgb_keeps_alpha_test",
+      "texture": "TslGame/Content/Assets/World/Common/Textures/Savage/Bridges/Savage_Bridge_01_D.webp",
+      "texture_sha256": "3815255eaa3edcf7c25aac3d01833a113767a2275f5ecea2884d7f68a2c3a9a6",
+      "checked_objects": [
+        14011,
+        14013
+      ],
+      "observation": "The deck, pale rail and supports correspond to the curved and straight thumbnail sections; open spaces between posts are mesh geometry."
+    },
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Kiki_TrafficBarrierSystem_01_Proxy": {
+      "policy": "editor_rgb_keeps_alpha_test",
+      "texture": "TslGame/Content/Assets/World/Kiki/Props/Common/TrafficBarrierSystem/T_Kiki_TrafficBarrierSystem_01_A.webp",
+      "texture_sha256": "0ffaf384237afc4783b4f4ae26e459e3698590dd83273ff0a8c53510bd03b8e6",
+      "checked_objects": [
+        16103
+      ],
+      "observation": "Red/orange ribs and a pale continuous stripe match the stock thumbnail; lighting means absolute RGB need not match."
+    },
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Racing_TrafficBarrier_02_Proxy": {
+      "policy": "editor_rgb_keeps_alpha_test",
+      "texture": "TslGame/Content/Assets/World/DihorOtok_S7/Props/Racing/Racing_Textures/Lynx_Racing_Barricade/T_Racing_TrafficBarrier_01_C.webp",
+      "texture_sha256": "5a5fcb2017fe5f0ba3e478f82ebee9fb38182e112fe43eb4c6e49541a116c618",
+      "checked_objects": [
+        16104
+      ],
+      "observation": "The blue ribs and pale stripe agree with the thumbnail. The texture entry's 01 suffix is not the reason for the binding; the upstream full-path alias is."
+    },
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/M_Arena_Ground_Desert_Proxy": {
+      "policy": "editor_no_cutoff_uses_map_rgb",
+      "texture": "TslGame/Content/Maps/Desert/Art/LandscapeMaterial/Textures/Rubble_00_Update_BaseColorRoughness.webp",
+      "texture_sha256": "a8f33482dd807890cd5309a2ede92cdd4c93dcf659e81ce57874b78888a4a416",
+      "checked_objects": [
+        10201,
+        10202
+      ],
+      "observation": "The arena ramp and floor are solid in both thumbnails. The same-camera top views localize the reddish granular surface to the ramp, ring and court. The exact RGBA map has no upstream alpha-test flag; this reports RGB only, not what the extra channel means in the game."
+    },
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Tiger_temple_giwa_trim_01_Proxy": {
+      "policy": "editor_rgb_keeps_alpha_test",
+      "texture": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_giwa_roof_trim_B.webp",
+      "texture_sha256": "624be5be8944b5a888232dc9045e94ebe86426680fbf8bc5da0fd30a33dd2694",
+      "checked_objects": [
+        10439,
+        10444,
+        10448,
+        10473,
+        10475,
+        10522
+      ],
+      "observation": "The ribbed tiles and shaped roof trim follow the exact silhouettes in the stock temple thumbnails. The thumbnails use much brighter lighting; this is not a calibrated hue match."
+    },
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Tiger_temple_pillar_01_Proxy": {
+      "policy": "editor_rgb_keeps_alpha_test",
+      "texture": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_temple_pillar_B.webp",
+      "texture_sha256": "73fd088ab9449b365697c904edca05961fa0395a9cd509bf49ca03b1ba71c342",
+      "checked_objects": [
+        10439,
+        10444,
+        10448,
+        10473,
+        10475,
+        10522
+      ],
+      "observation": "Colour returns to the pillar and beam regions, consistent with the exposed supports and the red timber on the stock belltowers. No openings between posts are filled."
+    },
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Tiger_temple_pillar_02_Proxy": {
+      "policy": "editor_rgb_keeps_alpha_test",
+      "texture": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_temple_pillar_B.webp",
+      "texture_sha256": "73fd088ab9449b365697c904edca05961fa0395a9cd509bf49ca03b1ba71c342",
+      "checked_objects": [
+        10448,
+        10473,
+        10475,
+        10522
+      ],
+      "observation": "The variant pillar uses the same explicit editor RGB source as pillar 01. The stock portals retain the open gaps and show the supports as solid."
+    },
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Tiger_temple_belltower_01_Proxy": {
+      "policy": "editor_rgb_keeps_alpha_test",
+      "texture": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/T_Tiger_temple_belltower_D.webp",
+      "texture_sha256": "0f5887a38ac8f5e8f3cfbdf9aa106b7b25699211fbba07235e24d0527c72ffb9",
+      "checked_objects": [
+        10444,
+        10475,
+        10522
+      ],
+      "observation": "The stock belltowers show the warm timber on the stair/landing pieces; the source RGB is applied to those pieces, not to the openings."
+    },
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Tiger_TownHouse_Roof_Blue01_Proxy": {
+      "policy": "editor_rgb_keeps_alpha_test",
+      "texture": "TslGame/Content/Assets/World/Tiger/Buildings/Textures/Tiger_TownHouse_Roof_Blue01_D.webp",
+      "texture_sha256": "e8b6fa7e2e66fe47d331195157c6ebdfd061a71aef3f401ba264b34286dac090",
+      "checked_objects": [
+        10509
+      ],
+      "observation": "The blue tiled roof in the official thumbnail matches the textured UV roof; unresolved pixels elsewhere remain hatched."
+    },
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_Desert_Plaster_04_03_Proxy": {
+      "policy": "editor_rgb_keeps_alpha_test",
+      "texture": "TslGame/Content/Assets/World/Buildings/Textures/Desert_Plaster_04_A.webp",
+      "texture_sha256": "8842a7129f2dd414a5725cb9ebaee7477376edc2c715bace58fdfcb41c5e1da8",
+      "checked_objects": [
+        10291
+      ],
+      "observation": "The warm textured plaster appears on the lower facade as in the stock chapel thumbnail; the unverified window material remains separate."
+    },
+    "TslGame/Content/Blueprints/Mod/Object/ProxyAssets/Material/MI_haybale01_Proxy": {
+      "policy": "editor_rgb_keeps_alpha_test",
+      "texture": "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Common/Textures/Baltic_hale_bale01_D.webp",
+      "texture_sha256": "636e838ea6180afaee0cbf98bc16ed23975d658a962e98f5214a3ae90ef11ff0",
+      "checked_objects": [
+        16010
+      ],
+      "observation": "The stand-alone stock bale corroborates the tan fibrous surface and the silhouette. The alias is shared by compound objects; those shapes and shading are not certified."
+    }
+  }
+}

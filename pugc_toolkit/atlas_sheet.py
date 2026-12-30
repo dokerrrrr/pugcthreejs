@@ -234,7 +234,7 @@ def card_sheet(c):
         32,
         993,
         "Outlines mark continuous sampled material. Patches stay attached to the model. "
-        "Unknown textures appear grey. Check the final scene.",
+        "Pink hatching marks unknown colour. Check the final scene.",
         14,
         TEXT,
     )
@@ -323,7 +323,7 @@ def compare_sheet(results, *, blind=False):
         canvas,
         32,
         canvas.height - 32,
-        "Scale shared within each row. Grey may indicate missing texture. "
+        "Scale shared within each row. Pink hatching marks unknown colour. "
         "Inspect all original faces before choosing.",
         14,
         TEXT,

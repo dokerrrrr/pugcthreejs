@@ -1,0 +1,125 @@
+{
+  "n": 8,
+  "runs": [
+    {
+      "baseline": [],
+      "id": "rusted_cylinder",
+      "lang": "ru",
+      "production": [
+        16155,
+        16156,
+        16154,
+        16157,
+        16038
+      ],
+      "targets": [
+        16155
+      ]
+    },
+    {
+      "baseline": [
+        16109,
+        16037,
+        16154,
+        16093,
+        16051
+      ],
+      "id": "rusted_cylinder",
+      "lang": "en",
+      "production": [
+        16155,
+        16156,
+        16157,
+        16154,
+        10227
+      ],
+      "targets": [
+        16155
+      ]
+    },
+    {
+      "baseline": [],
+      "id": "open_packing_box",
+      "lang": "ru",
+      "production": [
+        16135,
+        16006,
+        16060,
+        10210,
+        10420
+      ],
+      "targets": [
+        16135
+      ]
+    },
+    {
+      "baseline": [],
+      "id": "open_packing_box",
+      "lang": "en",
+      "production": [
+        16135,
+        16006,
+        16060,
+        10401,
+        10210
+      ],
+      "targets": [
+        16135
+      ]
+    },
+    {
+      "baseline": [],
+      "id": "stilt_fishing_hut",
+      "lang": "ru",
+      "production": [
+        10412,
+        15001,
+        15002,
+        15006,
+        10283
+      ],
+      "targets": [
+        10410,
+        10411
+      ]
+    },
+    {
+      "baseline": [],
+      "id": "stilt_fishing_hut",
+      "lang": "en",
+      "production": [],
+      "targets": [
+        10410,
+        10411
+      ]
+    },
+    {
+      "baseline": [],
+      "id": "tankless_bathroom_bowl",
+      "lang": "ru",
+      "production": [],
+      "targets": [
+        16158
+      ]
+    },
+    {
+      "baseline": [],
+      "id": "tankless_bathroom_bowl",
+      "lang": "en",
+      "production": [],
+      "targets": [
+        16158
+      ]
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "top1": 0,
+      "top5": 0
+    },
+    "production": {
+      "top1": 4,
+      "top5": 4
+    }
+  }
+}

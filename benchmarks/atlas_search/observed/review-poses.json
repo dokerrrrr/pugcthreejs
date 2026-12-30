@@ -1,0 +1,156 @@
+[
+  {
+    "label": "n01/ru #1 / labeled hit",
+    "objectId": 14018,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "axes": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "n01/ru #2 / unjudged alternate",
+    "objectId": 12005,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "axes": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "n02/ru #1 / labeled hit",
+    "objectId": 16068,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "axes": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "n02/ru #2 / unjudged alternate",
+    "objectId": 16038,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "axes": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "n03/en #1 / labeled hit",
+    "objectId": 16165,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "axes": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "n04/en #1 / labeled hit",
+    "objectId": 16204,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "axes": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "n05/ru #1 / labeled hit",
+    "objectId": 16071,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "axes": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "p01/en #1 / labeled hit",
+    "objectId": 12065,
+    "scale": [
+      1.02,
+      1.06,
+      1.1
+    ],
+    "axes": [
+      -1,
+      -2,
+      3
+    ]
+  },
+  {
+    "label": "r03/en #1 / labeled hit",
+    "objectId": 16039,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "axes": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "r05/en #1 / labeled hit",
+    "objectId": 16087,
+    "scale": [
+      0.47,
+      2.95,
+      0.98
+    ],
+    "axes": [
+      2,
+      3,
+      1
+    ]
+  },
+  {
+    "label": "r05/en #2 / labeled hit",
+    "objectId": 16088,
+    "scale": [
+      0.98,
+      2.95,
+      0.47
+    ],
+    "axes": [
+      -2,
+      1,
+      3
+    ]
+  }
+]

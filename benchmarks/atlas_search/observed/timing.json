@@ -1,0 +1,77 @@
+{
+  "median_ms": {
+    "classic": 807.77,
+    "default": 1080.55
+  },
+  "paired_fresh_cli_same_machine": {
+    "classic": [
+      {
+        "key": "n01/ru",
+        "milliseconds": 630.769
+      },
+      {
+        "key": "n02/en",
+        "milliseconds": 1934.71
+      },
+      {
+        "key": "n03/ru",
+        "milliseconds": 1385.638
+      },
+      {
+        "key": "n05/en",
+        "milliseconds": 653.954
+      },
+      {
+        "key": "n06/ru",
+        "milliseconds": 747.003
+      },
+      {
+        "key": "n07/en",
+        "milliseconds": 620.928
+      },
+      {
+        "key": "n08/ru",
+        "milliseconds": 1383.296
+      },
+      {
+        "key": "n09/en",
+        "milliseconds": 868.535
+      }
+    ],
+    "default": [
+      {
+        "key": "n01/ru",
+        "milliseconds": 732.282
+      },
+      {
+        "key": "n02/en",
+        "milliseconds": 731.438
+      },
+      {
+        "key": "n03/ru",
+        "milliseconds": 977.62
+      },
+      {
+        "key": "n05/en",
+        "milliseconds": 1526.021
+      },
+      {
+        "key": "n06/ru",
+        "milliseconds": 1220.398
+      },
+      {
+        "key": "n07/en",
+        "milliseconds": 735.718
+      },
+      {
+        "key": "n08/ru",
+        "milliseconds": 1183.483
+      },
+      {
+        "key": "n09/en",
+        "milliseconds": 1362.456
+      }
+    ]
+  },
+  "per_query_overhead_median_ms": 108.15
+}

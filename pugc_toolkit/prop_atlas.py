@@ -7,6 +7,7 @@ from functools import lru_cache
 from hashlib import sha256
 from math import hypot, isfinite, log
 
+from . import atlas_coverage
 from .catalog_assets import (
     _SHAPE_ROTATIONS,
     _oriented_bounds_cm,
@@ -96,9 +97,7 @@ def _patch_extent(f, side, size):
 
 
 def _known(row):
-    total = sum(f["fill"] for f in row["faces"].values())
-    seen = sum(f["known"] for f in row["faces"].values())
-    return "unknown" if seen == 0 else "partial" if seen < total - 1e-5 else "sampled"
+    return atlas_coverage.status(row)
 
 
 def _native(oid, meta, row):
@@ -179,6 +178,12 @@ def card(oid, scale=(1, 1, 1)):
         "triangles": row["triangles"],
         "mesh_instances": row["pieces"],
         "faces": {side: _side(row, side, scale) for side in row["faces"]},
+        **({
+            "color_coverage_native": atlas_coverage.metrics(row["faces"].values()),
+            "material_gaps": row.get("material_gaps", []),
+            "reviewed_materials": row.get("reviewed_materials", {}),
+            "coverage_scope": atlas_coverage.SCOPE,
+        } if atlas_coverage.has_exact_counts(row) else {}),
         "evidence": "Labels and finish hints: native thumbnails and names. Dimensions: complete native mesh. "
         "RGB: sampled unlit base colour only. Unknown material pixels excluded.",
         "coordinate_space": "local-game-xyz-cm",
@@ -758,8 +763,8 @@ def find(request, *, baseline=None, image_features=None):
             if request.get("min_opening_cm"):
                 actual = [a * b for a, b in zip(dims, whole[1]["scale"])]
                 w, h, _ = values(actual, BASIS[side])
-                clear = center_void(f["depth48"], w, h)
-                if any(m < n for m, n in zip(clear, request["min_opening_cm"])):
+                clear = center_void(f["depth48"], w, h, request["min_opening_cm"])
+                if not all(clear):
                     continue
             if image_features:
                 from .atlas_sheet import image_distance
@@ -779,7 +784,7 @@ def find(request, *, baseline=None, image_features=None):
         f = row["faces"][side]
         if not face:
             w, h, _ = values([a * b for a, b in zip(dims, fit["scale"])], BASIS[side])
-            fit["center_void_cm"] = rounded(center_void(f["depth48"], w, h))
+            fit["center_void_cm"] = rounded(center_void(f["depth48"], w, h, request.get("min_opening_cm")))
         material_match = mats & set(info["finish_hints"])
         cost += 0.44 * len(mats - material_match)
         if shape_matches:
@@ -868,30 +873,41 @@ def find(request, *, baseline=None, image_features=None):
 
 
 @lru_cache(maxsize=4800)
-def _void(depth48):
-    """Largest centred empty rectangle enclosed by foreground on four centre lines."""
+def _void_frontier(depth48):
+    """Nondominated centred empty boxes, in half-pixels, enclosed along both axes."""
     field = base64.b64decode(depth48)
     if field[24 * 48 + 24] or field[23 * 48 + 23]:
-        return (0, 0)
+        return ()
     mid = field[24 * 48 : 25 * 48]
     if not (
         any(mid[:24]) and any(mid[24:]) and any(field[24 : 24 * 48 : 48]) and any(field[24 * 48 + 24 :: 48])
     ):
-        return (0, 0)
-    best = (0, 0)
+        return ()
+    frontier = []
     width = 24
     for offset in range(24):
         for y in (23 - offset, 24 + offset):
             line = field[48 * y : 48 * y + 48]
             while width and any(line[24 - width : 24 + width]):
                 width -= 1
-        if width * (offset + 1) > best[0] * best[1]:
-            best = (width, offset + 1)
-    return best
+        if not width:
+            break
+        candidate = (width, offset + 1)
+        if frontier and frontier[-1][0] == width:
+            frontier[-1] = candidate
+        else:
+            frontier.append(candidate)
+    return tuple(frontier)
 
 
-def center_void(depth48, w, h):
-    width, height = _void(depth48)
+def center_void(depth48, w, h, minimum=None):
+    # The largest-area box can be too wide and short, or too tall and narrow.
+    # Return a *single actual witness* fitting both requested dimensions.
+    # Unconstrained cards retain their historical largest-area measurement.
+    boxes = _void_frontier(depth48)
+    if minimum is not None:
+        boxes = [(x, y) for x, y in boxes if x*w/24 >= minimum[0] and y*h/24 >= minimum[1]]
+    width, height = max(boxes, key=lambda box: box[0]*box[1], default=(0, 0))
     return (width * w / 24, height * h / 24)
 
 

@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 from functools import lru_cache
 from hashlib import sha256
 from math import cos, pi, sin
@@ -22,8 +23,10 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pugc_toolkit.appearance_palette import NativeAppearance
+from pugc_toolkit.materials import EDITOR_REVISION
 from pugc_toolkit.resources import CATALOG, MESHES, PROFILE, TEXTURES
 from pugc_toolkit.visual_faces import orientations
+from tools.atlas_material_review import INDEX_FILES, REVIEW_FILE, apply_review, gap_reason, load_reviews
 
 SIDE = 192
 TILE = 112
@@ -67,15 +70,21 @@ def largest(mask):
     return rect
 
 
-def evidence(depth, slots, rgba, names, ok, span):
+def evidence(depth, slots, rgba, names, known, span):
     mask = slots >= 0
-    known = mask & ok[slots]
+    visible, exact = int(mask.sum()), int(known.sum())
+    pixel_cm2 = float(span[0] * span[1]) / mask.size
     # Preserve a coarse depth image for shape retrieval; zero is empty.
     level = np.where(mask, np.clip(np.rint((depth + 1) * 126 + 2), 1, 254), 0).astype("uint8")
     z = np.asarray(Image.fromarray(level).resize((48, 48), Image.Resampling.NEAREST))
     result = dict(
         fill=round(float(mask.mean()), 5),
         known=round(float(known.mean()), 5),
+        visible_samples=visible,
+        known_samples=exact,
+        # Sum of the covered pixel footprints in this orthographic projection.
+        visible_projected_cm2=round(visible * pixel_cm2, 3),
+        missing_projected_cm2=round((visible - exact) * pixel_cm2, 3),
         center=round(float(mask[72:120, 72:120].mean()), 4),
         depth48=base64.b64encode(z.tobytes()).decode(),
     )
@@ -84,7 +93,7 @@ def evidence(depth, slots, rgba, names, ok, span):
     # Projected material shares, not the count of slots in the whole mesh.
     counts = np.bincount(slots[mask], minlength=len(names))
     dominant = np.argsort(-counts)[:4]
-    result["mats"] = [[names[i], round(float(counts[i] / mask.sum()), 4)] for i in dominant if counts[i]]
+    result["mats"] = [[names[i], round(float(counts[i] / visible), 4)] for i in dominant if counts[i]]
     if known.any():
         colors = rgba[known, :3]
         result["rgb"] = np.median(colors, axis=0).astype(int).tolist()
@@ -119,7 +128,7 @@ def evidence(depth, slots, rgba, names, ok, span):
                 relief_cm=round(relief * span[2], 3),
                 recess_cm=round((1 - float(np.median(surface))) * span[2] / 2, 3),
             )
-            if ok[i]:
+            if known[region].all():
                 patch["rgb"] = np.median(rgba[region][:, :, :3].reshape(-1, 3), axis=0).astype(int).tolist()
             candidates.append((merit, patch))
     if candidates:
@@ -129,30 +138,40 @@ def evidence(depth, slots, rgba, names, ok, span):
 
 def library(path):
     fn = ct.CDLL(str(path)).draw
-    fn.argtypes = [ct.c_int] * 2 + [ct.c_void_p] * 8 + [ct.c_float] + [ct.c_void_p] * 3
+    fn.argtypes = [ct.c_int] * 2 + [ct.c_void_p] * 9 + [ct.c_float] + [ct.c_void_p] * 4
     fn.restype = None
     return fn
 
 
-def bake(native, oid, draw):
+def bake(native, oid, draw, reviews):
     geometry = native.geometry(oid)
-    rows = native.materials(oid)
+    rows = {k: m for k, m in native.materials(oid).items() if k.strip().casefold() not in {"", "none"}}
     xyz, idx, uv = geometry.vertices, geometry.triangles, geometry.triangle_uvs
-    if not len(idx) or not np.isfinite(xyz).all() or not np.isfinite(uv).all():
+    if not len(idx) or not np.isfinite(xyz).all():
         raise ValueError(f"No finite renderable geometry for {oid}")
     lo, hi = xyz.min(axis=0).astype(float), xyz.max(axis=0).astype(float)
     mid, ext = (hi + lo) / 2, hi - lo
-    names = ["unassigned"] + [k.rsplit("/", 1)[-1] for k in rows]
+    full_names = [""] + list(rows)
+    names = [slot.rsplit("/", 1)[-1] if slot else "unassigned" for slot in full_names]
+    applied = {}
+    for slot, m in rows.items():
+        if m.entry and m.entry.casefold().startswith("tslgame/content/assets/world/buildings/textures/masks/"):
+            # The exported window opacity mask is not evidence of the glass RGB.
+            rows[slot] = replace(m, status="unknown", texture=None,
+                                 evidence={**m.evidence, "reason": "atlas_opacity_mask_only"})
+        elif slot in reviews:
+            m = rows[slot] = apply_review(native, m, reviews[slot])
+            applied[slot] = {
+                k: m.evidence[k] for k in ("atlas_review", "alpha_source", "client_alpha", "texture_entry",
+                                          "texture_sha256", "checked_objects")
+            }
     slots = np.zeros(len(idx), np.int32)
     materials = {name: i for i, name in enumerate(rows, 1)}
     for section in geometry.sections:
-        slots[section.first_triangle : section.first_triangle + section.triangle_count] = materials[
-            section.material
-        ]
+        slots[section.first_triangle : section.first_triangle + section.triangle_count] = materials.get(section.material, 0)
     images = [None] + [
         np.ascontiguousarray(m.texture) if m.texture is not None else None for m in rows.values()
     ]
-    ok = np.array([im is not None for im in images])
     wh = np.array([(0, 0) if im is None else im.shape[1::-1] for im in images], np.int32)
     addresses = np.array([0 if im is None else im.ctypes.data for im in images], np.uintp)
     cut = np.array(
@@ -166,7 +185,6 @@ def bake(native, oid, draw):
     arrays = [
         np.ascontiguousarray(x, dtype=d) for x, d in ((xyz, np.float32), (idx, np.int32), (uv, np.float32))
     ]
-    pointers = [x.ctypes.data for x in (*arrays, slots, addresses, wh, cut)]
     if (
         xyz.shape[1:] != (3,)
         or idx.shape[1:] != (3,)
@@ -175,6 +193,16 @@ def bake(native, oid, draw):
         or idx.max() >= len(xyz)
     ):
         raise ValueError("Malformed triangle arrays")
+    # Do not let an all-equal (commonly all-zero) exported channel pick a made-up
+    # colour at one texel. The triangle still contributes to shape and depth.
+    with np.errstate(invalid="ignore", over="ignore"):
+        usable = (np.isfinite(uv).all(axis=(1, 2)) & (np.max(np.abs(uv), axis=(1, 2)) < 1e7)
+                  & (np.ptp(uv, axis=1).max(axis=1) > 1e-9)).astype(np.uint8)
+    pointers = [x.ctypes.data for x in (*arrays, usable, slots, addresses, wh, cut)]
+    reasons = [gap_reason(native, m) if m.texture is None else "uv_unusable" for m in rows.values()]
+    reasons.insert(0, "no_material_slot")
+    proof = [{}] + [m.evidence for m in rows.values()]
+    gaps = {}
     views = Image.new("RGBA", (TILE * 10, TILE))
     item = dict(
         bounds_cm=np.round(np.stack((lo, hi)) * 100, 5).tolist(),
@@ -182,12 +210,15 @@ def bake(native, oid, draw):
         pieces=geometry.instance_count,
         faces={},
     )
+    if applied:
+        item["reviewed_materials"] = applied
     for j, (side, Q) in enumerate([*BASES.items(), *((None, camera((i + 0.5) * pi / 2)) for i in range(4))]):
         span = abs(Q) @ ext
         den = np.maximum(span / 2, 1e-7) if side else np.full(3, max(np.linalg.norm(ext) * 0.56, 1e-7))
         M = np.ascontiguousarray(np.column_stack([Q, -Q @ mid]) / den[:, None], np.float32)
         depth = np.full((SIDE, SIDE), -2, np.float32)
         owner = np.full((SIDE, SIDE), -1, np.int32)
+        observed = np.zeros((SIDE, SIDE), np.uint8)
         rgba = np.zeros((SIDE, SIDE, 4), np.uint8)
         draw(
             len(idx),
@@ -197,21 +228,47 @@ def bake(native, oid, draw):
             0 if side else 3.5,
             depth.ctypes.data,
             owner.ctypes.data,
+            observed.ctypes.data,
             rgba.ctypes.data,
         )
         if side:
-            item["faces"][side] = evidence(depth, owner, rgba, names, ok, span * 100)
+            known = observed.astype(bool)
+            item["faces"][side] = evidence(depth, owner, rgba, names, known, span * 100)
+            missing = np.bincount(owner[(owner >= 0) & ~known], minlength=len(names))
+            pixel_cm2 = float(span[0] * span[1]) * 10_000 / owner.size
+            for i in np.flatnonzero(missing):
+                slot = full_names[i]
+                if i not in gaps:
+                    gaps[i] = {
+                        "material": slot or "unassigned",
+                        "reason": reasons[i],
+                        "texture_entry": proof[i].get("texture_entry"),
+                        "binding": proof[i].get("binding"),
+                        "missing_samples": 0,
+                        "missing_projected_cm2": 0.,
+                        "by_face": {},
+                    }
+                    if reasons[i] == "texture_decode_failed":
+                        gaps[i]["detail"] = proof[i].get("reason")
+                entry = gaps[i]
+                entry["by_face"][side] = count = int(missing[i])
+                entry["missing_samples"] += count
+                entry["missing_projected_cm2"] += count * pixel_cm2
         else:
             # Restrained relief shading only for the perspective thumbnails.
             gy, gx = np.gradient(depth)
             lighting = np.clip(0.94 + 2.4 * (gx + gy), 0.62, 1.18)
             rgba[:, :, :3] = np.clip(rgba[:, :, :3] * lighting[:, :, None], 0, 255).astype("uint8")
         views.paste(Image.fromarray(rgba).resize((TILE, TILE), Image.Resampling.LANCZOS), (j * TILE, 0))
+    if gaps:
+        item["material_gaps"] = sorted(gaps.values(), key=lambda r: (-r["missing_projected_cm2"], r["material"]))
+        for row in item["material_gaps"]:
+            row["missing_projected_cm2"] = round(row["missing_projected_cm2"], 3)
     return item, views
 
 
 def process(task):
-    ids, cache, path, meshes, textures = task
+    ids, cache, path, meshes, textures, reviews = task
     draw = library(path)
     with NativeAppearance(meshes, textures) as native:
         if not (native.identity["canonical_mesh_pack"] and native.identity["canonical_texture_pack"]):
@@ -219,8 +276,8 @@ def process(task):
         native._image = lru_cache(maxsize=32)(native._decode)
         for i, oid in enumerate(ids):
             target = cache / f"{oid}.json"
-            if not target.exists():
-                item, images = bake(native, oid, draw)
+            if not target.exists() or not (cache / f"{oid}.png").exists():
+                item, images = bake(native, oid, draw, reviews)
                 images.save(cache / f"{oid}.png")
                 target.write_bytes(jsondata(item))
                 native.library._geometry.cache_clear()
@@ -228,7 +285,12 @@ def process(task):
                 print(os.getpid(), i + 1, "/", len(ids), oid, flush=True)
 
 
-def pack(ids, dest, cache):
+def pack(ids, dest, cache, reviews):
+    for slot, review in reviews.items():
+        for oid in review["checked_objects"]:
+            target = cache / f"{oid}.json"
+            if oid not in ids or slot not in json.loads(target.read_bytes()).get("reviewed_materials", {}):
+                raise ValueError(f"Reviewed slot no longer used by recorded object {oid}: {slot}")
     rows = {}
     pages = []
     for off in range(0, len(ids), BATCH):
@@ -255,6 +317,13 @@ def pack(ids, dest, cache):
         axes=list(BASES),
         tile_px=TILE,
         page_sha256=pages,
+        material_audit={
+            "schema": 1,
+            "source_revision": EDITOR_REVISION,
+            "reviews_sha256": digest(REVIEW_FILE.read_bytes()),
+            "material_indices_sha256": {p.name: digest(p.read_bytes()) for p in INDEX_FILES},
+            "sample_grid_px": SIDE,
+        },
         rows=rows,
     )
     (dest / "measurements.json.gz").write_bytes(gzip.compress(jsondata(body), compresslevel=6, mtime=0))
@@ -275,7 +344,13 @@ def main():
     if a.ids and not set(a.ids) <= set(ids):
         parser.error("Only profile Prop IDs are supported.")
     src = Path(__file__).with_name("atlas_raster.c")
-    rev = digest(src.read_bytes() + Path(__file__).read_bytes() + PROFILE.read_bytes())
+    root = Path(__file__).resolve().parents[1]
+    inputs = [src, Path(__file__), PROFILE, CATALOG / "pack_contents.json", *INDEX_FILES, REVIEW_FILE,
+              root / "tools/atlas_material_review.py"]
+    inputs += [root / f"pugc_toolkit/{name}.py" for name in
+               ("appearance_palette", "materials", "mesh_library", "visual_faces")]
+    rev = digest(jsondata([digest(p.read_bytes()) for p in inputs] + [np.__version__, Image.__version__]))
+    reviews = load_reviews()
     cache = a.work / rev[:16]
     cache.mkdir(parents=True, exist_ok=True)
     print(cache, flush=True)
@@ -288,12 +363,12 @@ def main():
         with ProcessPoolExecutor(a.jobs) as workers:
             list(
                 workers.map(
-                    process, [(todo[j :: a.jobs], cache, lib, a.meshes, a.textures) for j in range(a.jobs)]
+                    process, [(todo[j :: a.jobs], cache, lib, a.meshes, a.textures, reviews) for j in range(a.jobs)]
                 )
             )
     if not a.ids:
         a.dest.mkdir(parents=True, exist_ok=True)
-        pack(ids, a.dest, cache)
+        pack(ids, a.dest, cache, reviews)
 
 
 if __name__ == "__main__":

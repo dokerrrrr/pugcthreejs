@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from . import cli_protocol as cli
+from . import atlas_coverage, cli_protocol as cli
 from .prop_atlas import ATLAS, LABELS, REQUEST_KEYS, card, find, index
 from .resources import MESHES, PROFILE, TEXTURES
 from .ugc_storage import atomic_write, lock_outputs, output_paths
@@ -50,20 +50,24 @@ def add_arguments(parser):
     parts = commands.add_parser("parts", help="Compare independently described roles of a new assembly")
     parts.add_argument("brief", type=cli.request_path, help="JSON file or '-' with schema 1 and roles")
     for p in (parts, lookup):
+        p.add_argument("--atlas-engine", choices=("default", "classic"), default="default",
+                       help="Classic skips only the bilingual description fallback")
         p.add_argument("--project", type=Path, help="Filter each role against remaining project budget")
     for p in (show, lookup):
         p.add_argument("--sheet", type=Path, help="Write a new .png evidence sheet")
-    commands.add_parser("info", help="Coverage, provenance and placement constraints")
+    details = commands.add_parser("info", help="Coverage, provenance and placement constraints")
+    details.add_argument("--material-gaps", action="store_true",
+                         help="List incomplete props and shared slots by visible projected gap area")
 
 
-def info():
+def info(*, material_gaps=False):
     from collections import Counter
 
     from .prop_atlas import _known
 
     data, profile = index()
     evidence = Counter(_known(row) for row in data["rows"].values())
-    return {
+    summary = {
         "props": len(data["rows"]),
         "views_per_prop": {"orthographic": 6, "perspective": 4},
         "face_color_evidence": dict(evidence),
@@ -75,9 +79,32 @@ def info():
         "profile_sha256": data["profile_sha256"],
         "native_written": False,
     }
+    if "material_audit" in data:
+        summary["color_coverage"] = atlas_coverage.metrics(
+            f for row in data["rows"].values() for f in row["faces"].values()
+        )
+        summary["material_audit"] = data["material_audit"]
+        summary["coverage_scope"] = atlas_coverage.SCOPE
+        if material_gaps:
+            summary["material_gaps"] = atlas_coverage.inventory(data)
+        else:
+            summary["gap_details"] = "pugc --agent atlas info --material-gaps"
+    elif material_gaps:
+        raise ValueError("This atlas predates the material audit. Rebuild with tools/build_prop_atlas.py.")
+    return summary
 
 
-def parts(brief, baseline):
+def _search(request, baseline, engine, features=None):
+    # Run one validated path for individual searches and roles in a brief.
+    data = find(request, baseline=baseline, image_features=features)
+    if request.get("query") and features is None and engine != "classic":
+        from .atlas_retrieval import refine_description
+
+        data = refine_description(request, data, budget=baseline)
+    return data
+
+
+def parts(brief, baseline, *, engine="default"):
     if (
         not isinstance(brief, dict)
         or brief.keys() != {"schema", "roles"}
@@ -96,7 +123,7 @@ def parts(brief, baseline):
         if not isinstance(name, str) or not name.strip() or len(name) > 64 or name in choices:
             raise ValueError("Supply unique role names of 1–64 characters.")
         request.setdefault("limit", 3)
-        choices[name] = find(request, baseline=baseline)
+        choices[name] = _search(request, baseline, engine)
     return {
         "roles": choices,
         "native_written": False,
@@ -108,7 +135,7 @@ def parts(brief, baseline):
 def _run(args):
     action = args.atlas_action
     if action == "info":
-        return cli.response(info())
+        return cli.response(info(material_gaps=args.material_gaps))
     baseline = revision = None
     if getattr(args, "project", None):
         from .inspect_project import read_project
@@ -120,7 +147,7 @@ def _run(args):
     if action == "show":
         data = card(args.objectId, args.scale)
     elif action == "parts":
-        data = parts(cli.read_request(args.brief), baseline)
+        data = parts(cli.read_request(args.brief), baseline, engine=args.atlas_engine)
     else:
         features = None
         if args.image:
@@ -128,7 +155,7 @@ def _run(args):
 
             features = image_features(args.image)
         request = {k: v for k, v in vars(args).items() if k in REQUEST_KEYS and v is not None}
-        data = find(request, baseline=baseline, image_features=features)
+        data = _search(request, baseline, args.atlas_engine, features)
         if features:
             data["image_evidence"] = "color_and_silhouette" if features["mask"] is not None else "color_only"
     if revision:
@@ -195,6 +222,8 @@ def agent_data(data):
                     "recognizable",
                     "weight",
                     "color_evidence",
+                    "retrieval_evidence",
+                    "color_match",
                 )
                 if k in r
             }
@@ -226,6 +255,8 @@ def agent_data(data):
                 "fill": f["fill"],
                 "void_cm": f["center_void_cm"],
                 "rgb": f.get("rgb"),
+                **({k: f[k] for k in ("visible_samples", "known_samples", "missing_projected_cm2")}
+                   if "visible_samples" in f else {}),
                 "patch_cm": f.get("patch", {}).get("size_cm"),
                 "relief_cm": f.get("patch", {}).get("relief_cm"),
             }

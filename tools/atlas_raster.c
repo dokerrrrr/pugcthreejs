@@ -21,9 +21,9 @@ static void sample(const uint8_t *tex, int w, int h, float u, float v, float rgb
 /* Transform expressed as 3 affine rows into centred, normalized camera space.
  * In perspective mode a unit sphere fits inside the frustum. */
 void draw(int n, int size, const float *vertices, const int32_t *idx, const float *uv,
-          const int32_t *slots, const uint8_t *const *images, const int32_t *wh,
+          const uint8_t *uv_ok, const int32_t *slots, const uint8_t *const *images, const int32_t *wh,
           const float *cutoff, const float *mat, float distance,
-          float *depth, int32_t *owner, uint8_t *rgba) {
+          float *depth, int32_t *owner, uint8_t *observed, uint8_t *rgba) {
     for (int t=0; t<n; ++t) {
         float x[3],y[3],z[3],r[3];
         for (int k=0; k<3; ++k) {
@@ -60,8 +60,12 @@ void draw(int n, int size, const float *vertices, const int32_t *idx, const floa
             float zz=a*z[0]+b*z[1]+c*z[2];
             int at=j*size+i;
             if (depth[at]>=zz) continue;
-            float color[4]={155,155,155,255};
-            if (images[s]) {
+            int known=images[s] && uv_ok[t];
+            /* Hatch is preview-only, never a colour sample. Keep unknown
+             * surfaces in the depth buffer instead of exposing what lies behind. */
+            int stripe=((i+j)/4)%2;
+            float color[4]={stripe?224:65,stripe?60:20,stripe?173:54,255};
+            if (known) {
                 const float *st=uv+t*6;
                 float u=a*st[0]+b*st[2]+c*st[4], v=a*st[1]+b*st[3]+c*st[5];
                 sample(images[s],wh[2*s],wh[2*s+1],u,1-v,color);
@@ -69,6 +73,7 @@ void draw(int n, int size, const float *vertices, const int32_t *idx, const floa
             }
             depth[at]=zz;
             owner[at]=s;
+            observed[at]=known;
             for (int l=0;l<3;++l) rgba[at*4+l]=(uint8_t)(color[l]+.5f);
             rgba[at*4+3]=255;
         }

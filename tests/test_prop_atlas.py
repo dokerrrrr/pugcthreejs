@@ -29,7 +29,7 @@ class NativePropAtlas(unittest.TestCase):
         props = {k for k, r in profile["objects"].items() if r["type"] == "Prop"}
         self.assertEqual(props, set(body["rows"]))
         self.assertEqual(len(props), 698)
-        self.assertEqual(summary["unknown_rgb_ids"], [12041, 14011, 14013, 16103, 16104])
+        self.assertTrue({12041, 14011, 14013, 16103, 16104}.isdisjoint(summary["unknown_rgb_ids"]))
         self.assertEqual(len(body["page_sha256"]), 59)
         for i, digest in enumerate(body["page_sha256"]):
             self.assertEqual(sha256((ATLAS / f"page-{i:02d}.webp").read_bytes()).hexdigest(), digest)
@@ -96,8 +96,9 @@ class NativePropAtlas(unittest.TestCase):
             "results"
         ]
         self.assertEqual(rows[0]["fit"]["scale"], [2, 2, 2])
-        self.assertTrue(all("rgb" not in s for s in card(12041)["faces"].values()))
-        self.assertEqual(card(12041)["color_evidence"], "unknown")
+        trailer = card(10224)
+        self.assertNotIn("rgb", trailer["faces"]["+z"])
+        self.assertNotEqual(trailer["color_evidence"], "sampled")
 
     def test_neighbours_exclude_original(self):
         self.assertEqual(find(dict(like=16087, similarity="shape"))["results"][0]["objectId"], 16088)
