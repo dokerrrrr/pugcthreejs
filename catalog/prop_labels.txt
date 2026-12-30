@@ -1,0 +1,357 @@
+# Native ID or inclusive ranges | English identity | Russian identity | visible forms | likely finish | distinctive cues
+# Labels are observations from the supplied stock thumbnails + native names. Gaps in the profile are skipped.
+10001|church|церковь|tower arch|stone|колокольня, купол
+10002|factory|завод|box frame|concrete|ряд фонарей на крыше
+10003|hospital|больничный комплекс|compound|concrete|несколько корпусов
+10004|hospital|больничный корпус|box pitched|plaster|скатная крыша
+10005-10007|mansion|особняк|box arch|plaster|балконы и арки
+10008|radar wall|радиолокационная антенна|lattice frame|metal|две высокие секции
+10009|military utility|военный комплекс|compound|concrete|служебные пристройки
+10010-10011|barracks|казарма|box|concrete|длинные ряды окон
+10012|control tower|диспетчерская вышка|tower box|concrete|застеклённая надстройка
+10013-10015|garage|военный гараж|box opening|concrete|два въезда и пандусы
+10016-10017|military office|военный штаб|box|concrete|антенны на крыше
+10018|radar dome|радарный купол|dome|metal|геодезическая оболочка на здании
+10019-10020|dome|купол на основании|dome|metal|круглая верхняя часть
+10021|warehouse|склад|box opening|concrete|ворота
+10022|police station|полицейский участок|tower box|concrete|цветные панели
+10023-10025|power plant|электростанция|industrial box|concrete|технические проёмы
+10026-10027|prison block|тюремный корпус|box|concrete|ряды узких окон
+10028|guard post|пост охраны|box|concrete|приподнятое основание
+10029|guard tower|сторожевая башня|tower column|concrete|обзорная кабина
+10030|warehouse|склад тюрьмы|box|concrete|фонари на крыше
+10031-10032|ruins|руины колоннады|columns opening|stone|античные колонны
+10033-10035|ruins|фрагменты руин|cluster block|stone|разрозненные блоки
+10036|school|школа|compound|concrete|длинный фасад с окнами
+10037|pool|здание бассейна|box|concrete|широкая полоса остекления
+10038|outhouse|уличный туалет|box pitched|wood|узкая кабина
+10039|town hall|ратуша|box|stone|центральный вход
+10040-10041|gas station|автозаправка|canopy posts|metal|полосатый край крыши
+10042-10043|camp tower|вышка лагеря|tower stairs|concrete|наружный марш
+10044-10047|guard post|караульная будка|tower stairs|concrete|смотровые окна
+10048|radio tower|радиомачта|tower rod lattice|metal|ажурная ферма
+10049-10051|house|жилой дом|box pitched|plaster|вальмовая крыша
+10052-10053|shed|навес сарай|box opening pitched|wood|открытый фасад
+10054|shed|полуразрушенный навес|frame canopy|wood|пробоины в крыше
+10055-10056|storage shed|сарай для хранения|box pitched|wood|двускатная крыша
+10057|substation|подстанция|box|concrete|узкие окна
+10058|watchtower|наблюдательная вышка|tower stairs lattice|metal|площадка на стойках
+10059-10063|warehouse|складской ангар|box pitched|concrete|широкие ворота
+10064-10068|shop|магазин|box opening|plaster|витрины
+10069|watchtower|вышка со ступенями|stairs tower|metal|верхняя площадка
+10070|house|дом на опорах|canopy posts|wood|подъём к террасе
+10071|garage|гараж|box opening|concrete|широкий въезд
+10072-10073|building|небольшое здание|box|concrete|вход по пандусу
+10074|gantry crane|козловой кран|frame truss opening|metal|поперечные раскосы
+10201-10202|arena|круглая арена|ring stadium|concrete|радиальная компоновка
+10203|mansion|усадьба|compound|plaster|внутренний двор
+10204|casino|казино|box|plaster|красная стена
+10205-10209,10293|construction|недострой|frame panel|concrete|открытые стойки
+10210|garage|автомастерская|box opening|metal|открытые боксы
+10211|diner|придорожная закусочная|box|plaster|витрины и ступени
+10212|military base|военная база|compound|concrete|светлая кровля
+10213-10214|barracks|казарма|box pitched|metal|ангар с зелёными стенами
+10215|prison|тюрьма|compound|concrete|замкнутый периметр
+10216|bar|бар на сваях|canopy posts|wood|приподнятая площадка
+10217|guard post|пост охраны|cylinder pitched|plaster|многогранная крыша
+10218|resort hall|здание курорта|compound|plaster|несколько скатных крыш
+10219-10223|house|дом в трущобах|box stairs|plaster|наружная лестница
+10224|trailer|жилой вагончик|box|metal|кузов на колёсах
+10225|train wagon|крытый грузовой вагон|box opening|metal|колёса и сдвижные двери
+10226|flatcar|железнодорожная платформа|slab|metal|две колёсные тележки
+10227|gas station|заправочная станция|canopy|metal|навес и здание
+10228|motel|мотель|compound|plaster|ряд номеров
+10229|outhouse|общественный туалет|box|concrete|высокая полоса окон
+10230|storage|подсобное помещение|box|concrete|малый вход
+10231|warehouse|ангар склад|box pitched|metal|длинная крыша
+10232|arena|арена для борьбы|ring|concrete|круглая трибуна
+10233-10235|abandoned building|заброшенное здание|box|plaster|повреждённые фасады
+10237|cathedral|собор|box arch|stone|ряд арок
+10238-10246,10252|shop|городское коммерческое здание|box|plaster|витрины и вывески
+10247-10250|apartment|городской многоквартирный дом|box|concrete|ряды балконов
+10251|hotel|гостиница|box|plaster|высокий фасад и балконы
+10253|factory|фабрика|industrial box|concrete|техническая надстройка
+10254|factory|производственное здание|box|brick|длинная стена
+10255-10256|guard post|пост охраны|tower stairs|concrete|лестница снаружи
+10257|hut|хижина|box|wood|плоская крыша
+10258|market|рынок|compound|plaster|ряды прилавков
+10259|warehouse|военный склад|box|concrete|несколько ворот
+10260|parking|стоянка|frame|concrete|заезды
+10261|police station|полицейский участок|box|concrete|решётки
+10262-10273|house|жилой дом|box|plaster|окна и крыльцо
+10274|school|школьный корпус|canopy posts|metal|удлинённая крыша
+10275-10277|warehouse|склад|box pitched|metal|погрузочные ворота
+10278-10279|water plant|насосная станция|box|concrete|низкая крыша
+10280|clarifier|отстойник|ring cylinder|concrete|круглый бассейн
+10281|tank|резервуар очистной станции|cylinder|metal|большой круглый бак
+10282|water plant|очистная станция|compound|metal|технологические бассейны
+10283-10288|house|деревенский дом|box|plaster|малые окна и ступени
+10289|ruined house|разрушенный дом|box broken|wood|отверстия в крыше
+10290|camp tower|вышка лагеря|tower stairs|concrete|лестница сбоку
+10291|church|церковь|box arch|stone|арочные окна
+10294-10295|farmhouse|фермерский дом|box pitched|plaster|двускатная крыша
+10297,10460|lighthouse|маяк|tower cylinder|concrete|фонарь и круговая галерея
+10298|guard tower|сторожевая вышка|tower stairs|metal|длинный марш
+10299|shed|сарай|box|plaster|наружная лестница
+10300-10303|mine|сооружение шахты|industrial frame|metal|балки и проёмы
+10304|storage|склад шахты|box|metal|погрузочная площадка
+10305-10306|tank|резервуары шахты|cluster cylinder|metal|баки и трубы
+10307|stable|конюшня|box|wood|широкие стойла
+10308|stable|навес конюшни|canopy posts|wood|тонкие опоры
+10309|watchtower|смотровая вышка|tower stairs|metal|площадка над землёй
+10310|hay storage|сеновал|box opening|wood|тюки сена под крышей
+10311|flatcar|грузовые платформы|cluster slab|metal|тележки и борта
+10312,10701|train|железнодорожный вагон|box|metal|ряд окон и колёса
+10401|factory|ангар аэродрома|box opening|metal|большой открытый фасад
+10402|barracks|армейская казарма|box|concrete|ряд окон
+10403|garage|армейский гараж|box|metal|синяя верхняя часть
+10404|bus station|автовокзал|compound|concrete|несколько корпусов
+10405|bus wash|мойка автобусов|canopy frame|metal|открытая крыша на опорах
+10406-10409,10421-10422,10489-10504|shop|торговое здание|box|concrete|витрины и вывески
+10410-10411|house|рыбацкий домик на сваях|posts box|wood|длинные сваи под полом
+10412|pier deck|плавучий деревянный причал|slab platform|wood|поплавки под настилом
+10413|funeral hall|ритуальный зал больницы|box|concrete|широкий вход
+10414|hospital lab|лаборатория больницы|box|concrete|двухэтажный фасад
+10415-10417|hospital|корпус больницы|compound|concrete|много окон
+10418|warehouse|больничный склад|box|concrete|два пандуса
+10419,10434,10521|greenhouse|арочная теплица|arch shell|plastic|полукруглая кровля
+10420|bus stop|автобусная остановка|box opening|brick|открытая передняя сторона
+10423-10424|container shop|магазин из контейнера|box stairs|metal|рифлёная обшивка
+10425-10429,10508-10512|house|жилой дом|box|plaster|окна и вход
+10430-10433,10513-10516|storage|хозяйственная постройка|box|concrete|широкий проём под крышей
+10435|market|крытый рынок|arch canopy|metal|дугообразная крыша
+10436-10438|market stall|рыночный прилавок с навесом|canopy posts|metal|стойки и столешницы
+10439-10444|palace|дворец|pitched canopy|wood|приподнятые края крыши
+10445-10448|palace corridor|дворцовая галерея|canopy posts|wood|ряд столбов
+10449|palace gate|дворцовые ворота|opening frame|wood|кровля над проёмом
+10450-10453|prison|тюремное здание|box|concrete|охраняемый периметр
+10454|guard tower|тюремная вышка|tower column|concrete|смотровая кабина
+10455|warehouse|склад тюрьмы|box|concrete|длинный корпус
+10456-10458|school|школьное здание|box|concrete|фасад с рядами окон
+10459|secret room|тайное помещение|box|plaster|малое строение
+10461-10462|ship|корабль|hull|metal|нос и надстройка
+10463-10468|factory|цех верфи|industrial box|metal|ангарные ворота
+10469|crane|строительный кран|tower lattice|metal|стрела и противовес
+10470|office|офисное здание|box|concrete|проём в центре фасада
+10471-10472|warehouse|склад студии|box pitched|metal|длинное строение
+10473,10476,10480-10481,10485|temple|храмовое здание|pitched canopy|wood|загнутая кровля
+10474,10477-10479|temple gate|храмовые ворота|opening posts|wood|две опоры и кровля
+10475,10522|pavilion|павильон с лестницей|canopy posts|wood|приподнятые углы крыши
+10482|pagoda|каменная пагода|tower|stone|ярусы на массивном основании
+10483|pot|набор кувшинов|cluster cylinder|ceramic|сосуды на каменной тумбе
+10484|stall|храмовая лавка|canopy|wood|стойка под крышей
+10486|gas station|здание автозаправки|box|plaster|низкий фасад
+10487|gas station canopy|навес заправки|canopy posts|metal|колонны и кровля
+10488|bus station|автостанция|box|concrete|длинный зелёный фасад
+10505|garage|гараж|box|concrete|въезд
+10506|police station|полицейский участок|box|concrete|два этажа
+10507|bath|общественная баня|box|brick|труба на крыше
+10517|supermarket|супермаркет|box|plaster|ряд витрин
+10518|theater|театр|box pitched|wood|изогнутая кровля
+10519,10608|warehouse|склад|box pitched|concrete|широкие ворота
+10520|ramp|наклонный модуль|wedge slope|concrete|треугольный профиль
+10601-10607|training building|тренировочный корпус|box|concrete|прямоугольные проёмы
+12001-12003|broken wall|разрушенная стена|panel broken|concrete|неровный пролом сверху
+12005|pillar|столб ограждения|column rod square|concrete|узкое квадратное сечение, потёртые края
+12006-12008|fence|забор из профлиста|panel ribbed|metal|разноцветные рифлёные листы
+12009-12010|damaged fence|повреждённое армейское ограждение|mesh opening|metal|рваная сетка, проволока сверху
+12011,12031,12034,12056,12058,30001|chain link fence|секция забора из сетки рабицы|mesh frame|metal|диагональная сетка, рамка
+12012-12013|corner wall|угол каменной стены|corner block|stone|крупные блоки
+12014-12015|wall|кладка из блоков|panel block|stone|неровный ряд камней
+12016-12019|cover wall|защитная стенка|panel frame|concrete|рёбра и рамка
+12020-12021|fence|тонкое сетчатое ограждение|frame mesh|metal|стойки и поперечины
+12023|foundation|бетонное основание|box block|concrete|длинная прямоугольная масса
+12024|footing|основание столба|tapered opening|concrete|скошенные грани, гнездо сверху
+12025|fence panel|плита забора|panel grid|concrete|рельефная сетка квадратов
+12026|fence post|столб забора|column square|concrete|расширенный оголовок
+12027,12048|fence|бетонный забор|panel|concrete|верхний карниз
+12028-12030,12050-12051,12053-12054|broken fence|повреждённая бетонная ограда|panel broken|concrete|сколы и проломы
+12032-12033,12057|broken fence|секция рваной сетки|frame opening mesh|metal|разрыв в сетке
+12035|gate door|сетчатая калитка|frame mesh panel|metal|диагональная распорка
+12036-12037|fence|забор на стойках|posts panel|wood|свободное место снизу
+12038|broken fence|остатки забора|posts opening|wood|разрыв между стойками
+12039-12040|column|архитектурная колонна|column rod square|stone|база и капитель
+12041|fence|низкая каменная ограда|panel|stone|грубая кладка
+12042|fence|низкая секция профлиста|panel ribbed|metal|горизонтальные полосы ржавчины
+12043-12044|junk fence|самодельная баррикада|panel broken|wood metal|доски и разноцветные листы
+12045-12047|bamboo fence|бамбуковый забор|posts lattice|wood|вертикальные стебли с перевязью
+12049|fence post|цементная стойка|column rod square|concrete|тонкие выступы по краям
+12052|fence|ограда с вентиляционными проёмами|panel grid|concrete|перфорация сверху
+12055,12076|fence|секция забора с проволокой|panel posts|concrete|наклонные кронштейны
+12059-12060|brick wall|кирпичная стена|panel|brick|кладка и верхняя кромка
+12061|broken brick wall|повреждённая кирпичная стена|panel broken|brick|пролом сверху
+12062-12064|guardrail|дорожный отбойник|rod rail posts|metal|рифлёная перекладина на ножках
+12065|fence|синий забор из профлиста|panel ribbed posts|metal|стойки и кронштейны с тыльной стороны
+12066|broken fence|синий забор с проломом|panel ribbed opening|metal|широкий разрыв посередине
+12067-12069|beam|деревянная балка|rod square|wood|продольные волокна
+12070|iron fence|кованая ограда|grid posts|metal|параллельные прутья
+12071|broken fence|повреждённая кованая ограда|grid opening|metal|проём между секциями
+12072|fence post|столб металлического забора|rod column|metal|узкий прямой профиль
+12073|stone wall|каменная стена|panel|stone|неравномерная кладка
+12074-12075|broken wall|разбитая каменная стена|panel broken|stone|крупный пролом
+12078|hedge|живая изгородь|box organic|leaves|плотная листва
+12079-12080|pier foundation|основание причала|block platform|concrete|рёбра по бокам
+12082|arch|арка городской стены|arch opening|stone|высокий сквозной проём и зубцы
+12083|pillar|опора городской стены|column tapered|stone|массивная кладка
+12084-12085|fort wall|крепостная стена|panel tower|stone|бойница и выступы
+12086|trim|верх крепостной стены|rod rail|stone|зубчатый край
+12088|pillar|квадратная колонна|rod column square|wood|расширенное основание
+12091|trim|элемент церковной лестницы|rod square|wood|прямой профиль
+12092|fence|щит из старых досок|panel broken|wood|верх из досок разной длины
+12093-12096|ruins wall|остатки здания|broken panel|plaster brick|рваный контур, местами окно или угол
+12097-12098|fence|заросший забор|posts panel|wood leaves|растения и тёмные доски
+12099,12104|block wall|стена из шлакоблоков|panel|concrete|швы кладки
+12100-12101|wall edge|торец блочной стены|rod column square|concrete|неровные края блоков
+12102-12103|broken wall|разбитая блочная стена|panel broken|concrete|выбоина сверху
+13001-13002|floor|плита пола|slab panel|concrete|светлая прямоугольная площадка
+13003|floor plate|настил из пластин|slab panel|metal|стыки плит и крепления
+13004-13005|floor|пол стрельбища|slab panel|concrete|край покрытия
+13007|basketball court|баскетбольная площадка|slab panel|paint|разметка поля
+13008-13009|floor|основание фермы|slab block|concrete|ступенчатый край
+13010-13011|sidewalk|тротуарная плита|slab panel|concrete|швы мощения
+13012-13014|sidewalk sign|полоса тротуарной разметки|strip panel|paint|плоская поверхность
+13015|roof|деревянная секция крыши|panel slab|wood|доски
+13016|stair tread|плоский элемент лестницы|slab panel|wood|широкая проступь
+13017|helipad|вертолётная площадка|slab|paint|посадочная разметка H
+14002|stairs|входная площадка церкви|slab platform|stone|невысокая ступень
+14008,14019|stairs|открытая лестница|stairs slope|wood|отдельные ступени
+14009,14020|stairs|каменная лестница|stairs slope|stone|широкий марш
+14010,14022|ramp|наклонная рампа|wedge slope|concrete|треугольный бок
+14011|bridge|арочный мост на опорах|arch posts|concrete|дугообразный пролёт
+14013|bridge|пролёт моста|posts platform|concrete|платформа на высоких сваях
+14014,14016|stairs|лестница с перилами|stairs slope|metal|боковые ограждения
+14015|stairs|промышленная лестница|stairs wedge|metal|треугольная боковина с вырезами
+14018|spiral stairs|винтовая лестница|stairs spiral|wood|центральная стойка и закрученные перила
+14021|bridge|старый арочный мост|arch opening|stone|широкая арка
+15001|bush|кустарник|organic|leaves|много тонких ветвей
+15002,15006|tree|высокое узкое дерево|organic column|wood leaves|вытянутая крона
+15004-15005|oak tree|дуб|organic|wood leaves|широкая крона
+15007-15008,15028,15030|tree|лиственное дерево|organic|wood leaves|ветвистая крона
+15009-15018,15021-15027,15041-15044|rock|природный валун|organic block|stone|неправильный каменистый контур
+15019-15020|lava rock|участок лавовой породы|organic broken|stone|неровный край
+15034-15035|tree stump|пень|tapered cylinder|wood|кора и срез
+15038,15040|pine tree|заснеженная сосна|organic tapered|wood leaves|хвойные ветви и снег
+16001|barrier block|бетонный блок|block box|concrete|петли на верхней грани
+16002,16012,16057|barrier|бетонное дорожное ограждение|rail tapered|concrete|расширенное основание
+16003,16023-16024|sandbags|укрытие из мешков с песком|cluster block|fabric|неровные швы и мягкие края
+16004-16005|barricade|составной блок баррикады|cluster block|concrete|горизонтальные стыки
+16006-16007|cardboard box|картонная коробка|box cube|cardboard|швы клапанов
+16008|logs|связка брёвен|cluster rod|wood|торцы брёвен
+16009|log|бревно|rod cylinder|wood|кора, круглое сечение
+16010|hay bale|рулон сена|cylinder|straw|волокнистая поверхность
+16011,30002-30003|hay pile|стог сена|tapered organic|straw|неровные края соломы
+16013|pipes|пачка труб под брезентом|cluster cylinder|metal fabric|выступающие торцы труб
+16014-16015,16069-16070|wooden crate|деревянный ящик|box block|wood|планки и скобы
+16016-16018,16030-16031,16122-16124|cardboard boxes|группа картонных коробок|cluster box|cardboard|ступенчатая стопка
+16019-16020|barrier|переносной дорожный барьер|rail posts|wood|сигнальные полосы
+16021-16022|traffic cone|дорожный конус|tapered cylinder|plastic|оранжевая вершина и широкая база
+16025|fort tower|круглая башня стены|tower cylinder|stone|зубцы наверху
+16026-16029|ammo crates|штабель ящиков с боеприпасами|cluster box|metal wood|поддон, защёлки
+16032-16033,16073-16075,16125-16126|metal crates|стопка металлических ящиков|cluster box|metal|поддон
+16034-16036,16127-16129|metal barrels|группа металлических бочек|cluster cylinder|metal|несколько полосатых бочек
+16037|metal barrel|синяя металлическая бочка|cylinder|metal|светлая полоса, обод и круглая крышка
+16038|metal barrel|красная металлическая бочка|cylinder|metal|светлая полоса, обод и круглая крышка
+16039|truss|прямоугольная ферма|truss lattice rod|metal|диагональные раскосы
+16040|truss|короткая решётчатая ферма|truss cube lattice|metal|раскосы и сетка
+16041|barrier|модуль укрытия|cube block|fabric|мягкие края
+16042|block|бетонный куб|cube block|concrete|прямые грани
+16043|catwalk|переходной настил|slab platform|metal|продольные сегменты
+16044|breakwater|бетонный волнолом|tapered block|concrete|вертикальные прорези
+16045-16046|block|монолитный блок|cube block|concrete|плоские грани
+16048-16049|aircraft|обломки самолёта|hull broken|metal|крылья или хвост
+16050,16056,16107|car|разбитый автомобиль|hull broken|metal|колёса, кузов и окна
+16051|fire barrel|бочка с дровами|cylinder|metal wood|торчащие доски
+16052|bench|парковая скамейка|seat slats|wood metal|спинка, рейки, подлокотники
+16055,16108,16116|bus|автобус|box hull|metal|колёса и ряд окон
+16058,16061-16062|shipping container|грузовой контейнер|box ribbed|metal|рифлёная обшивка и двери
+16059-16060|shipping container|контейнер с открытой дверью|box ribbed opening|metal|выступающая створка
+16063|truck|обломки грузовика|hull broken|metal|кабина и кузов
+16064|dumpster|мусорный контейнер|box opening|metal|открытый верх и колёса
+16065-16067|broken ground|обломок грунта|slab organic|stone|обрывистые края
+16068|water tank|ёмкость для воды в каркасе|box grid|plastic metal|решётка вокруг белого бака
+16071|propane tank|горизонтальная цистерна|cylinder|metal|закруглённые торцы и опоры
+16072|radar tower|радиолокационная вышка|tower lattice|metal|антенна над фермой
+16076|pedestal|постамент статуи|block slab|stone|выступающий верх и цоколь
+16082|basin|круглая чаша во дворе|ring disk|stone|ободок и углубление
+16083,16119|crate|контейнер снабжения|box|plastic|рёбра жёсткости, застёжки
+16084,16117|ammo box|ящик боеприпасов|box|metal|накладные скобы
+16085|coffee sacks|стопка мешков кофе|cluster block|fabric|швы мешков
+16086|hay bale|прямоугольный тюк сена|box|straw|перевязь
+16087-16088|tire|автомобильная покрышка|ring opening|rubber|тёмный протектор и сквозное отверстие
+16089|tires|стопка шин|cluster ring|rubber|несколько ободов с протектором
+16090|basketball hoop|баскетбольное кольцо со щитом|posts ring|metal|сетка и щит
+16091-16092|cement bags|штабель мешков цемента|cluster block|fabric|надписи на мешках
+16093|water tank|вертикальный бак для воды|cylinder ribbed|plastic|синие кольца и подставка
+16094-16095|gate|металлические ворота|panel frame|metal|петли и рёбра
+16096|oil tank|нефтяная цистерна|cylinder|metal|обручи и горловина
+16097|railing|балюстрада|rail posts|stone|точёные балясины
+16098,16113|truck|грузовик самосвал|hull box|metal|кабина, колёса и кузов
+16099-16100|straw dummy|связанные блоки соломы|block box|straw|тёмные стяжки
+16101-16102|dike|каменная насыпь|slope slab|stone|галька на откосе
+16103-16104,30010|traffic barrier|дорожный пластиковый барьер|rail tapered|plastic|контрастные полосы
+16105|cover|треугольное укрытие|triangle opening|concrete|треугольное отверстие
+16109|plastic barrel|синяя пластиковая бочка|cylinder|plastic|крышка и обручи
+16110|police car|полицейский автомобиль|hull|metal|мигалка и надписи
+16111-16112|totem|храмовый столб тотем|column rod|wood|резное лицо
+16114-16115|pallet|деревянный поддон|slab slats|wood|зазоры между досками
+16118|wooden crate|ящик из дерева|box|wood|обвязка
+16120-16121|campfire|лагерь с кострищем|cluster|wood stone|разбросанные предметы
+16130|table set|стол со скамейками|cluster seat|wood|две лавки
+16131|bus stop|крытая остановка|canopy panel|metal|закрытая задняя стенка
+16132,16153|table|стол на опорах|slab posts|wood|столешница и ножки
+16133-16134|shelf|стеллаж с товарами|box slats|metal|бутылки на полках
+16135|cardboard box|открытая картонная коробка|box opening|cardboard|отогнутые клапаны
+16136|bucket|ведро|cylinder tapered|metal|ручка и обод
+16137,16139,16151|bowl|кухонная миска|disk tapered|ceramic|вогнутая середина и ободок
+16138,16146,16150|milk crate|пластиковый ящик|box grid|plastic|прорези для рук
+16140|basket|корзина для рыбы|ring cylinder|wood|невысокий плетёный борт
+16141|motor oil|канистра масла|box|plastic|смещённая горловина
+16142|flower|декоративное растение|organic|leaves|цветок и листья
+16145|planter|цветок в горшке|tapered organic|ceramic leaves|листья над горшком
+16147-16149|bottle|стеклянная бутылка|cylinder tapered|glass|этикетка и горлышко
+16152|tray|лоток|box slab|plastic|низкие бортики
+16154-16155|gas cylinder|длинный газовый баллон|cylinder rod|metal|вентиль и защитный обод
+16156-16157|gas cylinder|короткий газовый баллон|cylinder|metal|вентиль и ручки
+16158|toilet|унитаз|tapered|ceramic|чаша на ножке
+16159|lamp|подвесной светильник|disk tapered|metal|плафон и патрон
+16160|desk lamp|настольная лампа|rod dome|metal glass|зелёный плафон
+16162|dolls|набор матрёшек|cluster organic|wood|лица и орнамент
+16163|stone tower|каменная пирамидка|tapered|stone|ряды камней
+16164|pistol decoration|декоративный пистолет|corner|metal|узнаваемый силуэт
+16165|arcade machine|игровой автомат|box|plastic|экран и кнопки
+16166-16167|cash register|кассовый аппарат|box wedge|plastic|клавиши и экран
+16168-16169|board stack|штабель досок|cluster rod|wood|слои древесины
+16170|loop|гоночная петля|ring slope|metal|виток трассы
+16171|flag pole|флагшток|rod column|metal fabric|флаг
+16172-16174,16213|ramp|изогнутый трамплин|slope curve|metal|изогнутый настил на опорах
+16175|tunnel|полукруглый тоннель|arch shell|metal|открытые торцы
+16176-16177|checkpoint gate|ворота контрольной точки|arch opening|metal|надпись и флажки
+16178-16179|checkpoint ring|кольцо контрольной точки|ring opening|metal|надписи, световые элементы и опоры
+16180|bridge column|Т-образная опора моста|column|concrete|расширение сверху
+16181|retaining wall|подпорная стена|block panel|concrete|карниз
+16182-16187|race box|куб с гоночным символом|cube box|paint|яркий значок, лента и бант
+16188-16192|race fence|гоночное ограждение|rail strip|paint|цветные полосы
+16193|race post|полосатая стойка|rod cylinder|paint|лента и бант
+16194-16196|curved bridge|поворотный участок трассы|curve slab|concrete|изогнутая разметка
+16197-16199|race bridge|прямой участок трассы|platform slab|concrete|разметка и нижняя кромка
+16200|cube|строительный куб|cube block|concrete|прямые грани
+16201-16203,16211|billboard|рекламный щит|panel strip|paint|крупные надписи и изображения
+16204|road sign|дорожный знак поворота|panel posts|metal|стрелки на двух стойках
+16205|signal bar|перекладина светофора|rod|metal|узкая длинная штанга
+16206|signal bracket|крепление светофора|rod cylinder|metal|фланец и поперечная втулка
+16207|traffic light|корпус светофора|box cylinder|metal|козырьки над линзами
+16208|signal lights|набор сигнальных огней|cluster disk|glass|цветные круглые линзы
+16209|billboard base|основание рекламного щита|block cylinder|concrete metal|круглая стойка сверху
+16210|billboard frame|рама рекламного щита|frame grid|metal|тонкие прутья
+16212|decoration|зубчатая декорация|rod|metal|шипы
+16214-16216|track|изогнутый участок гоночной трассы|curve slope|paint|полоса разметки и опоры
+16217-16218|gate|праздничные гоночные ворота|opening posts|paint|надпись и полосатые стойки
+16219-16220|billboard|праздничная вывеска|panel strip|paint|декоративная рамка
+16221|lights|панель с тремя лампами|panel disk|glass|круглые огни
+16222|pillar|решётчатая опора|column truss lattice|metal|раскосы на цоколе
+30000|pot|глиняный горшок|tapered cylinder|ceramic|ткань на горловине
+30004|fence|секция металлической ограды|posts slats|metal|планки сверху
+30005-30008|fence|деревянная ограда|posts slats|wood|доски и поперечины
+30009|gate|ворота из сетки|mesh frame|metal|диагональные перекладины
+30011-30012|hay bale|сноп соломы|tapered organic|straw|перевязь сверху
+16106|pot|разрушаемый горшок|tapered cylinder|ceramic|ткань на горловине
