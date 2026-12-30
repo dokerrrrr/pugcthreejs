@@ -4,6 +4,18 @@
 
 **Map author, not toolkit developer?** Start with [the short creator card](creator/START.ru.md). A textured remake can use the portable `creator/remake.py` with the installed wheel. Keep developer reviews and past solved challenges out of a new author’s prompt.
 
+## Choosing stock and building something new
+
+Use the [offline atlas](docs/PROP_ATLAS.ru.md) to separate original identity from a new role.
+When the user names a specific object, check `pugc --agent atlas find "blue metal barrel" --mode literal --single`.
+For an unfamiliar construction, describe the visible parts first, then look across the entire stock
+by proportions, finish and openings. For example, `pugc --agent atlas find ring --mode form --blind --size-cm 200 200 50 --min-opening-cm 55 55 --sheet rim.png`.
+Use `atlas parts` to compare multiple roles independently. Reopen a candidate with
+`pugc --agent atlas show ID --scale X Y Z --sheet check.png` and inspect the actual images.
+Compare fitted poses, hidden bulk, texture stretch and giveaway details from each exposed direction.
+A sampled rectangle or gap never cuts away geometry or proves clearance. The author chooses each part and pose.
+For a novel assembly, test alternatives in the same cameras before repeating it.
+
 ## All external 3D reference work: explicit native placements only (.16)
 
 BSP / OBJ / GLB and other supported scenes, placed source props and NAV are for viewing,

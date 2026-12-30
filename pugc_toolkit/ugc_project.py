@@ -610,7 +610,8 @@ def _parser(prog, machine):
     blender = commands.add_parser("blender", help="Run an optional geometry workflow in Blender")
     blender_cli.add_arguments(blender)
     measurement_cli.add_commands(commands)
-    from . import appearance_cli, palette, reference_cli
+    from . import appearance_cli, atlas_cli, palette, reference_cli
+    atlas_cli.add_arguments(commands.add_parser("atlas", help="Inspect native stock by identity, form and scalable exposed surfaces"))
     appearance_cli.add_arguments(commands.add_parser("appearance", help="Use real reference UV/color and native finishes in measured whole-map remakes"))
     reference_cli.add_arguments(commands.add_parser("reference", help="Measure local reference geometry and compare native static remakes"))
     palette.add_arguments(commands.add_parser("palette", help="Rank static native resources for named scene roles"))
@@ -724,6 +725,9 @@ def _run(args, parser, commands):
     if command == "reference":
         from . import reference_cli
         return reference_cli.run(args, sub)
+    if command == "atlas":
+        from . import atlas_cli
+        return atlas_cli.run(args)
     if command == "palette":
         from . import palette
         return palette.run(args)
@@ -882,12 +886,18 @@ def _run(args, parser, commands):
                     search = search_catalog(args.purpose, args.dimensions, args.limit, profiles, index, library,
                                             substring=args.substring, **search_options)
                 result = search["results"]
+                if args.profile.resolve() == PROFILE.resolve():
+                    from .prop_atlas import labels
+                    for row in result:
+                        if row.get("type") == "Prop" and (entry := labels().get(row["objectId"])):
+                            row["identity"] = entry["identity"]
+                            row["forms"] = entry["forms"]
                 if search["query_status"] == "unsupported_term":
                     categories = ", ".join(sorted({entry["category"] for entry in profiles.values()
                                                    if entry.get("category")}))
                     diagnostics.append(cli.diagnostic(
                         "unsupported_search_term", "The query contains an unsupported search term.",
-                        f"Search by object ID, use --shape X Y Z, or choose a category: {categories}.",
+                        f"Try pugc atlas find QUERY, use --shape X Y Z, or choose a category: {categories}.",
                         field="purpose", severity="warning",
                     ))
                 if args.json:
@@ -904,6 +914,9 @@ def _run(args, parser, commands):
                                        "Use pugc search to select a catalog ID.",
                                        field="objectId", object_id=args.objectId)
                 result = asset_card(args.objectId, profiles, index, library, **card_options)
+                if result.get("type") == "Prop" and args.profile.resolve() == PROFILE.resolve():
+                    from .prop_atlas import labels
+                    result["atlas"] = labels().get(args.objectId)
                 if bindings:
                     result["bindings"] = resolver.binding_report([args.objectId])
                     diagnostics.extend(unmatched_binding_diagnostics(result["bindings"]))

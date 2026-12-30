@@ -14,7 +14,19 @@
 
 Для новой или импортируемой карты создайте пустой каталог `work`. Для визуального альбома и каждой ревизии передайте **ещё не существующий** каталог, чтобы не затереть чужую работу. После неудачного запуска выберите новое имя или осмотрите оставленный неполный каталог.
 
-**Если CLI ещё не установлен:** скачайте [готовый wheel](https://raw.githubusercontent.com/dokerrrrr/pugcthreejs/refs/heads/feat/playable-reference-sectors/docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.16-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.3.0+sector.16-py3-none-any.whl[render,sector,source-materials]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно. `PUGCTHREEJS_ASSET_DIR` должен указывать на разрешённые физические файлы `ugc_meshes_all.zip`, `PUGC_Textures_Ready.zip`, `mod_main_level.glb`; wheel их не содержит. [Каталог штатных пакетов в репозитории](https://github.com/dokerrrrr/pugcthreejs/tree/main/assets) использует Git LFS: нужны сами архивы, а не текстовые указатели. На Linux/macOS: `export PUGCTHREEJS_ASSET_DIR=/путь/к/пакетам`; PowerShell: `$env:PUGCTHREEJS_ASSET_DIR='C:\Maps\packs'`. Проверка: `pugc --json doctor --all --offline`.
+**Если CLI ещё не установлен:** скачайте [готовый wheel](https://raw.githubusercontent.com/dokerrrrr/pugcthreejs/refs/heads/feat/prop-atlas/docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.17-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.3.0+sector.17-py3-none-any.whl[render,sector,source-materials]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно. `PUGCTHREEJS_ASSET_DIR` должен указывать на разрешённые физические файлы `ugc_meshes_all.zip`, `PUGC_Textures_Ready.zip`, `mod_main_level.glb`; wheel их не содержит. [Каталог штатных пакетов в репозитории](https://github.com/dokerrrrr/pugcthreejs/tree/main/assets) использует Git LFS: нужны сами архивы, а не текстовые указатели. На Linux/macOS: `export PUGCTHREEJS_ASSET_DIR=/путь/к/пакетам`; PowerShell: `$env:PUGCTHREEJS_ASSET_DIR='C:\Maps\packs'`. Проверка: `pugc --json doctor --all --offline`.
+
+## Как подобрать штатную деталь
+
+Для знакомого предмета проверьте исходную роль и число предметов. Если нужна новая конструкция, разложите её на видимые части и задайте им размеры в см. При подборе по форме сначала можно скрыть названия. Затем откройте карточку, проверьте исходное назначение, узнаваемые детали и вид со всех сторон.
+
+```sh
+pugc --agent atlas find "синяя металлическая бочка" --mode literal --single
+pugc --agent atlas find "кольцо" --mode form --blind --size-cm 200 200 50 --min-opening-cm 55 55 --sheet rim.png
+pugc --agent atlas show 16087 --scale 1.79 2.19 2.18 --sheet tire.png
+```
+
+На один обод подойдёт увеличенная покрышка. Выберите поворот и положение сами. Если нужна лишь поверхность, проверьте, куда уйдёт остальная геометрия. Сравните два варианта в одинаковых камерах. [Атлас и пример сборки вентилятора](https://github.com/dokerrrrr/pugcthreejs/blob/feat/prop-atlas/docs/PROP_ATLAS.ru.md).
 
 ## 3D-референс: автор ставит, инструмент измеряет
 

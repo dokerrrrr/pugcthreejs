@@ -19,6 +19,14 @@ pugc --json palette brief.json --meshes "$MESHES" --project base.json \
   --out kit.json --sheet kit.png
 ```
 
+For a role with `shape_cm`, use `"mode":"form"` to search across prop names,
+`"mode":"literal"` to keep the category constraint, or `"mode":"auto"` to compare
+a direct match with a physical alternative. A single beam or pillar term with
+dimensions defaults to auto. Other terms default to literal. A numeric ID
+remains pinned. The legacy palette resizes only with `scale_range`.
+For automatic local XYZ scale search, measured colours, openings, visible patches,
+similar objects or unnamed image comparisons see [atlas](PROP_ATLAS.ru.md).
+
 A role receives up to three proposals, not three invented matches. Russian
 and English forms for dock/deck, pillar/column/post, bench and beam are
 recognized. Unmatched adjectives are retained separately; if nothing

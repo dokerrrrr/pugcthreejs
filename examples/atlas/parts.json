@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "roles": [
+    {"id":"outer-rim","mode":"form","query":"кольцо","size_cm":[420,92,420],"min_opening_cm":[180,180],"single":true,"exclude_destructible":true},
+    {"id":"rotor-center","mode":"form","query":"красный металлический цилиндр","size_cm":[88,77,88],"single":true},
+    {"id":"blade","mode":"form","query":"тонкая металлическая пластина","size_cm":[42,118,7],"copies":9,"single":true},
+    {"id":"mount","mode":"form","query":"бетонная опора","size_cm":[64,98,101],"copies":2}
+  ]
+}

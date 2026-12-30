@@ -12,6 +12,8 @@ ALIASES = {
     "лестница": "stair", "stairs": "stair",
     "пол": "floor", "забор": "fence", "дверь": "door", "башня": "tower",
     "дерево": "tree", "деревья": "tree", "дорога": "road", "причал": "pier",
+    "балка": "beam", "колонна": "column", "бочка": "barrel", "бочки": "barrel",
+    "арка": "arch", "покрышка": "tire", "шина": "tire", "мост": "bridge", "крыша": "roof",
     "порт": "harbor", "контейнер": "container", "камни": "rock",
 }
 
@@ -238,7 +240,7 @@ def _scale_choices(size, target, tolerance, limits):
     common_high = min(hi for _, hi in windows)
     if common_low <= common_high:
         preferred = _clamp(1, common_low, common_high)
-        least_distorted = (preferred,) * 3
+        least_distorted = (preferred,) * len(size)
     else:
         # The limiting endpoints fix the least possible stretch ratio. Pick
         # the closest size within that span for each remaining axis.

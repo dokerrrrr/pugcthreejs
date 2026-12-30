@@ -5,6 +5,18 @@ description: Create, edit, and verify static PUBG UGC maps with the pugc CLI. Us
 
 For external 3D reference authoring, use the manual-only .16 workflow in creator/START.ru.md. Never auto-fill from a source model, NAV, props, masks or catalogue matches. The general procedural compose examples below are for original non-reference projects.
 
+## Choose what is visible
+
+Consult [the atlas guide](../../../docs/PROP_ATLAS.ru.md). For a named prop, verify its
+identity and count with `pugc --agent atlas find "metal barrel" --mode literal --single`.
+For a new part, describe the required silhouette, dimensions in cm and exposed material first.
+Try `pugc --agent atlas find rod --mode form --blind --size-cm 300 56 56 --sheet beam.png`.
+Compare it with `pugc --agent atlas find beam --size-cm 300 56 56`. To expose only part of a model,
+use `--face-cm W H --max-depth-cm D` instead of whole size. Review the revealed identity,
+recognizable details and all scaled sides with `atlas show ID --scale X Y Z --sheet check.png`.
+The full prop remains present. Inspect the chosen assembly and alternative in the same cameras.
+Check combined budgets and clearances. Use your own explicit placements for reference work.
+
 # Build and check a map
 
 [Creator card](../../../creator/START.ru.md): choose new map, saved map, external 3D or screenshot. For a textured model, the portable `creator/remake.py` stores the coordinate settings and uses the installed wheel.

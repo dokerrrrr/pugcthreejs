@@ -10,13 +10,13 @@ REPORT_SCHEMA = 1
 # These commands have explicit, locally knowable inputs and outputs. Blender's
 # forwarded arguments and the generated work trees of compare/fetch-pack do not.
 SUPPORTED = {
-    "capabilities", "schema", "inspect", "search", "asset", "init", "import", "build",
+    "capabilities", "schema", "inspect", "search", "asset", "atlas", "init", "import", "build",
     "game-json", "migrate", "place", "group", "rotate", "approve-road", "edit", "compose",
     "validate", "verify", "preview", "pick", "area", "terrain", "terrain-area", "measure-gap",
     "resume", "revise", "fit", "site-frame", "palette", "repeat-route", "map-diff", "reference", "appearance",
 }
 PATH_ARGS = {
-    "project", "pugc", "template", "version_from", "receipt", "raw_json", "output", "request",
+    "image", "project", "pugc", "template", "version_from", "receipt", "raw_json", "output", "request",
     "recipe", "checks", "out", "profile", "meshes", "textures", "bindings", "obj", "thumbnail",
     "base_level", "map", "source_ref", "reference", "camera_file", "render_profile", "pick_index",
     "report", "contact_sheet", "chromium", "frame", "index", "save_selection",
@@ -39,6 +39,9 @@ def protected_paths(args):
     paths = {Path(value) for key in PATH_ARGS
              if isinstance(value := getattr(args, key, None), (Path, str)) and value != "-"}
     paths.update(getattr(args, "include_assembly", ()) or ())
+    if args.command == "atlas":
+        from .prop_atlas import ATLAS, LABELS
+        paths.update([LABELS, *ATLAS.glob("*")])
     paths.update((ASSET_DIR / ISLAND_NAME, user_cache_dir() / ISLAND_NAME,
                   user_cache_dir() / LEGACY_ISLAND_CACHE_NAME, MESHES, TEXTURES, PROFILE, TEMPLATE, CATALOG / "texture_id_index.json",
                   CATALOG / "texture_material_candidates.json"))

@@ -19,8 +19,13 @@ NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
 ROLE_TERMS = {
     "pier": ("pier", "dock", "deck"), "pillar": ("pillar", "column", "post", "support"),
     "bench": ("bench", "seat"), "beam": ("beam", "lintel"),
+    "barrel": ("barrel",), "tire": ("tire",),
 }
 WORDS = {
+    **{key: "blue" for key in ("синий", "синяя", "синюю")},
+    **{key: "red" for key in ("красный", "красная", "красную")},
+    **{key: "barrel" for key in ("бочка", "бочку", "бочки", "barrels")},
+    **{key: "tire" for key in ("шина", "шины", "покрышка", "покрышки")},
     **{key: "pier" for key in ("причал", "причала", "пирс", "пирса", "настил", "настила", "dock", "deck", "pier")},
     **{key: "pillar" for key in ("колонна", "колонны", "столб", "стойка", "опора", "опоры", "pillar", "post", "column")},
     **{key: "bench" for key in ("скамья", "скамью", "скамейка", "скамейки", "лавка", "bench", "benches", "seat")},
@@ -29,7 +34,7 @@ WORDS = {
 MATERIALS = {
     **{key: "wood" for key in ("wood", "wooden", "timber", "деревянный", "деревянная", "деревянное",
                                 "деревянного", "древесина", "дерево")},
-    **{key: "metal" for key in ("metal", "metallic", "steel", "металл", "металлический", "металлическая", "стальной")},
+    **{key: "metal" for key in ("металлическую", "metal", "metallic", "steel", "металл", "металлический", "металлическая", "стальной")},
     **{key: "concrete" for key in ("concrete", "цемент", "бетон", "бетонный", "бетонная", "цементный")},
     **{key: "stone" for key in ("stone", "rock", "каменный", "камень", "каменная")},
 }
@@ -61,7 +66,7 @@ def _brief(value):
     for i, row in enumerate(rows):
         path = f"roles[{i}]"
         if not isinstance(row, dict) or row.keys() - {
-            "id", "query", "prefer", "shape_cm", "scale_range", "tolerance_cm", "max_weight", "copies"
+            "id", "query", "prefer", "shape_cm", "scale_range", "tolerance_cm", "max_weight", "copies", "mode"
         }:
             _error(path, "Unknown role fields.")
         name, query = row.get("id"), row.get("query", "")
@@ -70,6 +75,10 @@ def _brief(value):
         used.add(name)
         if not isinstance(query, str) or len(query) > 160 or (not query.strip() and "shape_cm" not in row):
             _error(path + ".query", "Give a short search or a target shape.")
+        if row.get("mode", "literal") not in ("literal", "auto", "form"):
+            _error(path + ".mode", "Choose auto, form or literal.")
+        if row.get("mode") in ("auto", "form") and "shape_cm" not in row:
+            _error(path + ".shape_cm", "Cross-category palette search requires a size.")
         prefer = row.get("prefer", [])
         if (not isinstance(prefer, list) or len(prefer) > 4
                 or any(not isinstance(x, str) or x.casefold() not in MATERIALS for x in prefer)):
@@ -164,10 +173,22 @@ def _diversity_key(row, library):
 def _ranked(role, profile, index, library, baseline, limit, vocabulary):
     terms, prefer, unmatched = _token_preferences(role.get("query", ""), role.get("prefer", []), vocabulary)
     shape = role.get("shape_cm")
+    single = any(w in {"single", "одна", "один", "одну", "одиночная"} for w in _tokens(role.get("query", "")))
+    if single:
+        unmatched = [w for w in unmatched if w not in {"single", "одна", "один", "одну", "одиночная"}]
+        terms = [w for w in terms if w != "single"]
     if not terms and not shape:
         return {"id": role["id"], "status": "clarify", "unmatched_terms": unmatched, "slots": [],
                 "hints": ["Type: pier, column or bench", "Shape: three dimensions in cm", "Specific numeric objectId"]}
     eligible, term_rank = _term_candidates(terms, profile["objects"], index)
+    # Role words describe the desired use. Keep explicit IDs and compound filters strict.
+    default_mode = "auto" if shape and len(terms) == 1 and terms[0] in ("beam", "pillar") else "literal"
+    mode = role.get("mode", default_mode)
+    if any(token.isdecimal() for token in terms):
+        mode = "literal"
+    named = eligible if terms and mode != "form" else set()
+    if mode != "literal":
+        eligible = profile["objects"].keys()
     wanted, blocked = {}, defaultdict(int)
     absent = 0
     copies = role.get("copies", 1)
@@ -230,13 +251,34 @@ def _ranked(role, profile, index, library, baseline, limit, vocabulary):
                "orientation": "native" if fit["rotation_xyzw"] == [0, 0, 0, 1] else "rotated"}
         if prefer:
             row["material_match"] = "catalog_name_hint" if prefer_fit else "not_verified"
-        rank = (term_rank.get(str(oid), 0), -len(primary_hints), -len(prefer_fit),
-                fit.get("max_error_m", 0), deformation, oid)
+        direct = str(oid) in named
+        row["match"] = "identity" if direct else "properties"
+        grouped = any(t in _tokens(name) for t in ("group", "stack", "stacked", "pile", "set", "merged"))
+        if single and grouped:
+            blocked["group_size"] += 1
+            continue
+        if mode != "literal":
+            # Penalise distortion in addition to extent error: unrestricted scaling
+            # otherwise makes almost every shape a numerical match.
+            factors = fit["scale"]
+            relative = sum(abs(s - target) / target for s, target in zip(row["size_cm"], shape))
+            loss = relative + .18 * log(max(factors) / min(factors)) + .042 * deformation
+            rank = (int(not direct), -len(primary_hints), -len(prefer_fit), loss, oid)
+        else:
+            rank = (term_rank.get(str(oid), 0), int(grouped and terms == ["barrel"]),
+                    -len(primary_hints), -len(prefer_fit), fit.get("max_error_m", 0), deformation, oid)
         ranked.append((rank, row))
     ranked.sort(key=lambda pair: pair[0])
+    if mode == "auto" and ranked and ranked[0][1]["match"] == "identity":
+        for pos, (_, candidate) in enumerate(ranked):
+            if candidate["match"] == "properties":
+                ranked.insert(1, ranked.pop(pos))
+                break
     slots, fallback, seen = [], [], set()
     for _, row in ranked:
         signature = _diversity_key(row, library)
+        if "barrel" in terms:
+            signature = signature, tuple(k for k in _tokens(row["name"]) if k in ("blue", "red"))
         if signature in seen:
             # Matching signatures are withheld instead of filling the role with clones.
             fallback.append(row)
@@ -247,7 +289,7 @@ def _ranked(role, profile, index, library, baseline, limit, vocabulary):
         if len(slots) == limit:
             break
     status = "ready" if slots and library else "provisional" if slots else "unavailable"
-    return {"id": role["id"], "terms": terms, "unmatched_terms": unmatched, "status": status, "copies": copies,
+    return {"id": role["id"], "mode": mode, "terms": terms, "unmatched_terms": unmatched, "status": status, "copies": copies,
             "measurement_coverage": "partial" if absent or not library else "complete",
             "missing_mesh_count": absent, "excluded": dict(blocked), "skipped_similar": len(fallback), "slots": slots}
 
@@ -338,6 +380,8 @@ def run(args):
                     summary[field] = role[field]
             if rows:
                 summary["budget"] = role["slots"][0]["budget"]
+            if rows:
+                summary["matches"] = [s["match"] for s in role["slots"]]
             roles.append({**summary, "slots": rows})
         result = cli.response({"palette_sha256": sha256(payload).hexdigest(), "mesh_sha256": palette["mesh_sha256"],
                                "columns": columns, "roles": roles, "appearance": "not_verified"},

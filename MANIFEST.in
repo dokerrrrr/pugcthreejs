@@ -4,7 +4,8 @@ include pugc_toolkit/web/bundle.json pugc_toolkit/web/render.js.gz.*
 include AGENTS.md
 recursive-include docs *.md *.json
 recursive-include examples *.py
-recursive-include tools *.py *.mjs
+recursive-include examples/atlas *.json *.png
+recursive-include tools *.py *.mjs *.c
 recursive-include web *.mjs *.js *.json *.html *.css
 prune web/node_modules
 prune tests

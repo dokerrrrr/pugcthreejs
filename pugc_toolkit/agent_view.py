@@ -6,7 +6,7 @@ from . import cli_protocol as cli
 VIEW = "agent/1"
 PAGE = 3
 SEARCH_FIELDS = (
-    "objectId", "name", "weight", "category", "placement_status", "prefer_native_scale",
+    "objectId", "name", "identity", "forms", "weight", "category", "placement_status", "prefer_native_scale",
     "building_access", "mesh_available", "dimensions_cm", "approx_cm", "dimensions_source",
     "fit", "recommended_scale", "bounds_cm", "bounds_space",
 )
@@ -90,7 +90,7 @@ def capabilities(data):
                   "continue": "pugc --agent inspect map.json --list",
                   "fix": "pugc --agent edit map.json edits.json --dry-run",
                   "check": "pugc --agent verify map.pugc checks.json"},
-        "next": ["pugc --agent search wall --limit 8", "pugc --agent schema compose --op array",
+        "next": ["pugc --agent atlas find beam --size-cm 300 56 56", "pugc --agent search wall --limit 8", "pugc --agent schema compose --op array",
                  "pugc --agent schema verify --check walkable_route"],
         "installed": {key: available[key] for key in ("openssl", "numpy", "trimesh", "playwright", "blender", "ffmpeg")},
         "found": {"meshes": archive(MESHES), "textures": archive(TEXTURES), "web_bundle": available["web_bundle"],
@@ -149,7 +149,13 @@ def _short_data(data):
 def project(result, command, *, full_report=None):
     data = result["data"]
     truncated = False
-    if command == "appearance":
+    if command == "atlas":
+        from .atlas_cli import agent_data
+        summary, truncated = agent_data(data), bool(data.keys() & {"results", "faces", "roles"})
+    elif command == "asset" and data.get("atlas"):
+        summary = {**_candidate(data), **data["atlas"], "details": "pugc --json atlas show ID"}
+        truncated = True
+    elif command == "appearance":
         from .appearance_cli import agent_data
         summary, truncated = agent_data(data), bool(data)
     elif command == "reference":
@@ -206,7 +212,11 @@ def project(result, command, *, full_report=None):
         if diagnostics_shortened:
             summary["diagnostics_count"] = len(result["diagnostics"])
         if not full_report:
-            if command == "search":
+            if command == "atlas":
+                summary.setdefault("details", "Use --json atlas for complete measurements.")
+            elif command == "asset" and data.get("atlas"):
+                summary["details"] = "pugc --json atlas show ID"
+            elif command == "search":
                 summary["details"] = "pugc --json asset ID"
             elif command == "inspect":
                 summary["details"] = "pugc --json inspect PROJECT --id ID"
