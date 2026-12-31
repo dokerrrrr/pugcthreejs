@@ -89,7 +89,8 @@ def capabilities(data):
         "start": {"create": "pugc --agent init map.json --name Demo",
                   "continue": "pugc --agent inspect map.json --list",
                   "fix": "pugc --agent edit map.json edits.json --dry-run",
-                  "check": "pugc --agent verify map.pugc checks.json"},
+                  "check": "pugc --agent verify map.pugc checks.json",
+                  "optional_gap_qa": "pugc --agent schema gap-qa"},
         "next": ["pugc --agent atlas find beam --size-cm 300 56 56",
                  "pugc --agent atlas show 16087 --side +x --expose-cm 6 --backroom-cm 25",
                  "pugc --agent search wall --limit 8", "pugc --agent schema compose --op array",
@@ -154,6 +155,23 @@ def project(result, command, *, full_report=None):
     if command == "atlas":
         from .atlas_cli import agent_data
         summary, truncated = agent_data(data), bool(data.keys() & {"results", "faces", "roles"})
+    elif command == "scan-gaps" and "findings" in data:
+        summary = _select(data, ("props", "local_mesh_instances", "panels", "count", "locations", "priority_locations", "pugc_sha256", "intent_mode", "client_collision", "verdict", "complete_map_verdict"))
+        summary["playable"] = _select(data.get("coverage", {}), ("mode", "routes", "route_samples", "excluded_remote_instances", "without_walk_view", "scope_kind", "unconfirmed_sections"))
+        if "review_only" in data:
+            summary["review_locations"] = data["review_locations"]
+            summary["review_sections"] = len(data["review_only"])
+            summary["review_is_not_a_defect_list"] = True
+        rows = {}
+        for row in data["findings"]:
+            if row["location"] not in rows:
+                record = _select(row, ("location", "indices", "ids", "gap_cm", "span_cm", "point_cm"))
+                record["proof"] = _select(row.get("intent_evidence", {}), ("basis", "verified_sections", "tested_sections"))
+                rows[row["location"]] = record
+            if len(rows) == PAGE:
+                break
+        summary["first_locations"] = list(rows.values())
+        truncated = bool(data["findings"] or data.get("review_only"))
     elif command == "asset" and data.get("atlas"):
         summary = {**_candidate(data), **data["atlas"], "details": "pugc --json atlas show ID"}
         truncated = True
@@ -222,7 +240,7 @@ def project(result, command, *, full_report=None):
                 summary["details"] = "pugc --json asset ID"
             elif command == "inspect":
                 summary["details"] = "pugc --json inspect PROJECT --id ID"
-            elif command in {"verify", "validate", "asset", "area", "terrain", "terrain-area", "measure-gap",
+            elif command in {"verify", "validate", "asset", "area", "terrain", "terrain-area", "measure-gap", "scan-gaps",
                              "pick", "capabilities", "schema", "doctor"}:
                 summary["details"] = "Use --json or --full-report PATH on a read-only invocation."
             else:

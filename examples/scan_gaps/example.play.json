@@ -1,0 +1,13 @@
+{
+  "schema": "pugc-play-area/1",
+  "units": "game-xyz-cm",
+  "scope_kind": "example_only_replace_with_your_author_geometry",
+  "volumes": [
+    {"name": "lower room", "xy_cm": [[1000, 1000], [2500, 1000], [2500, 2300], [1000, 2300]], "z_cm": [100, 570]},
+    {"name": "upper terrace", "xy_cm": [[1000, 1000], [1900, 1000], [1900, 1800], [1000, 1800]], "z_cm": [600, 940]}
+  ],
+  "routes": [
+    {"name": "lower room", "feet_cm": [[1250, 1300, 125], [2050, 1300, 125]]},
+    {"name": "upper terrace", "feet_cm": [[1250, 1250, 645], [1700, 1450, 645]]}
+  ]
+}

@@ -61,6 +61,25 @@ def add_commands(commands):
     measure.add_argument("--meshes", type=Path, default=MESHES)
     measure.add_argument("--base-level", type=Path)
     measure.add_argument("--out", type=Path)
+    scan = commands.add_parser("scan-gaps", help="Verify unintended seams in playable primary geometry, with a route and independent evidence")
+    scan.add_argument("pugc", type=Path)
+    scan.add_argument("--receipt", type=Path)
+    scan.add_argument("--meshes", type=Path, default=MESHES)
+    scan.add_argument("--play-area", type=Path, help="Play-area JSON (otherwise MAP.play.json); no unscoped fallback")
+    scan.add_argument("--base-level", type=Path, help="Verified offline starting-island GLB when routes use native terrain")
+    scan.add_argument("--design-reference", type=Path, help="Registered opaque structural GLB, if specified by profile")
+    scan.add_argument("--checks", type=Path, help="Existing authored schema-1 route checks; otherwise MAP.checks.json")
+    scan.add_argument("--route-radius-cm", type=float, default=850, help="Local route neighbourhood radius, not a global gameplay-boundary claim (default 850 cm)")
+    scan.add_argument("--primary-assembly", action="append", default=[], help="Author-approved structural assembly; repeat for whole groups")
+    scan.add_argument("--approved-baseline", type=Path, help="Independent approved previous PUGC with pinned stable-ID receipt. Not an arbitrary prior draft.")
+    scan.add_argument("--baseline-receipt", type=Path, help="Explicit companion receipt for approved baseline")
+    scan.add_argument("--include-review",action="store_true",help="Separate unconfirmed measurements; never count these as defects")
+    scan.add_argument("--probe-depth-cm", type=float, default=75, help="Local open depth on each side (12–75 cm); lower for shallow structural surface gaps; same independent intent required")
+    scan.add_argument("--min-gap-cm", type=float, default=1.)
+    scan.add_argument("--max-gap-cm", type=float, default=30.)
+    scan.add_argument("--min-run-cm", type=float, default=45.)
+    scan.add_argument("--step-cm", type=float, default=6.)
+    scan.add_argument("--fail-on-priority", action="store_true", help="Exit 2 only on proved primary defects")
 
 
 def run(args):
@@ -69,7 +88,17 @@ def run(args):
         from .ugc_project import save_json
 
         artifacts = {}
-        if args.command == "terrain":
+        if args.command == "scan-gaps":
+            from .gap_scan import inspect_map
+
+            data = inspect_map(args.pugc, args.meshes, args.receipt, play_area=args.play_area, design_reference=args.design_reference, base_level=args.base_level, checks=args.checks,route_radius_cm=args.route_radius_cm,primary_assemblies=args.primary_assembly,approved_baseline=args.approved_baseline,baseline_receipt=args.baseline_receipt, probe_depth_cm=args.probe_depth_cm, include_review=args.include_review, minimum=args.min_gap_cm,
+                               maximum=args.max_gap_cm, min_run=args.min_run_cm, step=args.step_cm)
+            fail = args.fail_on_priority and data["priority_locations"] > 0
+            partial=data["verdict"]=="incomplete_no_independent_intent"
+            result = cli.response(data, diagnostics=[cli.diagnostic(
+                "verified_primary_seams", "Confirmed primary geometry gaps found.", "Inspect the reported positions and proof; the map has not been edited."
+            )] if fail else [cli.diagnostic("incomplete_gap_qa","Geometry-only investigation, not a clean-map verdict.","Supply independent design intent.",severity="warning")] if partial else [], exit_code=cli.FINDINGS if fail else cli.RESOURCE if partial else 0)
+        elif args.command == "terrain":
             height = terrain_height(terrain_path(args.base_level, offline=args.offline), args.x_cm, args.y_cm)
             result = cli.response({"position_cm": [args.x_cm, args.y_cm], "terrain_z_cm": height,
                                    "water_z_cm": 0, "coverage": "complete"})

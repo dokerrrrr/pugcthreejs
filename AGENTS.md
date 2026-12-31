@@ -4,6 +4,8 @@
 
 **Map author, not toolkit developer?** Start with [the short creator card](creator/START.ru.md). A textured remake can use the portable `creator/remake.py` with the installed wheel. Keep developer reviews and past solved challenges out of a new author’s prompt.
 
+**Checking accidental primary gaps?** Use [the scoped scan-gaps guide](docs/SCAN_GAPS.ru.md). Opt in only at late QA. Reuse authored walkable_route checks and approved primary assembly/baseline pairs, or an explicit registered design. No scope or intent means incomplete, never a pass. Never auto-fix the review-only queue.
+
 ## Choosing stock and building something new
 
 Use the [offline atlas](docs/PROP_ATLAS.ru.md) to separate original identity from a new role.

@@ -2,6 +2,8 @@
 
 На выходе нужны **два соседних файла**: `имя.pugc` и `имя.pugc.json`. Для следующего автора оставьте также базу, рецепт и отчёт о проверках. Используйте штатные статические объекты. Не меняйте настройки карты и не добавляйте игровые устройства, если пользователь этого прямо не просил.
 
+**Необязательная поздняя QA-проверка щелей.** После завершения геометрии воспользуйтесь [scan-gaps](https://github.com/dokerrrrr/pugcthreejs/blob/feat/prop-atlas/docs/SCAN_GAPS.ru.md). Используйте существующие MAP.checks.json и утверждённую прежнюю версию: pugc --agent scan-gaps MAP.pugc --checks MAP.checks.json --primary-assembly ИМЯ_СБОРКИ --approved-baseline APPROVED.pugc. Отсутствие замысла не мешает обычному созданию карты и не даёт ложного PASS. Команда только проверяет, ничего не исправляет автоматически.
+
 ## Обязательно перед началом: скачайте полные файлы Git LFS
 
 Для **полноценной работы инструменту нужны все три штатных файла целиком** (около 667 МиБ): нативные меши, текстуры и геометрия начального острова. Ни wheel, ни `Map-Creator.zip` их не содержат. Обычный GitHub «Download ZIP», частичный клон или клон с отключённым LFS могут содержать лишь маленькие текстовые указатели вместо настоящих файлов.
@@ -41,7 +43,7 @@ git lfs ls-files
 
 Для новой или импортируемой карты создайте пустой каталог `work`. Для визуального альбома и каждой ревизии передайте **ещё не существующий** каталог, чтобы не затереть чужую работу. После неудачного запуска выберите новое имя или осмотрите оставленный неполный каталог.
 
-**Если CLI ещё не установлен:** используйте wheel, выданный вместе со сборкой, или после публикации ветки скачайте [готовый wheel](https://raw.githubusercontent.com/dokerrrrr/pugcthreejs/refs/heads/feat/prop-atlas/docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.17.2-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.3.0+sector.17.2-py3-none-any.whl[render,sector,source-materials]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно.
+**Если CLI ещё не установлен:** используйте wheel, выданный вместе со сборкой, или после публикации ветки скачайте [готовый wheel](https://raw.githubusercontent.com/dokerrrrr/pugcthreejs/refs/heads/feat/prop-atlas/docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.17.3-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.3.0+sector.17.3-py3-none-any.whl[render,sector,source-materials]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно.
 
 ## Как подобрать штатную деталь
 

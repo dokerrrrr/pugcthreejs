@@ -6,6 +6,7 @@ include AGENTS.md
 recursive-include docs *.md *.json
 recursive-include examples *.py
 recursive-include examples/atlas *.json *.png
+recursive-include examples/scan_gaps *.json
 recursive-include tools *.py *.mjs *.c
 recursive-include web *.mjs *.js *.json *.html *.css
 prune web/node_modules

@@ -6,7 +6,7 @@ from .resources import ROOT
 
 TOPICS = {"compose": "compose", "edit": "edit", "verify": "verification", "palette": "paletteBrief",
           "explore": "explore", "scene-ir": "sceneIR", "scene-ir-patch": "sceneIRPatch",
-          "project": "project", "receipt": "receipt", "response": "response", "source-ref": "sourceRef"}
+          "project": "project", "receipt": "receipt", "response": "response", "source-ref": "sourceRef", "gap-qa": "gapQA"}
 
 
 def _references(node):

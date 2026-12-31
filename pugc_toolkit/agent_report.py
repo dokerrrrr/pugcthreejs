@@ -12,7 +12,7 @@ REPORT_SCHEMA = 1
 SUPPORTED = {
     "capabilities", "schema", "inspect", "search", "asset", "atlas", "init", "import", "build",
     "game-json", "migrate", "place", "group", "rotate", "approve-road", "edit", "compose",
-    "validate", "verify", "preview", "pick", "area", "terrain", "terrain-area", "measure-gap",
+    "validate", "verify", "preview", "pick", "area", "terrain", "terrain-area", "measure-gap", "scan-gaps",
     "resume", "revise", "fit", "site-frame", "palette", "repeat-route", "map-diff", "reference", "appearance",
 }
 PATH_ARGS = {
@@ -22,7 +22,7 @@ PATH_ARGS = {
     "report", "contact_sheet", "chromium", "frame", "index", "save_selection",
     "candidate", "patch", "save_candidate", "suggest", "source_ref_out", "annotated", "zoom_out",
     "mask_out", "mask_frame", "mask_index", "save_assembly", "selection_file", "point_file", "point_map",
-    "before", "after", "palette", "brief", "sheet", "sites", "sites_report",
+    "before", "after", "palette", "brief", "sheet", "sites", "sites_report", "play_area", "design_reference", "checks", "approved_baseline", "baseline_receipt",
 }
 
 
@@ -39,9 +39,22 @@ def protected_paths(args):
     paths = {Path(value) for key in PATH_ARGS
              if isinstance(value := getattr(args, key, None), (Path, str)) and value != "-"}
     paths.update(getattr(args, "include_assembly", ()) or ())
-    if args.command == "atlas":
+    if args.command == "scan-gaps" and args.pugc is not None:
+        profile = getattr(args, "play_area", None) or Path(args.pugc).with_suffix(".play.json")
+        paths.add(Path(profile))
+        paths.add(Path(args.pugc).with_suffix(".checks.json"))
+        if getattr(args,"approved_baseline",None):paths.add(Path(args.approved_baseline).with_suffix(".pugc.json"))
+        if Path(profile).is_file() and Path(profile).stat().st_size <= 8*1024*1024:
+            try:
+                reg = json.loads(Path(profile).read_bytes()).get("intent", {}).get("reference", {})
+                name = reg.get("file", "")
+                if isinstance(name, str) and name and Path(name).name == name:
+                    paths.add(Path(profile).parent / name)
+            except (ValueError, OSError, AttributeError):
+                pass  # The command validates the complete profile before scanning.
+    if args.command in {"atlas", "scan-gaps"}:
         from .prop_atlas import ATLAS, LABELS
-        paths.update([LABELS, *ATLAS.glob("*")])
+        paths.update([LABELS, CATALOG / "pack_contents.json", *ATLAS.glob("*")])
     paths.update((ASSET_DIR / ISLAND_NAME, user_cache_dir() / ISLAND_NAME,
                   user_cache_dir() / LEGACY_ISLAND_CACHE_NAME, MESHES, TEXTURES, PROFILE, TEMPLATE, CATALOG / "texture_id_index.json",
                   CATALOG / "texture_material_candidates.json"))

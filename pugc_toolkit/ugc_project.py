@@ -731,7 +731,7 @@ def _run(args, parser, commands):
     if command == "palette":
         from . import palette
         return palette.run(args)
-    if command in {"terrain", "terrain-area", "area", "site-frame", "measure-gap", "fit"}:
+    if command in {"terrain", "terrain-area", "area", "site-frame", "measure-gap", "scan-gaps", "fit"}:
         return measurement_cli.run(args)
     if command in {"preview", "compare", "audit", "flythrough", "viewset", "viewset-check"}:
         return three_cli.run(args, sub)
