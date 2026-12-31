@@ -117,6 +117,29 @@ Measured bounds are cached by archive SHA-256 under
 `~/.cache/pugcthreejs/mesh-bounds`. Repeat searches reuse these
 measurements and a changed archive is measured separately.
 
+<a id="signed-gap"></a>
+**Signed gaps.** Sink one prop into another to expose just the part you need.
+In an ordinary project with a wall already placed, this operation and check
+request a 20 cm inset along game +X.
+
+```json
+{"op":"place_relative","id":"trim","anchor_id":"wall","objectId":12005,"assembly":"Facade","axis":"+X","gap_cm":-20}
+```
+
+```json
+{"id":"trim-inset","type":"gap","anchor":"wall","other":"trim","axis":"+X","expected_cm":-20,"tolerance_cm":0.1}
+```
+
+Use `measure-gap map.pugc wall trim --axis +X --expected-cm -20` on the saved pair.
+Positive values separate the planes, zero aligns them, and negative values move
+the near plane inward. For a floor or rotated wall use `attach` with opposing
+face normals and a signed `gap_cm`, then a `joint` check with `expected_gap_cm`.
+A signed distance measures planes only. A large inset can pass through the back.
+Review player views and use independent `clear_volume` or `walkable_route` checks
+for space the design requires. Deliberate visible or route changes are valid.
+Keep the expected effect in the design notes. For manual 3D projects use
+explicit positions or parallel front placements in the [creator card](../creator/START.ru.md).
+
 Use the current project SHA-256 in the request. `seat` sets the Z
 coordinate of an existing support. `place_relative` adds an instance
 along a signed game axis. A plane at the outermost vertex of each

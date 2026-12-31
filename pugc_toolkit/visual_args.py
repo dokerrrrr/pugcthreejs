@@ -26,6 +26,8 @@ def add(actions):
     b=actions.add_parser('visual-brush',help='Preview a visual selection: original visible pixels, material and ownership only. Never a placement template.')
     b.add_argument('book',type=Path);b.add_argument('selection',type=Path)
     e=actions.add_parser('visual-edit',aliases=['visual-cost'],help='Place only explicitly chosen native objects (one position / click per object); then render the saved pair in the original cameras. Previous revisions remain intact.')
+    e.epilog = ("For an inset use orientation=parallel, anchor=front, size_cm with full depth and "
+                "expose_cm for the part projecting out. Use reason for intentional visual or route effects.")
     e.add_argument('book',type=Path);e.add_argument('choices',type=Path);e.add_argument('--previous',type=Path,help='Optional earlier native revision, whose decisions are preserved unless changed.');e.add_argument('--out',required=True,type=Path);e.add_argument('--meshes',type=Path,default=MESHES);e.add_argument('--textures',type=Path,default=TEXTURES);e.add_argument('--chromium',type=Path)
     e.add_argument('--views',type=int,help='Optional maximum number of original cameras to replay (default all).')
     e.add_argument('--name')

@@ -24,6 +24,7 @@ def add_arguments(parser):
     size.add_argument("--size-cm", nargs=3, type=float, metavar=("X", "Y", "Z"))
     size.add_argument("--face-cm", nargs=2, type=float, metavar=("WIDTH", "HEIGHT"))
     lookup.add_argument("--side", help="Restrict observed face in native axes, e.g. --side=-y")
+    show.add_argument("--side", help="Native face for --expose-cm, e.g. --side=-y")
     lookup.add_argument(
         "--min-opening-cm",
         nargs=2,
@@ -54,6 +55,10 @@ def add_arguments(parser):
                        help="Classic skips only the bilingual description fallback")
         p.add_argument("--project", type=Path, help="Filter each role against remaining project budget")
     for p in (show, lookup):
+        p.add_argument("--expose-cm", type=float,
+                       help="Expose up to this depth in front of a plane. Choose --side or search by --face-cm.")
+        p.add_argument("--backroom-cm", type=float,
+                       help="Available depth behind that plane. Report any overrun without excluding the prop.")
         p.add_argument("--sheet", type=Path, help="Write a new .png evidence sheet")
     details = commands.add_parser("info", help="Coverage, provenance and placement constraints")
     details.add_argument("--material-gaps", action="store_true",
@@ -145,7 +150,8 @@ def _run(args):
         project, revision = read_project(args.project)
         baseline = budget_rows(_game_records(project)["objects"], index()[1])
     if action == "show":
-        data = card(args.objectId, args.scale)
+        data = card(args.objectId, args.scale, side=args.side, expose_cm=args.expose_cm,
+                    backroom_cm=args.backroom_cm)
     elif action == "parts":
         data = parts(cli.read_request(args.brief), baseline, engine=args.atlas_engine)
     else:
@@ -205,7 +211,7 @@ def run(args):
 
 def agent_data(data):
     if "results" in data:
-        response = {k: v for k, v in data.items() if k not in ("results", "limit")}
+        response = {k: v for k, v in data.items() if k != "results"}
         response["results"] = []
         for r in data["results"]:
             selected = {
@@ -237,6 +243,7 @@ def agent_data(data):
                         "axes",
                         "patch_size_cm",
                         "normal_depth_cm",
+                        "embedding",
                         "turn_deg",
                         "max_error_cm",
                         "center_void_cm",

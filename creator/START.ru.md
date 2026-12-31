@@ -41,7 +41,7 @@ git lfs ls-files
 
 Для новой или импортируемой карты создайте пустой каталог `work`. Для визуального альбома и каждой ревизии передайте **ещё не существующий** каталог, чтобы не затереть чужую работу. После неудачного запуска выберите новое имя или осмотрите оставленный неполный каталог.
 
-**Если CLI ещё не установлен:** используйте wheel, выданный вместе со сборкой, или после публикации ветки скачайте [готовый wheel](https://raw.githubusercontent.com/dokerrrrr/pugcthreejs/refs/heads/feat/prop-atlas/docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.17.1-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.3.0+sector.17.1-py3-none-any.whl[render,sector,source-materials]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно.
+**Если CLI ещё не установлен:** используйте wheel, выданный вместе со сборкой, или после публикации ветки скачайте [готовый wheel](https://raw.githubusercontent.com/dokerrrrr/pugcthreejs/refs/heads/feat/prop-atlas/docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.17.2-py3-none-any.whl) и рядом в активном чистом Python ≥3.11 выполните `python -m pip install "./pubg_ugc_toolkit-1.3.0+sector.17.2-py3-none-any.whl[render,sector,source-materials]"`. Нужен OpenSSL; для парных кадров также `python -m playwright install chromium` или существующий Chromium. Никакой сборки из Git, npm или исходников для автора не нужно.
 
 ## Как подобрать штатную деталь
 
@@ -54,6 +54,18 @@ pugc --agent atlas show 16087 --scale 1.79 2.19 2.18 --sheet tire.png
 ```
 
 На один обод подойдёт увеличенная покрышка. Выберите поворот и положение сами. Если нужна лишь поверхность, проверьте, куда уйдёт остальная геометрия. Сравните два варианта в одинаковых камерах. [Атлас и пример сборки вентилятора](https://github.com/dokerrrrr/pugcthreejs/blob/feat/prop-atlas/docs/PROP_ATLAS.ru.md).
+
+## Используйте только нужную часть модели
+
+Смело утапливайте объекты друг в друга на любую нужную глубину. Так можно спрятать кронштейны за фасадом, вставить опору в пол или оставить снаружи только обод покрышки. Не оставляйте щель и не сплющивайте модель ради раздельных габаритов.
+
+```sh
+pugc --agent atlas show 16087 --side +x --expose-cm 6 --backroom-cm 25
+```
+
+При выступе 6 см за плоскость уйдёт 21,893 см. В поле `embedding.past_back_cm` видно, сколько выйдет за отведённые 25 см. В обычной сборке для заглубления на 20 см укажите `"gap_cm":-20` в `place_relative` или `attach`. Для ручной работы по 3D задайте точку на плоскости, `"orientation":"parallel"`, `"anchor":"front"`, `native_front`, полный размер `size_cm` и выступ `"expose_cm":6`. При задании точки в игровых координатах добавьте `normal_game`.
+
+Проверяйте то, что заметит игрок. Осмотрите стык, мерцание поверхностей и обратную сторону с доступных ракурсов. Геометрия сохраняется целиком, поэтому проверьте нужные проходы и высоту над головой через `clear_volume` или `walkable_route`. Видимый выступ или сужение пути допустимы по замыслу. Например, край балки служит укрытием. Укажите этот эффект в заметках или в `reason` ручного решения и проверьте, что нужный маршрут остался доступен. Скрытое пересечение само по себе исправлять не нужно.
 
 ## 3D-референс: автор ставит, инструмент измеряет
 
@@ -73,7 +85,7 @@ pugc --agent reference visual-pick original-book --view 1 --at .52 .60
 ]}
 ```
 
-Вместо `position_game_cm` можно указать одну связку `"view":1,"at":[0.52,0.60]` с нужного изображения. Стандартный размер и оси означают размер каталога и нулевой поворот, а не размеры исходной детали. Чтобы поставить панель по выбранной плоскости, укажите `orientation:"parallel"`, конкретную лицевую сторону `native_front` (например, `"+y"`), `size_cm:[ширина,высота,глубина]` и при явных координатах `normal_game`. Большие цельные фасады, площадки и композиции разрешены: для каждой части укажите собственные ID и позу. Безопасное скрытое пересечение допустимо; окна, проходы и типы видимых предметов проверяйте по исходным видам, а не по числу объектов.
+Вместо `position_game_cm` можно указать одну связку `"view":1,"at":[0.52,0.60]` с нужного изображения. Стандартный размер и оси означают размер каталога и нулевой поворот, а не размеры исходной детали. Чтобы поставить панель по выбранной плоскости, укажите `orientation:"parallel"`, конкретную лицевую сторону `native_front` (например, `"+y"`), `size_cm:[ширина,высота,глубина]` и при явных координатах `normal_game`. Большие цельные фасады, площадки и композиции разрешены: для каждой части укажите собственные ID и позу. Сверьте окна, проходы и типы видимых предметов с исходными видами.
 
 ```sh
 pugc --agent reference visual-cost original-book choices.json --out cost-1
@@ -94,4 +106,4 @@ pugc --agent reference visual-review original-book yard.pugc --out review-final
 
 4. Сравните 2–3 полноразмерных **авторских** варианта одной сцены, затем итеративно проверяйте остальные районы и независимые маршруты. Слева в сравнении исходник, справа сохранённая пара; это не PUBG-клиент. `visual-preflight` проверяет подтверждения кадров, не выставляет художественную оценку.
 
-[Подробно: камеры, пилоты и префлайт](https://github.com/dokerrrrr/pugcthreejs/blob/feat/playable-reference-sectors/docs/sectors/VISUAL-WORKFLOW.ru.md) · [установка и границы .16](https://github.com/dokerrrrr/pugcthreejs/blob/feat/playable-reference-sectors/docs/sectors/USING-AS-MAIN.ru.md) · [обычные карты без 3D-референса](https://github.com/dokerrrrr/pugcthreejs/blob/feat/playable-reference-sectors/README.md).
+[Подробно: камеры, пилоты и префлайт](https://github.com/dokerrrrr/pugcthreejs/blob/feat/prop-atlas/docs/sectors/VISUAL-WORKFLOW.ru.md) · [установка и границы .16](https://github.com/dokerrrrr/pugcthreejs/blob/feat/playable-reference-sectors/docs/sectors/USING-AS-MAIN.ru.md) · [обычные карты без 3D-референса](https://github.com/dokerrrrr/pugcthreejs/blob/feat/playable-reference-sectors/README.md).

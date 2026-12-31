@@ -1,7 +1,7 @@
 """Measure and place native meshes and terrain in game XYZ centimetres."""
 from dataclasses import dataclass
 from functools import lru_cache
-from math import floor, isfinite
+from math import floor
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +12,7 @@ from .game_space import HORIZONTAL_AXES, TRANSFORM, game_rotation_matrix, placem
 from .mesh_library import MeshLibrary
 from .resources import file_sha256
 from .ugc_project import raw_with_receipt, xyz
+from .ugc_validation import finite
 
 AXES = HORIZONTAL_AXES
 TERRAIN_CELL_CM = 2000
@@ -183,9 +184,10 @@ def written_placements(path, receipt_path=None):
 
 
 def measure_gap(a, b, axis, geometry, *, expected=None, tolerance=1, support=None):
-    for value in (expected, tolerance):
-        if value is not None and (not isfinite(value) or value < 0):
-            raise ValueError("Expected nonnegative finite widths and tolerances")
+    if expected is not None and not finite(expected):
+        raise ValueError("Expected a finite signed gap in cm.")
+    if not finite(tolerance) or tolerance < 0:
+        raise ValueError("Expected a nonnegative finite tolerance in cm.")
     result = gap(world_vertices(geometry.mesh(a), a[TRANSFORM]), world_vertices(geometry.mesh(b), b[TRANSFORM]), axis)
     result.update(ids=[a["id"], b["id"]], tolerance_cm=tolerance, coverage="complete")
     result["fits"] = result["cross_axis_overlap_cm"] > 0 and (

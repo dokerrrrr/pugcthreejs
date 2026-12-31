@@ -409,8 +409,8 @@ def _geometry_operation(operation, entries, geometry, label, path, original_ids,
     anchor_id, axis, distance = (operation.get(name) for name in ("anchor_id", "axis", "gap_cm"))
     if axis not in HORIZONTAL_AXES:
         _invalid(path, f"{label}.axis", "Expected +X, -X, +Y or -Y.")
-    if not isinstance(anchor_id, str) or anchor_id not in entries or not finite(distance) or distance < 0:
-        _invalid(path, label, "Expected an existing anchor and a nonnegative gap_cm.")
+    if not isinstance(anchor_id, str) or anchor_id not in entries or not finite(distance):
+        _invalid(path, label, "Expected an existing anchor and a finite gap_cm. Negative values embed the prop.")
     fields = {key: operation[key] for key in ("objectId", "assembly", "zone", "yaw_deg", "rotation_xyzw", "scale")
               if key in operation}
     normalized = {"op": "add", "id": key, "fields": {**fields, "at_cm": [0, 0, 0]}}

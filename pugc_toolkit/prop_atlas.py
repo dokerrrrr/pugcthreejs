@@ -31,8 +31,9 @@ BASIS = {
 }
 FACE = {axes[-1]: name for name, axes in BASIS.items()}
 NOTICE = (
-    "Native render samples, not client collision. Patch is part of a whole object. "
-    "Check the exposed sides and the space behind them in context."
+    "Use negative gap_cm to embed props (--side +x --expose-cm 6). "
+    "Check player views and routes. Keep intentional effects. "
+    "Plane estimates use the whole render mesh, not client collision."
 )
 
 
@@ -162,14 +163,57 @@ def _flags(meta, row, scale):
     return warnings
 
 
-def card(oid, scale=(1, 1, 1)):
+def _check_embedding(side, expose, backroom, *, choosing_face=False):
+    if expose is None:
+        if backroom is not None:
+            raise ValueError("backroom_cm needs expose_cm.")
+        return
+    if not choosing_face and side is None:
+        raise ValueError("Choose a native side for expose_cm, or search by face_cm.")
+    for name, value in (("expose_cm", expose), ("backroom_cm", backroom)):
+        if value is not None and (not finite(value) or not 0 <= value < 1e100):
+            raise ValueError(f"{name} must be finite and nonnegative.")
+
+
+def _embedding(row, side, scale, expose, backroom):
+    """Estimate a full prop against one ideal opaque plane, positive towards the observer."""
+    normal = BASIS[side][2]
+    j = abs(normal) - 1
+    depth = size_of(row)[j] * scale[j]
+    front = min(depth, expose)
+    behind = depth - front
+    tip = row["bounds_cm"][1][j] if normal > 0 else -row["bounds_cm"][0][j]
+    face = row["faces"][side]
+    # In build_prop_atlas.evidence, 0 means empty, 2 is the back and 254 the front.
+    samples = base64.b64decode(face["depth48"])
+    hits = len(samples) - samples.count(0)
+    above = sum(1 for z in samples if z and (254 - z) * depth < 252 * front)
+    report = {
+        "side": side,
+        "front_cm": round(front, 3),
+        "behind_plane_cm": round(behind, 3),
+        "gap_cm": round(-behind, 3),
+        "pivot_from_plane_cm": round(front - tip * scale[j], 3),
+        "front_sample_fraction": round(above / hits, 4) if hits else None,
+    }
+    if "patch" in face:
+        report["patch_median_cm"] = round(front - face["patch"]["recess_cm"] * scale[j], 3)
+    if backroom is not None:
+        report["past_back_cm"] = round(max(0, behind - backroom), 3)
+    return report
+
+
+def card(oid, scale=(1, 1, 1), *, side=None, expose_cm=None, backroom_cm=None):
     atlas, profile = index()
     if type(oid) is not int or str(oid) not in atlas["rows"]:
         raise ValueError(f"{oid} is not a native Prop in the placement profile.")
     validate_scale(scale, profile)
+    if side is not None and (not isinstance(side, str) or side not in BASIS or expose_cm is None):
+        raise ValueError("For atlas show, supply a signed native side together with expose_cm.")
+    _check_embedding(side, expose_cm, backroom_cm)
     row = atlas["rows"][str(oid)]
     meta = profile["objects"][str(oid)]
-    return {
+    result = {
         **_native(oid, meta, row),
         "scale": list(scale),
         "warnings": _flags(meta, row, scale),
@@ -191,6 +235,9 @@ def card(oid, scale=(1, 1, 1)):
         "texture_sha256": atlas["texture_sha256"],
         "limit": NOTICE,
     }
+    if expose_cm is not None:
+        result["embedding"] = _embedding(row, side, scale, expose_cm, backroom_cm)
+    return result
 
 
 def validate_scale(scale, profile):
@@ -368,6 +415,8 @@ def _check(request):
             raise ValueError(f"Invalid {name}.")
     if request.get("max_depth_cm") is not None and face is None:
         raise ValueError("max_depth_cm requires face_cm.")
+    _check_embedding(request.get("side"), request.get("expose_cm"), request.get("backroom_cm"),
+                     choosing_face=face is not None)
     if not shape and not face and any(request.get(k) is not None for k in ("tolerance_cm", "scale_range")):
         raise ValueError("Tolerance and scale range require size_cm or face_cm.")
     if request.get("similarity", "mixed") not in ("shape", "finish", "identity", "mixed"):
@@ -509,7 +558,14 @@ def _surface(row, side, face, limits, request, locked):
             depth = d * z
             relief = f["patch"]["relief_cm"] * z
             cost += 0.28 * (1 - f["patch"]["fraction"]) + 0.6 * min(1, relief / max(0.1, min(dims)))
-            cost += 0.07 * min(2, depth / max(0.1, min(dims))) + 0.025 * abs(
+            # A buried backing need not be thin. Keep the explicit full-depth cap above.
+            exposed = request.get("expose_cm")
+            penalized = depth
+            if exposed is not None:
+                behind = max(0, depth - exposed)
+                room = request.get("backroom_cm")
+                penalized -= behind if room is None else min(room, behind)
+            cost += 0.07 * min(2, penalized / max(0.1, min(dims))) + 0.025 * abs(
                 log(z / (fac[0] * fac[1]) ** 0.5)
             )
             yield (
@@ -629,6 +685,8 @@ REQUEST_KEYS = {
     "size_cm",
     "face_cm",
     "max_depth_cm",
+    "expose_cm",
+    "backroom_cm",
     "uniform",
     "scale_range",
     "tolerance_cm",
@@ -837,6 +895,12 @@ def find(request, *, baseline=None, image_features=None):
     else:
         chosen = exact + creative
     chosen = _diverse(chosen, limit)
+    if request.get("expose_cm") is not None:
+        for item in chosen:
+            row = data["rows"][str(item["objectId"])]
+            fit = item["fit"]
+            fit["embedding"] = _embedding(row, item["side"], fit["scale"], request["expose_cm"],
+                                          request.get("backroom_cm"))
     if request.get("blind"):
         chosen = [
             {

@@ -203,8 +203,8 @@ def parse_checks(checks, path):
             if not _valid_bounds(expected):
                 _invalid(path, f"{field}.expected_cm", "Expected lower and upper XYZ corners in game centimetres.")
         else:
-            if not finite(expected) or expected < 0:
-                _invalid(path, f"{field}.expected_cm", "Expected a finite, nonnegative gap.")
+            if not finite(expected):
+                _invalid(path, f"{field}.expected_cm", "Expected a finite signed gap in cm.")
             if check.get("axis", "+X") not in HORIZONTAL_AXES:
                 _invalid(path, f"{field}.axis", "Expected +X, -X, +Y or -Y.")
             if "support" in check and check["support"] not in ("terrain", "water"):

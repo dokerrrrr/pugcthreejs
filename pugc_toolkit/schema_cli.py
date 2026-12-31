@@ -246,5 +246,10 @@ def focused(topic, op=None, check=None):
             defaults["samples"] = 7
         if selected == "gap":
             defaults["axis"] = "+X"
+    if selected in {"place_relative", "gap", "attach", "joint"}:
+        result["embedding"] = (
+            "Signed gap in cm. Use -20 to inset by 20 cm, 0 for flush, positive for space. "
+            "Check player views and required clear_volume or walkable_route separately."
+        )
     result["full"] = f"pugc --json schema {topic}"
     return cli.response(result)

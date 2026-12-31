@@ -79,7 +79,19 @@ def native_operation(lib,oid,center,R,wanted,q,key,slot,panel):
     # Moving the hidden back face never pulls the visible face forward. No cross-object AABB disjointness requirement.
     c=np.array(center,float)
     if panel:c-=R[:,2]*(fit[2]-wanted[2])/2
+    # The front anchor is the host plane. Move out along the final face normal
+    # using the actual quantized depth so a thin prop never floats off its host.
+    front = 0.0
+    if "expose_cm" in q:
+        front = min(float(fit[2]), q["expose_cm"])
+        c += R[:, 2] * front
+    behind = float(fit[2]) - front
     c+=finite(q.get('shift_game_cm',[0,0,0]),(3,),'author shift');mat=R@orientation
     pos=c-mat@((lo+hi)*scale*.5);rot=Rotation.from_matrix(mat).as_quat(canonical=True)
     ret={'op':'add','id':key,'fields':{'objectId':int(oid),'assembly':'visual-'+slot,'at_cm':pos.round(5).tolist(),'rotation_xyzw':rot.round(12).tolist(),'scale':scale.round(2).tolist()}}
-    return ret,{'native_oBB_center_cm':c.round(2).tolist(),'visible_basis_extent_cm':fit.round(2).tolist(),'mesh_measured':True,'possible_extra_behind_original_face_cm':round(max(0.,fit[2]-wanted[2]),2) if panel else None,'overlap_or_burial':'not rejected by bbox; check original registered views and playable body space'}
+    report = {'native_oBB_center_cm':c.round(2).tolist(),'visible_basis_extent_cm':fit.round(2).tolist(),'mesh_measured':True,
+              'possible_extra_behind_original_face_cm':round(max(0.,behind-wanted[2]),2) if panel else None,
+              'overlap_or_burial':'Embed freely. Check player views and routes. Keep only intended effects.'}
+    if "expose_cm" in q:
+        report["embedding"] = {"front_cm": round(front, 3), "behind_plane_cm": round(behind, 3)}
+    return ret, report

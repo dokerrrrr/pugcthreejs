@@ -12,10 +12,15 @@ identity and count with `pugc --agent atlas find "metal barrel" --mode literal -
 For a new part, describe the required silhouette, dimensions in cm and exposed material first.
 Try `pugc --agent atlas find rod --mode form --blind --size-cm 300 56 56 --sheet beam.png`.
 Compare it with `pugc --agent atlas find beam --size-cm 300 56 56`. To expose only part of a model,
-use `--face-cm W H --max-depth-cm D` instead of whole size. Review the revealed identity,
-recognizable details and all scaled sides with `atlas show ID --scale X Y Z --sheet check.png`.
-The full prop remains present. Inspect the chosen assembly and alternative in the same cameras.
-Check combined budgets and clearances. Use your own explicit placements for reference work.
+try `--face-cm W H --expose-cm 6 --backroom-cm 25`. Reserve `--max-depth-cm` for a hard
+limit on the entire model. Review the identity and sides with `atlas show ID --scale X Y Z --sheet check.png`.
+
+Embed parts freely into walls, floors and other props to hide excess geometry and join cleanly.
+For a rim try `atlas show 16087 --side +x --expose-cm 6 --backroom-cm 25`. Check the far side,
+seams and flicker in player views. Keep deliberate visible or gameplay effects such as new
+cover, describe the intent, and check the remaining openings and routes. The full prop still
+counts for geometry and budget. An overlap alone needs no repair or special approval.
+For reference work choose each pose explicitly. A parallel front anchor accepts `expose_cm`.
 
 # Build and check a map
 
@@ -45,7 +50,9 @@ Check combined budgets and clearances. Use your own explicit placements for refe
    array indices or assembly part.
    For edits to the project itself, use the batch workflow below.
    Use batch `add` for explicit positions and `place_relative` for
-   horizontal joins. Run `edit --dry-run` and apply the checked batch.
+   horizontal joins. Use `gap_cm: -20` to inset by 20 cm and `expected_cm: -20`
+   in a `gap` check. For oriented faces including floors use `attach` and
+   `joint` with `expected_gap_cm`. Run `edit --dry-run` and apply the checked batch.
    If the revision changes, read the project again and recompute affected
    placements.
 5. Verify a saved map with `pugc --json verify map.pugc checks.json

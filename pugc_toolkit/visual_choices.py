@@ -13,7 +13,7 @@ from .visual_fitting import geometry,native_operation,finite
 SCHEMA = "pugc.manual-reference-choices/1"
 REVISION = "pugc.manual-reference-revision/1"
 KEYS = {"key", "mode", "stock", "id", "view", "at", "position_game_cm", "orientation",
-        "anchor", "rotate_deg", "native_front", "normal_game", "size_cm", "shift_game_cm",
+        "anchor", "rotate_deg", "native_front", "normal_game", "size_cm", "shift_game_cm", "expose_cm",
         "anchor_only", "protect_walk", "reason", "photo", "analogue_reason"}
 
 def validate(b, base, row):
@@ -46,6 +46,12 @@ def validate(b, base, row):
         raise ValueError("Unknown original photograph.")
     orient=q.get("orientation","upright")
     if orient not in ("upright","parallel"):raise ValueError("Choose upright native axes or parallel to the selected face.")
+    if "expose_cm" in q:
+        from .ugc_validation import finite as finite_number
+        if orient != "parallel" or q.get("anchor", "front") != "front":
+            raise ValueError("expose_cm requires parallel orientation and the front anchor.")
+        if not finite_number(q["expose_cm"]) or q["expose_cm"] < 0:
+            raise ValueError("expose_cm must be finite and nonnegative.")
     if orient=="parallel":
         if q.get("native_front") not in ("+x","-x","+y","-y","+z","-z") or "size_cm" not in q:
             raise ValueError("For parallel placement choose the signed native_front, width, height, and depth. There is no automatic face.")

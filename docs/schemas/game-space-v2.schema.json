@@ -185,7 +185,7 @@
             "op": {"const": "place_relative"}, "id": {"$ref": "#/$defs/name"},
             "anchor_id": {"$ref": "#/$defs/name"}, "objectId": {"type": "integer"},
             "assembly": {"$ref": "#/$defs/name"}, "zone": {"$ref": "#/$defs/zone"},
-            "axis": {"enum": ["+X", "-X", "+Y", "-Y"]}, "gap_cm": {"type": "number", "minimum": 0},
+            "axis": {"enum": ["+X", "-X", "+Y", "-Y"]}, "gap_cm": {"type": "number", "description": "Signed plane separation in cm. Negative values embed the new prop."},
             "support": {"$ref": "#/$defs/support"}, "scale": {"$ref": "#/$defs/triple"},
             "rotation_xyzw": {"$ref": "#/$defs/quad"}, "yaw_deg": {"type": "number"}
           }
@@ -481,7 +481,7 @@
         "id": {"$ref": "#/$defs/name"}, "type": {"const": "gap"},
         "anchor": {"$ref": "#/$defs/name"}, "other": {"$ref": "#/$defs/name"},
         "axis": {"enum": ["+X", "-X", "+Y", "-Y"]}, "support": {"$ref": "#/$defs/support"},
-        "expected_cm": {"type": "number", "minimum": 0}, "tolerance_cm": {"type": "number", "minimum": 0}
+        "expected_cm": {"type": "number", "description": "Signed plane separation in cm. Use a negative target for an inset."}, "tolerance_cm": {"type": "number", "minimum": 0}
       }
     },
     "boundsCheck": {

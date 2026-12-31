@@ -16,6 +16,22 @@ Compare fitted poses, hidden bulk, texture stretch and giveaway details from eac
 A sampled rectangle or gap never cuts away geometry or proves clearance. The author chooses each part and pose.
 For a novel assembly, test alternatives in the same cameras before repeating it.
 
+## Embed props deliberately
+
+Use as little of a prop as the design needs. Sink posts into a deck, hide brackets
+inside a wall or expose just a rim. Deep overlap is fine. Do not leave artificial
+gaps, squash a useful model or spend extra props just to separate bounding boxes.
+Check seams, flicker and the far side from reachable views. Check required openings,
+headroom and paths with the full meshes. A visible projection or a narrowed route
+can be intentional, e.g. a ledge or cover. State the intended effect in the design
+notes or a visual choice's `reason`, keep it and verify the remaining route.
+Never waive a required check to explain away an accidental obstruction.
+
+Try `pugc --agent atlas show 16087 --side +x --expose-cm 6 --backroom-cm 25`.
+In original projects, negative `gap_cm` embeds with `place_relative` or `attach`.
+In manual reference work, choose the pose explicitly or use a parallel front
+anchor with `expose_cm` and the full model depth.
+
 ## All external 3D reference work: explicit native placements only (.16)
 
 BSP / OBJ / GLB and other supported scenes, placed source props and NAV are for viewing,
