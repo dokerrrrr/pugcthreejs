@@ -7,7 +7,7 @@ from functools import lru_cache
 from hashlib import sha256
 from math import hypot, isfinite, log
 
-from . import atlas_coverage
+from . import atlas_coverage, underside
 from .catalog_assets import (
     _SHAPE_ROTATIONS,
     _oriented_bounds_cm,
@@ -113,6 +113,7 @@ def _native(oid, meta, row):
         "destructible": meta["category"] == "Destructible",
         "native_cm": rounded(size_of(row)),
         "color_evidence": _known(row),
+        "underside": underside.brief(oid),
     }
 
 
@@ -147,8 +148,9 @@ def _side(row, side, scale):
     return out
 
 
-def _flags(meta, row, scale):
-    warnings = []
+def _flags(meta, row, scale, oid):
+    status = underside.brief(oid)["status"]
+    warnings = ["underside_" + status] if status in underside.FLAGGED else []
     if meta["category"] == "Destructible":
         warnings.append("destructible")
     if building_access(meta) != "not_building" and any(v != 1 for v in scale):
@@ -216,7 +218,8 @@ def card(oid, scale=(1, 1, 1), *, side=None, expose_cm=None, backroom_cm=None):
     result = {
         **_native(oid, meta, row),
         "scale": list(scale),
-        "warnings": _flags(meta, row, scale),
+        "warnings": _flags(meta, row, scale, oid),
+        "underside": underside.brief(oid, detail=True),
         "size_cm": rounded([s * x for s, x in zip(scale, size_of(row))]),
         "bounds_cm": [rounded([s * x for s, x in zip(scale, c)]) for c in row["bounds_cm"]],
         "triangles": row["triangles"],
@@ -680,6 +683,7 @@ def _diverse(pool, limit):
 
 
 REQUEST_KEYS = {
+    "underside",
     "query",
     "mode",
     "size_cm",
@@ -708,6 +712,8 @@ REQUEST_KEYS = {
 def find(request, *, baseline=None, image_features=None):
     if not isinstance(request, dict) or request.keys() - REQUEST_KEYS:
         raise ValueError("Unknown atlas request fields.")
+    selection = request.get("underside", "all")
+    underside.matches("open", selection)  # validate even when the query returns nothing
     shape, face = _check(request)
     mode = request.get("mode", "auto")
     limit = request.get("limit", 5)
@@ -732,6 +738,7 @@ def find(request, *, baseline=None, image_features=None):
         or color
         or like is not None
         or explicit
+        or "underside" in request
         or image_features
         or request.get("min_opening_cm")
         or "cluster" in tokens
@@ -759,6 +766,9 @@ def find(request, *, baseline=None, image_features=None):
     for key, row in data["rows"].items():
         oid = int(key)
         if explicit and oid not in explicit:
+            continue
+        if selection != "all" and not underside.matches(underside.brief(oid)["status"], selection):
+            reject("underside")
             continue
         if oid == like:
             continue
@@ -880,7 +890,7 @@ def find(request, *, baseline=None, image_features=None):
             "fill": f["fill"],
             "rgb": (fit["patch"] if face else f).get("rgb"),
             "fit": fit,
-            "warnings": _flags(meta, row, fit["scale"]),
+            "warnings": _flags(meta, row, fit["scale"], oid),
             "matched_forms": sorted(set().union(*forms) & visible) if forms else [],
             "matched_finish_hints": sorted(material_match),
             "loss": loss_total,

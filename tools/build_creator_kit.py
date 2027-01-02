@@ -1,4 +1,4 @@
-"""Deterministic, two-file offline author card (no second copy of the wheel or stock packs)."""
+"""Deterministic, offline author cards (no second copy of the wheel or stock packs)."""
 import argparse
 from io import BytesIO
 from pathlib import Path
@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]/"creator"
 def package():
     buf=BytesIO()
     with ZipFile(buf,"w") as z:
-        for name in ("START.ru.md","remake.py"):
+        for name in ("START.ru.md","ORIGINAL-MAPS.ru.md","remake.py"):
             entry=ZipInfo(name,date_time=(2025,1,1,0,0,0))
             entry.create_system=3
             entry.external_attr=0o100644<<16

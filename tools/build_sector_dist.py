@@ -8,7 +8,7 @@ from check_static_review_dist import ROOT, check_wheel
 
 EPOCH=1797976351
 TARGET=ROOT/"docs/sectors"
-BASE="9c2671e1b83b81308bbf65e0b23c588939bd3437"
+BASE="794d8752d6f373bd09182d7cd2763f33d127cfb5"
 if __name__=="__main__":
     (TARGET/"downloads").mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory() as tmp:

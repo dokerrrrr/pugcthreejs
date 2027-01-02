@@ -118,10 +118,20 @@ def new_project(name, template=None, *, version_from=None):
             "game": game, "instances": []}
 
 
-def new_game_project(name, template=None, *, version_from=None):
+def new_game_project(name, template=None, *, version_from=None, ground_mode="undecided"):
+    """Start an original schema-2 map without assuming the island supplies its floor.
+
+    ground_mode=None explicitly creates historical/unmarked author metadata (used
+    by manual-reference init). Ground intent is not part of the game payload.
+    """
+    from .ground_mode import get as validate_ground
     legacy = new_project(name, template, version_from=version_from)
-    return {"schema": PROJECT_SCHEMA, "coordinate_space": SPACE,
-            "game": legacy["game"], "instances": []}
+    project = {"schema": PROJECT_SCHEMA, "coordinate_space": SPACE,
+               "game": legacy["game"], "instances": []}
+    if ground_mode is not None:
+        project["ground_mode"] = ground_mode
+        validate_ground(project)
+    return project
 
 
 def native_project_from_map(raw, receipt=None):
@@ -129,6 +139,8 @@ def native_project_from_map(raw, receipt=None):
     project = {"schema": PROJECT_SCHEMA, "coordinate_space": SPACE, "game": game, "instances": []}
     from .manual_reference import inherit
     inherit(receipt or {},project)
+    from .ground_mode import copy_mode
+    copy_mode(receipt or {}, project)
     objects = raw["objects"]
     metadata = receipt["instances"] if receipt else [
         {"id": f"import-{i:04d}", "objectId": row["objectId"], "assembly": "Imported", "zone": "near"}
@@ -271,6 +283,8 @@ def _write_build(project, payload, paths, *, check=None, capture=None):
     if is_native(project):
         from .manual_reference import inherit
         inherit(project,receipt)
+        from .ground_mode import copy_mode
+        copy_mode(project, receipt)
         receipt.update(coordinate_space=SPACE, approved_road=deepcopy(project.get("approved_road", {})))
     else:
         origin = project["origin_x_cm"]
@@ -343,6 +357,8 @@ def _verify_receipt(receipt, raw, digest, origin_override):
         raise ValueError("unsupported receipt schema (expected 1 or 2)")
     from .manual_reference import active
     active(receipt)
+    from .ground_mode import get as get_ground_mode
+    get_ground_mode(receipt)
     native = is_native(receipt)
     if native and (receipt.get("coordinate_space") != SPACE or {"origin_x_cm", "layout_version"} & receipt.keys()):
         raise ValueError("schema 2 receipt must use game-xyz-cm")
@@ -511,7 +527,13 @@ def _parser(prog, machine):
             sub.add_argument(key)
         return sub
 
+    from .ground_mode import MODES
+    ground = commands.add_parser("ground-mode", help="Read or deliberately change author ground intent, not game settings")
+    ground.add_argument("project", type=Path)
+    ground.add_argument("--set", choices=MODES)
+    ground.add_argument("--expect-project-sha256")
     init = action("init", "project")
+    init.add_argument("--ground-mode", choices=MODES, help="Design basis for an original map: default undecided; not a game setting")
     init.add_argument("--name", required=True)
     init.add_argument("--manual-reference",action="store_true",help="Create a native project that accepts only explicit author placements and edits; preserved by its companion.")
     init.add_argument("--legacy-layout", action="store_true", help="Use the Toolkit 1.0.1 authoring format")
@@ -728,6 +750,9 @@ def _run(args, parser, commands):
     if command == "atlas":
         from . import atlas_cli
         return atlas_cli.run(args)
+    if command == "ground-mode":
+        from .ground_mode import run as ground_run
+        return ground_run(args)
     if command == "palette":
         from . import palette
         return palette.run(args)
@@ -968,8 +993,13 @@ def _run(args, parser, commands):
         try:
             paths = output_paths((args.project,), inputs=(args.template or TEMPLATE, args.version_from))
             with lock_outputs(paths):
-                create = new_project if args.legacy_layout else new_game_project
-                project = create(args.name, args.template, version_from=args.version_from)
+                if args.ground_mode is not None and (args.legacy_layout or args.manual_reference):
+                    raise ValueError("--ground-mode at init is for original schema-2 projects, not manual-reference or legacy init")
+                if args.legacy_layout:
+                    project = new_project(args.name, args.template, version_from=args.version_from)
+                else:
+                    project = new_game_project(args.name, args.template, version_from=args.version_from,
+                                               ground_mode=None if args.manual_reference else args.ground_mode or "undecided")
                 if args.manual_reference:
                     from .manual_reference import KEY,POLICY
                     if args.legacy_layout:raise ValueError("Manual reference projects require game coordinates.")
@@ -980,7 +1010,8 @@ def _run(args, parser, commands):
                 return cli.from_error(exc, path=source)
             sub.error(str(exc))
         if args.json:
-            return cli.response({"name": project["game"]["name"], "project_sha256": revision},
+            return cli.response({"name": project["game"]["name"], "project_sha256": revision,
+                                 **({"ground_mode": project["ground_mode"], "ground_intent": "pugc --agent ground-mode PROJECT"} if "ground_mode" in project else {})},
                                 artifacts={"project": paths[0]})
         return
     elif command == "import":

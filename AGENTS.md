@@ -2,11 +2,15 @@
 
 **Explicit requests required:** Do not add gameplay devices or configure map settings unless the user explicitly requests that specific action. A general request to create, edit, or improve a map does not authorize either action. Preserve existing devices and map settings unless the user explicitly asks to change them.
 
+**Original maps: do not choose the island by default.** Read [the 1–2 author concept/vertical-slice workflow](creator/ORIGINAL-MAPS.ru.md). Original init starts undecided. Select native-island (actual terrain), independent-ground (authored relief/floors unrelated to the island), or above-island (authored floors with deliberate siting over the island). Do not fit all ideas to the island, assume a flat elevated platform or add an island connector. Make art from player eye height before native blockout; approve one native slice before distributing districts. This is not a replacement for the manual reference workflow.
+
 **Map author, not toolkit developer?** Start with [the short creator card](creator/START.ru.md). A textured remake can use the portable `creator/remake.py` with the installed wheel. Keep developer reviews and past solved challenges out of a new author’s prompt.
 
 **Checking accidental primary gaps?** Use [the scoped scan-gaps guide](docs/SCAN_GAPS.ru.md). Opt in only at late QA. Reuse authored walkable_route checks and approved primary assembly/baseline pairs, or an explicit registered design. No scope or intent means incomplete, never a pass. Never auto-fix the review-only queue.
 
 ## Choosing stock and building something new
+
+For a player-visible underside check `pugc --agent atlas undersides --status flagged` and the `underside` field. Separate partial loss, uncertain sheet materials and excluded buildings; ordinary previews draw both sides. See [scope and evidence](docs/UNDERSIDES.ru.md).
 
 Use the [offline atlas](docs/PROP_ATLAS.ru.md) to separate original identity from a new role.
 When the user names a specific object, check `pugc --agent atlas find "blue metal barrel" --mode literal --single`.
@@ -97,9 +101,7 @@ The author remains free to choose native objects and visual methods.
   interiors so doors, floors, and stairs keep their dimensions.
   `house_scale` flags a deviation. Make a deliberate exception only
   after checking the entrances and interior routes.
-- Inspect the site with `pugc --json area` before placing objects.
-  For a road, deck, or other placed surface, provide `--map`, `--meshes`,
-  and the appropriate `--ids` or `--z-range-cm`.
+- Choose intended ground BEFORE selecting a site. Use `pugc --agent ground-mode PROJECT` and `area --map PROJECT`: native terrain where chosen versus authored surfaces for independent/raised designs. Select floor IDs and/or a Z band for stacked levels. With no map, `area` surveys only the actual island.
 - Read `project_sha256` with `pugc --json inspect`. Check the batch with
   `edit --dry-run` before applying it. On `revision_conflict`, inspect
   the changed instances again and prepare a fresh request.

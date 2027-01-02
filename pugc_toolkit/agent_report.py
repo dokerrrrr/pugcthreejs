@@ -10,7 +10,7 @@ REPORT_SCHEMA = 1
 # These commands have explicit, locally knowable inputs and outputs. Blender's
 # forwarded arguments and the generated work trees of compare/fetch-pack do not.
 SUPPORTED = {
-    "capabilities", "schema", "inspect", "search", "asset", "atlas", "init", "import", "build",
+    "capabilities", "schema", "inspect", "search", "asset", "atlas", "ground-mode", "init", "import", "build",
     "game-json", "migrate", "place", "group", "rotate", "approve-road", "edit", "compose",
     "validate", "verify", "preview", "pick", "area", "terrain", "terrain-area", "measure-gap", "scan-gaps",
     "resume", "revise", "fit", "site-frame", "palette", "repeat-route", "map-diff", "reference", "appearance",

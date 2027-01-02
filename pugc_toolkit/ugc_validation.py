@@ -109,6 +109,9 @@ def project_errors(project):
     if type(project.get("schema")) is not int or project["schema"] not in (1, PROJECT_SCHEMA):
         errors.append("schema: unsupported project version (expected 1 or 2)")
     from .manual_reference import active
+    from .ground_mode import get as ground_mode
+    try: ground_mode(project)
+    except ValueError as exc: errors.append(str(exc))
     try: active(project)
     except ValueError as exc: errors.append(str(exc))
     native, field = is_native(project), transform_key(project)

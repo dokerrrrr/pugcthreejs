@@ -368,6 +368,13 @@ def run_sites(args, bounds):
     if args.sites_report and (args.sites_report.suffix.lower() != ".json"
                               or args.sites_report.name.lower().endswith(".pugc.json")):
         raise ValueError("Use a site report .json path, not a map receipt.")
+    if args.map is not None and args.surface is None:
+        from .terrain_area import area_map_snapshot
+        mode = area_map_snapshot(args.map, args.receipt)[3]
+        if mode in ("independent-ground", "above-island", "undecided"):
+            raise cli.CliError(cli.INVALID, "site_search_is_island_only",
+                "Site discovery surveys the native island, not the author-defined playable floor.",
+                "Use area --map to survey authored surfaces, or add --surface terrain for an intentional island context survey.", field="--sites")
     request = json.loads(args.sites.read_bytes())
     req = _keys(request)
     if (args.map is None) != ("clearance_cm" not in req):
@@ -409,7 +416,7 @@ def run_sites(args, bounds):
         diagnostics = [cli.diagnostic("site_clearance_unavailable", f"Unavailable placement meshes: {missing[:8]!r}.",
                                       "Supply a complete mesh archive; no site has been called clear.")]
     code = cli.RESOURCE if missing else 0 if report["options"] else cli.FINDINGS
-    return cli.response(compact, artifacts=dict(zip(artifacts, paths, strict=True)), diagnostics=diagnostics,
+    return cli.response({**compact, "surface": "terrain"}, artifacts=dict(zip(artifacts, paths, strict=True)), diagnostics=diagnostics,
                         exit_code=code)
 
 

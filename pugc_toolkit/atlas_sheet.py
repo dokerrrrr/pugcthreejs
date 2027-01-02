@@ -233,8 +233,10 @@ def card_sheet(c):
         im,
         32,
         993,
-        "Outlines mark continuous sampled material. Patches stay attached to the model. "
-        "Pink hatching marks unknown colour. Check the final scene.",
+        ("Underside risk: inside faces are not drawn in single-sided mode. These stock thumbnails draw both sides."
+         if c.get("underside", {}).get("flagged") else
+         "Outlines mark continuous sampled material. Patches stay attached to the model. "
+         "Pink hatching marks unknown colour. Check the final scene."),
         14,
         TEXT,
     )

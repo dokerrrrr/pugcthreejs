@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from . import atlas_coverage, cli_protocol as cli
+from . import atlas_coverage, underside, cli_protocol as cli
 from .prop_atlas import ATLAS, LABELS, REQUEST_KEYS, card, find, index
 from .resources import MESHES, PROFILE, TEXTURES
 from .ugc_storage import atomic_write, lock_outputs, output_paths
@@ -47,6 +47,7 @@ def add_arguments(parser):
     lookup.add_argument("--similarity", choices=("mixed", "shape", "finish", "identity"), default="mixed")
     lookup.add_argument("--image", type=Path, help="Foreground colour and, for transparent PNG, silhouette")
     lookup.add_argument("--ids", nargs="+", type=int, help="Optional explicit native shortlist")
+    lookup.add_argument("--underside", choices=underside.FILTERS, help="Filter by native upright underside evidence")
     lookup.add_argument("--limit", type=int, default=5)
     parts = commands.add_parser("parts", help="Compare independently described roles of a new assembly")
     parts.add_argument("brief", type=cli.request_path, help="JSON file or '-' with schema 1 and roles")
@@ -60,6 +61,10 @@ def add_arguments(parser):
         p.add_argument("--backroom-cm", type=float,
                        help="Available depth behind that plane. Report any overrun without excluding the prop.")
         p.add_argument("--sheet", type=Path, help="Write a new .png evidence sheet")
+    audit = commands.add_parser("undersides", help="List native bottom-surface risks and excluded structures")
+    audit.add_argument("--status", choices=underside.FILTERS, default="flagged")
+    audit.add_argument("--offset", type=int, default=0)
+    audit.add_argument("--limit", type=int, default=100)
     details = commands.add_parser("info", help="Coverage, provenance and placement constraints")
     details.add_argument("--material-gaps", action="store_true",
                          help="List incomplete props and shared slots by visible projected gap area")
@@ -74,6 +79,7 @@ def info(*, material_gaps=False):
     evidence = Counter(_known(row) for row in data["rows"].values())
     summary = {
         "props": len(data["rows"]),
+        "underside_audit": underside.summary(),
         "views_per_prop": {"orthographic": 6, "perspective": 4},
         "face_color_evidence": dict(evidence),
         "unknown_rgb_ids": [int(k) for k, row in data["rows"].items() if _known(row) == "unknown"],
@@ -139,6 +145,8 @@ def parts(brief, baseline, *, engine="default"):
 
 def _run(args):
     action = args.atlas_action
+    if action == "undersides":
+        return cli.response(underside.inventory(args.status, offset=args.offset, limit=args.limit))
     if action == "info":
         return cli.response(info(material_gaps=args.material_gaps))
     baseline = revision = None
@@ -224,6 +232,7 @@ def agent_data(data):
                     "side",
                     "rgb",
                     "warnings",
+                    "underside",
                     "group",
                     "recognizable",
                     "weight",
@@ -276,6 +285,7 @@ def agent_data(data):
                 if k not in ("mesh_sha256", "texture_sha256", "faces", "evidence")
             },
             "faces": faces,
+            "underside": {k: v for k, v in data["underside"].items() if k not in ("views", "pairs")},
             "details": "pugc --json atlas show ID --scale X Y Z",
         }
     return data

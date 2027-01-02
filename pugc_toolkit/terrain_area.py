@@ -278,19 +278,30 @@ def _surface_heights(values, triangles, x, y, z_range):
         np.fmax(patch, np.where((z >= z_range[0]) & (z <= z_range[1]), z, np.nan).reshape(patch.shape), out=patch)
 
 
-def _map_surfaces(path, meshes, receipt, ids, values, x, y, z_range):
+def area_map_snapshot(path, receipt):
+    """Keep ground selection, placement geometry and hashes on the same validated read."""
     from .inspect_project import read_project
-    from .mesh_library import MeshLibrary
-    from .ugc_project import _game_records, raw_with_receipt
+    from .ugc_project import _game_records, read_saved_pair
+    from .ground_mode import get as ground_mode
 
     if path.suffix.lower() == ".pugc":
-        raw, metadata = raw_with_receipt(path, receipt)
+        raw, metadata, identity = read_saved_pair(path, receipt)
         labels = metadata["instances"]
         hashes = {"pugc_sha256": metadata["pugc_sha256"]}
+        if identity.get("receipt_sha256") is not None:
+            hashes["receipt_sha256"] = identity["receipt_sha256"]
+        mode = ground_mode(metadata)
     else:
         project, revision = read_project(path)
         raw, labels = _game_records(project), project["instances"]
         hashes = {"project_sha256": revision}
+        mode = ground_mode(project)
+    return raw, labels, hashes, mode
+
+
+def _map_surfaces(path, meshes, receipt, ids, values, x, y, z_range, snapshot=None):
+    from .mesh_library import MeshLibrary
+    raw, labels, hashes, _ = snapshot if snapshot is not None else area_map_snapshot(path, receipt)
     if ids is not None and (unknown := set(ids) - {row["id"] for row in labels}):
         raise ValueError(f"Unknown placement IDs: {sorted(unknown)}")
     cli.archive_input(meshes, "--meshes", machine=True)
@@ -316,7 +327,7 @@ def _map_surfaces(path, meshes, receipt, ids, values, x, y, z_range):
     return hashes, issues
 
 
-def sampled_area(bounds, *, island, source, meshes, receipt, ids, samples, z_range, surface, top_view, grid, strict_lattice=False):
+def sampled_area(bounds, *, island, source, meshes, receipt, ids, samples, z_range, surface, top_view, grid, strict_lattice=False, map_snapshot=None):
     width, height = _dimensions(bounds, samples)
     x, y = _sample_axes(bounds, width, height)
     values = np.full((height, width), np.nan)
@@ -331,7 +342,7 @@ def sampled_area(bounds, *, island, source, meshes, receipt, ids, samples, z_ran
             ground = _height_image(np.concatenate(parts), bounds, width, height, strict_lattice=strict_lattice)
             values = np.where((ground >= z_range[0]) & (ground <= z_range[1]), ground, np.nan)
     if source is not None:
-        map_hash, issues = _map_surfaces(source, meshes, receipt, ids, values, x, y, z_range)
+        map_hash, issues = _map_surfaces(source, meshes, receipt, ids, values, x, y, z_range, map_snapshot)
         hashes.update(map_hash)
     found = int(np.count_nonzero(np.isfinite(values)))
     coverage = "complete" if found == values.size and not issues else "partial" if found or issues else "none"

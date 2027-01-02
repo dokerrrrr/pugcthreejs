@@ -19,7 +19,7 @@ def add_commands(commands):
     area.add_argument("--receipt", type=Path, help="Placement metadata for a built PUGC")
     area.add_argument("--meshes", type=Path, default=MESHES)
     area.add_argument("--surface", choices=("terrain", "placements", "top"),
-                      help="Island ground, native placements, or the highest surface across both")
+                      help="Explicit measurement: island, placed geometry, or highest across both; otherwise respect --map author ground_mode")
     area.add_argument("--no-island", action="store_true", help="Use placed geometry across the map")
     area.add_argument("--ids", nargs="+", help="Limit placed geometry to these instance IDs")
     area.add_argument("--z-range-cm", type=float, nargs=2, metavar=("MIN", "MAX"), help="Consider hits in this Z band")
@@ -119,7 +119,15 @@ def run(args):
             output = args.out
             if output is not None and output.suffix.lower() != ".png":
                 raise ValueError("Choose a PNG file for the top view")
-            surface = args.surface or ("placements" if args.no_island else "top" if args.map else "terrain")
+            from .ground_mode import area_surface
+            from .terrain_area import area_map_snapshot
+            snapshot, ground_mode = None, None
+            # An explicit --surface terrain is a context survey that historically ignores --map.
+            if args.map is not None and args.surface != "terrain":
+                snapshot = area_map_snapshot(args.map, args.receipt)
+                ground_mode = snapshot[3]
+            surface = (area_surface(ground_mode, args.surface, args.no_island, args.ids) if args.map is not None
+                       else args.surface or ("placements" if args.no_island else "terrain"))
             if (surface != "terrain" and args.map is None or surface == "terrain" and args.no_island
                     or args.ids and surface == "terrain"):
                 raise ValueError("Use --map for placed geometry and an island source for terrain")
@@ -140,11 +148,16 @@ def run(args):
                     bounds, island=island, source=args.map if surface != "terrain" else None, meshes=args.meshes,
                     receipt=args.receipt, ids=set(args.ids) if args.ids else None, samples=args.samples or 128,
                     z_range=z_range or (-float("inf"), float("inf")), surface=surface,
-                    top_view=output is not None, grid=args.grid)
+                    top_view=output is not None, grid=args.grid, map_snapshot=snapshot)
                 if z_range is not None:
                     data["z_range_cm"] = z_range
                 if args.ids:
                     data["ids"] = args.ids
+            if snapshot is not None:
+                data.update(ground_mode=ground_mode or "unmarked", surface_selection=(
+                    "explicit" if args.surface or args.no_island or (args.ids and ground_mode is not None)
+                    else "author_intent" if ground_mode else "legacy_default"))
+                data.update(snapshot[2])
             data.update(units="cm", details="pugc area ... --grid" if data["method"] == "highest_hit_per_sample"
                         else "pugc area ... --out PATH.png")
             if png is not None:

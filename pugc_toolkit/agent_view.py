@@ -8,7 +8,7 @@ PAGE = 3
 SEARCH_FIELDS = (
     "objectId", "name", "identity", "forms", "weight", "category", "placement_status", "prefer_native_scale",
     "building_access", "mesh_available", "dimensions_cm", "approx_cm", "dimensions_source",
-    "fit", "recommended_scale", "bounds_cm", "bounds_space",
+    "underside", "fit", "recommended_scale", "bounds_cm", "bounds_space",
 )
 
 
@@ -87,6 +87,7 @@ def capabilities(data):
         "version": data["version"], "project_schema": data["project_schema"], "response_schema": data["response_schema"],
         "units": {"game": "XYZ cm, Z up", "yaw": "degrees about +Z", "search_size": "metres"},
         "start": {"create": "pugc --agent init map.json --name Demo",
+                  "ground": "pugc --agent ground-mode map.json",
                   "continue": "pugc --agent inspect map.json --list",
                   "fix": "pugc --agent edit map.json edits.json --dry-run",
                   "check": "pugc --agent verify map.pugc checks.json",

@@ -1,4 +1,4 @@
-"""Black-box tests: use the same two files and installed console script as a map maker."""
+"""Black-box tests: use the same portable files and installed console script as a map maker."""
 import importlib.util
 import json
 import os
@@ -19,7 +19,7 @@ class CreatorFrontDoor(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.d=Path(self.tmp.name)
         with ZipFile(BUNDLE) as archive:
-            self.assertEqual(archive.namelist(),["START.ru.md","remake.py"])
+            self.assertEqual(archive.namelist(),["START.ru.md","ORIGINAL-MAPS.ru.md","remake.py"])
             archive.extractall(self.d)
 
     def call(self,*args):
@@ -27,7 +27,7 @@ class CreatorFrontDoor(unittest.TestCase):
                               env={**os.environ,"PYTHONPATH":""},capture_output=True,text=True)
 
     def test_kit_exact_and_help(self):
-        for name in ("START.ru.md","remake.py"):
+        for name in ("START.ru.md","ORIGINAL-MAPS.ru.md","remake.py"):
             self.assertEqual((self.d/name).read_bytes(),(ROOT/"creator"/name).read_bytes())
         self.assertEqual(self.call("--help").returncode,0)
         self.assertEqual(subprocess.run([sys.executable, str(ROOT/"tools/build_creator_kit.py"),"--check"]).returncode,0)

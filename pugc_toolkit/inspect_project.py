@@ -101,6 +101,7 @@ def inspect(path, *, instance_id=None, assembly=None, zone=None, bounds=None, li
         if reason := row.get("geometry_unavailable") or row.get("ground", {}).get("geometry_unavailable"):
             omissions.append({"id": row["id"], "objectId": row["objectId"], "reason": reason})
     return {"name": project["game"].get("name"), "project_sha256": revision,
+            **({"ground_mode": project["ground_mode"]} if "ground_mode" in project else {}),
             "coordinate_space": SPACE, "project_schema": project["schema"],
             "instances": len(entries), "assemblies": len({entry["assembly"] for entry in entries}),
             "budget": project_budget(project, profile, records=game["objects"]), "matches": matches, "water_z_cm": 0,

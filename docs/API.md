@@ -914,3 +914,26 @@ operation does not move the deck, canopy or other target placements.
 Use independent native `joint` witness checks for the saved geometry;
 coincident anchors alone do not establish surface or client contact.
 Horizontal X/Y span retains its original derived-yaw behavior.
+
+## Ground intent for original maps (sector.17.5)
+
+`pugc init PROJECT --name NAME [--ground-mode MODE]` starts ordinary schema-2
+CLI projects as `undecided` unless explicitly native-island, independent-ground
+or above-island. `pugc ground-mode PROJECT` describes the choice; change it
+with `--set MODE --expect-project-sha256 <current digest>`.
+This optional author field stays outside the PUGC game payload; normal
+schema-2 builds/imports carry it in the companion. Without that companion
+intent is unknown, not inferred. The Python author entry `new_game_project(name, ground_mode=...)` has the same undecided default. Legacy and guarded manual-reference init do
+not get an automatic mode. Bare `area` remains the legacy island survey.
+
+`area … --map PROJECT_OR_PUGC` with no explicit source measures terrain for
+native-island and placements only for independent-ground/above-island. A new
+undecided map needs a decision or an explicit source. Existing unmarked maps
+keep the old top-of-both semantics. Explicit `--surface terrain|placements|top`
+is a separate observation, not a change of ground intent. Placement IDs scope
+an authored floor; in a multi-storey stack also use its known Z band. The
+highest sampled triangle is not walkability. `area --sites` is a native
+site search; on a self-supported/undecided map it requires explicit context
+`--surface terrain`. `walkable_route` with `terrain:false` does not borrow
+terrain support. Check physical intersections, spawns, bounds and client play
+separately. See [author workflow](../creator/ORIGINAL-MAPS.ru.md).

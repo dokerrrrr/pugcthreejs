@@ -77,7 +77,7 @@ def init(book_path, out, name, current=None):
         project=native_project_from_map(raw,receipt)
         inputs.extend([current,companion])
     else:
-        project=new_game_project(name)
+        project=new_game_project(name, ground_mode=None)
     project[KEY]=POLICY
     (dest,)=output_paths([out],inputs=inputs)
     atomic_write(dest,json_bytes(project))

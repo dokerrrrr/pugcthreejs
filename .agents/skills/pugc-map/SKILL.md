@@ -5,6 +5,10 @@ description: Create, edit, and verify static PUBG UGC maps with the pugc CLI. Us
 
 For external 3D reference authoring, use the manual-only .16 workflow in creator/START.ru.md. Never auto-fill from a source model, NAV, props, masks or catalogue matches. The general procedural compose examples below are for original non-reference projects.
 
+## Original-map brief comes before terrain
+
+Use the [original design studio](../../../creator/ORIGINAL-MAPS.ru.md): different playable ideas, player-height art, select one, then one native slice. For an original project, use `init --ground-mode native-island|independent-ground|above-island` when the design specifies it, otherwise leave undecided. Native island, custom relief and build-above-island are not interchangeable. A physically present stock island does not supply an independent level’s gameplay floor. Do not generate an obligatory island ramp or plateau. Check the independent floor with placement-only measurements; use an explicit, separate terrain survey when you need real-world context.
+
 ## Choose what is visible
 
 Consult [the atlas guide](../../../docs/PROP_ATLAS.ru.md). For a named prop, verify its
@@ -26,8 +30,7 @@ For reference work choose each pose explicitly. A parallel front anchor accepts 
 
 [Creator card](../../../creator/START.ru.md): choose new map, saved map, external 3D or screenshot. For a textured model, the portable `creator/remake.py` stores the coordinate settings and uses the installed wheel.
 
-1. Start with `pugc init` or `pugc import`. Inspect the site with
-   `pugc --json area` and read `data.project_sha256` with
+1. Use `pugc init` with the selected ground mode or `pugc import` for an existing map. Check the chosen support with `pugc --json area … --map PROJECT` (or explicit surface/IDs), not an obligatory bare terrain survey. Read `data.project_sha256` with
    `pugc --json inspect`. Use game XYZ centimeters for placements.
 2. Express the design as parts and measured gaps. For a beam, deck, or
    support, search by the dimensions it needs in the finished assembly.

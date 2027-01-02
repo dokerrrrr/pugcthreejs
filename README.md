@@ -1,6 +1,10 @@
 # PUGC Three.js Toolkit
 
-**Создаёте карту? [Начните здесь](creator/START.ru.md)** · [Скачать авторский комплект (ZIP)](creator/Map-Creator.zip) · [установить готовый wheel](docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.17.3-py3-none-any.whl). Это путь для автора и другого ИИ: свой проект, правка готовой карты или ремейк по 3D и текстурам. Исходники инструмента, npm и история экспериментов для этого не нужны.
+[Каталог открытых нижних поверхностей](docs/UNDERSIDES.ru.md): где лучше не ставить модель над игроком и как читать предупреждение в карточке.
+
+**Создаёте карту? [Начните здесь](creator/START.ru.md)** · [Скачать авторский комплект (ZIP)](creator/Map-Creator.zip) · [установить готовый wheel](docs/sectors/downloads/pubg_ugc_toolkit-1.3.0%2Bsector.17.5-py3-none-any.whl). Это путь для автора и другого ИИ: свой проект, правка готовой карты или ремейк по 3D и текстурам. Исходники инструмента, npm и история экспериментов для этого не нужны.
+
+**Оригинальная карта ≠ карта на острове.** [Идеи, концепт-арты и прототипирование одним/двумя агентами](creator/ORIGINAL-MAPS.ru.md). Сначала выберите основание: собственный грунт, штатный рельеф или самостоятельный уровень над островом. Обычный `init` не выбирает его за автора. `ground-mode` показывает или меняет авторский выбор без изменения игрового мира.
 
 **Проверить щели только в игровой зоне:** [scan-gaps, настройка границы и доказательства](docs/SCAN_GAPS.ru.md).
 
@@ -60,6 +64,8 @@ pugc --json doctor --chromium /usr/bin/chromium
 ```
 
 ## Build and verify your first map
+
+The terrain/road examples below intentionally use the native island. They are not the default design for an original level; for independent ground use the [original workflow](creator/ORIGINAL-MAPS.ru.md).
 
 ```sh
 mkdir -p "$PWD/work"

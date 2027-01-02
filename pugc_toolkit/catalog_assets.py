@@ -104,6 +104,10 @@ def asset_card(object_id, profiles, index, library=None, *, profile=None, materi
                              "textures_in_archive": sum(row.get("texture_available") is True for row in rows)
                              if resolver and resolver.archives else None},
     }
+    from .underside import native_asset
+    audited = native_asset(object_id, profile, card, profiles)
+    if audited is not None:
+        result["underside"] = audited
     if bounds is not None:
         axes = (-1, 2, 3) if library.authoring else (1, 2, 3)
         result["bounds_cm"] = _oriented_bounds_cm(bounds, axes)

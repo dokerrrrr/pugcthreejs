@@ -114,6 +114,7 @@
       "properties": {
         "schema": {"const": 2}, "coordinate_space": {"const": "game-xyz-cm"},
         "placement_policy": {"const": "explicit-reference/1"},
+        "ground_mode": {"enum": ["undecided", "native-island", "independent-ground", "above-island"]},
         "game": {"type": "object"}, "instances": {"type": "array", "items": {"$ref": "#/$defs/instance"}},
         "approved_road": {"type": "object", "additionalProperties": {"$ref": "#/$defs/approval"}},
         "import_source": {"type": "object", "properties": {"pugc_sha256": {"$ref": "#/$defs/hash"}}}
@@ -124,6 +125,7 @@
       "not": {"anyOf": [{"required": ["layout_version"]}, {"required": ["origin_x_cm"]}]},
       "properties": {
         "placement_policy": {"const": "explicit-reference/1"},
+        "ground_mode": {"enum": ["undecided", "native-island", "independent-ground", "above-island"]},
         "schema": {"const": 2}, "coordinate_space": {"const": "game-xyz-cm"}, "pugc_sha256": {"$ref": "#/$defs/hash"},
         "instances": {"type": "array", "items": {"allOf": [
           {"$ref": "#/$defs/metadata"},
